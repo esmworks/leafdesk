@@ -10,6 +10,7 @@ import { createGithubPullsSyncAction } from "@/app/actions/github-pulls-sync";
 import { createSalesforceSyncAction } from "@/app/actions/salesforce-sync";
 import { createZendeskSyncAction } from "@/app/actions/zendesk-sync";
 import { createJsonSyncAction } from "@/app/actions/json-sync";
+import { lazyPart } from "@/components/lazy-part";
 import { createIcalSyncAction } from "@/app/actions/ical-sync";
 import { createPostgresSyncAction } from "@/app/actions/postgres-sync";
 import { createGcalSyncAction } from "@/app/actions/gcal-sync";
@@ -43,13 +44,16 @@ import { GoogleDocsTab, type GoogleDocsSetup } from "./google-docs-import";
 import { GithubPullsTab, type GithubPullsSetup } from "./github-pulls-import";
 import { SalesforceTab, type SalesforceSetup } from "./salesforce-import";
 import { ZendeskTab, type ZendeskSetup } from "./zendesk-import";
-import { JsonFeedTab, type JsonSetup } from "./json-import";
+import type { JsonSetup } from "./json-import";
 import { GcalTab, type GcalSetup } from "./gcal-import";
 import { IcalTab, type IcalSetup } from "./ical-import";
 import { PostgresTab, type PostgresSetup } from "./postgres-import";
 import { SheetsTab, type SheetsSetup } from "./sheets-import";
 import { JiraTab, type JiraSetup } from "./jira-import";
 import { flattenTree, WebClipTab, type WebClipSetupChoice } from "./web-clip";
+
+/** The JSON feed tab, loaded when it first opens (lib/json-sync). */
+const JsonFeedTab = lazyPart(() => import("./json-import").then((m) => m.JsonFeedTab));
 
 const selectClass = "h-8 w-full rounded-md border border-border bg-bg px-2 text-sm outline-none focus:border-accent disabled:opacity-60";
 const labelClass = "mb-1 block text-xs font-medium text-fg-muted";

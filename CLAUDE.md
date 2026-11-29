@@ -105,7 +105,7 @@ BlockNote on Yjs; Tailwind v4; next-intl. Node 24, pnpm 11. A separate Electron 
   code: an inserted row always gets the next number (the value it brings is dropped) and an
   update keeps the old one. Copies that must keep their numbers (a duplicated database, a restored
   backup) insert the rows before the property; `server/unique-ids.ts` checks prefixes.
-  Required values (`options.required`, rules in `lib/required-values.ts`): `normalizeRowProperties`
+  Required values (`options.required`, rules in `lib/required-values.ts`, the types `lib/property-types.ts` `isRequirable`): `normalizeRowProperties`
   refuses emptying one, and writes that give a row's values at once pass `createRows`'
   `requireFilled` (or `templates.createRow`'s, or call `databases.requireFilled`); rows made in the
   app start empty. An AI check (`lib/ai-checks.ts`) is AI autofill on a two-option select.

@@ -21,7 +21,6 @@ import {
   Inbox,
   Keyboard,
   LayoutTemplate,
-  Factory,
   Library,
   Link2,
   LogOut as LeaveIcon,
@@ -1683,7 +1682,7 @@ export function Sidebar({
                   {t("agentList.newTemplate")}
                 </MenuItem>
                 <MenuItem
-                  icon={<Factory className="h-4 w-4" />}
+                  icon={<Inbox className="h-4 w-4" />}
                   disabled={!canCreateAgents}
                   title={t("agentList.newPipelineHint")}
                   onClick={() => {

@@ -1,7 +1,7 @@
 "use client";
 
 import { IconGlyph } from "@/components/builtin-icon";
-import { BookCheck, BookX, Bot, CalendarClock, ChevronRight, Globe, Hash, Mail, MailX, MessageSquare, MessageSquareOff, MessagesSquare, Play, Plug, RefreshCw, ThumbsDown, ThumbsUp, TriangleAlert, X } from "lucide-react";
+import { BookCheck, BookX, Bot, CalendarClock, ChevronRight, Globe, Hash, Mail, MailX, MessageSquare, MessageSquareOff, MessagesSquare, Play, Plug, RefreshCw, TriangleAlert, X } from "lucide-react";
 import { lazyPart } from "@/components/lazy-part";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -53,7 +53,6 @@ import {
 import { commentHash } from "@/lib/comments";
 import { AgentGuardrailFields, dailyLimitOf, quietHoursDraft, quietHoursOf } from "./agent-guardrail-fields";
 import { AskedByLine, HandoffStepLine, type OpenAgentRun } from "./agent-handoff-step";
-import { FeedbackSummary, RunFeedback } from "./agent-run-feedback";
 import { AgentHelpersField, type AgentTeamValue } from "./agent-helpers-field";
 import { PagePicker, useShareablePages } from "./agent-page-picker";
 import { CHANGE_REMINDER_TOOL_NAME, LIST_REMINDERS_TOOL_NAME, REMIND_TOOL_NAME } from "@/lib/ai-reminders";
@@ -68,6 +67,9 @@ const AgentLimitRequest = lazyPart(() => import("./agent-limit-request").then((m
 /** The person's own mailboxes on the Access tab: agent chats in pages bring this module along. */
 const AgentMailboxes = lazyPart(() => import("./agent-mailboxes").then((m) => m.AgentMailboxes));
 const ComputerStepLine = lazyPart(() => import("./computer-step").then((m) => m.ComputerStepLine));
+const RunFeedback = lazyPart(() => import("./agent-run-feedback").then((m) => m.RunFeedback));
+const FeedbackSummary = lazyPart(() => import("./agent-run-feedback").then((m) => m.FeedbackSummary));
+const RatingMark = lazyPart(() => import("./agent-run-feedback").then((m) => m.RatingMark));
 
 /** An agent's emoji, or a robot when it has none. */
 export function AgentIcon({ icon, className }: { icon: string | null; className?: string }) {
@@ -786,8 +788,7 @@ function RunItem({
             ) : (
               <span className="min-w-0 flex-1 truncate text-sm text-fg-muted">{t("rowHidden")}</span>
             )}
-            {run.feedback.bad > 0 && <ThumbsDown aria-label={t("ratedBad")} className="h-3 w-3 shrink-0 self-center text-danger" />}
-            {run.feedback.bad === 0 && run.feedback.good > 0 && <ThumbsUp aria-label={t("ratedGood")} className="h-3 w-3 shrink-0 self-center text-fg-muted" />}
+            {run.feedback.good + run.feedback.bad > 0 && <RatingMark feedback={run.feedback} />}
             <span className={cn("shrink-0 text-xs", failed ? "text-danger" : run.status === "awaiting_approval" ? "font-medium text-fg" : "text-fg-muted")}>
               {run.status === "awaiting_approval" && run.pending?.deferredUntil ? t("status.deferred") : run.quiet ? t("status.quiet") : t(`status.${run.status}`)}
             </span>

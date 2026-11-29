@@ -194,8 +194,16 @@ import { gzipSync } from "node:zlib";
  * button, the inbox's Catch up and the Library's skill suggestions. Their dialogs, cards and the
  * frame's source editor load when shown; an external agent's settings and the Teams link card load
  * in chunks of their own.
+ * Keeping agents' work good adds about 1 kB to most routes: the Required switch and AI check entry
+ * of the property menu and the marks of required values, run ratings' loader and the Tests section
+ * in an agent's settings, the shared pipeline in New agent, the JSON feed among synced databases'
+ * sources and a Run an agent step's volume. With it the bundler gives the property and AI helpers
+ * that the workspace's routes and the published ones share a chunk for each group of routes
+ * instead of one for both (about 10 kB, loaded once by a route either way), so all first loads
+ * together rose 7 kB. The rating marks, the tests, the pipeline's dialog, the AI check's form and
+ * the feed's tab and dialog load when shown.
  */
-const BUDGET = { routeFirstLoad: 804, firstLoadShared: 1293, onDemandChunk: 450 };
+const BUDGET = { routeFirstLoad: 804, firstLoadShared: 1300, onDemandChunk: 450 };
 
 const NEXT = ".next";
 const kB = (bytes: number) => bytes / 1024;

@@ -124,6 +124,16 @@ export function RunFeedback({
   );
 }
 
+/** A run's rating in the list of runs: bad when anyone found it so, else good. */
+export function RatingMark({ feedback }: { feedback: AgentRunFeedbackView }) {
+  const t = useTranslations("settings.agents.runs");
+  return feedback.bad > 0 ? (
+    <ThumbsDown aria-label={t("ratedBad")} className="h-3 w-3 shrink-0 self-center text-danger" />
+  ) : (
+    <ThumbsUp aria-label={t("ratedGood")} className="h-3 w-3 shrink-0 self-center text-fg-muted" />
+  );
+}
+
 /** How the agent's runs were rated in the last FEEDBACK_DAYS and the newest notes on bad ones, for those who edit it. */
 export function FeedbackSummary({ workspaceId, agentId, version, onOpenRun }: { workspaceId: string; agentId: string; version: number; onOpenRun: (runId: string) => void }) {
   const t = useTranslations("settings.agents.feedback");

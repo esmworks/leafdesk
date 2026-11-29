@@ -1,29 +1,14 @@
-// Client-safe: no imports, so menus and cells can ask which properties may be required.
+// Client-safe: only the property types' list, so cells can tell a missing value.
+import { isRequirable } from "./property-types";
 
 /**
  * Properties whose rows must hold a value (options.required), so incomplete rows can't get in:
  * a value once given can't be emptied by anyone (server/databases.ts normalizeRowProperties), and
  * a row made with its values at once (MCP, the REST API, the AI chat, agents, automations,
  * buttons) must give it (requireFilled). Rows a person adds in the app start empty and show what
- * they still need. Computed types and checkboxes (unticked is a value) can't be required.
+ * they still need. Which types may be required is lib/property-types.ts `isRequirable`.
  */
-export const REQUIRABLE_TYPES = [
-  "text",
-  "number",
-  "select",
-  "status",
-  "multi_select",
-  "date",
-  "person",
-  "relation",
-  "files",
-  "url",
-  "email",
-  "phone",
-  "place",
-] as const;
-
-export const isRequirable = (type: string) => (REQUIRABLE_TYPES as readonly string[]).includes(type);
+export { isRequirable, REQUIRABLE_TYPES } from "./property-types";
 
 /** No value: nothing typed (or only spaces), nothing picked, an empty list. */
 export function isMissingValue(value: unknown): boolean {
