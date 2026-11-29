@@ -413,7 +413,8 @@
       "history": "History",
       "chat": "Chat",
       "general": "General",
-      "allTriggers": "All"
+      "allTriggers": "All",
+      "tests": "Tests"
     },
     "sections": {
       "instructions": "Instructions",
@@ -807,7 +808,9 @@
       "fromMail": "Email to {name}",
       "deferred": "Held until its quiet hours end ({time}); an owner can approve it now.",
       "fromChain": "Step {step} of {total} of the chain “{name}”",
-      "removedChain": "a deleted chain"
+      "removedChain": "a deleted chain",
+      "ratedBad": "Rated bad",
+      "ratedGood": "Rated good"
     },
     "usage": {
       "thisMonth": "This month: {usage}",
@@ -929,7 +932,22 @@
         "chainName": "Give the chain a name.",
         "chainNameLength": "A chain’s name can have at most 80 characters.",
         "chainSteps": "A chain has 2 to 8 steps, each with an agent.",
-        "chainAgent": "Choose agents of this workspace that you can edit and that aren’t archived."
+        "chainAgent": "Choose agents of this workspace that you can edit and that aren’t archived.",
+        "runUnfinished": "Only a finished run can be rated.",
+        "rating": "Choose good or bad.",
+        "feedbackNote": "The note is too long.",
+        "draftLength": "The draft is too long.",
+        "noDraft": "There is no draft.",
+        "evalInput": "Write the task.",
+        "evalInputLength": "The task is too long.",
+        "evalNameLength": "The name is too long.",
+        "evalCriteriaLength": "The criteria are too long.",
+        "tooManyEvals": "The agent has as many tests as it may.",
+        "evalTarget": "Choose which instructions to test.",
+        "noEvals": "Add a test first.",
+        "evalRunning": "Tests are already running.",
+        "pipelineName": "Name the pipeline (up to 80 characters).",
+        "pipelineJob": "Say what the agent does with each request."
       },
       "noteEmpty": "Write what the agent should remember.",
       "noteTooLong": "A note can have at most {max} characters.",
@@ -1214,6 +1232,96 @@
       "setupRest": "REST API",
       "setupRestHelp": "An agent with a token reads its work with this request. Set LEAFDESK_TOKEN to the token.",
       "setupLimits": "Only the app or token bound here can act as this agent. Disconnecting it, or pausing or archiving the agent, ends its access at once."
+    },
+    "feedback": {
+      "question": "How did it do?",
+      "good": "Good",
+      "bad": "Bad",
+      "note": "Note",
+      "notePlaceholderBad": "What went wrong? Those who look after the agent read this.",
+      "notePlaceholderGood": "What did it do well? (optional)",
+      "saveNote": "Save note",
+      "addTest": "Make it a test",
+      "testAdded": "Added to tests",
+      "openTests": "Open the tests",
+      "summary": "Rated in the last {days} days:",
+      "goodShare": "{share}% good",
+      "badNotes": "{count, plural, one {# note on a bad run} other {# notes on bad runs}}"
+    },
+    "tests": {
+      "help": "Tests show whether the agent still does its work well after a change. Each test is a task and, in words, what a good answer does; a model judges each answer. Tests run without tools: they read and change nothing.",
+      "cases": "{count, plural, =0 {Tests} one {# test} other {# tests}}",
+      "add": "Add a test",
+      "empty": "No tests yet. Add the tasks it must get right, or turn a run rated bad into one from Runs.",
+      "untitled": "Test {number}",
+      "criteriaShort": "A good answer:",
+      "noCriteria": "No criteria: you read the answer yourself.",
+      "edit": "Edit test",
+      "delete": "Delete test",
+      "confirmDelete": "Delete this test?",
+      "name": "Name (optional)",
+      "namePlaceholder": "A short summary of the case",
+      "input": "Task",
+      "inputPlaceholder": "The task as someone would give it to the agent",
+      "criteria": "What a good answer does",
+      "criteriaPlaceholder": "For example: names the customer, offers a refund only within 30 days, stays under 150 words",
+      "runs": "Test runs",
+      "target": "Instructions to test",
+      "run": "{count, plural, one {Run # test} other {Run # tests}}",
+      "running": "Running…",
+      "runNote": "Each test asks the model twice (the answer and the judge), which counts toward the agent's monthly usage.",
+      "noRuns": "No test runs yet.",
+      "comparison": "Results of the latest test runs, test by test",
+      "test": "Test",
+      "score": "{passed}/{total} passed",
+      "progress": "{done} of {total} done",
+      "failed": "Stopped",
+      "removedTest": "Removed test",
+      "judgeUnclear": "The judge's answer couldn't be read.",
+      "noAnswer": "No answer.",
+      "answer": "Answer",
+      "targets": {
+        "current": "Instructions now",
+        "draft": "Draft",
+        "version": "Version {number}"
+      },
+      "verdicts": {
+        "pass": "Passed",
+        "fail": "Failed",
+        "unjudged": "Not judged",
+        "error": "Error"
+      },
+      "draft": {
+        "title": "Draft instructions",
+        "help": "Change the instructions here and run the tests on them before everyone's runs get them. Publishing saves them as the agent's instructions.",
+        "start": "Start a draft",
+        "published": "Published: the agent's runs now follow these instructions.",
+        "savedBy": "Saved by {name}, {time}.",
+        "same": "Same as the instructions now.",
+        "save": "Save draft",
+        "saveFirst": "Save the draft first",
+        "test": "Run tests on the draft",
+        "publish": "Publish",
+        "confirmPublish": "Publish the draft? The agent's runs follow it from now on.",
+        "discard": "Discard draft",
+        "confirmDiscard": "Discard the draft?"
+      }
+    },
+    "pipeline": {
+      "title": "Set up a shared pipeline",
+      "help": "A shared pipeline turns work your team asks for again and again into one place: anyone adds a request as a row, and an agent does it. You look after the agent (its instructions, tests and ratings); everyone else just adds rows.",
+      "name": "Name",
+      "namePlaceholder": "For example: Slide decks, Release notes, Data questions",
+      "job": "What the agent does with each request",
+      "jobPlaceholder": "For example: Make a slide deck in our style from the request: a title slide, at most ten content slides and a closing slide. Use the brand guide page.",
+      "makes": "What it makes",
+      "parts": {
+        "database": "A database in the team's space, with Status, Result and Requested by, and a board by status",
+        "agent": "An agent with these instructions, which you can test and change",
+        "automation": "An automation that runs the agent on each new request, marking it Doing",
+        "notify": "A notice to whoever asked when the request is Done"
+      },
+      "create": "Set it up"
     }
   },
   "analytics": {

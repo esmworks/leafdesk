@@ -22,7 +22,8 @@
     "googleDocs": "Google Docs",
     "web": "Web sayfası",
     "zendesk": "Zendesk",
-    "salesforce": "Salesforce"
+    "salesforce": "Salesforce",
+    "json": "JSON akışı"
   },
   "destination": "Nereye",
   "topLevel": "Çalışma alanının en üst düzeyi",
@@ -623,6 +624,46 @@
       "invalidSite": "Bu, Leafdesk'in ulaşabileceği bir adres değil.",
       "invalidInput": "My Domain adresini, tüketici anahtarını ve gizli anahtarı girin ve bir nesne seçin.",
       "alreadyRunning": "Bir eşitleme sürüyor. Birazdan yeniden deneyin."
+    }
+  },
+  "json": {
+    "help": "Kayıt listesini JSON olarak veren herhangi bir adresle bir veritabanını eşit tutun: dahili bir aracın API'si, bir tedarikçinin dışa aktarımı. Önce okuyun: bulunan alanlar listelenir, saklamaya değer olanlar önerilir.",
+    "url": "Adres",
+    "headerName": "Başlık adı (isteğe bağlı)",
+    "headerValue": "Başlık değeri",
+    "headerHelp": "Her istekle gönderilen bir başlık, örneğin bir API anahtarı. Başlık ve adres mühürlü saklanır ve hiç gösterilmez.",
+    "path": "Kayıtların yeri (isteğe bağlı)",
+    "pathPlaceholder": "Kendiliğinden bulunur ya da data.items gibi bir yol",
+    "read": "Akışı oku",
+    "reading": "Okunuyor…",
+    "found": "{count, plural, one {# kayıt} other {# kayıt}}, {fields, plural, one {# alan} other {# alan}}.",
+    "proposedByModel": "Saklanacak alanları yapay zekâ önerdi; dilediğiniz gibi değiştirin.",
+    "proposedByGuess": "Saklanacak alanlar adlarından tahmin edildi; dilediğiniz gibi değiştirin.",
+    "noFields": "Kayıtlarda okunacak alan bulunamadı.",
+    "keyField": "Her kaydı bulan alan",
+    "titleField": "Her kaydı adlandıran alan",
+    "fields": "En fazla {max} alandan {count} tanesi saklanıyor",
+    "propertyName": "{field} için özellik adı",
+    "kind": "{field} türü",
+    "kinds": {
+      "text": "Metin",
+      "number": "Sayı",
+      "checkbox": "Onay kutusu",
+      "date": "Tarih",
+      "url": "Bağlantı"
+    },
+    "errors": {
+      "invalidSite": "Eşitlemenin okuyabileceği bir adres değil: herkese açık bir https adresi verin.",
+      "invalidInput": "Verilenlerden biri geçerli değil: başlığı ve seçilen alanları kontrol edin.",
+      "unauthorized": "Akış isteği reddetti. Başlığı kontrol edin.",
+      "forbidden": "Akış bu isteğe izin vermiyor.",
+      "notFound": "Bu adreste JSON yanıtı veren bir şey yok.",
+      "unreachable": "Akışa ulaşılamadı veya bir hatayla yanıt verdi. Eşitleme bir sonraki seferde yeniden dener.",
+      "keyGone": "Anahtar özelliği silindi veya türü değişti; bu yüzden kayıtlar satırlarla eşleştirilemiyor.",
+      "runAsGone": "Eşitlemeyi kuran kişinin artık bir hesabı yok.",
+      "accessLost": "Eşitlemenin adına çalıştığı kişi artık bu veritabanını düzenleyemiyor.",
+      "alreadyRunning": "Eşitleme zaten çalışıyor.",
+      "failed": "Eşitleme başarısız oldu. Bir sonraki seferde yeniden dener."
     }
   }
 }

@@ -22,7 +22,8 @@
     "googleDocs": "Google Docs",
     "web": "Pagina web",
     "zendesk": "Zendesk",
-    "salesforce": "Salesforce"
+    "salesforce": "Salesforce",
+    "json": "Feed JSON"
   },
   "destination": "Inserisci in",
   "topLevel": "Livello principale dello spazio di lavoro",
@@ -623,6 +624,46 @@
       "invalidSite": "Leafdesk non può raggiungere questo indirizzo.",
       "invalidInput": "Inserisci l'indirizzo My Domain, la chiave e il segreto consumer e scegli un oggetto.",
       "alreadyRunning": "È in corso una sincronizzazione. Riprova tra un momento."
+    }
+  },
+  "json": {
+    "help": "Mantieni un database allineato con qualsiasi indirizzo che restituisca un elenco di record in JSON: l’API di uno strumento interno, l’esportazione di un fornitore. Leggilo prima: i campi trovati vengono elencati, con quelli da tenere proposti.",
+    "url": "Indirizzo",
+    "headerName": "Nome dell’intestazione (facoltativo)",
+    "headerValue": "Valore dell’intestazione",
+    "headerHelp": "Un’intestazione inviata con ogni richiesta, come una chiave API. Essa e l’indirizzo sono conservati sigillati e mai mostrati.",
+    "path": "Dove sono i record (facoltativo)",
+    "pathPlaceholder": "Trovato da solo, oppure un percorso come data.items",
+    "read": "Leggi il feed",
+    "reading": "Lettura…",
+    "found": "{count, plural, one {# record} other {# record}} con {fields, plural, one {# campo} other {# campi}}.",
+    "proposedByModel": "L’IA ha proposto i campi da tenere; cambiali come vuoi.",
+    "proposedByGuess": "I campi da tenere sono stati dedotti dai loro nomi; cambiali come vuoi.",
+    "noFields": "Nei record non sono stati trovati campi leggibili.",
+    "keyField": "Campo che ritrova ogni record",
+    "titleField": "Campo che dà il nome a ogni record",
+    "fields": "{count} campi tenuti su un massimo di {max}",
+    "propertyName": "Nome della proprietà per {field}",
+    "kind": "Tipo di {field}",
+    "kinds": {
+      "text": "Testo",
+      "number": "Numero",
+      "checkbox": "Casella di controllo",
+      "date": "Data",
+      "url": "Link"
+    },
+    "errors": {
+      "invalidSite": "Non è un indirizzo che una sincronizzazione può leggere: indica un indirizzo https pubblico.",
+      "invalidInput": "Qualcosa di indicato non è valido: controlla l’intestazione e i campi scelti.",
+      "unauthorized": "Il feed ha rifiutato la richiesta. Controlla l’intestazione.",
+      "forbidden": "Il feed non consente questa richiesta.",
+      "notFound": "A questo indirizzo non ha risposto nulla in JSON.",
+      "unreachable": "Il feed non è raggiungibile o ha risposto con un errore. La sincronizzazione riproverà la prossima volta.",
+      "keyGone": "La proprietà chiave è stata eliminata o ha cambiato tipo, quindi i record non possono essere abbinati alle righe.",
+      "runAsGone": "La persona che ha configurato la sincronizzazione non ha più un account.",
+      "accessLost": "La persona con cui gira la sincronizzazione non può più modificare questo database.",
+      "alreadyRunning": "La sincronizzazione è già in corso.",
+      "failed": "La sincronizzazione non è riuscita. Riproverà la prossima volta."
     }
   }
 }

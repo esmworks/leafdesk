@@ -413,7 +413,8 @@
       "history": "Geçmiş",
       "chat": "Sohbet",
       "general": "Genel",
-      "allTriggers": "Tümü"
+      "allTriggers": "Tümü",
+      "tests": "Testler"
     },
     "sections": {
       "instructions": "Talimatlar",
@@ -807,7 +808,9 @@
       "fromMail": "{name} kişisine gelen e-posta",
       "deferred": "Sessiz saatleri bitene kadar ({time}) bekletiliyor; bir sahip şimdi onaylayabilir.",
       "fromChain": "“{name}” zincirinin {step}/{total}. adımı",
-      "removedChain": "silinmiş bir zincir"
+      "removedChain": "silinmiş bir zincir",
+      "ratedBad": "Kötü olarak işaretlendi",
+      "ratedGood": "İyi olarak işaretlendi"
     },
     "usage": {
       "thisMonth": "Bu ay: {usage}",
@@ -929,7 +932,22 @@
         "chainName": "Zincire bir ad ver.",
         "chainNameLength": "Zincirin adı en fazla 80 karakter olabilir.",
         "chainSteps": "Bir zincirde her biri bir ajanla 2 ile 8 adım olur.",
-        "chainAgent": "Bu çalışma alanından, düzenleyebildiğin ve arşivlenmemiş ajanları seç."
+        "chainAgent": "Bu çalışma alanından, düzenleyebildiğin ve arşivlenmemiş ajanları seç.",
+        "runUnfinished": "Yalnızca bitmiş bir çalışma puanlanabilir.",
+        "rating": "İyi ya da kötü seçin.",
+        "feedbackNote": "Not çok uzun.",
+        "draftLength": "Taslak çok uzun.",
+        "noDraft": "Taslak yok.",
+        "evalInput": "Görevi yazın.",
+        "evalInputLength": "Görev çok uzun.",
+        "evalNameLength": "Ad çok uzun.",
+        "evalCriteriaLength": "Ölçütler çok uzun.",
+        "tooManyEvals": "Ajanın olabilecek en fazla testi var.",
+        "evalTarget": "Hangi talimatların test edileceğini seçin.",
+        "noEvals": "Önce bir test ekleyin.",
+        "evalRunning": "Testler zaten çalışıyor.",
+        "pipelineName": "İş hattına bir ad verin (en fazla 80 karakter).",
+        "pipelineJob": "Ajanın her istekle ne yapacağını yazın."
       },
       "noteEmpty": "Ajanın neyi hatırlaması gerektiğini yazın.",
       "noteTooLong": "Bir not en fazla {max} karakter olabilir.",
@@ -1214,6 +1232,96 @@
       "setupRest": "REST API",
       "setupRestHelp": "Jetonlu bir ajan işini bu istekle okur. LEAFDESK_TOKEN değişkenine jetonu yazın.",
       "setupLimits": "Bu ajan adına yalnızca burada bağlanan uygulama veya jeton işlem yapabilir. Bağlantıyı kesmek ya da ajanı duraklatmak veya arşivlemek erişimini hemen sonlandırır."
+    },
+    "feedback": {
+      "question": "Nasıl yaptı?",
+      "good": "İyi",
+      "bad": "Kötü",
+      "note": "Not",
+      "notePlaceholderBad": "Ne ters gitti? Ajanla ilgilenenler bunu okur.",
+      "notePlaceholderGood": "Neyi iyi yaptı? (isteğe bağlı)",
+      "saveNote": "Notu kaydet",
+      "addTest": "Teste çevir",
+      "testAdded": "Testlere eklendi",
+      "openTests": "Testleri aç",
+      "summary": "Son {days} günde verilen puanlar:",
+      "goodShare": "%{share} iyi",
+      "badNotes": "{count, plural, one {Kötü bir çalışmaya # not} other {Kötü çalışmalara # not}}"
+    },
+    "tests": {
+      "help": "Testler, bir değişiklikten sonra ajanın işini hâlâ iyi yapıp yapmadığını gösterir. Her test bir görev ve iyi bir cevabın ne yaptığının yazılı tarifidir; her cevabı bir model değerlendirir. Testler araçsız çalışır: hiçbir şey okumaz ve değiştirmez.",
+      "cases": "{count, plural, =0 {Testler} one {# test} other {# test}}",
+      "add": "Test ekle",
+      "empty": "Henüz test yok. Doğru yapması gereken görevleri ekleyin ya da Çalışmalar'dan kötü olarak işaretlenmiş bir çalışmayı teste çevirin.",
+      "untitled": "Test {number}",
+      "criteriaShort": "İyi bir cevap:",
+      "noCriteria": "Ölçüt yok: cevabı kendiniz okursunuz.",
+      "edit": "Testi düzenle",
+      "delete": "Testi sil",
+      "confirmDelete": "Bu test silinsin mi?",
+      "name": "Ad (isteğe bağlı)",
+      "namePlaceholder": "Durumun kısa özeti",
+      "input": "Görev",
+      "inputPlaceholder": "Birinin ajana vereceği şekliyle görev",
+      "criteria": "İyi bir cevap ne yapar",
+      "criteriaPlaceholder": "Örneğin: müşterinin adını anar, yalnızca 30 gün içinde iade önerir, 150 kelimeyi geçmez",
+      "runs": "Test çalışmaları",
+      "target": "Test edilecek talimatlar",
+      "run": "{count, plural, one {# testi çalıştır} other {# testi çalıştır}}",
+      "running": "Çalışıyor…",
+      "runNote": "Her test modele iki kez sorar (cevap ve değerlendirme); bu, ajanın aylık kullanımına sayılır.",
+      "noRuns": "Henüz test çalışması yok.",
+      "comparison": "Son test çalışmalarının sonuçları, test test",
+      "test": "Test",
+      "score": "{passed}/{total} geçti",
+      "progress": "{done}/{total} tamamlandı",
+      "failed": "Durduruldu",
+      "removedTest": "Silinmiş test",
+      "judgeUnclear": "Değerlendiricinin cevabı okunamadı.",
+      "noAnswer": "Cevap yok.",
+      "answer": "Cevap",
+      "targets": {
+        "current": "Şimdiki talimatlar",
+        "draft": "Taslak",
+        "version": "Sürüm {number}"
+      },
+      "verdicts": {
+        "pass": "Geçti",
+        "fail": "Kaldı",
+        "unjudged": "Değerlendirilmedi",
+        "error": "Hata"
+      },
+      "draft": {
+        "title": "Taslak talimatlar",
+        "help": "Talimatları burada değiştirin ve herkesin çalışmalarına geçmeden önce testleri onlarla çalıştırın. Yayımlamak, bunları ajanın talimatları olarak kaydeder.",
+        "start": "Taslak başlat",
+        "published": "Yayımlandı: ajanın çalışmaları artık bu talimatlara uyuyor.",
+        "savedBy": "{name} kaydetti, {time}.",
+        "same": "Şimdiki talimatlarla aynı.",
+        "save": "Taslağı kaydet",
+        "saveFirst": "Önce taslağı kaydedin",
+        "test": "Testleri taslakla çalıştır",
+        "publish": "Yayımla",
+        "confirmPublish": "Taslak yayımlansın mı? Ajanın çalışmaları bundan sonra ona uyar.",
+        "discard": "Taslağı at",
+        "confirmDiscard": "Taslak atılsın mı?"
+      }
+    },
+    "pipeline": {
+      "title": "Paylaşılan iş hattı kur",
+      "help": "Paylaşılan bir iş hattı, ekibinizin tekrar tekrar istediği işi tek bir yere toplar: herkes isteği bir satır olarak ekler, bir ajan da yapar. Siz ajanla ilgilenirsiniz (talimatları, testleri ve puanları); diğer herkes yalnızca satır ekler.",
+      "name": "Ad",
+      "namePlaceholder": "Örneğin: Sunumlar, Sürüm notları, Veri soruları",
+      "job": "Ajan her istekle ne yapar",
+      "jobPlaceholder": "Örneğin: İstekten bizim tarzımızda bir sunum hazırla: bir başlık slaytı, en fazla on içerik slaytı ve bir kapanış slaytı. Marka rehberi sayfasını kullan.",
+      "makes": "Neler oluşturulur",
+      "parts": {
+        "database": "Ekibin alanında Durum, Sonuç ve İsteyen alanları olan bir veritabanı ve duruma göre bir pano",
+        "agent": "Bu talimatlarla, test edip değiştirebileceğiniz bir ajan",
+        "automation": "Her yeni istekte ajanı çalıştıran ve isteği Yapılıyor olarak işaretleyen bir otomasyon",
+        "notify": "İstek Tamamlandı olduğunda isteyene bir bildirim"
+      },
+      "create": "Kur"
     }
   },
   "analytics": {

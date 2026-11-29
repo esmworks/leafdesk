@@ -657,7 +657,22 @@
     "oneRowHint": "각 행은 최대 한 페이지만 연결합니다. 이미 여러 페이지가 연결된 행은 변경될 때까지 그대로 유지됩니다.",
     "statusCheckbox": "체크박스로 표시",
     "statusCheckboxHint": "상태가 완료인 동안 체크됩니다. 체크하면 첫 번째 완료 상태가, 해제하면 첫 번째 할 일 상태가 선택됩니다.",
-    "icon": "아이콘"
+    "icon": "아이콘",
+    "required": "필수",
+    "requiredHint": "행에는 값이 있어야 합니다. 값을 비울 수 없으며, AI·에이전트·자동화·API가 추가하는 행은 값을 지정해야 합니다.",
+    "aiCheck": {
+      "entry": "AI 검사",
+      "hint": "작업이 필요한 행을 보여 주기 위해 직접 쓴 규칙에 따라 AI가 채우는 속성",
+      "title": "AI 검사",
+      "help": "각 행이 지켜야 할 규칙을 쓰세요. AI가 행의 값과 페이지를 읽고 두 옵션 중 하나를 고르며, 행이 바뀔 때마다 다시 검사합니다.",
+      "rules": "규칙",
+      "rulesPlaceholder": "예: 문제를 밝힌다. 누구를 위한 것인지 말한다. 성공을 어떻게 측정하는지 밝힌다.",
+      "pass": "통과",
+      "fail": "보완 필요",
+      "passLabel": "모든 규칙을 지킬 때",
+      "failLabel": "그 외",
+      "defaultName": "검사"
+    }
   },
   "rowProperties": {
     "noProperties": "속성 없음",
@@ -670,7 +685,9 @@
     "pinned": "고정한 속성",
     "showBeside": "페이지 옆에 표시",
     "showAbove": "페이지 위에 표시",
-    "copyValue": "{name} 복사"
+    "copyValue": "{name} 복사",
+    "required": "필수",
+    "requiredMissing": "필수, 아직 비어 있음"
   },
   "rowActivity": {
     "title": "활동",
@@ -1186,7 +1203,9 @@
     "deleteForeverOwners": "워크스페이스 소유자만 이것을 영구 삭제할 수 있습니다. 휴지통에 남아 있으며 거기서 복원할 수 있습니다.",
     "invalidSlackUrl": "Slack 수신 웹후크 주소가 아닙니다(https://hooks.slack.com/services/…).",
     "oneRow": "“{property}”에는 한 페이지만 연결할 수 있습니다. 하나를 고르세요.",
-    "invalidRelationOptions": "이 관계 설정은 저장할 수 없습니다."
+    "invalidRelationOptions": "이 관계 설정은 저장할 수 없습니다.",
+    "requiredValue": "“{property}”은(는) 필수입니다. 비워 둘 수 없습니다.",
+    "requiredMissing": "“{property}”은(는) 필수입니다. 값을 지정하세요."
   },
   "formula": {
     "title": "수식",
@@ -1586,7 +1605,8 @@
         "needThreshold": "비교할 숫자를 입력하세요.",
         "needButton": "실행할 버튼을 선택하세요.",
         "needChannel": "게시할 채널을 선택하세요.",
-        "needChannelMessage": "게시할 메시지를 작성하세요."
+        "needChannelMessage": "게시할 메시지를 작성하세요.",
+        "badVolume": "하루 한도는 1~1000 사이의 정수, 표본은 1~100 사이의 백분율이어야 합니다."
       },
       "agent": "에이전트",
       "chooseAgent": "에이전트 선택…",
@@ -1630,7 +1650,14 @@
       "message": "메시지(선택 사항)",
       "messagePlaceholder": "예: 새 주문이 들어왔습니다.",
       "relationPlaceholder": "행이 담긴 변수, 예: {template}",
-      "clearVariable": "변수 대신 값 사용"
+      "clearVariable": "변수 대신 값 사용",
+      "agentVolume": "실행량",
+      "agentDailyLimitBefore": "하루 최대",
+      "agentDailyLimitAfter": "회 실행",
+      "agentNoLimit": "제한 없음",
+      "agentSampleBefore": "행의",
+      "agentSampleAfter": "%에만 실행",
+      "agentVolumeHelp": "에이전트가 신뢰를 얻을 때까지 작게 시작하세요. 한도를 넘거나 표본 밖에 있는 행은 건너뛰며, 표본에는 항상 같은 행이 들어갑니다."
     },
     "webhook": {
       "title": "웹훅 서명",
@@ -1721,7 +1748,9 @@
         "emailOff": "행의 이메일이 꺼져 있음",
         "noPerson": "건너뜀: 사람의 변경으로 시작된 실행이 아닙니다",
         "tooLate": "건너뜀: 변경 후 너무 오래 지나 축하하지 않았습니다",
-        "templateGone": "행 템플릿이 더 이상 없습니다"
+        "templateGone": "행 템플릿이 더 이상 없습니다",
+        "sampledOut": "건너뜀: 행이 에이전트의 표본 밖에 있습니다",
+        "dailyLimit": "건너뜀: 에이전트가 이 자동화의 하루 한도에 도달했습니다"
       },
       "waitingApproval": "승인 대기 중",
       "approval": {
@@ -2525,5 +2554,11 @@
   },
   "crmSync": {
     "overwrite": "{source}이(가) 원본입니다. 동기화된 속성과 행 제목은 동기화할 때마다 덮어쓰이므로 {source}에서 변경하세요. 직접 추가한 속성은 그대로 유지되고, 원본에서 레코드가 삭제된 행은 그대로 둡니다."
+  },
+  "jsonSync": {
+    "button": "JSON 피드에서 동기화됨",
+    "buttonPaused": "JSON 피드 동기화 일시 중지됨",
+    "title": "JSON 피드 동기화",
+    "overwrite": "동기화할 때마다 각 행의 동기화 속성을 피드 값으로 덮어씁니다. 다른 속성과 페이지는 그대로입니다. 다른 주소를 읽거나 다른 헤더를 보내려면 이 동기화를 중지하고 다시 설정하세요."
   }
 }

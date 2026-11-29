@@ -657,7 +657,22 @@
     "oneRowHint": "Jede Zeile verknüpft höchstens eine Seite. Zeilen mit mehreren behalten sie, bis sie geändert werden.",
     "statusCheckbox": "Als Kontrollkästchen anzeigen",
     "statusCheckboxHint": "Ein Kästchen, das angehakt ist, solange der Status erledigt ist. Anhaken wählt den ersten Erledigt-Status, Abhaken den ersten Zu-erledigen-Status.",
-    "icon": "Symbol"
+    "icon": "Symbol",
+    "required": "Pflichtfeld",
+    "requiredHint": "Zeilen müssen einen Wert haben: Ein Wert kann nicht geleert werden, und Zeilen, die KI, Agenten, Automatisierungen und die API hinzufügen, müssen ihn angeben.",
+    "aiCheck": {
+      "entry": "KI-Prüfung",
+      "hint": "Eine Eigenschaft, die KI anhand Ihrer Regeln ausfüllt, um zu zeigen, welche Zeilen Arbeit brauchen",
+      "title": "KI-Prüfung",
+      "help": "Schreiben Sie die Regeln, die jede Zeile erfüllen soll. Die KI liest die Werte und die Seite der Zeile, wählt eine der beiden Optionen und prüft erneut, sobald sich die Zeile ändert.",
+      "rules": "Regeln",
+      "rulesPlaceholder": "Zum Beispiel: Nennt das Problem. Sagt, für wen es ist. Gibt an, wie Erfolg gemessen wird.",
+      "pass": "Erfüllt",
+      "fail": "Überarbeiten",
+      "passLabel": "Wenn alle Regeln erfüllt sind",
+      "failLabel": "Sonst",
+      "defaultName": "Prüfung"
+    }
   },
   "rowProperties": {
     "noProperties": "Keine Eigenschaften",
@@ -670,7 +685,9 @@
     "pinned": "Angeheftete Eigenschaften",
     "showBeside": "Neben der Seite zeigen",
     "showAbove": "Über der Seite zeigen",
-    "copyValue": "{name} kopieren"
+    "copyValue": "{name} kopieren",
+    "required": "Pflichtfeld",
+    "requiredMissing": "Pflichtfeld, noch leer"
   },
   "rowActivity": {
     "title": "Aktivität",
@@ -1186,7 +1203,9 @@
     "deleteForeverOwners": "Nur die Eigentümer des Workspace können dies endgültig löschen. Es bleibt im Papierkorb und kann wiederhergestellt werden.",
     "invalidSlackUrl": "Keine Adresse eines eingehenden Slack-Webhooks (https://hooks.slack.com/services/…).",
     "oneRow": "„{property}“ verknüpft nur eine Seite. Wähle eine.",
-    "invalidRelationOptions": "Diese Relationseinstellungen lassen sich nicht speichern."
+    "invalidRelationOptions": "Diese Relationseinstellungen lassen sich nicht speichern.",
+    "requiredValue": "„{property}“ ist ein Pflichtfeld: Es darf nicht leer bleiben.",
+    "requiredMissing": "„{property}“ ist ein Pflichtfeld: Geben Sie einen Wert an."
   },
   "formula": {
     "title": "Formel",
@@ -1586,7 +1605,8 @@
         "needThreshold": "Gib die Zahl zum Vergleichen ein.",
         "needButton": "Wähle die Schaltfläche, die sie auslöst.",
         "needChannel": "Wähle den Kanal, in dem gepostet wird.",
-        "needChannelMessage": "Schreibe die Nachricht, die gepostet wird."
+        "needChannelMessage": "Schreibe die Nachricht, die gepostet wird.",
+        "badVolume": "Die Tagesgrenze ist eine ganze Zahl von 1 bis 1000, die Stichprobe ein Prozentsatz von 1 bis 100."
       },
       "agent": "Agent",
       "chooseAgent": "Agenten wählen…",
@@ -1630,7 +1650,14 @@
       "message": "Nachricht (optional)",
       "messagePlaceholder": "Zum Beispiel: Eine neue Bestellung ist eingegangen.",
       "relationPlaceholder": "Eine Variable mit Zeilen, etwa {template}",
-      "clearVariable": "Einen Wert statt einer Variablen verwenden"
+      "clearVariable": "Einen Wert statt einer Variablen verwenden",
+      "agentVolume": "Umfang",
+      "agentDailyLimitBefore": "Höchstens",
+      "agentDailyLimitAfter": "Durchläufe pro Tag",
+      "agentNoLimit": "Keine Grenze",
+      "agentSampleBefore": "Nur bei",
+      "agentSampleAfter": "% der Zeilen",
+      "agentVolumeHelp": "Fangen Sie klein an, während der Agent Vertrauen gewinnt: Zeilen über der Grenze oder außerhalb der Stichprobe werden übersprungen, und es sind immer dieselben Zeilen in der Stichprobe."
     },
     "webhook": {
       "title": "Webhook-Signatur",
@@ -1721,7 +1748,9 @@
         "emailOff": "E-Mails in Zeilen sind ausgeschaltet",
         "noPerson": "Übersprungen: Diesen Lauf hat keine Änderung einer Person gestartet",
         "tooLate": "Übersprungen: zu lange nach der Änderung, um sie zu feiern",
-        "templateGone": "Die Zeilenvorlage gibt es nicht mehr"
+        "templateGone": "Die Zeilenvorlage gibt es nicht mehr",
+        "sampledOut": "Übersprungen: Die Zeile liegt außerhalb der Stichprobe des Agenten",
+        "dailyLimit": "Übersprungen: Der Agent hat seine Tagesgrenze für diese Automatisierung erreicht"
       },
       "waitingApproval": "Wartet auf Freigabe",
       "approval": {
@@ -2525,5 +2554,11 @@
   },
   "crmSync": {
     "overwrite": "{source} ist die Quelle: Die synchronisierten Eigenschaften und Zeilentitel werden bei jeder Synchronisierung überschrieben, ändere sie also dort. Eigenschaften, die du selbst hinzufügst, bleiben unverändert, und Zeilen, deren Datensätze an der Quelle gelöscht wurden, bleiben unangetastet."
+  },
+  "jsonSync": {
+    "button": "Aus einem JSON-Feed synchronisiert",
+    "buttonPaused": "JSON-Feed-Synchronisierung pausiert",
+    "title": "JSON-Feed-Synchronisierung",
+    "overwrite": "Jede Synchronisierung schreibt die Werte des Feeds über die synchronisierten Eigenschaften jeder Zeile; andere Eigenschaften und Seiten bleiben, wie sie sind. Um eine andere Adresse zu lesen oder einen anderen Header zu senden, beenden Sie diese Synchronisierung und richten Sie sie neu ein."
   }
 }

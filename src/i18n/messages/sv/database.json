@@ -657,7 +657,22 @@
     "oneRowHint": "Varje rad länkar till högst en sida. Rader som länkar fler behåller dem tills de ändras.",
     "statusCheckbox": "Visa som kryssruta",
     "statusCheckboxHint": "En ruta som är ikryssad medan statusen är klar. Att kryssa i väljer den första klar-statusen, att kryssa ur den första att göra-statusen.",
-    "icon": "Ikon"
+    "icon": "Ikon",
+    "required": "Obligatorisk",
+    "requiredHint": "Rader måste ha ett värde: ett värde kan inte tömmas, och rader som AI, agenter, automatiseringar och API:t lägger till måste ange det.",
+    "aiCheck": {
+      "entry": "AI-kontroll",
+      "hint": "En egenskap som AI fyller i enligt dina regler, för att visa vilka rader som behöver arbete",
+      "title": "AI-kontroll",
+      "help": "Skriv reglerna varje rad ska uppfylla. AI läser radens värden och sida, väljer ett av de två alternativen och kontrollerar igen varje gång raden ändras.",
+      "rules": "Regler",
+      "rulesPlaceholder": "Till exempel: Namnger problemet. Säger vem det är till för. Anger hur framgång mäts.",
+      "pass": "Godkänd",
+      "fail": "Behöver arbete",
+      "passLabel": "När alla regler uppfylls",
+      "failLabel": "Annars",
+      "defaultName": "Kontroll"
+    }
   },
   "rowProperties": {
     "noProperties": "Inga egenskaper",
@@ -670,7 +685,9 @@
     "pinned": "Fästa egenskaper",
     "showBeside": "Visa bredvid sidan",
     "showAbove": "Visa ovanför sidan",
-    "copyValue": "Kopiera {name}"
+    "copyValue": "Kopiera {name}",
+    "required": "Obligatorisk",
+    "requiredMissing": "Obligatorisk, fortfarande tom"
   },
   "rowActivity": {
     "title": "Aktivitet",
@@ -1186,7 +1203,9 @@
     "deleteForeverOwners": "Bara arbetsytans ägare kan radera detta permanent. Det ligger kvar i papperskorgen, där det kan återställas.",
     "invalidSlackUrl": "Inte adressen till en inkommande webhook i Slack (https://hooks.slack.com/services/…).",
     "oneRow": "”{property}” kan bara länka en sida. Välj en.",
-    "invalidRelationOptions": "De här relationsinställningarna kan inte sparas."
+    "invalidRelationOptions": "De här relationsinställningarna kan inte sparas.",
+    "requiredValue": "”{property}” är obligatorisk: den får inte lämnas tom.",
+    "requiredMissing": "”{property}” är obligatorisk: ange ett värde."
   },
   "formula": {
     "title": "Formel",
@@ -1586,7 +1605,8 @@
         "needThreshold": "Ange talet att jämföra med.",
         "needButton": "Välj knappen som kör den.",
         "needChannel": "Välj kanalen att skriva i.",
-        "needChannelMessage": "Skriv meddelandet som ska skickas."
+        "needChannelMessage": "Skriv meddelandet som ska skickas.",
+        "badVolume": "Dagsgränsen är ett heltal från 1 till 1000 och urvalet en procentsats från 1 till 100."
       },
       "agent": "Agent",
       "chooseAgent": "Välj en agent…",
@@ -1630,7 +1650,14 @@
       "message": "Meddelande (valfritt)",
       "messagePlaceholder": "Till exempel: En ny beställning har kommit in.",
       "relationPlaceholder": "En variabel med rader, till exempel {template}",
-      "clearVariable": "Använd ett värde i stället för en variabel"
+      "clearVariable": "Använd ett värde i stället för en variabel",
+      "agentVolume": "Volym",
+      "agentDailyLimitBefore": "Högst",
+      "agentDailyLimitAfter": "körningar per dag",
+      "agentNoLimit": "Ingen gräns",
+      "agentSampleBefore": "Bara på",
+      "agentSampleAfter": "% av raderna",
+      "agentVolumeHelp": "Börja i liten skala medan agenten förtjänar förtroende: rader över gränsen eller utanför urvalet hoppas över, och urvalet har alltid samma rader."
     },
     "webhook": {
       "title": "Webhook-signering",
@@ -1721,7 +1748,9 @@
         "emailOff": "E-post på rader är avstängt",
         "noPerson": "Överhoppat: ingen persons ändring startade den här körningen",
         "tooLate": "Överhoppat: för lång tid efter ändringen för att fira den",
-        "templateGone": "Radmallen finns inte längre"
+        "templateGone": "Radmallen finns inte längre",
+        "sampledOut": "Överhoppad: raden ligger utanför agentens urval",
+        "dailyLimit": "Överhoppad: agenten har nått sin dagsgräns för den här automatiseringen"
       },
       "waitingApproval": "Väntar på godkännande",
       "approval": {
@@ -2525,5 +2554,11 @@
   },
   "crmSync": {
     "overwrite": "{source} är källan: de synkroniserade egenskaperna och radtitlarna skrivs över vid varje synkronisering, så ändra dem där. Egenskaper du lägger till själv förblir som de är, och rader vars post raderats vid källan rörs inte."
+  },
+  "jsonSync": {
+    "button": "Synkroniserad från ett JSON-flöde",
+    "buttonPaused": "Synkronisering från JSON-flöde pausad",
+    "title": "Synkronisering från JSON-flöde",
+    "overwrite": "Varje synkronisering skriver flödets värden över varje rads synkroniserade egenskaper; andra egenskaper och sidor lämnas som de är. För att läsa en annan adress eller skicka en annan rubrik stoppar du den här synkroniseringen och sätter upp den igen."
   }
 }

@@ -657,7 +657,22 @@
     "oneRowHint": "Elke rij koppelt hoogstens één pagina. Rijen met meer houden die tot ze worden gewijzigd.",
     "statusCheckbox": "Tonen als selectievakje",
     "statusCheckboxHint": "Een vakje dat is aangevinkt zolang de status klaar is. Aanvinken kiest de eerste klaar-status, uitvinken de eerste te-doen-status.",
-    "icon": "Pictogram"
+    "icon": "Pictogram",
+    "required": "Verplicht",
+    "requiredHint": "Rijen moeten een waarde hebben: een waarde kan niet worden leeggemaakt, en rijen die AI, agents, automatiseringen en de API toevoegen, moeten hem geven.",
+    "aiCheck": {
+      "entry": "AI-controle",
+      "hint": "Een eigenschap die AI invult volgens uw regels, om te tonen welke rijen werk nodig hebben",
+      "title": "AI-controle",
+      "help": "Schrijf de regels waaraan elke rij moet voldoen. AI leest de waarden en de pagina van de rij, kiest een van de twee opties en controleert opnieuw zodra de rij verandert.",
+      "rules": "Regels",
+      "rulesPlaceholder": "Bijvoorbeeld: noemt het probleem. Zegt voor wie het is. Geeft aan hoe succes wordt gemeten.",
+      "pass": "In orde",
+      "fail": "Moet beter",
+      "passLabel": "Als alle regels gelden",
+      "failLabel": "Anders",
+      "defaultName": "Controle"
+    }
   },
   "rowProperties": {
     "noProperties": "Geen eigenschappen",
@@ -670,7 +685,9 @@
     "pinned": "Vastgemaakte eigenschappen",
     "showBeside": "Naast de pagina tonen",
     "showAbove": "Boven de pagina tonen",
-    "copyValue": "{name} kopiëren"
+    "copyValue": "{name} kopiëren",
+    "required": "Verplicht",
+    "requiredMissing": "Verplicht, nog leeg"
   },
   "rowActivity": {
     "title": "Activiteit",
@@ -1186,7 +1203,9 @@
     "deleteForeverOwners": "Alleen de eigenaren van de werkruimte kunnen dit definitief verwijderen. Het blijft in de prullenbak, waar het kan worden teruggezet.",
     "invalidSlackUrl": "Geen adres van een inkomende Slack-webhook (https://hooks.slack.com/services/…).",
     "oneRow": "“{property}” koppelt maar één pagina. Kies er één.",
-    "invalidRelationOptions": "Deze relatie-instellingen kunnen niet worden opgeslagen."
+    "invalidRelationOptions": "Deze relatie-instellingen kunnen niet worden opgeslagen.",
+    "requiredValue": "‘{property}’ is verplicht: het mag niet leeg blijven.",
+    "requiredMissing": "‘{property}’ is verplicht: geef een waarde."
   },
   "formula": {
     "title": "Formule",
@@ -1586,7 +1605,8 @@
         "needThreshold": "Voer het getal in om mee te vergelijken.",
         "needButton": "Kies de knop die hem start.",
         "needChannel": "Kies het kanaal om in te plaatsen.",
-        "needChannelMessage": "Schrijf het bericht dat geplaatst moet worden."
+        "needChannelMessage": "Schrijf het bericht dat geplaatst moet worden.",
+        "badVolume": "De daglimiet is een geheel getal van 1 tot 1000 en de steekproef een percentage van 1 tot 100."
       },
       "agent": "Agent",
       "chooseAgent": "Kies een agent…",
@@ -1630,7 +1650,14 @@
       "message": "Bericht (optioneel)",
       "messagePlaceholder": "Bijvoorbeeld: Er is een nieuwe bestelling binnengekomen.",
       "relationPlaceholder": "Een variabele met rijen, zoals {template}",
-      "clearVariable": "Een waarde gebruiken in plaats van een variabele"
+      "clearVariable": "Een waarde gebruiken in plaats van een variabele",
+      "agentVolume": "Volume",
+      "agentDailyLimitBefore": "Hoogstens",
+      "agentDailyLimitAfter": "runs per dag",
+      "agentNoLimit": "Geen limiet",
+      "agentSampleBefore": "Alleen op",
+      "agentSampleAfter": "% van de rijen",
+      "agentVolumeHelp": "Begin klein terwijl de agent vertrouwen wint: rijen boven de limiet of buiten de steekproef worden overgeslagen, en de steekproef bevat altijd dezelfde rijen."
     },
     "webhook": {
       "title": "Webhook-ondertekening",
@@ -1721,7 +1748,9 @@
         "emailOff": "E-mail op rijen staat uit",
         "noPerson": "Overgeslagen: deze uitvoering is niet door de wijziging van een persoon gestart",
         "tooLate": "Overgeslagen: te lang na de wijziging om die nog te vieren",
-        "templateGone": "Het rijsjabloon bestaat niet meer"
+        "templateGone": "Het rijsjabloon bestaat niet meer",
+        "sampledOut": "Overgeslagen: de rij valt buiten de steekproef van de agent",
+        "dailyLimit": "Overgeslagen: de agent heeft zijn daglimiet voor deze automatisering bereikt"
       },
       "waitingApproval": "Wacht op goedkeuring",
       "approval": {
@@ -2525,5 +2554,11 @@
   },
   "crmSync": {
     "overwrite": "{source} is de bron: de gesynchroniseerde eigenschappen en rijtitels worden bij elke synchronisatie overschreven, wijzig ze dus daar. Eigenschappen die je zelf toevoegt blijven zoals ze zijn, en rijen waarvan het record aan de bron is verwijderd, blijven ongemoeid."
+  },
+  "jsonSync": {
+    "button": "Gesynchroniseerd vanuit een JSON-feed",
+    "buttonPaused": "Synchronisatie met JSON-feed gepauzeerd",
+    "title": "Synchronisatie met JSON-feed",
+    "overwrite": "Elke synchronisatie schrijft de waarden van de feed over de gesynchroniseerde eigenschappen van elke rij; andere eigenschappen en pagina's blijven zoals ze zijn. Om een ander adres te lezen of een andere header te sturen, stop je deze synchronisatie en stel je haar opnieuw in."
   }
 }

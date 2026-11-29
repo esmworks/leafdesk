@@ -745,6 +745,37 @@ the same way, and is recorded in the audit log; an archived agent is restored fi
 before history began start with their setup at that time as version 1. Versions go with workspace
 backups. Over MCP: `list_agent_versions` and `restore_agent_version`.
 
+**Shared pipelines.** Work a team asks for again and again (slide decks, release notes, data
+questions) can go through one agent that a few people look after: the sidebar's *Agents* tab →
+*New agent* → *Shared pipeline* takes a name and what the agent does with each request, and makes
+a database in the workspace's default teamspace (*Status*: To do, Doing, Needs review, Done;
+*Result*; *Requested by*; a board by status), an agent with those instructions, an automation that
+marks each new request Doing once it has a title and runs the agent on it. The agent marks a
+request Done, or Needs review with what a person should look at; whoever asked follows the row they
+added, so they hear in their inbox when it changes. Everything it makes is ordinary: change the agent, its tests, the automations'
+volume and the database as you like. It opens on the new database.
+
+**Rating runs.** Under a finished run in the agent's *Runs* section, anyone who sees the run
+(everyone who can edit the agent sees all of them, the others the runs they started) marks it
+*Good* or *Bad* and may add a note saying why. Each person has one rating per run; clicking it again
+takes it back. Those who can edit the agent see at the top of *Runs* how its runs were rated in the
+last 30 days and the newest notes on bad runs, each opening its run. Ratings go with their runs,
+which are kept a few weeks, and aren't part of backups.
+
+**Tests and a draft.** The agent's *Tests* section, for those who can edit it, checks that it still
+does its work well after a change. A test is a task as someone would give it and, in words, what a
+good answer does ("names the customer, offers a refund only within 30 days"); up to 30 per agent.
+*Make it a test* under a run in *Runs* starts one from the run's task, with your note on a bad run
+as its criteria. *Run tests* answers each task with the agent's system prompt, instructions and
+skills, on its instructions now, on its draft or on a saved version, and a model (the fast one,
+where the server has it) judges each answer against its criteria; a test without criteria is left
+for you to read. Tests run without tools: they read and change nothing, so run them as often as you
+like; each asks the model twice and counts toward the agent's monthly usage and limit. One test run
+goes at a time; the latest four show side by side, test by test, and the last 20 are kept.
+*Start a draft* copies the instructions into a draft you change and test without the agent's runs
+seeing it; *Publish* makes it the agent's instructions, saved as a version like any change, and
+drops the draft. Tests and drafts go with workspace backups; test results don't.
+
 > [!WARNING]
 > Anything shared with an agent can end up in the rows it writes: a value it copies, a summary in
 > a comment. Everyone who can open those rows sees it, even when they can't open the page it came

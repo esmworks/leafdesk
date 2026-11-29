@@ -877,6 +877,8 @@ export function describeProperty(
     ...(prop.type === "person" && prop.options.person?.single ? { one_person: true } : {}),
     // No two rows hold the same value: a write repeating another row's is refused.
     ...(prop.options.unique ? { unique: true } : {}),
+    // A row must hold a value: a write emptying it is refused, and new rows must give it.
+    ...(prop.options.required ? { required: true } : {}),
     ...(holdsOptions(prop.type) ? { options: (prop.options.options ?? []).map((o) => o.name) } : {}),
     ...describeDependency(prop, props),
     ...(prop.type === "status" ? { status_groups: statusGroups(prop) } : {}),

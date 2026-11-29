@@ -188,6 +188,13 @@ like any other, and the cell keeps the value it had. The values are ordinary one
 grouping, boards and automations ("Status changes to Done") work with them as they do with
 values people set.
 
+**AI checks.** In a database, *+* → *AI check* writes rules every row should meet ("names the
+problem, says who it is for, states how success is measured") and adds a select with two options
+(*Passes* and *Needs work*, renamed as you like). AI fills it in from each row's values and page
+against the rules, for the rows of the view at once and again whenever a row changes, so a view
+filtered on *Needs work* lists what isn't up to standard yet. It is AI autofill set up for this:
+its settings can be changed or turned off in its menu like any other.
+
 *Only rows where these have a value* limits any AI property to rows where the chosen properties
 (up to 10) aren't empty, or, for a checkbox, are ticked: "find the sector only for customers with
 a website". Other rows are skipped without asking a model, also by *Update all rows in this

@@ -18,6 +18,7 @@ import { isDatabaseErrorCode, PropertyValueError } from "@/lib/properties";
 import { AccessError } from "@/server/access";
 import { isAiError } from "@/server/ai";
 import { installBuiltinAgent } from "@/server/agents/builtin";
+import { createPipeline } from "@/server/agents/pipeline";
 import { agentCreationInfo } from "@/server/agents/creation";
 import { createAgentFromDraft, draftAgent, type DraftedAgentInput } from "@/server/agents/draft";
 import { duplicateAgent } from "@/server/agents/duplicate";
@@ -47,6 +48,18 @@ import { addAgentSkill, listAgentSkills, removeAgentSkill } from "@/server/agent
 import { decideLimitRequest, pendingLimitRequest, requestHigherLimit } from "@/server/agents/limits";
 import { agentUsageMonths } from "@/server/agents/usage";
 import { getAgentVersion, listAgentVersions, restoreAgentVersion } from "@/server/agents/versions";
+import { agentFeedbackSummary, feedbackOfRuns, rateAgentRun } from "@/server/agents/feedback";
+import {
+  deleteAgentEvalCase,
+  getAgentDraft,
+  listAgentEvalCases,
+  listAgentEvalRuns,
+  publishAgentDraft,
+  saveAgentDraft,
+  saveAgentEvalCase,
+  startAgentEvalRun,
+} from "@/server/agents/evals";
+import type { AgentRunFeedbackView, AgentRunRating } from "@/lib/agent-quality";
 import { viewStep } from "@/server/ai-chat";
 import { getProperties, requireDatabase } from "@/server/databases";
 import { requireUserId } from "@/server/session";
@@ -57,7 +70,7 @@ import { requireUserId } from "@/server/session";
 // messages in production.
 
 /** Reasons an `invalid` error names, each with its own message. */
-const INVALID_REASONS = ["name", "icon", "level", "template", "database", "property", "option", "rules", "pages", "limit", "task", "taskLength", "repeat", "helpers", "manager", "managerLoop", "shareLevel", "mailRecipients", "requestTokens", "requestNote", "noLimit", "mailbox", "quietHours", "dailyChangeLimit", "chainName", "chainNameLength", "chainSteps", "chainAgent"] as const;
+const INVALID_REASONS = ["pipelineName", "pipelineJob", "runUnfinished", "rating", "feedbackNote", "draftLength", "noDraft", "evalInput", "evalInputLength", "evalNameLength", "evalCriteriaLength", "tooManyEvals", "evalTarget", "noEvals", "evalRunning", "name", "icon", "level", "template", "database", "property", "option", "rules", "pages", "limit", "task", "taskLength", "repeat", "helpers", "manager", "managerLoop", "shareLevel", "mailRecipients", "requestTokens", "requestNote", "noLimit", "mailbox", "quietHours", "dailyChangeLimit", "chainName", "chainNameLength", "chainSteps", "chainAgent"] as const;
 type InvalidReason = (typeof INVALID_REASONS)[number];
 const isInvalidReason = (value: unknown): value is InvalidReason => (INVALID_REASONS as readonly unknown[]).includes(value);
 
@@ -366,7 +379,11 @@ export type AgentCommentView = Omit<AgentCommentRecord, "text"> & { text: string
 /** An email the agent drafted; its subject only when the viewer can open the row it's on. */
 export type AgentEmailView = Omit<AgentEmailRecord, "subject"> & { subject: string | null };
 export type AgentStepView = ChatStepView | AgentCommentView | AgentEmailView | AgentToolRecord | AgentSkillRecord | AgentHandoffRecord;
-export type AgentRunDetails = Omit<AgentRunView, "steps"> & { steps: AgentStepView[] };
+export type AgentRunDetails = Omit<AgentRunView, "steps"> & {
+  steps: AgentStepView[];
+  /** What the viewer and others thought of the run (server/agents/feedback.ts). */
+  feedback: AgentRunFeedbackView;
+};
 
 /** An agent's schedules (server/agents/schedules.ts), for its owners. */
 export async function listAgentSchedulesAction(workspaceId: string, agentId: string) {
@@ -419,9 +436,11 @@ export async function listAgentRunsAction(workspaceId: string, agentId: string):
   return run(workspaceId, async (userId) => {
     // An owner approves a waiting call here: they see it exactly as it will be sent.
     const runs = await listAgentRuns(userId, agentId, undefined, { exact: true });
+    const feedback = await feedbackOfRuns(userId, runs.map((r) => r.id));
     return Promise.all(
       runs.map(async (r) => ({
         ...r,
+        feedback: feedback.get(r.id) ?? { mine: null, note: "", good: 0, bad: 0 },
         steps: await Promise.all(
           r.steps.map(async (step): Promise<AgentStepView> =>
             step.kind === "comment"
@@ -471,6 +490,12 @@ export async function installBuiltinAgentAction(workspaceId: string, setup: Buil
   return run(workspaceId, (userId) => installBuiltinAgent(userId, workspaceId, setup, { locale }), { refresh: true });
 }
 
+/** Sets up a shared pipeline (server/agents/pipeline.ts): a request database, its agent and automations, in the person's language. */
+export async function createPipelineAction(workspaceId: string, value: { name: string; job: string }) {
+  const locale = await getLocale();
+  return run(workspaceId, (userId) => createPipeline(userId, workspaceId, { name: value?.name, job: value?.job }, { locale }), { refresh: true });
+}
+
 /** A draft of an agent doing what `description` says (server/agents/draft.ts); nothing is saved. */
 export async function draftAgentAction(workspaceId: string, description: string) {
   return run(workspaceId, (userId) => draftAgent(userId, workspaceId, String(description ?? "")));
@@ -505,4 +530,47 @@ export async function getAgentVersionAction(workspaceId: string, agentId: string
 
 export async function restoreAgentVersionAction(workspaceId: string, agentId: string, number: number) {
   return run(workspaceId, (userId) => restoreAgentVersion(userId, agentId, Number(number)), { refresh: true });
+}
+
+// ------------------------------------------------------------------- feedback, drafts and tests
+
+/** Rates one of the agent's runs the viewer sees (`rating` null takes theirs back). */
+export async function rateAgentRunAction(workspaceId: string, agentId: string, runId: string, rating: AgentRunRating | null, note: string) {
+  return run(workspaceId, (userId) => rateAgentRun(userId, String(agentId), String(runId), rating === null ? null : (String(rating) as AgentRunRating), note));
+}
+
+/** How the agent's runs were rated lately, for those who edit it. */
+export async function agentFeedbackSummaryAction(workspaceId: string, agentId: string) {
+  return run(workspaceId, (userId) => agentFeedbackSummary(userId, String(agentId)));
+}
+
+/** The agent's tests, its latest test runs and its draft, for those who edit it. */
+export async function agentTestsAction(workspaceId: string, agentId: string) {
+  return run(workspaceId, async (userId) => {
+    const [cases, runs, draft] = await Promise.all([listAgentEvalCases(userId, String(agentId)), listAgentEvalRuns(userId, String(agentId)), getAgentDraft(userId, String(agentId))]);
+    return { cases, runs, draft };
+  });
+}
+
+export async function saveAgentEvalCaseAction(workspaceId: string, agentId: string, caseId: string | null, value: { name: string; input: string; criteria: string }) {
+  return run(workspaceId, (userId) => saveAgentEvalCase(userId, String(agentId), caseId === null ? null : String(caseId), { name: value?.name, input: value?.input, criteria: value?.criteria }));
+}
+
+export async function deleteAgentEvalCaseAction(workspaceId: string, agentId: string, caseId: string) {
+  return run(workspaceId, (userId) => deleteAgentEvalCase(userId, String(agentId), String(caseId)));
+}
+
+/** Runs the agent's tests (or those of `caseIds`) on its instructions now, its draft or a version. */
+export async function startAgentEvalRunAction(workspaceId: string, agentId: string, target: unknown, caseIds?: string[]) {
+  return run(workspaceId, (userId) => startAgentEvalRun(userId, String(agentId), target, Array.isArray(caseIds) ? caseIds.map(String) : undefined));
+}
+
+/** Keeps a draft of the agent's instructions (`null` drops it). */
+export async function saveAgentDraftAction(workspaceId: string, agentId: string, instructions: string | null) {
+  return run(workspaceId, (userId) => saveAgentDraft(userId, String(agentId), instructions === null ? null : String(instructions)));
+}
+
+/** Makes the draft the agent's instructions. */
+export async function publishAgentDraftAction(workspaceId: string, agentId: string) {
+  return run(workspaceId, (userId) => publishAgentDraft(userId, String(agentId)), { refresh: true });
 }

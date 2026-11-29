@@ -5,7 +5,7 @@ import { agentPagePath } from "./agent-page";
  * its instructions, `share` who it is shared with (from the page's top bar); `chat` is no section:
  * it opens the agent's own page.
  */
-export const AGENT_SECTIONS = ["settings", "skills", "memory", "tools", "access", "connections", "triggers", "schedules", "advanced", "runs", "history", "share"] as const;
+export const AGENT_SECTIONS = ["settings", "skills", "memory", "tools", "access", "connections", "triggers", "schedules", "advanced", "runs", "tests", "history", "share"] as const;
 export type AgentSection = (typeof AGENT_SECTIONS)[number];
 export type AgentTab = AgentSection | "chat";
 

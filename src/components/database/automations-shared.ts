@@ -13,6 +13,8 @@ import {
   MAX_FOUND_ROWS,
   MAX_HTTP_BODY,
   MAX_WAIT_MINUTES,
+  parseDailyLimit,
+  parseSample,
   ROW_STEP_TYPES,
   STEP_ID,
   stepIds,
@@ -97,7 +99,7 @@ export type DraftAction = { key: string; id: string } & (
   | { type: "set_properties"; entries: SetEntry[]; forEach: string }
   | { type: "notify"; people: string[]; properties: string[]; message: string; forEach: string }
   | { type: "webhook"; url: string }
-  | { type: "run_agent"; agentId: string; prompt: string; forEach: string }
+  | { type: "run_agent"; agentId: string; prompt: string; forEach: string; dailyLimit: string; sample: string }
   | { type: "move_to_trash" }
   | { type: "http_request"; method: HttpMethod; url: string; headers: DraftHeader[]; body: string }
   | {
@@ -300,7 +302,15 @@ export function toDraft(automation: Automation, properties: Property[]): Draft {
           forEach: action.forEach ?? "",
         };
       case "run_agent":
-        return { ...base, type: "run_agent", agentId: action.agentId, prompt: action.prompt, forEach: action.forEach ?? "" };
+        return {
+          ...base,
+          type: "run_agent",
+          agentId: action.agentId,
+          prompt: action.prompt,
+          forEach: action.forEach ?? "",
+          dailyLimit: action.dailyLimit ? String(action.dailyLimit) : "",
+          sample: action.sample ? String(action.sample) : "",
+        };
       case "move_to_trash":
         return { ...base, type: "move_to_trash" };
       case "http_request":
@@ -382,7 +392,7 @@ export function newAction(type: AutomationActionType, actions: DraftAction[], tr
     case "notify":
       return { ...base, type, people: [], properties: [], message: "", forEach };
     case "run_agent":
-      return { ...base, type, agentId: "", prompt: "", forEach };
+      return { ...base, type, agentId: "", prompt: "", forEach, dailyLimit: "", sample: "" };
     case "move_to_trash":
       return { ...base, type };
     case "http_request":
@@ -558,6 +568,7 @@ export function draftProblem(
       case "run_agent":
         if (!action.agentId) problem = "needAgent";
         else if (badText(action.prompt)) problem = "badTemplate";
+        else if (parseDailyLimit(action.dailyLimit) === null || parseSample(action.sample) === null) problem = "badVolume";
         break;
       case "webhook":
         if (!action.url.trim()) problem = "needUrl";
@@ -688,7 +699,15 @@ export function actionsInput(draft: Draft, properties: Property[], schemaOf: (da
       case "notify":
         return { id, type: "notify" as const, people: action.people, properties: action.properties, message: action.message.trim(), ...forEach };
       case "run_agent":
-        return { id, type: "run_agent" as const, agent: action.agentId, prompt: action.prompt.trim(), ...forEach };
+        return {
+          id,
+          type: "run_agent" as const,
+          agent: action.agentId,
+          prompt: action.prompt.trim(),
+          ...forEach,
+          dailyLimit: parseDailyLimit(action.dailyLimit) ?? null,
+          sample: parseSample(action.sample) ?? null,
+        };
       case "move_to_trash":
         return { id, type: "move_to_trash" as const };
       case "http_request": {

@@ -87,7 +87,11 @@ use what it gave):
   keep or remove it. Saving the automation shares the databases it runs the agent on with the
   agent at edit access. The run is queued and done apart, so the step counts as done once the
   agent's run is queued. Set the trigger to *Once the row is filled in* (above) when the agent
-  should read what people type into a new row.
+  should read what people type into a new row. Its *Volume* starts small while the agent earns
+  trust: *At most … runs a day* (UTC; up to 1000) and *Only on …% of rows*. Rows past the limit, or
+  outside the sample, are skipped with the reason in the run history (`dailyLimit`, `sampledOut`);
+  the same rows are always in the sample, and a larger sample keeps every row a smaller one had.
+  Anyone who manages the automation changes these; over MCP, `daily_limit` and `sample_percent`.
 - *Move to trash*: the row goes to the trash, where anyone who may edit it can restore it, until
   the workspace's trash retention deletes it for good. It is always the last step and can't be
   combined with *Run an agent*, which runs later, apart. The audit log records each row an

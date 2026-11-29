@@ -657,7 +657,22 @@
     "oneRowHint": "Kukin rivi linkittää enintään yhden sivun. Rivit, joilla on useampia, säilyttävät ne, kunnes niitä muutetaan.",
     "statusCheckbox": "Näytä valintaruutuna",
     "statusCheckboxHint": "Ruutu on valittuna, kun tila on valmis. Valitseminen asettaa ensimmäisen valmis-tilan, valinnan poistaminen ensimmäisen tekemättä-tilan.",
-    "icon": "Kuvake"
+    "icon": "Kuvake",
+    "required": "Pakollinen",
+    "requiredHint": "Riveillä on oltava arvo: arvoa ei voi tyhjentää, ja tekoälyn, agenttien, automaatioiden ja API:n lisäämien rivien on annettava se.",
+    "aiCheck": {
+      "entry": "Tekoälytarkistus",
+      "hint": "Ominaisuus, jonka tekoäly täyttää kirjoittamiesi sääntöjen mukaan näyttääkseen, mitkä rivit kaipaavat työtä",
+      "title": "Tekoälytarkistus",
+      "help": "Kirjoita säännöt, jotka jokaisen rivin on täytettävä. Tekoäly lukee rivin arvot ja sivun, valitsee toisen kahdesta vaihtoehdosta ja tarkistaa uudelleen aina, kun rivi muuttuu.",
+      "rules": "Säännöt",
+      "rulesPlaceholder": "Esimerkiksi: Nimeää ongelman. Kertoo, kenelle se on. Kertoo, miten onnistumista mitataan.",
+      "pass": "Kunnossa",
+      "fail": "Vaatii työtä",
+      "passLabel": "Kun kaikki säännöt täyttyvät",
+      "failLabel": "Muuten",
+      "defaultName": "Tarkistus"
+    }
   },
   "rowProperties": {
     "noProperties": "Ei ominaisuuksia",
@@ -670,7 +685,9 @@
     "pinned": "Kiinnitetyt ominaisuudet",
     "showBeside": "Näytä sivun vieressä",
     "showAbove": "Näytä sivun yläpuolella",
-    "copyValue": "Kopioi {name}"
+    "copyValue": "Kopioi {name}",
+    "required": "Pakollinen",
+    "requiredMissing": "Pakollinen, yhä tyhjä"
   },
   "rowActivity": {
     "title": "Toiminta",
@@ -1186,7 +1203,9 @@
     "deleteForeverOwners": "Vain työtilan omistajat voivat poistaa tämän pysyvästi. Se jää roskakoriin, josta sen voi palauttaa.",
     "invalidSlackUrl": "Tämä ei ole Slackin saapuvan webhookin osoite (https://hooks.slack.com/services/…).",
     "oneRow": "”{property}” voi linkittää vain yhden sivun. Valitse yksi.",
-    "invalidRelationOptions": "Näitä relaation asetuksia ei voi tallentaa."
+    "invalidRelationOptions": "Näitä relaation asetuksia ei voi tallentaa.",
+    "requiredValue": "”{property}” on pakollinen: sitä ei voi jättää tyhjäksi.",
+    "requiredMissing": "”{property}” on pakollinen: anna sille arvo."
   },
   "formula": {
     "title": "Kaava",
@@ -1586,7 +1605,8 @@
         "needThreshold": "Anna luku, johon verrataan.",
         "needButton": "Valitse painike, joka käynnistää sen.",
         "needChannel": "Valitse kanava, jolle julkaistaan.",
-        "needChannelMessage": "Kirjoita julkaistava viesti."
+        "needChannelMessage": "Kirjoita julkaistava viesti.",
+        "badVolume": "Päivittäinen raja on kokonaisluku 1–1000 ja otos prosentti 1–100."
       },
       "agent": "Agentti",
       "chooseAgent": "Valitse agentti…",
@@ -1630,7 +1650,14 @@
       "message": "Viesti (valinnainen)",
       "messagePlaceholder": "Esimerkiksi: Uusi tilaus saapui.",
       "relationPlaceholder": "Muuttuja, jossa on rivejä, kuten {template}",
-      "clearVariable": "Käytä arvoa muuttujan sijaan"
+      "clearVariable": "Käytä arvoa muuttujan sijaan",
+      "agentVolume": "Määrä",
+      "agentDailyLimitBefore": "Enintään",
+      "agentDailyLimitAfter": "ajoa päivässä",
+      "agentNoLimit": "Ei rajaa",
+      "agentSampleBefore": "Vain",
+      "agentSampleAfter": "% riveistä",
+      "agentVolumeHelp": "Aloita pienesti, kun agentti ansaitsee luottamusta: rajan ylittävät ja otoksen ulkopuoliset rivit ohitetaan, ja otoksessa ovat aina samat rivit."
     },
     "webhook": {
       "title": "Webhookin allekirjoitus",
@@ -1721,7 +1748,9 @@
         "emailOff": "Rivien sähköposti on pois käytöstä",
         "noPerson": "Ohitettu: tätä ajoa ei käynnistänyt kenenkään henkilön muutos",
         "tooLate": "Ohitettu: muutoksesta on liian kauan juhlittavaksi",
-        "templateGone": "Rivimallia ei enää ole"
+        "templateGone": "Rivimallia ei enää ole",
+        "sampledOut": "Ohitettu: rivi on agentin otoksen ulkopuolella",
+        "dailyLimit": "Ohitettu: agentti saavutti tämän automaation päivärajansa"
       },
       "waitingApproval": "Odottaa hyväksyntää",
       "approval": {
@@ -2525,5 +2554,11 @@
   },
   "crmSync": {
     "overwrite": "{source} on lähde: synkronoidut ominaisuudet ja rivien otsikot ylikirjoitetaan jokaisella synkronoinnilla, joten muuta niitä siellä. Itse lisäämäsi ominaisuudet säilyvät, ja rivit, joiden tietue on poistettu lähteestä, jätetään rauhaan."
+  },
+  "jsonSync": {
+    "button": "Synkronoitu JSON-syötteestä",
+    "buttonPaused": "JSON-syötteen synkronointi keskeytetty",
+    "title": "JSON-syötteen synkronointi",
+    "overwrite": "Jokainen synkronointi kirjoittaa syötteen arvot kunkin rivin synkronoitujen ominaisuuksien päälle; muut ominaisuudet ja sivut jäävät ennalleen. Jos haluat lukea toisen osoitteen tai lähettää toisen otsakkeen, pysäytä tämä synkronointi ja määritä se uudelleen."
   }
 }

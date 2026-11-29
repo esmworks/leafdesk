@@ -22,7 +22,8 @@
     "googleDocs": "Google Docs",
     "web": "Strona WWW",
     "zendesk": "Zendesk",
-    "salesforce": "Salesforce"
+    "salesforce": "Salesforce",
+    "json": "Kanał JSON"
   },
   "destination": "Umieść w",
   "topLevel": "Najwyższy poziom obszaru roboczego",
@@ -623,6 +624,46 @@
       "invalidSite": "Leafdesk nie może połączyć się z tym adresem.",
       "invalidInput": "Podaj adres My Domain, klucz i sekret klienta oraz wybierz obiekt.",
       "alreadyRunning": "Trwa synchronizacja. Spróbuj ponownie za chwilę."
+    }
+  },
+  "json": {
+    "help": "Utrzymuj bazę danych w zgodzie z dowolnym adresem, który zwraca listę rekordów w JSON: API wewnętrznego narzędzia, eksport dostawcy. Najpierw go odczytaj: znalezione pola zostaną wymienione, a te warte zachowania zaproponowane.",
+    "url": "Adres",
+    "headerName": "Nazwa nagłówka (opcjonalnie)",
+    "headerValue": "Wartość nagłówka",
+    "headerHelp": "Nagłówek wysyłany z każdym żądaniem, na przykład klucz API. On i adres są przechowywane w zapieczętowanej postaci i nigdy nie są pokazywane.",
+    "path": "Gdzie są rekordy (opcjonalnie)",
+    "pathPlaceholder": "Znajdowane samodzielnie lub ścieżka typu data.items",
+    "read": "Odczytaj kanał",
+    "reading": "Odczytywanie…",
+    "found": "{count, plural, one {# rekord} few {# rekordy} many {# rekordów} other {# rekordu}}, {fields, plural, one {# pole} few {# pola} many {# pól} other {# pola}}.",
+    "proposedByModel": "AI zaproponowała pola do zachowania; zmień je, jak chcesz.",
+    "proposedByGuess": "Pola do zachowania odgadnięto z ich nazw; zmień je, jak chcesz.",
+    "noFields": "W rekordach nie znaleziono pól do odczytania.",
+    "keyField": "Pole, które odnajduje każdy rekord",
+    "titleField": "Pole, które nazywa każdy rekord",
+    "fields": "Zachowano {count} z najwyżej {max} pól",
+    "propertyName": "Nazwa właściwości dla {field}",
+    "kind": "Rodzaj pola {field}",
+    "kinds": {
+      "text": "Tekst",
+      "number": "Liczba",
+      "checkbox": "Pole wyboru",
+      "date": "Data",
+      "url": "Link"
+    },
+    "errors": {
+      "invalidSite": "To nie jest adres, który synchronizacja może odczytać: podaj publiczny adres https.",
+      "invalidInput": "Coś z podanych danych jest nieprawidłowe: sprawdź nagłówek i wybrane pola.",
+      "unauthorized": "Kanał odrzucił żądanie. Sprawdź nagłówek.",
+      "forbidden": "Kanał nie zezwala na to żądanie.",
+      "notFound": "Pod tym adresem nic nie odpowiedziało w JSON.",
+      "unreachable": "Nie udało się połączyć z kanałem lub odpowiedział błędem. Synchronizacja spróbuje ponownie następnym razem.",
+      "keyGone": "Właściwość klucza została usunięta lub zmieniła typ, więc rekordów nie da się dopasować do wierszy.",
+      "runAsGone": "Osoba, która skonfigurowała synchronizację, nie ma już konta.",
+      "accessLost": "Osoba, jako która działa synchronizacja, nie może już edytować tej bazy danych.",
+      "alreadyRunning": "Synchronizacja już trwa.",
+      "failed": "Synchronizacja nie powiodła się. Spróbuje ponownie następnym razem."
     }
   }
 }

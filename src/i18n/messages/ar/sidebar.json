@@ -416,7 +416,9 @@
     "removeGroup": "إزالة المجموعة",
     "groupName": "اسم المجموعة",
     "emptyGroup": "اسحب الوكلاء إلى هنا",
-    "other": "وكلاء آخرون"
+    "other": "وكلاء آخرون",
+    "newPipeline": "مسار عمل مشترك",
+    "newPipelineHint": "قاعدة طلبات ووكيل والأتمتة التي تربط بينهما"
   },
   "agentChains": {
     "heading": "السلاسل",

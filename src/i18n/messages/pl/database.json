@@ -657,7 +657,22 @@
     "oneRowHint": "Każdy wiersz łączy się najwyżej z jedną stroną. Wiersze, które łączą więcej, zachowują je do czasu zmiany.",
     "statusCheckbox": "Pokaż jako pole wyboru",
     "statusCheckboxHint": "Pole zaznaczone, gdy status jest ukończony. Zaznaczenie wybiera pierwszy status ukończony, odznaczenie pierwszy do zrobienia.",
-    "icon": "Ikona"
+    "icon": "Ikona",
+    "required": "Wymagane",
+    "requiredHint": "Wiersze muszą mieć wartość: wartości nie można wyczyścić, a wiersze dodawane przez AI, agentów, automatyzacje i API muszą ją podać.",
+    "aiCheck": {
+      "entry": "Kontrola AI",
+      "hint": "Właściwość, którą AI wypełnia według Twoich reguł, aby pokazać, które wiersze wymagają pracy",
+      "title": "Kontrola AI",
+      "help": "Napisz reguły, które każdy wiersz powinien spełniać. AI czyta wartości i stronę wiersza, wybiera jedną z dwóch opcji i sprawdza ponownie przy każdej zmianie wiersza.",
+      "rules": "Reguły",
+      "rulesPlaceholder": "Na przykład: nazywa problem. Mówi, dla kogo jest. Podaje, jak mierzy się sukces.",
+      "pass": "Spełnia",
+      "fail": "Do poprawy",
+      "passLabel": "Gdy spełnia wszystkie reguły",
+      "failLabel": "W przeciwnym razie",
+      "defaultName": "Kontrola"
+    }
   },
   "rowProperties": {
     "noProperties": "Brak właściwości",
@@ -670,7 +685,9 @@
     "pinned": "Przypięte właściwości",
     "showBeside": "Pokaż obok strony",
     "showAbove": "Pokaż nad stroną",
-    "copyValue": "Kopiuj: {name}"
+    "copyValue": "Kopiuj: {name}",
+    "required": "Wymagane",
+    "requiredMissing": "Wymagane, wciąż puste"
   },
   "rowActivity": {
     "title": "Aktywność",
@@ -1186,7 +1203,9 @@
     "deleteForeverOwners": "Tylko właściciele przestrzeni mogą usunąć to trwale. Zostaje w koszu, skąd można to przywrócić.",
     "invalidSlackUrl": "To nie jest adres przychodzącego webhooka Slacka (https://hooks.slack.com/services/…).",
     "oneRow": "„{property}” łączy tylko jedną stronę. Wybierz jedną.",
-    "invalidRelationOptions": "Nie można zapisać tych ustawień relacji."
+    "invalidRelationOptions": "Nie można zapisać tych ustawień relacji.",
+    "requiredValue": "„{property}” jest wymagane: nie może pozostać puste.",
+    "requiredMissing": "„{property}” jest wymagane: podaj wartość."
   },
   "formula": {
     "title": "Formuła",
@@ -1586,7 +1605,8 @@
         "needThreshold": "Wpisz liczbę do porównania.",
         "needButton": "Wybierz przycisk, który ją uruchamia.",
         "needChannel": "Wybierz kanał, na którym ma się pojawić wiadomość.",
-        "needChannelMessage": "Napisz wiadomość do opublikowania."
+        "needChannelMessage": "Napisz wiadomość do opublikowania.",
+        "badVolume": "Limit dzienny to liczba całkowita od 1 do 1000, a próbka to procent od 1 do 100."
       },
       "agent": "Agent",
       "chooseAgent": "Wybierz agenta…",
@@ -1630,7 +1650,14 @@
       "message": "Wiadomość (opcjonalnie)",
       "messagePlaceholder": "Na przykład: Wpłynęło nowe zamówienie.",
       "relationPlaceholder": "Zmienna z wierszami, np. {template}",
-      "clearVariable": "Użyj wartości zamiast zmiennej"
+      "clearVariable": "Użyj wartości zamiast zmiennej",
+      "agentVolume": "Liczba",
+      "agentDailyLimitBefore": "Najwyżej",
+      "agentDailyLimitAfter": "przebiegów dziennie",
+      "agentNoLimit": "Bez limitu",
+      "agentSampleBefore": "Tylko dla",
+      "agentSampleAfter": "% wierszy",
+      "agentVolumeHelp": "Zacznij od małej skali, zanim agent zyska zaufanie: wiersze ponad limit lub spoza próbki są pomijane, a w próbce są zawsze te same wiersze."
     },
     "webhook": {
       "title": "Podpisywanie webhooków",
@@ -1721,7 +1748,9 @@
         "emailOff": "E-maile w wierszach są wyłączone",
         "noPerson": "Pominięto: tego przebiegu nie uruchomiła zmiana żadnej osoby",
         "tooLate": "Pominięto: od zmiany minęło zbyt dużo czasu, by ją świętować",
-        "templateGone": "Szablon wiersza już nie istnieje"
+        "templateGone": "Szablon wiersza już nie istnieje",
+        "sampledOut": "Pominięto: wiersz jest poza próbką agenta",
+        "dailyLimit": "Pominięto: agent osiągnął dzienny limit dla tej automatyzacji"
       },
       "waitingApproval": "Czeka na zatwierdzenie",
       "approval": {
@@ -2525,5 +2554,11 @@
   },
   "crmSync": {
     "overwrite": "{source} jest źródłem: zsynchronizowane właściwości i tytuły wierszy są nadpisywane przy każdej synchronizacji, więc zmieniaj je tam. Właściwości dodane przez Ciebie pozostają bez zmian, a wiersze, których rekordy usunięto w źródle, nie są ruszane."
+  },
+  "jsonSync": {
+    "button": "Synchronizowane z kanału JSON",
+    "buttonPaused": "Synchronizacja z kanałem JSON wstrzymana",
+    "title": "Synchronizacja z kanałem JSON",
+    "overwrite": "Każda synchronizacja zapisuje wartości z kanału na synchronizowanych właściwościach każdego wiersza; pozostałe właściwości i strony zostają bez zmian. Aby odczytywać inny adres lub wysyłać inny nagłówek, zatrzymaj tę synchronizację i skonfiguruj ją od nowa."
   }
 }

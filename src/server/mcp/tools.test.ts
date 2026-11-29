@@ -1510,7 +1510,7 @@ describe("create_database_rows", () => {
     ];
     const r = await callTool(writer, "create_database_rows", { database_id: "db-1", rows });
     expect(r.isError).toBe(false);
-    expect(databases.createRows).toHaveBeenCalledWith("user-1", "db-1", rows);
+    expect(databases.createRows).toHaveBeenCalledWith("user-1", "db-1", rows, { requireFilled: true });
     expect(collab.replaceContent).toHaveBeenCalledTimes(1);
     expect(collab.replaceContent).toHaveBeenCalledWith("row-1", "# Notes", { userId: "user-1", oauthClientId: "client-1" });
     expect(r.data).toMatchObject({

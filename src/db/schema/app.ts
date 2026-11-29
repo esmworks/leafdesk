@@ -865,6 +865,11 @@ export type PropertyOptions = {
    * spaces aside; lib/unique-values). Empty values don't count. Kept by Postgres (uniqueValue).
    */
   unique?: true;
+  /**
+   * Value types (lib/required-values): rows must hold a value. A value given can't be emptied, and
+   * rows written with their values at once must give it; rows people add in the app start empty.
+   */
+  required?: true;
   /** Unique ID properties: the prefix IDs show with ("TASK" for TASK-12); plain numbers when missing. */
   uniqueId?: UniqueIdOptions;
   /** Button properties: the label and color of the button on each row (lib/row-buttons). */

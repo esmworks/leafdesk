@@ -416,7 +416,9 @@
     "removeGroup": "Poista ryhmä",
     "groupName": "Ryhmän nimi",
     "emptyGroup": "Vedä agentit tähän",
-    "other": "Muut agentit"
+    "other": "Muut agentit",
+    "newPipeline": "Jaettu putki",
+    "newPipelineHint": "Pyyntötietokanta, agentti ja niitä yhdistävät automaatiot"
   },
   "agentChains": {
     "heading": "Ketjut",

@@ -1683,11 +1683,14 @@ async function addRow(
       templateId: template_id ?? null,
       useDefault: noValues,
       timeZone: ctx.timeZone,
+      requireFilled: true,
     });
     if (markdown !== undefined) await getCollab().replaceContent(created.id, markdown, actor);
     const output = await rowOutput(ctx, database.id, created.id);
     return created.templateId ? { ...output, from_template: created.templateId } : output;
   }
+  // Required values (lib/required-values) come with a row made at once.
+  await databases.requireFilled(ctx.userId, database.id, [{ properties }]);
   const created = await pages.createPage(actor, {
     workspaceId: database.workspaceId,
     parentId: database.id,
@@ -1708,7 +1711,7 @@ export async function createDatabaseRows(ctx: OperationContext, { database_id, r
   // Every value is checked before anything is written: the matched rows' here, the new rows' by
   // createRows itself before it inserts them.
   if (updates.length) await checkMatched(ctx, database.id, updates);
-  const created = await databases.createRows(userId, database.id, fresh);
+  const created = await databases.createRows(userId, database.id, fresh, { requireFilled: true });
   const collab = getCollab();
   for (const [i, row] of created.entries()) {
     const markdown = fresh[i].markdown;

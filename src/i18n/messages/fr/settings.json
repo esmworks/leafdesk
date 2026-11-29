@@ -413,7 +413,8 @@
       "history": "Historique",
       "chat": "Chat",
       "general": "Général",
-      "allTriggers": "Tout"
+      "allTriggers": "Tout",
+      "tests": "Tests"
     },
     "sections": {
       "instructions": "Instructions",
@@ -807,7 +808,9 @@
       "fromMail": "E-mail reçu par {name}",
       "deferred": "En attente jusqu’à la fin de ses heures calmes ({time}) ; un propriétaire peut l’approuver dès maintenant.",
       "fromChain": "Étape {step} sur {total} de la chaîne « {name} »",
-      "removedChain": "une chaîne supprimée"
+      "removedChain": "une chaîne supprimée",
+      "ratedBad": "Jugée mauvaise",
+      "ratedGood": "Jugée bonne"
     },
     "usage": {
       "thisMonth": "Ce mois-ci : {usage}",
@@ -929,7 +932,22 @@
         "chainName": "Donnez un nom à la chaîne.",
         "chainNameLength": "Le nom d’une chaîne peut compter au plus 80 caractères.",
         "chainSteps": "Une chaîne compte de 2 à 8 étapes, chacune avec un agent.",
-        "chainAgent": "Choisissez des agents de cet espace de travail que vous pouvez modifier et qui ne sont pas archivés."
+        "chainAgent": "Choisissez des agents de cet espace de travail que vous pouvez modifier et qui ne sont pas archivés.",
+        "runUnfinished": "Seule une exécution terminée peut être évaluée.",
+        "rating": "Choisissez bonne ou mauvaise.",
+        "feedbackNote": "La note est trop longue.",
+        "draftLength": "Le brouillon est trop long.",
+        "noDraft": "Il n’y a pas de brouillon.",
+        "evalInput": "Écrivez la tâche.",
+        "evalInputLength": "La tâche est trop longue.",
+        "evalNameLength": "Le nom est trop long.",
+        "evalCriteriaLength": "Les critères sont trop longs.",
+        "tooManyEvals": "L’agent a déjà autant de tests que possible.",
+        "evalTarget": "Choisissez les instructions à tester.",
+        "noEvals": "Ajoutez d’abord un test.",
+        "evalRunning": "Des tests sont déjà en cours.",
+        "pipelineName": "Donnez un nom à la chaîne (80 caractères au plus).",
+        "pipelineJob": "Indiquez ce que l’agent fait de chaque demande."
       },
       "noteEmpty": "Écrivez ce que l’agent doit retenir.",
       "noteTooLong": "Une note peut contenir au plus {max} caractères.",
@@ -1214,6 +1232,96 @@
       "setupRest": "API REST",
       "setupRestHelp": "Un agent avec jeton lit son travail avec cette requête. Définissez LEAFDESK_TOKEN avec le jeton.",
       "setupLimits": "Seule l'application ou le jeton lié ici peut agir comme cet agent. Le déconnecter, le mettre en pause ou l'archiver met fin à son accès immédiatement."
+    },
+    "feedback": {
+      "question": "Comment s’en est-il sorti ?",
+      "good": "Bonne",
+      "bad": "Mauvaise",
+      "note": "Note",
+      "notePlaceholderBad": "Qu’est-ce qui n’a pas marché ? Les personnes qui s’occupent de l’agent liront ceci.",
+      "notePlaceholderGood": "Qu’a-t-il bien fait ? (facultatif)",
+      "saveNote": "Enregistrer la note",
+      "addTest": "En faire un test",
+      "testAdded": "Ajouté aux tests",
+      "openTests": "Ouvrir les tests",
+      "summary": "Évaluations des {days} derniers jours :",
+      "goodShare": "{share} % bonnes",
+      "badNotes": "{count, plural, one {# note sur une mauvaise exécution} other {# notes sur des mauvaises exécutions}}"
+    },
+    "tests": {
+      "help": "Les tests montrent si l’agent fait toujours bien son travail après une modification. Chaque test est une tâche et, en mots, ce que fait une bonne réponse ; un modèle juge chaque réponse. Les tests s’exécutent sans outils : ils ne lisent et ne modifient rien.",
+      "cases": "{count, plural, =0 {Tests} one {# test} other {# tests}}",
+      "add": "Ajouter un test",
+      "empty": "Aucun test pour l’instant. Ajoutez les tâches qu’il doit réussir, ou faites-en un à partir d’une exécution jugée mauvaise dans Exécutions.",
+      "untitled": "Test {number}",
+      "criteriaShort": "Une bonne réponse :",
+      "noCriteria": "Pas de critères : vous lisez la réponse vous-même.",
+      "edit": "Modifier le test",
+      "delete": "Supprimer le test",
+      "confirmDelete": "Supprimer ce test ?",
+      "name": "Nom (facultatif)",
+      "namePlaceholder": "Un court résumé du cas",
+      "input": "Tâche",
+      "inputPlaceholder": "La tâche telle qu’on la donnerait à l’agent",
+      "criteria": "Ce que fait une bonne réponse",
+      "criteriaPlaceholder": "Par exemple : nomme le client, ne propose un remboursement que sous 30 jours, reste sous 150 mots",
+      "runs": "Exécutions de tests",
+      "target": "Instructions à tester",
+      "run": "{count, plural, one {Lancer # test} other {Lancer # tests}}",
+      "running": "En cours…",
+      "runNote": "Chaque test interroge le modèle deux fois (la réponse et le jugement), ce qui compte dans l’utilisation mensuelle de l’agent.",
+      "noRuns": "Aucune exécution de test pour l’instant.",
+      "comparison": "Résultats des dernières exécutions de tests, test par test",
+      "test": "Test",
+      "score": "{passed}/{total} réussis",
+      "progress": "{done} sur {total} terminés",
+      "failed": "Arrêtée",
+      "removedTest": "Test supprimé",
+      "judgeUnclear": "La réponse du juge n’a pas pu être lue.",
+      "noAnswer": "Pas de réponse.",
+      "answer": "Réponse",
+      "targets": {
+        "current": "Instructions actuelles",
+        "draft": "Brouillon",
+        "version": "Version {number}"
+      },
+      "verdicts": {
+        "pass": "Réussi",
+        "fail": "Échoué",
+        "unjudged": "Non jugé",
+        "error": "Erreur"
+      },
+      "draft": {
+        "title": "Brouillon des instructions",
+        "help": "Modifiez les instructions ici et lancez les tests dessus avant que toutes les exécutions ne les reçoivent. La publication les enregistre comme instructions de l’agent.",
+        "start": "Commencer un brouillon",
+        "published": "Publié : les exécutions de l’agent suivent désormais ces instructions.",
+        "savedBy": "Enregistré par {name}, {time}.",
+        "same": "Identique aux instructions actuelles.",
+        "save": "Enregistrer le brouillon",
+        "saveFirst": "Enregistrez d’abord le brouillon",
+        "test": "Lancer les tests sur le brouillon",
+        "publish": "Publier",
+        "confirmPublish": "Publier le brouillon ? Les exécutions de l’agent le suivront désormais.",
+        "discard": "Abandonner le brouillon",
+        "confirmDiscard": "Abandonner le brouillon ?"
+      }
+    },
+    "pipeline": {
+      "title": "Créer une chaîne partagée",
+      "help": "Une chaîne partagée regroupe le travail que votre équipe demande encore et encore : chacun ajoute une demande en tant que ligne, et un agent la traite. Vous vous occupez de l’agent (instructions, tests et évaluations) ; les autres ajoutent simplement des lignes.",
+      "name": "Nom",
+      "namePlaceholder": "Par exemple : Présentations, Notes de version, Questions de données",
+      "job": "Ce que l’agent fait de chaque demande",
+      "jobPlaceholder": "Par exemple : Crée à partir de la demande une présentation dans notre style : une diapositive de titre, au plus dix diapositives de contenu et une de conclusion. Utilise la page de la charte graphique.",
+      "makes": "Ce qui est créé",
+      "parts": {
+        "database": "Une base de données dans l’espace de l’équipe, avec Statut, Résultat et Demandé par, et un tableau par statut",
+        "agent": "Un agent avec ces instructions, que vous pouvez tester et modifier",
+        "automation": "Une automatisation qui lance l’agent sur chaque nouvelle demande et la passe En cours",
+        "notify": "Un avis à l’auteur quand la demande est terminée"
+      },
+      "create": "Créer"
     }
   },
   "analytics": {

@@ -416,7 +416,9 @@
     "removeGroup": "Fjern gruppe",
     "groupName": "Gruppenavn",
     "emptyGroup": "Dra agenter hit",
-    "other": "Andre agenter"
+    "other": "Andre agenter",
+    "newPipeline": "Delt pipeline",
+    "newPipelineHint": "En database for forespørsler, en agent og automatiseringene mellom dem"
   },
   "agentChains": {
     "heading": "Kjeder",

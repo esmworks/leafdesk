@@ -31,7 +31,10 @@ import {
   MAX_AUTOMATION_NAME,
   MAX_AUTOMATIONS,
   MAX_DATE_PASSED_DAYS,
+  MAX_AGENT_DAILY_LIMIT,
   MAX_EXAMPLE_PAYLOAD,
+  parseDailyLimit,
+  parseSample,
   MAX_FOUND_ROWS,
   MAX_HTTP_BODY,
   MAX_HTTP_HEADERS,
@@ -114,7 +117,7 @@ export type AutomationActionInput = (
   | { type: "notify"; people?: string[]; properties?: string[]; message?: string | null; forEach?: string | null }
   | { type: "webhook"; url: string }
   /** The agent by id or name; the task it's given. */
-  | { type: "run_agent"; agent: string; prompt?: string; forEach?: string | null }
+  | { type: "run_agent"; agent: string; prompt?: string; forEach?: string | null; dailyLimit?: number | null; sample?: number | null }
   | { type: "move_to_trash" }
   | { type: "http_request"; method?: string; url: string; headers?: { name: string; value: string }[] | Record<string, string>; body?: unknown }
   /** `database` by id or title; filters and sorts as a view stores them (property ids). */
@@ -606,7 +609,12 @@ async function checkActions(
           throw new PropertyValueError("Only owners of the workspace and those who can edit the agent add or change actions that run it", "agentOwnersOnly", {});
         }
       }
-      step = { type: "run_agent", agentId: agent.id, prompt, ...(forEach ? { forEach } : {}) };
+      // How many runs it starts, as the agent earns trust: changing it never needs the agent's editors.
+      const dailyLimit = parseDailyLimit(action.dailyLimit);
+      if (dailyLimit === null) throw invalid(`${label}: the daily limit is a whole number from 1 to ${MAX_AGENT_DAILY_LIMIT}`);
+      const sample = parseSample(action.sample);
+      if (sample === null) throw invalid(`${label}: the sample is a percent from 1 to 100`);
+      step = { type: "run_agent", agentId: agent.id, prompt, ...(forEach ? { forEach } : {}), ...(dailyLimit ? { dailyLimit } : {}), ...(sample ? { sample } : {}) };
     } else if (action?.type === "move_to_trash") {
       step = { type: "move_to_trash" };
     } else if (action?.type === "http_request") {
@@ -839,7 +847,7 @@ function asInput(action: AutomationAction): AutomationActionInput {
   if (action.type === "notify") {
     return { id: action.id, type: "notify", people: action.userIds, properties: action.propertyIds, message: action.message, forEach: action.forEach };
   }
-  if (action.type === "run_agent") return { id: action.id, type: "run_agent", agent: action.agentId, prompt: action.prompt, forEach: action.forEach };
+  if (action.type === "run_agent") return { id: action.id, type: "run_agent", agent: action.agentId, prompt: action.prompt, forEach: action.forEach, dailyLimit: action.dailyLimit, sample: action.sample };
   if (action.type === "start_sequence") return { id: action.id, type: "start_sequence", sequence: action.sequenceId, forEach: action.forEach };
   if (action.type === "approval") {
     return { id: action.id, type: "approval", people: action.userIds, properties: action.propertyIds, message: action.message, timeoutDays: action.timeoutDays, onTimeout: action.onTimeout };

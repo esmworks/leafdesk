@@ -22,7 +22,8 @@
     "googleDocs": "Google Docs",
     "web": "Webpagina",
     "zendesk": "Zendesk",
-    "salesforce": "Salesforce"
+    "salesforce": "Salesforce",
+    "json": "JSON-feed"
   },
   "destination": "Plaatsen onder",
   "topLevel": "Hoogste niveau van de werkruimte",
@@ -623,6 +624,46 @@
       "invalidSite": "Dat is geen adres dat Leafdesk kan bereiken.",
       "invalidInput": "Vul het My Domain-adres, de consumer key en het geheim in en kies een object.",
       "alreadyRunning": "Er loopt een synchronisatie. Probeer het zo opnieuw."
+    }
+  },
+  "json": {
+    "help": "Houd een database gelijk met elk adres dat een lijst records als JSON teruggeeft: de API van een interne tool, de export van een leverancier. Lees hem eerst: de gevonden velden worden getoond, met de velden die de moeite waard zijn voorgesteld.",
+    "url": "Adres",
+    "headerName": "Headernaam (optioneel)",
+    "headerValue": "Headerwaarde",
+    "headerHelp": "Een header die met elk verzoek wordt meegestuurd, zoals een API-sleutel. Hij en het adres worden verzegeld bewaard en nooit getoond.",
+    "path": "Waar de records staan (optioneel)",
+    "pathPlaceholder": "Vanzelf gevonden, of een pad zoals data.items",
+    "read": "Feed lezen",
+    "reading": "Lezen…",
+    "found": "{count, plural, one {# record} other {# records}} met {fields, plural, one {# veld} other {# velden}}.",
+    "proposedByModel": "AI heeft de te bewaren velden voorgesteld; pas ze aan zoals je wilt.",
+    "proposedByGuess": "De te bewaren velden zijn uit hun namen afgeleid; pas ze aan zoals je wilt.",
+    "noFields": "Er zijn geen leesbare velden in de records gevonden.",
+    "keyField": "Veld dat elk record terugvindt",
+    "titleField": "Veld dat elk record een naam geeft",
+    "fields": "{count} van hoogstens {max} velden bewaard",
+    "propertyName": "Eigenschapsnaam voor {field}",
+    "kind": "Soort van {field}",
+    "kinds": {
+      "text": "Tekst",
+      "number": "Getal",
+      "checkbox": "Selectievakje",
+      "date": "Datum",
+      "url": "Link"
+    },
+    "errors": {
+      "invalidSite": "Geen adres dat een synchronisatie kan lezen: geef een openbaar https-adres op.",
+      "invalidInput": "Iets wat is opgegeven is ongeldig: controleer de header en de gekozen velden.",
+      "unauthorized": "De feed weigerde het verzoek. Controleer de header.",
+      "forbidden": "De feed staat dit verzoek niet toe.",
+      "notFound": "Op dit adres antwoordde niets met JSON.",
+      "unreachable": "De feed was onbereikbaar of antwoordde met een fout. De synchronisatie probeert het de volgende keer opnieuw.",
+      "keyGone": "De sleuteleigenschap is verwijderd of van type veranderd, dus records kunnen niet aan rijen worden gekoppeld.",
+      "runAsGone": "De persoon die de synchronisatie heeft ingesteld, heeft geen account meer.",
+      "accessLost": "De persoon namens wie de synchronisatie draait, kan deze database niet meer bewerken.",
+      "alreadyRunning": "De synchronisatie loopt al.",
+      "failed": "De synchronisatie is mislukt. Ze probeert het de volgende keer opnieuw."
     }
   }
 }

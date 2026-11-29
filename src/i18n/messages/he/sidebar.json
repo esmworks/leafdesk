@@ -416,7 +416,9 @@
     "removeGroup": "הסרת הקבוצה",
     "groupName": "שם הקבוצה",
     "emptyGroup": "גררו סוכנים לכאן",
-    "other": "סוכנים אחרים"
+    "other": "סוכנים אחרים",
+    "newPipeline": "צינור עבודה משותף",
+    "newPipelineHint": "מאגר בקשות, סוכן והאוטומציות שמחברות ביניהם"
   },
   "agentChains": {
     "heading": "שרשראות",

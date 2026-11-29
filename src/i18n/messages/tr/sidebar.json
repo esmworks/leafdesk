@@ -416,7 +416,9 @@
     "removeGroup": "Grubu kaldır",
     "groupName": "Grup adı",
     "emptyGroup": "Ajanları buraya sürükleyin",
-    "other": "Diğer ajanlar"
+    "other": "Diğer ajanlar",
+    "newPipeline": "Paylaşılan iş hattı",
+    "newPipelineHint": "Bir istek veritabanı, bir ajan ve onları bağlayan otomasyonlar"
   },
   "agentChains": {
     "heading": "Zincirler",

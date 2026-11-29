@@ -33,6 +33,7 @@ import {
   listRowTemplateSummaries,
   normalizeRowProperties,
   requireDatabase,
+  requireFilled,
   syncPairedRelations,
   updateProperty,
   updateView,
@@ -336,6 +337,8 @@ export async function createRow(
     viewId?: string;
     timeZone?: string;
     locale?: string;
+    /** The row comes with its values at once: with the template's, it must give required ones (databases.ts requireFilled). */
+    requireFilled?: boolean;
   },
 ): Promise<{ id: string; position: number; templateId: string | null }> {
   const database = await requireDatabase(actor.userId, databaseId, "content");
@@ -347,6 +350,10 @@ export async function createRow(
       const { level } = await resolveLevel(actor.userId, fallback);
       if (level !== "none") templateId = fallback;
     }
+  }
+  if (input.requireFilled) {
+    const [template] = templateId ? await db.select({ properties: page.properties }).from(page).where(eq(page.id, templateId)) : [];
+    await requireFilled(actor.userId, databaseId, [{ properties: { ...(template?.properties ?? {}), ...(input.properties ?? {}) } }]);
   }
   if (templateId) {
     const template = await requireTemplate(actor.userId, templateId, "view");

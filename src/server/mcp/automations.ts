@@ -11,6 +11,7 @@ import {
   MAX_APPROVERS,
   MAX_AUTOMATION_ACTIONS,
   MAX_AUTOMATION_NAME,
+  MAX_AGENT_DAILY_LIMIT,
   MAX_DATE_PASSED_DAYS,
   MAX_FOUND_ROWS,
   MAX_HTTP_HEADERS,
@@ -233,6 +234,22 @@ const actionInput = z.discriminatedUnion("type", [
       .optional()
       .describe(`The task the agent gets for the row, on top of its own instructions (at most ${MAX_AGENT_PROMPT} characters); may hold templates.`),
     for_each: forEachInput,
+    daily_limit: z
+      .number()
+      .int()
+      .min(1)
+      .max(MAX_AGENT_DAILY_LIMIT)
+      .nullable()
+      .optional()
+      .describe("At most this many runs of the agent a day (UTC) from this automation; rows past it are skipped (dailyLimit). Null or left out: no limit."),
+    sample_percent: z
+      .number()
+      .int()
+      .min(1)
+      .max(100)
+      .nullable()
+      .optional()
+      .describe("Run the agent on only this percent of rows, the same rows each time; the others are skipped (sampledOut). Left out or 100: every row."),
   }),
   z.object({ type: z.literal("move_to_trash"), id: stepId }),
   z.object({
@@ -549,7 +566,14 @@ async function toActions(userId: string, actions: ActionsArg): Promise<Automatio
         step = { type: "move_to_trash" };
         break;
       case "run_agent":
-        step = { type: "run_agent", agent: a.agent, ...(a.prompt !== undefined ? { prompt: a.prompt } : {}), ...forEach };
+        step = {
+          type: "run_agent",
+          agent: a.agent,
+          ...(a.prompt !== undefined ? { prompt: a.prompt } : {}),
+          ...forEach,
+          ...(a.daily_limit !== undefined ? { dailyLimit: a.daily_limit } : {}),
+          ...(a.sample_percent !== undefined ? { sample: a.sample_percent } : {}),
+        };
         break;
       case "http_request":
         step = {
@@ -897,6 +921,8 @@ function describeAction(ctx: AutomationContext, action: AutomationAction, all: A
         type: "run_agent",
         agent,
         prompt: action.prompt,
+        ...(action.dailyLimit ? { daily_limit: action.dailyLimit } : {}),
+        ...(action.sample ? { sample_percent: action.sample } : {}),
         summary: `Run the agent ${agent.name !== null ? quote(agent.name) : agent.id} on ${over ? `each row of "${over}"` : "the row"}`,
       };
     }

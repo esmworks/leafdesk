@@ -176,8 +176,10 @@ export type AutomationAction = (
   /**
    * Runs an agent (see lib/agents.ts) on the row, with this task: it's queued, and runs apart, as
    * the agent. Saving the automation shares the database with the agent (edit access).
+   * `dailyLimit` and `sample` hold back how many runs it starts while the agent earns trust
+   * (agentRampHold): at most that many a day (UTC), and only that percent of rows.
    */
-  | { type: "run_agent"; agentId: string; prompt: string; forEach?: string }
+  | { type: "run_agent"; agentId: string; prompt: string; forEach?: string; dailyLimit?: number; sample?: number }
   /** Moves the row to the trash (restorable, like any trashed row). Always the last action. */
   | { type: "move_to_trash" }
   /**
@@ -717,3 +719,35 @@ export const signedContent = (timestamp: number, body: string) => `${timestamp}.
 
 /** The signature header's value: `t=<unix seconds>,v1=<hex HMAC-SHA256 of signedContent>`. */
 export const signatureHeader = (timestamp: number, hexSignature: string) => `t=${timestamp},v1=${hexSignature}`;
+
+// ------------------------------------------------------------------------- an agent's volume
+
+/** The most runs a day a "Run an agent" step's limit may allow. */
+export const MAX_AGENT_DAILY_LIMIT = 1000;
+
+/** A step's daily limit as kept: a whole number from 1 to MAX_AGENT_DAILY_LIMIT, or none. */
+export function parseDailyLimit(value: unknown): number | undefined | null {
+  if (value === undefined || value === null || value === "") return undefined;
+  const n = Number(value);
+  return Number.isInteger(n) && n >= 1 && n <= MAX_AGENT_DAILY_LIMIT ? n : null;
+}
+
+/** A step's sample as kept: a percent from 1 to 99, or none (every row; 100 reads as none). */
+export function parseSample(value: unknown): number | undefined | null {
+  if (value === undefined || value === null || value === "" || Number(value) === 100) return undefined;
+  const n = Number(value);
+  return Number.isInteger(n) && n >= 1 && n <= 99 ? n : null;
+}
+
+/**
+ * Whether a row is in a step's sample: the same row always is or isn't (a hash of the automation
+ * and the row), so a change made twice doesn't toss a coin twice.
+ */
+export function inSample(key: string, percent: number): boolean {
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < key.length; i++) {
+    hash ^= key.charCodeAt(i);
+    hash = Math.imul(hash, 0x01000193) >>> 0;
+  }
+  return hash % 100 < percent;
+}

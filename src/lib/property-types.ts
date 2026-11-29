@@ -98,3 +98,11 @@ export type StatusGroup = (typeof STATUS_GROUPS)[number];
  * leave them out as well.
  */
 export const UNPUBLISHED_PROPERTY_TYPES: ReadonlySet<string> = new Set(["relation", "rollup", "person", "created_by", "last_edited_by", "button"]);
+
+/**
+ * Types whose rows may be required to hold a value (options.required, lib/required-values.ts):
+ * computed types and checkboxes (unticked is a value) can't be.
+ */
+export const REQUIRABLE_TYPES = ["text", "number", "select", "status", "multi_select", "date", "person", "relation", "files", "url", "email", "phone", "place"] as const;
+
+export const isRequirable = (type: string) => (REQUIRABLE_TYPES as readonly string[]).includes(type);

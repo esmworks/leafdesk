@@ -657,7 +657,22 @@
     "oneRowHint": "Each row links one page at most. Rows linking more keep them until they're changed.",
     "statusCheckbox": "Show as checkbox",
     "statusCheckboxHint": "A box ticked while the status is done. Ticking it picks the first done status, unticking the first to-do one.",
-    "icon": "Icon"
+    "icon": "Icon",
+    "required": "Required",
+    "requiredHint": "Rows must hold a value: a value can't be emptied, and rows added by AI, agents, automations and the API must give it.",
+    "aiCheck": {
+      "entry": "AI check",
+      "hint": "A property AI fills in against rules you write, to show which rows need work",
+      "title": "AI check",
+      "help": "Write the rules each row should meet. AI reads the row's values and page, picks one of the two options, and checks again whenever the row changes.",
+      "rules": "Rules",
+      "rulesPlaceholder": "For example: Names the problem. Says who it is for. States how success is measured.",
+      "pass": "Passes",
+      "fail": "Needs work",
+      "passLabel": "When it meets every rule",
+      "failLabel": "Otherwise",
+      "defaultName": "Check"
+    }
   },
   "rowProperties": {
     "noProperties": "No properties",
@@ -670,7 +685,9 @@
     "pinned": "Pinned properties",
     "showBeside": "Show beside the page",
     "showAbove": "Show above the page",
-    "copyValue": "Copy {name}"
+    "copyValue": "Copy {name}",
+    "required": "Required",
+    "requiredMissing": "Required, still empty"
   },
   "rowActivity": {
     "title": "Activity",
@@ -1186,7 +1203,9 @@
     "deleteForeverOwners": "Only the workspace’s owners can delete this for good. It stays in the trash, where it can be restored.",
     "invalidSlackUrl": "Not a Slack incoming webhook address (https://hooks.slack.com/services/…).",
     "oneRow": "“{property}” links one page. Pick one.",
-    "invalidRelationOptions": "These relation settings can’t be saved."
+    "invalidRelationOptions": "These relation settings can’t be saved.",
+    "requiredValue": "“{property}” is required: it can't be left empty.",
+    "requiredMissing": "“{property}” is required: give it a value."
   },
   "formula": {
     "title": "Formula",
@@ -1586,7 +1605,8 @@
         "needThreshold": "Enter the number to compare with.",
         "needButton": "Choose the button that runs it.",
         "needChannel": "Choose the channel to post in.",
-        "needChannelMessage": "Write the message to post."
+        "needChannelMessage": "Write the message to post.",
+        "badVolume": "The daily limit is a whole number from 1 to 1000, and the sample a percent from 1 to 100."
       },
       "agent": "Agent",
       "chooseAgent": "Choose an agent…",
@@ -1630,7 +1650,14 @@
       "message": "Message (optional)",
       "messagePlaceholder": "For example: A new order came in.",
       "relationPlaceholder": "A variable with rows, such as {template}",
-      "clearVariable": "Use a value instead of a variable"
+      "clearVariable": "Use a value instead of a variable",
+      "agentVolume": "Volume",
+      "agentDailyLimitBefore": "At most",
+      "agentDailyLimitAfter": "runs a day",
+      "agentNoLimit": "No limit",
+      "agentSampleBefore": "Only on",
+      "agentSampleAfter": "% of rows",
+      "agentVolumeHelp": "Start small while the agent earns trust: rows past the limit or outside the sample are skipped, and the same rows are always in the sample."
     },
     "webhook": {
       "title": "Webhook signing",
@@ -1721,7 +1748,9 @@
         "emailOff": "Email on rows is off",
         "noPerson": "Skipped: no person's change started this run",
         "tooLate": "Skipped: too long after the change to celebrate it",
-        "templateGone": "The row template no longer exists"
+        "templateGone": "The row template no longer exists",
+        "sampledOut": "Skipped: the row is outside the agent's sample",
+        "dailyLimit": "Skipped: the agent reached its daily limit for this automation"
       },
       "waitingApproval": "Waiting for approval",
       "approval": {
@@ -2525,5 +2554,11 @@
   },
   "crmSync": {
     "overwrite": "{source} is the source: the synced properties and row titles are written over on each sync, so change them there. Properties you add yourself stay as they are, and rows of records that are deleted at the source are left alone."
+  },
+  "jsonSync": {
+    "button": "Synced from a JSON feed",
+    "buttonPaused": "JSON feed sync paused",
+    "title": "JSON feed sync",
+    "overwrite": "Each sync writes the feed's values over the synced properties of each row; other properties and pages are left as they are. To read another address or send another header, stop this sync and set it up again."
   }
 }

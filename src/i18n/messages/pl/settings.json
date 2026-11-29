@@ -413,7 +413,8 @@
       "history": "Historia",
       "chat": "Czat",
       "general": "Ogólne",
-      "allTriggers": "Wszystko"
+      "allTriggers": "Wszystko",
+      "tests": "Testy"
     },
     "sections": {
       "instructions": "Instrukcje",
@@ -807,7 +808,9 @@
       "fromMail": "E-mail do {name}",
       "deferred": "Wstrzymane do końca godzin ciszy ({time}); właściciel może je teraz zatwierdzić.",
       "fromChain": "Krok {step} z {total} łańcucha „{name}”",
-      "removedChain": "usunięty łańcuch"
+      "removedChain": "usunięty łańcuch",
+      "ratedBad": "Oceniono źle",
+      "ratedGood": "Oceniono dobrze"
     },
     "usage": {
       "thisMonth": "W tym miesiącu: {usage}",
@@ -929,7 +932,22 @@
         "chainName": "Nadaj łańcuchowi nazwę.",
         "chainNameLength": "Nazwa łańcucha może mieć najwyżej 80 znaków.",
         "chainSteps": "Łańcuch ma od 2 do 8 kroków, każdy z agentem.",
-        "chainAgent": "Wybierz agentów tego obszaru roboczego, których możesz edytować i którzy nie są zarchiwizowani."
+        "chainAgent": "Wybierz agentów tego obszaru roboczego, których możesz edytować i którzy nie są zarchiwizowani.",
+        "runUnfinished": "Ocenić można tylko zakończony przebieg.",
+        "rating": "Wybierz dobrze lub źle.",
+        "feedbackNote": "Notatka jest za długa.",
+        "draftLength": "Wersja robocza jest za długa.",
+        "noDraft": "Nie ma wersji roboczej.",
+        "evalInput": "Napisz zadanie.",
+        "evalInputLength": "Zadanie jest za długie.",
+        "evalNameLength": "Nazwa jest za długa.",
+        "evalCriteriaLength": "Kryteria są za długie.",
+        "tooManyEvals": "Agent ma już tyle testów, ile może.",
+        "evalTarget": "Wybierz instrukcje do przetestowania.",
+        "noEvals": "Najpierw dodaj test.",
+        "evalRunning": "Testy już trwają.",
+        "pipelineName": "Nazwij potok (do 80 znaków).",
+        "pipelineJob": "Napisz, co agent robi z każdą prośbą."
       },
       "noteEmpty": "Napisz, co agent ma zapamiętać.",
       "noteTooLong": "Notatka może mieć najwyżej {max, plural, one {# znak} few {# znaki} many {# znaków} other {# znaku}}.",
@@ -1214,6 +1232,96 @@
       "setupRest": "REST API",
       "setupRestHelp": "Agent z tokenem odczytuje swoją pracę tym żądaniem. Ustaw LEAFDESK_TOKEN na token.",
       "setupLimits": "Tylko powiązana tu aplikacja lub token może działać jako ten agent. Rozłączenie, wstrzymanie lub archiwizacja agenta natychmiast kończy jego dostęp."
+    },
+    "feedback": {
+      "question": "Jak mu poszło?",
+      "good": "Dobrze",
+      "bad": "Źle",
+      "note": "Notatka",
+      "notePlaceholderBad": "Co poszło nie tak? Przeczytają to osoby opiekujące się agentem.",
+      "notePlaceholderGood": "Co zrobił dobrze? (opcjonalnie)",
+      "saveNote": "Zapisz notatkę",
+      "addTest": "Zrób z tego test",
+      "testAdded": "Dodano do testów",
+      "openTests": "Otwórz testy",
+      "summary": "Oceny z ostatnich {days} dni:",
+      "goodShare": "{share}% dobrych",
+      "badNotes": "{count, plural, one {# notatka o złym przebiegu} few {# notatki o złych przebiegach} many {# notatek o złych przebiegach} other {# notatki o złych przebiegach}}"
+    },
+    "tests": {
+      "help": "Testy pokazują, czy agent nadal dobrze wykonuje swoją pracę po zmianie. Każdy test to zadanie i słowny opis tego, co robi dobra odpowiedź; model ocenia każdą odpowiedź. Testy działają bez narzędzi: niczego nie czytają ani nie zmieniają.",
+      "cases": "{count, plural, =0 {Testy} one {# test} few {# testy} many {# testów} other {# testu}}",
+      "add": "Dodaj test",
+      "empty": "Nie ma jeszcze testów. Dodaj zadania, które musi wykonywać poprawnie, albo zrób test z przebiegu ocenionego źle w zakładce Przebiegi.",
+      "untitled": "Test {number}",
+      "criteriaShort": "Dobra odpowiedź:",
+      "noCriteria": "Brak kryteriów: sam czytasz odpowiedź.",
+      "edit": "Edytuj test",
+      "delete": "Usuń test",
+      "confirmDelete": "Usunąć ten test?",
+      "name": "Nazwa (opcjonalnie)",
+      "namePlaceholder": "Krótkie podsumowanie przypadku",
+      "input": "Zadanie",
+      "inputPlaceholder": "Zadanie tak, jak ktoś dałby je agentowi",
+      "criteria": "Co robi dobra odpowiedź",
+      "criteriaPlaceholder": "Na przykład: wymienia klienta, proponuje zwrot tylko w ciągu 30 dni, mieści się w 150 słowach",
+      "runs": "Przebiegi testów",
+      "target": "Instrukcje do przetestowania",
+      "run": "{count, plural, one {Uruchom # test} few {Uruchom # testy} many {Uruchom # testów} other {Uruchom # testu}}",
+      "running": "Trwa…",
+      "runNote": "Każdy test pyta model dwa razy (odpowiedź i ocena), co wlicza się do miesięcznego użycia agenta.",
+      "noRuns": "Nie ma jeszcze przebiegów testów.",
+      "comparison": "Wyniki ostatnich przebiegów testów, test po teście",
+      "test": "Test",
+      "score": "Zaliczone: {passed}/{total}",
+      "progress": "Ukończone: {done} z {total}",
+      "failed": "Zatrzymano",
+      "removedTest": "Usunięty test",
+      "judgeUnclear": "Nie udało się odczytać odpowiedzi oceniającego.",
+      "noAnswer": "Brak odpowiedzi.",
+      "answer": "Odpowiedź",
+      "targets": {
+        "current": "Obecne instrukcje",
+        "draft": "Wersja robocza",
+        "version": "Wersja {number}"
+      },
+      "verdicts": {
+        "pass": "Zaliczony",
+        "fail": "Niezaliczony",
+        "unjudged": "Nieoceniony",
+        "error": "Błąd"
+      },
+      "draft": {
+        "title": "Wersja robocza instrukcji",
+        "help": "Zmień tutaj instrukcje i uruchom na nich testy, zanim dostaną je wszystkie przebiegi. Opublikowanie zapisuje je jako instrukcje agenta.",
+        "start": "Zacznij wersję roboczą",
+        "published": "Opublikowano: przebiegi agenta stosują teraz te instrukcje.",
+        "savedBy": "Zapisano przez {name}, {time}.",
+        "same": "Takie same jak obecne instrukcje.",
+        "save": "Zapisz wersję roboczą",
+        "saveFirst": "Najpierw zapisz wersję roboczą",
+        "test": "Uruchom testy na wersji roboczej",
+        "publish": "Opublikuj",
+        "confirmPublish": "Opublikować wersję roboczą? Przebiegi agenta będą ją odtąd stosować.",
+        "discard": "Odrzuć wersję roboczą",
+        "confirmDiscard": "Odrzucić wersję roboczą?"
+      }
+    },
+    "pipeline": {
+      "title": "Utwórz wspólny potok",
+      "help": "Wspólny potok zbiera w jednym miejscu pracę, o którą zespół prosi raz po raz: każdy dodaje prośbę jako wiersz, a agent ją wykonuje. Ty opiekujesz się agentem (instrukcjami, testami i ocenami); pozostali tylko dodają wiersze.",
+      "name": "Nazwa",
+      "namePlaceholder": "Na przykład: Prezentacje, Informacje o wydaniu, Pytania o dane",
+      "job": "Co agent robi z każdą prośbą",
+      "jobPlaceholder": "Na przykład: Przygotuj z prośby prezentację w naszym stylu: slajd tytułowy, najwyżej dziesięć slajdów z treścią i slajd końcowy. Korzystaj ze strony z księgą marki.",
+      "makes": "Co zostanie utworzone",
+      "parts": {
+        "database": "Baza danych w przestrzeni zespołu z polami Status, Wynik i Zlecający oraz tablica według statusu",
+        "agent": "Agent z tymi instrukcjami, które możesz testować i zmieniać",
+        "automation": "Automatyzacja, która uruchamia agenta przy każdej nowej prośbie i oznacza ją W toku",
+        "notify": "Powiadomienie dla zlecającego, gdy prośba jest Gotowa"
+      },
+      "create": "Utwórz"
     }
   },
   "analytics": {

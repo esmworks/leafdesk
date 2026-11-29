@@ -657,7 +657,22 @@
     "oneRowHint": "Her satır en fazla bir sayfaya bağlanır. Daha fazlasına bağlı satırlar değiştirilene kadar onları korur.",
     "statusCheckbox": "Onay kutusu olarak göster",
     "statusCheckboxHint": "Durum tamamlandıyken işaretli bir kutu. İşaretlemek ilk tamamlandı durumunu, işareti kaldırmak ilk yapılacak durumunu seçer.",
-    "icon": "Simge"
+    "icon": "Simge",
+    "required": "Zorunlu",
+    "requiredHint": "Satırlarda bir değer olmalı: değer boşaltılamaz; yapay zekâ, ajanlar, otomasyonlar ve API'nin eklediği satırlar bunu vermek zorundadır.",
+    "aiCheck": {
+      "entry": "AI denetimi",
+      "hint": "Hangi satırların düzeltilmesi gerektiğini göstermek için yazdığınız kurallara göre yapay zekânın doldurduğu bir özellik",
+      "title": "AI denetimi",
+      "help": "Her satırın uyması gereken kuralları yazın. Yapay zekâ satırın değerlerini ve sayfasını okur, iki seçenekten birini seçer ve satır her değiştiğinde yeniden denetler.",
+      "rules": "Kurallar",
+      "rulesPlaceholder": "Örneğin: Sorunu adlandırır. Kimin için olduğunu söyler. Başarının nasıl ölçüleceğini belirtir.",
+      "pass": "Geçti",
+      "fail": "Düzeltilmeli",
+      "passLabel": "Tüm kurallara uyduğunda",
+      "failLabel": "Aksi hâlde",
+      "defaultName": "Denetim"
+    }
   },
   "rowProperties": {
     "noProperties": "Özellik yok",
@@ -670,7 +685,9 @@
     "pinned": "Sabitlenen özellikler",
     "showBeside": "Sayfanın yanında göster",
     "showAbove": "Sayfanın üstünde göster",
-    "copyValue": "{name} değerini kopyala"
+    "copyValue": "{name} değerini kopyala",
+    "required": "Zorunlu",
+    "requiredMissing": "Zorunlu, hâlâ boş"
   },
   "rowActivity": {
     "title": "Etkinlik",
@@ -1186,7 +1203,9 @@
     "deleteForeverOwners": "Bunu yalnızca çalışma alanının sahipleri kalıcı olarak silebilir. Çöp kutusunda kalır, oradan geri getirilebilir.",
     "invalidSlackUrl": "Bu bir Slack gelen webhook adresi değil (https://hooks.slack.com/services/…).",
     "oneRow": "“{property}” yalnızca bir sayfaya bağlanır. Birini seçin.",
-    "invalidRelationOptions": "Bu ilişki ayarları kaydedilemiyor."
+    "invalidRelationOptions": "Bu ilişki ayarları kaydedilemiyor.",
+    "requiredValue": "“{property}” zorunlu: boş bırakılamaz.",
+    "requiredMissing": "“{property}” zorunlu: bir değer verin."
   },
   "formula": {
     "title": "Formül",
@@ -1586,7 +1605,8 @@
         "needThreshold": "Karşılaştırılacak sayıyı girin.",
         "needButton": "Onu çalıştıracak butonu seçin.",
         "needChannel": "Mesajın gönderileceği kanalı seçin.",
-        "needChannelMessage": "Gönderilecek mesajı yazın."
+        "needChannelMessage": "Gönderilecek mesajı yazın.",
+        "badVolume": "Günlük sınır 1 ile 1000 arasında bir tam sayı, örneklem ise 1 ile 100 arasında bir yüzde olmalı."
       },
       "agent": "Ajan",
       "chooseAgent": "Bir ajan seçin…",
@@ -1630,7 +1650,14 @@
       "message": "Mesaj (isteğe bağlı)",
       "messagePlaceholder": "Örneğin: Yeni bir sipariş geldi.",
       "relationPlaceholder": "Satır içeren bir değişken, örneğin {template}",
-      "clearVariable": "Değişken yerine bir değer kullan"
+      "clearVariable": "Değişken yerine bir değer kullan",
+      "agentVolume": "Hacim",
+      "agentDailyLimitBefore": "Günde en fazla",
+      "agentDailyLimitAfter": "çalışma",
+      "agentNoLimit": "Sınır yok",
+      "agentSampleBefore": "Satırların yalnızca",
+      "agentSampleAfter": "%'sinde",
+      "agentVolumeHelp": "Ajan güven kazanırken küçük başlayın: sınırı aşan ya da örneklem dışında kalan satırlar atlanır; örneklemdeki satırlar hep aynıdır."
     },
     "webhook": {
       "title": "Webhook imzası",
@@ -1721,7 +1748,9 @@
         "emailOff": "Satırlarda e-posta kapalı",
         "noPerson": "Atlandı: bu çalışmayı bir kişinin değişikliği başlatmadı",
         "tooLate": "Atlandı: kutlamak için değişikliğin üzerinden çok zaman geçti",
-        "templateGone": "Satır şablonu artık yok"
+        "templateGone": "Satır şablonu artık yok",
+        "sampledOut": "Atlandı: satır ajanın örnekleminin dışında",
+        "dailyLimit": "Atlandı: ajan bu otomasyon için günlük sınırına ulaştı"
       },
       "waitingApproval": "Onay bekliyor",
       "approval": {
@@ -2525,5 +2554,11 @@
   },
   "crmSync": {
     "overwrite": "Kaynak {source}: eşitlenen özellikler ve satır başlıkları her eşitlemede üzerine yazılır; bu yüzden değişiklikleri orada yapın. Kendi eklediğiniz özellikler olduğu gibi kalır, kaynakta kaydı silinen satırlara dokunulmaz."
+  },
+  "jsonSync": {
+    "button": "Bir JSON akışından eşitlendi",
+    "buttonPaused": "JSON akışı eşitlemesi duraklatıldı",
+    "title": "JSON akışı eşitlemesi",
+    "overwrite": "Her eşitleme, akışın değerlerini her satırın eşitlenen özelliklerinin üzerine yazar; diğer özellikler ve sayfalar olduğu gibi kalır. Başka bir adresi okumak ya da başka bir başlık göndermek için bu eşitlemeyi durdurup yeniden kurun."
   }
 }

@@ -374,6 +374,7 @@ export async function updatePropertyAction(
     oneRow?: boolean;
     statusDisplay?: "checkbox" | "option";
     unique?: boolean;
+    required?: boolean;
     button?: RowButtonOptions;
   },
 ) {
