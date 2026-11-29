@@ -413,7 +413,8 @@
       "history": "Historik",
       "chat": "Chatt",
       "general": "Allmänt",
-      "allTriggers": "Alla"
+      "allTriggers": "Alla",
+      "tests": "Tester"
     },
     "sections": {
       "instructions": "Instruktioner",
@@ -807,7 +808,9 @@
       "fromMail": "E-post till {name}",
       "deferred": "Väntar tills dess tysta timmar är slut ({time}); en ägare kan godkänna det nu.",
       "fromChain": "Steg {step} av {total} i kedjan ”{name}”",
-      "removedChain": "en borttagen kedja"
+      "removedChain": "en borttagen kedja",
+      "ratedBad": "Bedömd som dålig",
+      "ratedGood": "Bedömd som bra"
     },
     "usage": {
       "thisMonth": "Den här månaden: {usage}",
@@ -929,7 +932,20 @@
         "chainName": "Ge kedjan ett namn.",
         "chainNameLength": "En kedjas namn får ha högst 80 tecken.",
         "chainSteps": "En kedja har 2 till 8 steg, vart och ett med en agent.",
-        "chainAgent": "Välj agenter i den här arbetsytan som du kan redigera och som inte är arkiverade."
+        "chainAgent": "Välj agenter i den här arbetsytan som du kan redigera och som inte är arkiverade.",
+        "runUnfinished": "Bara en avslutad körning kan bedömas.",
+        "rating": "Välj bra eller dålig.",
+        "feedbackNote": "Anteckningen är för lång.",
+        "draftLength": "Utkastet är för långt.",
+        "noDraft": "Det finns inget utkast.",
+        "evalInput": "Skriv uppgiften.",
+        "evalInputLength": "Uppgiften är för lång.",
+        "evalNameLength": "Namnet är för långt.",
+        "evalCriteriaLength": "Kriterierna är för långa.",
+        "tooManyEvals": "Agenten har redan så många tester som den får ha.",
+        "evalTarget": "Välj vilka instruktioner som ska testas.",
+        "noEvals": "Lägg till ett test först.",
+        "evalRunning": "Testerna körs redan."
       },
       "noteEmpty": "Skriv vad agenten ska komma ihåg.",
       "noteTooLong": "En anteckning kan ha högst {max} tecken.",
@@ -1214,6 +1230,80 @@
       "setupRest": "REST-API",
       "setupRestHelp": "En agent med token läser sitt arbete med den här begäran. Sätt LEAFDESK_TOKEN till token.",
       "setupLimits": "Bara appen eller token som är bunden här kan agera som den här agenten. Att koppla från, pausa eller arkivera agenten avslutar åtkomsten direkt."
+    },
+    "feedback": {
+      "question": "Hur gick det?",
+      "good": "Bra",
+      "bad": "Dålig",
+      "note": "Anteckning",
+      "notePlaceholderBad": "Vad gick fel? De som tar hand om agenten läser detta.",
+      "notePlaceholderGood": "Vad gjorde den bra? (valfritt)",
+      "saveNote": "Spara anteckning",
+      "addTest": "Gör till ett test",
+      "testAdded": "Tillagt bland testerna",
+      "openTests": "Öppna testerna",
+      "summary": "Bedömt de senaste {days} dagarna:",
+      "goodShare": "{share} % bra",
+      "badNotes": "{count, plural, one {# anteckning om en dålig körning} other {# anteckningar om dåliga körningar}}"
+    },
+    "tests": {
+      "help": "Tester visar om agenten fortfarande gör sitt jobb bra efter en ändring. Varje test är en uppgift och, i ord, vad ett bra svar gör; en modell bedömer varje svar. Tester körs utan verktyg: de läser och ändrar ingenting.",
+      "cases": "{count, plural, =0 {Tester} one {# test} other {# tester}}",
+      "add": "Lägg till ett test",
+      "empty": "Inga tester än. Lägg till uppgifterna den måste klara, eller gör en körning som bedömts som dålig till ett under Körningar.",
+      "untitled": "Test {number}",
+      "criteriaShort": "Ett bra svar:",
+      "noCriteria": "Inga kriterier: du läser svaret själv.",
+      "edit": "Redigera test",
+      "delete": "Ta bort test",
+      "confirmDelete": "Ta bort det här testet?",
+      "name": "Namn (valfritt)",
+      "namePlaceholder": "En kort sammanfattning av fallet",
+      "input": "Uppgift",
+      "inputPlaceholder": "Uppgiften som någon skulle ge den till agenten",
+      "criteria": "Vad ett bra svar gör",
+      "criteriaPlaceholder": "Till exempel: nämner kunden, erbjuder återbetalning bara inom 30 dagar, håller sig under 150 ord",
+      "runs": "Testkörningar",
+      "target": "Instruktioner att testa",
+      "run": "{count, plural, one {Kör # test} other {Kör # tester}}",
+      "running": "Körs…",
+      "runNote": "Varje test frågar modellen två gånger (svaret och bedömningen), vilket räknas in i agentens månadsanvändning.",
+      "noRuns": "Inga testkörningar än.",
+      "comparison": "Resultat av de senaste testkörningarna, test för test",
+      "test": "Test",
+      "score": "{passed}/{total} godkända",
+      "progress": "{done} av {total} klara",
+      "failed": "Stoppad",
+      "removedTest": "Borttaget test",
+      "judgeUnclear": "Bedömarens svar kunde inte läsas.",
+      "noAnswer": "Inget svar.",
+      "answer": "Svar",
+      "targets": {
+        "current": "Nuvarande instruktioner",
+        "draft": "Utkast",
+        "version": "Version {number}"
+      },
+      "verdicts": {
+        "pass": "Godkänt",
+        "fail": "Underkänt",
+        "unjudged": "Inte bedömt",
+        "error": "Fel"
+      },
+      "draft": {
+        "title": "Utkast till instruktioner",
+        "help": "Ändra instruktionerna här och kör testerna på dem innan alla körningar får dem. Publicering sparar dem som agentens instruktioner.",
+        "start": "Börja ett utkast",
+        "published": "Publicerat: agentens körningar följer nu dessa instruktioner.",
+        "savedBy": "Sparat av {name}, {time}.",
+        "same": "Samma som de nuvarande instruktionerna.",
+        "save": "Spara utkast",
+        "saveFirst": "Spara utkastet först",
+        "test": "Kör tester på utkastet",
+        "publish": "Publicera",
+        "confirmPublish": "Publicera utkastet? Agentens körningar följer det från och med nu.",
+        "discard": "Släng utkast",
+        "confirmDiscard": "Släng utkastet?"
+      }
     }
   },
   "analytics": {

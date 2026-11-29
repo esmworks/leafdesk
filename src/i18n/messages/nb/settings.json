@@ -413,7 +413,8 @@
       "history": "Historikk",
       "chat": "Chat",
       "general": "Generelt",
-      "allTriggers": "Alle"
+      "allTriggers": "Alle",
+      "tests": "Tester"
     },
     "sections": {
       "instructions": "Instruksjoner",
@@ -807,7 +808,9 @@
       "fromMail": "E-post til {name}",
       "deferred": "Venter til de stille timene er over ({time}); en eier kan godkjenne det nå.",
       "fromChain": "Trinn {step} av {total} i kjeden «{name}»",
-      "removedChain": "en slettet kjede"
+      "removedChain": "en slettet kjede",
+      "ratedBad": "Vurdert som dårlig",
+      "ratedGood": "Vurdert som god"
     },
     "usage": {
       "thisMonth": "Denne måneden: {usage}",
@@ -929,7 +932,20 @@
         "chainName": "Gi kjeden et navn.",
         "chainNameLength": "Navnet på en kjede kan ha maks 80 tegn.",
         "chainSteps": "En kjede har 2 til 8 trinn, hvert med en agent.",
-        "chainAgent": "Velg agenter i dette arbeidsområdet som du kan redigere, og som ikke er arkivert."
+        "chainAgent": "Velg agenter i dette arbeidsområdet som du kan redigere, og som ikke er arkivert.",
+        "runUnfinished": "Bare en fullført kjøring kan vurderes.",
+        "rating": "Velg god eller dårlig.",
+        "feedbackNote": "Notatet er for langt.",
+        "draftLength": "Utkastet er for langt.",
+        "noDraft": "Det finnes ikke noe utkast.",
+        "evalInput": "Skriv oppgaven.",
+        "evalInputLength": "Oppgaven er for lang.",
+        "evalNameLength": "Navnet er for langt.",
+        "evalCriteriaLength": "Kriteriene er for lange.",
+        "tooManyEvals": "Agenten har allerede så mange tester som den kan ha.",
+        "evalTarget": "Velg hvilke instruksjoner som skal testes.",
+        "noEvals": "Legg til en test først.",
+        "evalRunning": "Testene kjører allerede."
       },
       "noteEmpty": "Skriv hva agenten skal huske.",
       "noteTooLong": "Et notat kan ha høyst {max} tegn.",
@@ -1214,6 +1230,80 @@
       "setupRest": "REST-API",
       "setupRestHelp": "En agent med token leser arbeidet sitt med denne forespørselen. Sett LEAFDESK_TOKEN til tokenet.",
       "setupLimits": "Bare appen eller tokenet som er bundet her, kan handle som denne agenten. Frakobling, pause eller arkivering av agenten avslutter tilgangen umiddelbart."
+    },
+    "feedback": {
+      "question": "Hvordan gikk det?",
+      "good": "God",
+      "bad": "Dårlig",
+      "note": "Notat",
+      "notePlaceholderBad": "Hva gikk galt? De som har ansvar for agenten, leser dette.",
+      "notePlaceholderGood": "Hva gjorde den bra? (valgfritt)",
+      "saveNote": "Lagre notat",
+      "addTest": "Gjør om til test",
+      "testAdded": "Lagt til i testene",
+      "openTests": "Åpne testene",
+      "summary": "Vurdert de siste {days} dagene:",
+      "goodShare": "{share} % gode",
+      "badNotes": "{count, plural, one {# notat om en dårlig kjøring} other {# notater om dårlige kjøringer}}"
+    },
+    "tests": {
+      "help": "Tester viser om agenten fortsatt gjør jobben godt etter en endring. Hver test er en oppgave og, med ord, hva et godt svar gjør; en modell vurderer hvert svar. Tester kjører uten verktøy: de leser og endrer ingenting.",
+      "cases": "{count, plural, =0 {Tester} one {# test} other {# tester}}",
+      "add": "Legg til en test",
+      "empty": "Ingen tester ennå. Legg til oppgavene den må få til, eller gjør en kjøring vurdert som dårlig om til en under Kjøringer.",
+      "untitled": "Test {number}",
+      "criteriaShort": "Et godt svar:",
+      "noCriteria": "Ingen kriterier: du leser svaret selv.",
+      "edit": "Rediger test",
+      "delete": "Slett test",
+      "confirmDelete": "Slette denne testen?",
+      "name": "Navn (valgfritt)",
+      "namePlaceholder": "En kort oppsummering av saken",
+      "input": "Oppgave",
+      "inputPlaceholder": "Oppgaven slik noen ville gitt den til agenten",
+      "criteria": "Hva et godt svar gjør",
+      "criteriaPlaceholder": "For eksempel: nevner kunden, tilbyr refusjon bare innen 30 dager, holder seg under 150 ord",
+      "runs": "Testkjøringer",
+      "target": "Instruksjoner som skal testes",
+      "run": "{count, plural, one {Kjør # test} other {Kjør # tester}}",
+      "running": "Kjører…",
+      "runNote": "Hver test spør modellen to ganger (svaret og vurderingen), og det teller med i agentens månedlige forbruk.",
+      "noRuns": "Ingen testkjøringer ennå.",
+      "comparison": "Resultater av de siste testkjøringene, test for test",
+      "test": "Test",
+      "score": "{passed}/{total} bestått",
+      "progress": "{done} av {total} ferdig",
+      "failed": "Stoppet",
+      "removedTest": "Slettet test",
+      "judgeUnclear": "Vurderingens svar kunne ikke leses.",
+      "noAnswer": "Ingen svar.",
+      "answer": "Svar",
+      "targets": {
+        "current": "Nåværende instruksjoner",
+        "draft": "Utkast",
+        "version": "Versjon {number}"
+      },
+      "verdicts": {
+        "pass": "Bestått",
+        "fail": "Ikke bestått",
+        "unjudged": "Ikke vurdert",
+        "error": "Feil"
+      },
+      "draft": {
+        "title": "Utkast til instruksjoner",
+        "help": "Endre instruksjonene her og kjør testene på dem før alle kjøringer får dem. Publisering lagrer dem som agentens instruksjoner.",
+        "start": "Start et utkast",
+        "published": "Publisert: agentens kjøringer følger nå disse instruksjonene.",
+        "savedBy": "Lagret av {name}, {time}.",
+        "same": "Det samme som de nåværende instruksjonene.",
+        "save": "Lagre utkast",
+        "saveFirst": "Lagre utkastet først",
+        "test": "Kjør tester på utkastet",
+        "publish": "Publiser",
+        "confirmPublish": "Publisere utkastet? Agentens kjøringer følger det fra nå av.",
+        "discard": "Forkast utkast",
+        "confirmDiscard": "Forkaste utkastet?"
+      }
     }
   },
   "analytics": {

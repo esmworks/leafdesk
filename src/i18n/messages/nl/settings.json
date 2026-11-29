@@ -413,7 +413,8 @@
       "history": "Geschiedenis",
       "chat": "Chat",
       "general": "Algemeen",
-      "allTriggers": "Alles"
+      "allTriggers": "Alles",
+      "tests": "Tests"
     },
     "sections": {
       "instructions": "Instructies",
@@ -807,7 +808,9 @@
       "fromMail": "E-mail aan {name}",
       "deferred": "Wacht tot zijn stille uren voorbij zijn ({time}); een eigenaar kan hem nu goedkeuren.",
       "fromChain": "Stap {step} van {total} van de keten “{name}”",
-      "removedChain": "een verwijderde keten"
+      "removedChain": "een verwijderde keten",
+      "ratedBad": "Als slecht beoordeeld",
+      "ratedGood": "Als goed beoordeeld"
     },
     "usage": {
       "thisMonth": "Deze maand: {usage}",
@@ -929,7 +932,20 @@
         "chainName": "Geef de keten een naam.",
         "chainNameLength": "De naam van een keten mag maximaal 80 tekens hebben.",
         "chainSteps": "Een keten heeft 2 tot 8 stappen, elk met een agent.",
-        "chainAgent": "Kies agents van deze werkruimte die je kunt bewerken en die niet gearchiveerd zijn."
+        "chainAgent": "Kies agents van deze werkruimte die je kunt bewerken en die niet gearchiveerd zijn.",
+        "runUnfinished": "Alleen een afgeronde run kan worden beoordeeld.",
+        "rating": "Kies goed of slecht.",
+        "feedbackNote": "De notitie is te lang.",
+        "draftLength": "Het concept is te lang.",
+        "noDraft": "Er is geen concept.",
+        "evalInput": "Schrijf de taak.",
+        "evalInputLength": "De taak is te lang.",
+        "evalNameLength": "De naam is te lang.",
+        "evalCriteriaLength": "De criteria zijn te lang.",
+        "tooManyEvals": "De agent heeft al zoveel tests als mag.",
+        "evalTarget": "Kies welke instructies u test.",
+        "noEvals": "Voeg eerst een test toe.",
+        "evalRunning": "Er lopen al tests."
       },
       "noteEmpty": "Schrijf wat de agent moet onthouden.",
       "noteTooLong": "Een notitie mag maximaal {max} tekens hebben.",
@@ -1214,6 +1230,80 @@
       "setupRest": "REST API",
       "setupRestHelp": "Een agent met een token leest zijn werk met dit verzoek. Zet LEAFDESK_TOKEN op het token.",
       "setupLimits": "Alleen de hier gekoppelde app of het token kan als deze agent handelen. Ontkoppelen, pauzeren of archiveren van de agent beëindigt de toegang meteen."
+    },
+    "feedback": {
+      "question": "Hoe ging het?",
+      "good": "Goed",
+      "bad": "Slecht",
+      "note": "Notitie",
+      "notePlaceholderBad": "Wat ging er mis? Wie voor de agent zorgt, leest dit.",
+      "notePlaceholderGood": "Wat ging goed? (optioneel)",
+      "saveNote": "Notitie opslaan",
+      "addTest": "Maak er een test van",
+      "testAdded": "Toegevoegd aan de tests",
+      "openTests": "Tests openen",
+      "summary": "Beoordeeld in de afgelopen {days} dagen:",
+      "goodShare": "{share}% goed",
+      "badNotes": "{count, plural, one {# notitie bij een slechte run} other {# notities bij slechte runs}}"
+    },
+    "tests": {
+      "help": "Tests laten zien of de agent zijn werk na een wijziging nog goed doet. Elke test is een taak en, in woorden, wat een goed antwoord doet; een model beoordeelt elk antwoord. Tests draaien zonder hulpmiddelen: ze lezen en wijzigen niets.",
+      "cases": "{count, plural, =0 {Tests} one {# test} other {# tests}}",
+      "add": "Test toevoegen",
+      "empty": "Nog geen tests. Voeg de taken toe die hij goed moet doen, of maak er een van een slecht beoordeelde run onder Runs.",
+      "untitled": "Test {number}",
+      "criteriaShort": "Een goed antwoord:",
+      "noCriteria": "Geen criteria: u leest het antwoord zelf.",
+      "edit": "Test bewerken",
+      "delete": "Test verwijderen",
+      "confirmDelete": "Deze test verwijderen?",
+      "name": "Naam (optioneel)",
+      "namePlaceholder": "Een korte samenvatting van het geval",
+      "input": "Taak",
+      "inputPlaceholder": "De taak zoals iemand die aan de agent zou geven",
+      "criteria": "Wat een goed antwoord doet",
+      "criteriaPlaceholder": "Bijvoorbeeld: noemt de klant, biedt alleen binnen 30 dagen terugbetaling aan, blijft onder de 150 woorden",
+      "runs": "Testruns",
+      "target": "Te testen instructies",
+      "run": "{count, plural, one {# test uitvoeren} other {# tests uitvoeren}}",
+      "running": "Bezig…",
+      "runNote": "Elke test vraagt het model twee keer (het antwoord en het oordeel); dat telt mee voor het maandgebruik van de agent.",
+      "noRuns": "Nog geen testruns.",
+      "comparison": "Resultaten van de laatste testruns, test voor test",
+      "test": "Test",
+      "score": "{passed}/{total} geslaagd",
+      "progress": "{done} van {total} klaar",
+      "failed": "Gestopt",
+      "removedTest": "Verwijderde test",
+      "judgeUnclear": "Het antwoord van de beoordelaar kon niet worden gelezen.",
+      "noAnswer": "Geen antwoord.",
+      "answer": "Antwoord",
+      "targets": {
+        "current": "Huidige instructies",
+        "draft": "Concept",
+        "version": "Versie {number}"
+      },
+      "verdicts": {
+        "pass": "Geslaagd",
+        "fail": "Mislukt",
+        "unjudged": "Niet beoordeeld",
+        "error": "Fout"
+      },
+      "draft": {
+        "title": "Concept van de instructies",
+        "help": "Wijzig hier de instructies en voer de tests ermee uit voordat alle runs ze krijgen. Publiceren slaat ze op als de instructies van de agent.",
+        "start": "Concept beginnen",
+        "published": "Gepubliceerd: de runs van de agent volgen nu deze instructies.",
+        "savedBy": "Opgeslagen door {name}, {time}.",
+        "same": "Gelijk aan de huidige instructies.",
+        "save": "Concept opslaan",
+        "saveFirst": "Sla eerst het concept op",
+        "test": "Tests uitvoeren op het concept",
+        "publish": "Publiceren",
+        "confirmPublish": "Concept publiceren? De runs van de agent volgen het vanaf nu.",
+        "discard": "Concept weggooien",
+        "confirmDiscard": "Concept weggooien?"
+      }
     }
   },
   "analytics": {

@@ -4,6 +4,14 @@
 
 ### Added
 
+- **Rate an agent's runs, test it and try a draft of its instructions.** A finished run in an
+  agent's *Runs* section takes *Good* or *Bad* and a note, and those who edit the agent see how its
+  runs were rated in the last 30 days with the notes on bad ones. Its new *Tests* section holds tasks
+  with what a good answer does; *Run tests* answers them with the instructions now, a draft or a
+  saved version, without tools, and a model judges each answer, the latest runs shown side by side.
+  A draft of the instructions is tested before *Publish* makes it the agent's instructions. A bad
+  run becomes a test in one click. Migration 0216.
+
 - **A Dokploy template.** `deploy/dokploy/leafdesk` runs the published image beside its own
   PostgreSQL as one Dokploy Compose service, with the auth secret and the database password made
   when it is created; `pnpm tsx scripts/dokploy-template.ts` prints it for Dokploy's Import (see

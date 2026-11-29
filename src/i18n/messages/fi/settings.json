@@ -413,7 +413,8 @@
       "history": "Historia",
       "chat": "Chat",
       "general": "Yleiset",
-      "allTriggers": "Kaikki"
+      "allTriggers": "Kaikki",
+      "tests": "Testit"
     },
     "sections": {
       "instructions": "Ohjeet",
@@ -807,7 +808,9 @@
       "fromMail": "Sähköposti henkilölle {name}",
       "deferred": "Odottaa hiljaisten tuntien loppuun ({time}); omistaja voi hyväksyä sen nyt.",
       "fromChain": "Ketjun ”{name}” vaihe {step}/{total}",
-      "removedChain": "poistettu ketju"
+      "removedChain": "poistettu ketju",
+      "ratedBad": "Arvioitu huonoksi",
+      "ratedGood": "Arvioitu hyväksi"
     },
     "usage": {
       "thisMonth": "Tässä kuussa: {usage}",
@@ -929,7 +932,20 @@
         "chainName": "Anna ketjulle nimi.",
         "chainNameLength": "Ketjun nimessä voi olla enintään 80 merkkiä.",
         "chainSteps": "Ketjussa on 2–8 vaihetta, jokaisessa agentti.",
-        "chainAgent": "Valitse tämän työtilan agentteja, joita voit muokata ja joita ei ole arkistoitu."
+        "chainAgent": "Valitse tämän työtilan agentteja, joita voit muokata ja joita ei ole arkistoitu.",
+        "runUnfinished": "Vain päättynyt ajo voidaan arvioida.",
+        "rating": "Valitse hyvä tai huono.",
+        "feedbackNote": "Huomautus on liian pitkä.",
+        "draftLength": "Luonnos on liian pitkä.",
+        "noDraft": "Luonnosta ei ole.",
+        "evalInput": "Kirjoita tehtävä.",
+        "evalInputLength": "Tehtävä on liian pitkä.",
+        "evalNameLength": "Nimi on liian pitkä.",
+        "evalCriteriaLength": "Kriteerit ovat liian pitkiä.",
+        "tooManyEvals": "Agentilla on jo niin monta testiä kuin sillä voi olla.",
+        "evalTarget": "Valitse testattavat ohjeet.",
+        "noEvals": "Lisää ensin testi.",
+        "evalRunning": "Testit ovat jo käynnissä."
       },
       "noteEmpty": "Kirjoita, mitä agentin pitäisi muistaa.",
       "noteTooLong": "Muistiinpanossa voi olla enintään {max} merkkiä.",
@@ -1214,6 +1230,80 @@
       "setupRest": "REST API",
       "setupRestHelp": "Tunnuksella toimiva agentti lukee työnsä tällä pyynnöllä. Aseta LEAFDESK_TOKEN tunnukseksi.",
       "setupLimits": "Vain tähän sidottu sovellus tai tunnus voi toimia tämän agentin nimissä. Yhteyden katkaisu tai agentin keskeytys tai arkistointi päättää pääsyn heti."
+    },
+    "feedback": {
+      "question": "Miten se onnistui?",
+      "good": "Hyvä",
+      "bad": "Huono",
+      "note": "Huomautus",
+      "notePlaceholderBad": "Mikä meni pieleen? Agentista huolehtivat lukevat tämän.",
+      "notePlaceholderGood": "Mitä se teki hyvin? (valinnainen)",
+      "saveNote": "Tallenna huomautus",
+      "addTest": "Tee siitä testi",
+      "testAdded": "Lisätty testeihin",
+      "openTests": "Avaa testit",
+      "summary": "Arviot viimeisten {days} päivän ajalta:",
+      "goodShare": "{share} % hyviä",
+      "badNotes": "{count, plural, one {# huomautus huonosta ajosta} other {# huomautusta huonoista ajoista}}"
+    },
+    "tests": {
+      "help": "Testit näyttävät, tekeekö agentti työnsä yhä hyvin muutoksen jälkeen. Jokainen testi on tehtävä ja sanallinen kuvaus siitä, mitä hyvä vastaus tekee; malli arvioi jokaisen vastauksen. Testit ajetaan ilman työkaluja: ne eivät lue eivätkä muuta mitään.",
+      "cases": "{count, plural, =0 {Testit} one {# testi} other {# testiä}}",
+      "add": "Lisää testi",
+      "empty": "Ei vielä testejä. Lisää tehtävät, jotka sen on osattava, tai tee huonoksi arvioidusta ajosta testi Ajot-kohdassa.",
+      "untitled": "Testi {number}",
+      "criteriaShort": "Hyvä vastaus:",
+      "noCriteria": "Ei kriteerejä: luet vastauksen itse.",
+      "edit": "Muokkaa testiä",
+      "delete": "Poista testi",
+      "confirmDelete": "Poistetaanko tämä testi?",
+      "name": "Nimi (valinnainen)",
+      "namePlaceholder": "Lyhyt yhteenveto tapauksesta",
+      "input": "Tehtävä",
+      "inputPlaceholder": "Tehtävä sellaisena kuin joku antaisi sen agentille",
+      "criteria": "Mitä hyvä vastaus tekee",
+      "criteriaPlaceholder": "Esimerkiksi: mainitsee asiakkaan, tarjoaa hyvitystä vain 30 päivän sisällä, pysyy alle 150 sanan",
+      "runs": "Testiajot",
+      "target": "Testattavat ohjeet",
+      "run": "{count, plural, one {Aja # testi} other {Aja # testiä}}",
+      "running": "Käynnissä…",
+      "runNote": "Jokainen testi kysyy mallilta kahdesti (vastaus ja arvio), mikä lasketaan agentin kuukausikäyttöön.",
+      "noRuns": "Ei vielä testiajoja.",
+      "comparison": "Viimeisimpien testiajojen tulokset testi kerrallaan",
+      "test": "Testi",
+      "score": "{passed}/{total} läpäisty",
+      "progress": "{done}/{total} valmiina",
+      "failed": "Pysäytetty",
+      "removedTest": "Poistettu testi",
+      "judgeUnclear": "Arvioijan vastausta ei voitu lukea.",
+      "noAnswer": "Ei vastausta.",
+      "answer": "Vastaus",
+      "targets": {
+        "current": "Nykyiset ohjeet",
+        "draft": "Luonnos",
+        "version": "Versio {number}"
+      },
+      "verdicts": {
+        "pass": "Läpäisty",
+        "fail": "Hylätty",
+        "unjudged": "Ei arvioitu",
+        "error": "Virhe"
+      },
+      "draft": {
+        "title": "Ohjeiden luonnos",
+        "help": "Muuta ohjeita tässä ja aja testit niillä ennen kuin kaikki ajot saavat ne. Julkaiseminen tallentaa ne agentin ohjeiksi.",
+        "start": "Aloita luonnos",
+        "published": "Julkaistu: agentin ajot noudattavat nyt näitä ohjeita.",
+        "savedBy": "Tallentanut {name}, {time}.",
+        "same": "Sama kuin nykyiset ohjeet.",
+        "save": "Tallenna luonnos",
+        "saveFirst": "Tallenna luonnos ensin",
+        "test": "Aja testit luonnoksella",
+        "publish": "Julkaise",
+        "confirmPublish": "Julkaistaanko luonnos? Agentin ajot noudattavat sitä tästä lähtien.",
+        "discard": "Hylkää luonnos",
+        "confirmDiscard": "Hylätäänkö luonnos?"
+      }
     }
   },
   "analytics": {

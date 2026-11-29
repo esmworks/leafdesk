@@ -433,6 +433,11 @@ BlockNote on Yjs; Tailwind v4; next-intl. Node 24, pnpm 11. A separate Electron 
   edit is routed to its manager (`routeForPerson`: chat state `viaManager`, mentions in pages and
   channels). The team columns stay out of agent versions (`AGENT_SETTINGS_LEFT_OUT`), since a
   restore writes columns unchecked.
+  Run ratings and tests: `agents/feedback.ts` (`agent_run_feedback`, read beside `listAgentRuns`
+  in the action, not in `viewRuns`) and `agents/evals.ts` (pure `lib/agent-quality.ts`): a test
+  answers through `agentSystemPrompt` with no tools, in this process after the request (a row left
+  `running` reads as failed after `STALE_MS`), judged by feature `agent.eval`; a draft of the
+  instructions is `agent_draft`, kept off the agent's row so versions and copies never carry it.
   External agents (`workspace_agent.kind = 'external'`, `agents/external.ts`, pure `lib/external-agents.ts`,
   MCP tools `mcp/external-agents.ts`, REST `GET`/`PATCH /assigned-work`): an outside MCP client or token
   works as the agent's user but nothing runs here, so every starter of runs filters `kind = internal`

@@ -77,6 +77,9 @@ const PLANS: [feature: string, plan: AiFeaturePlan][] = [
   // One its owners set to the fast model does routine, well-defined work (summaries, sorting rows):
   // a little thinking keeps its steps on track without spending what the cheaper model saves.
   // Without a fast model it is an agent like any other.
+  // An agent's test answer judged against its owners' criteria (agents/evals.ts): a short JSON
+  // verdict over words that are all there.
+  ["agent.eval", { fast: true, thinking: "low" }],
   ["agent.fast", { fast: true, thinking: "low", orElse: "agent" }],
   ["agent", {}],
 ];

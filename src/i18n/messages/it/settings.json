@@ -413,7 +413,8 @@
       "history": "Cronologia",
       "chat": "Chat",
       "general": "Generale",
-      "allTriggers": "Tutti"
+      "allTriggers": "Tutti",
+      "tests": "Test"
     },
     "sections": {
       "instructions": "Istruzioni",
@@ -807,7 +808,9 @@
       "fromMail": "Email per {name}",
       "deferred": "In attesa fino alla fine delle sue ore di silenzio ({time}); un proprietario può approvarla ora.",
       "fromChain": "Passaggio {step} di {total} della catena «{name}»",
-      "removedChain": "una catena eliminata"
+      "removedChain": "una catena eliminata",
+      "ratedBad": "Valutata negativa",
+      "ratedGood": "Valutata positiva"
     },
     "usage": {
       "thisMonth": "Questo mese: {usage}",
@@ -929,7 +932,20 @@
         "chainName": "Dai un nome alla catena.",
         "chainNameLength": "Il nome di una catena può avere al massimo 80 caratteri.",
         "chainSteps": "Una catena ha da 2 a 8 passaggi, ognuno con un agente.",
-        "chainAgent": "Scegli agenti di questo spazio di lavoro che puoi modificare e che non sono archiviati."
+        "chainAgent": "Scegli agenti di questo spazio di lavoro che puoi modificare e che non sono archiviati.",
+        "runUnfinished": "Si può valutare solo un’esecuzione terminata.",
+        "rating": "Scegli buona o cattiva.",
+        "feedbackNote": "La nota è troppo lunga.",
+        "draftLength": "La bozza è troppo lunga.",
+        "noDraft": "Non c’è nessuna bozza.",
+        "evalInput": "Scrivi il compito.",
+        "evalInputLength": "Il compito è troppo lungo.",
+        "evalNameLength": "Il nome è troppo lungo.",
+        "evalCriteriaLength": "I criteri sono troppo lunghi.",
+        "tooManyEvals": "L’agente ha già tutti i test che può avere.",
+        "evalTarget": "Scegli quali istruzioni testare.",
+        "noEvals": "Aggiungi prima un test.",
+        "evalRunning": "I test sono già in esecuzione."
       },
       "noteEmpty": "Scrivi cosa deve ricordare l’agente.",
       "noteTooLong": "Una nota può avere al massimo {max} caratteri.",
@@ -1214,6 +1230,80 @@
       "setupRest": "API REST",
       "setupRestHelp": "Un agente con token legge il suo lavoro con questa richiesta. Imposta LEAFDESK_TOKEN sul token.",
       "setupLimits": "Solo l'app o il token collegato qui può agire come questo agente. Scollegarlo, metterlo in pausa o archiviarlo ne termina subito l'accesso."
+    },
+    "feedback": {
+      "question": "Com’è andata?",
+      "good": "Buona",
+      "bad": "Cattiva",
+      "note": "Nota",
+      "notePlaceholderBad": "Cosa è andato storto? Chi si occupa dell’agente lo legge.",
+      "notePlaceholderGood": "Cosa ha fatto bene? (facoltativo)",
+      "saveNote": "Salva nota",
+      "addTest": "Trasforma in test",
+      "testAdded": "Aggiunto ai test",
+      "openTests": "Apri i test",
+      "summary": "Valutazioni degli ultimi {days} giorni:",
+      "goodShare": "{share}% buone",
+      "badNotes": "{count, plural, one {# nota su un’esecuzione cattiva} other {# note su esecuzioni cattive}}"
+    },
+    "tests": {
+      "help": "I test mostrano se l’agente fa ancora bene il suo lavoro dopo una modifica. Ogni test è un compito e, a parole, ciò che fa una buona risposta; un modello giudica ogni risposta. I test girano senza strumenti: non leggono e non cambiano nulla.",
+      "cases": "{count, plural, =0 {Test} one {# test} other {# test}}",
+      "add": "Aggiungi un test",
+      "empty": "Ancora nessun test. Aggiungi i compiti che deve svolgere bene, oppure trasforma in test un’esecuzione valutata negativa da Esecuzioni.",
+      "untitled": "Test {number}",
+      "criteriaShort": "Una buona risposta:",
+      "noCriteria": "Nessun criterio: leggi tu la risposta.",
+      "edit": "Modifica test",
+      "delete": "Elimina test",
+      "confirmDelete": "Eliminare questo test?",
+      "name": "Nome (facoltativo)",
+      "namePlaceholder": "Un breve riepilogo del caso",
+      "input": "Compito",
+      "inputPlaceholder": "Il compito come qualcuno lo darebbe all’agente",
+      "criteria": "Cosa fa una buona risposta",
+      "criteriaPlaceholder": "Per esempio: nomina il cliente, offre un rimborso solo entro 30 giorni, resta sotto le 150 parole",
+      "runs": "Esecuzioni dei test",
+      "target": "Istruzioni da testare",
+      "run": "{count, plural, one {Esegui # test} other {Esegui # test}}",
+      "running": "In esecuzione…",
+      "runNote": "Ogni test interroga il modello due volte (la risposta e il giudizio), e conta nell’uso mensile dell’agente.",
+      "noRuns": "Ancora nessuna esecuzione dei test.",
+      "comparison": "Risultati delle ultime esecuzioni dei test, test per test",
+      "test": "Test",
+      "score": "{passed}/{total} superati",
+      "progress": "{done} di {total} completati",
+      "failed": "Interrotta",
+      "removedTest": "Test eliminato",
+      "judgeUnclear": "Non è stato possibile leggere la risposta del giudice.",
+      "noAnswer": "Nessuna risposta.",
+      "answer": "Risposta",
+      "targets": {
+        "current": "Istruzioni attuali",
+        "draft": "Bozza",
+        "version": "Versione {number}"
+      },
+      "verdicts": {
+        "pass": "Superato",
+        "fail": "Non superato",
+        "unjudged": "Non giudicato",
+        "error": "Errore"
+      },
+      "draft": {
+        "title": "Bozza delle istruzioni",
+        "help": "Modifica qui le istruzioni ed esegui i test su di esse prima che tutte le esecuzioni le ricevano. Pubblicando le salvi come istruzioni dell’agente.",
+        "start": "Inizia una bozza",
+        "published": "Pubblicata: le esecuzioni dell’agente ora seguono queste istruzioni.",
+        "savedBy": "Salvata da {name}, {time}.",
+        "same": "Uguale alle istruzioni attuali.",
+        "save": "Salva bozza",
+        "saveFirst": "Salva prima la bozza",
+        "test": "Esegui i test sulla bozza",
+        "publish": "Pubblica",
+        "confirmPublish": "Pubblicare la bozza? Da ora le esecuzioni dell’agente la seguiranno.",
+        "discard": "Scarta bozza",
+        "confirmDiscard": "Scartare la bozza?"
+      }
     }
   },
   "analytics": {

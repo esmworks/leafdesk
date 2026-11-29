@@ -413,7 +413,8 @@
       "history": "Riwayat",
       "chat": "Obrolan",
       "general": "Umum",
-      "allTriggers": "Semua"
+      "allTriggers": "Semua",
+      "tests": "Pengujian"
     },
     "sections": {
       "instructions": "Instruksi",
@@ -807,7 +808,9 @@
       "fromMail": "Email untuk {name}",
       "deferred": "Ditahan sampai jam tenangnya berakhir ({time}); pemilik dapat menyetujuinya sekarang.",
       "fromChain": "Langkah {step} dari {total} di rantai “{name}”",
-      "removedChain": "rantai yang dihapus"
+      "removedChain": "rantai yang dihapus",
+      "ratedBad": "Dinilai buruk",
+      "ratedGood": "Dinilai baik"
     },
     "usage": {
       "thisMonth": "Bulan ini: {usage}",
@@ -929,7 +932,20 @@
         "chainName": "Beri nama rantai.",
         "chainNameLength": "Nama rantai paling banyak 80 karakter.",
         "chainSteps": "Rantai memiliki 2 sampai 8 langkah, masing-masing dengan agen.",
-        "chainAgent": "Pilih agen di ruang kerja ini yang dapat Anda edit dan tidak diarsipkan."
+        "chainAgent": "Pilih agen di ruang kerja ini yang dapat Anda edit dan tidak diarsipkan.",
+        "runUnfinished": "Hanya eksekusi yang sudah selesai yang dapat dinilai.",
+        "rating": "Pilih baik atau buruk.",
+        "feedbackNote": "Catatan terlalu panjang.",
+        "draftLength": "Draf terlalu panjang.",
+        "noDraft": "Tidak ada draf.",
+        "evalInput": "Tulis tugasnya.",
+        "evalInputLength": "Tugas terlalu panjang.",
+        "evalNameLength": "Nama terlalu panjang.",
+        "evalCriteriaLength": "Kriteria terlalu panjang.",
+        "tooManyEvals": "Agen sudah memiliki jumlah pengujian maksimum.",
+        "evalTarget": "Pilih instruksi yang akan diuji.",
+        "noEvals": "Tambahkan pengujian terlebih dahulu.",
+        "evalRunning": "Pengujian sudah berjalan."
       },
       "noteEmpty": "Tulis apa yang harus diingat agen.",
       "noteTooLong": "Catatan dapat memiliki paling banyak {max} karakter.",
@@ -1214,6 +1230,80 @@
       "setupRest": "REST API",
       "setupRestHelp": "Agen dengan token membaca pekerjaannya dengan permintaan ini. Atur LEAFDESK_TOKEN ke token tersebut.",
       "setupLimits": "Hanya aplikasi atau token yang terikat di sini yang dapat bertindak sebagai agen ini. Memutuskan, menjeda, atau mengarsipkan agen langsung mengakhiri aksesnya."
+    },
+    "feedback": {
+      "question": "Bagaimana hasilnya?",
+      "good": "Baik",
+      "bad": "Buruk",
+      "note": "Catatan",
+      "notePlaceholderBad": "Apa yang salah? Orang yang mengurus agen ini akan membacanya.",
+      "notePlaceholderGood": "Apa yang dilakukan dengan baik? (opsional)",
+      "saveNote": "Simpan catatan",
+      "addTest": "Jadikan pengujian",
+      "testAdded": "Ditambahkan ke pengujian",
+      "openTests": "Buka pengujian",
+      "summary": "Penilaian dalam {days} hari terakhir:",
+      "goodShare": "{share}% baik",
+      "badNotes": "{count, plural, other {# catatan tentang eksekusi yang buruk}}"
+    },
+    "tests": {
+      "help": "Pengujian menunjukkan apakah agen masih bekerja dengan baik setelah ada perubahan. Setiap pengujian berisi tugas dan uraian tentang apa yang dilakukan jawaban yang baik; sebuah model menilai setiap jawaban. Pengujian berjalan tanpa alat: tidak membaca dan tidak mengubah apa pun.",
+      "cases": "{count, plural, =0 {Pengujian} other {# pengujian}}",
+      "add": "Tambah pengujian",
+      "empty": "Belum ada pengujian. Tambahkan tugas yang harus ia kerjakan dengan benar, atau jadikan eksekusi yang dinilai buruk sebagai pengujian dari Eksekusi.",
+      "untitled": "Pengujian {number}",
+      "criteriaShort": "Jawaban yang baik:",
+      "noCriteria": "Tanpa kriteria: Anda membaca jawabannya sendiri.",
+      "edit": "Edit pengujian",
+      "delete": "Hapus pengujian",
+      "confirmDelete": "Hapus pengujian ini?",
+      "name": "Nama (opsional)",
+      "namePlaceholder": "Ringkasan singkat kasusnya",
+      "input": "Tugas",
+      "inputPlaceholder": "Tugas seperti yang akan diberikan seseorang kepada agen",
+      "criteria": "Apa yang dilakukan jawaban yang baik",
+      "criteriaPlaceholder": "Misalnya: menyebut nama pelanggan, menawarkan pengembalian dana hanya dalam 30 hari, tidak lebih dari 150 kata",
+      "runs": "Eksekusi pengujian",
+      "target": "Instruksi yang diuji",
+      "run": "{count, plural, other {Jalankan # pengujian}}",
+      "running": "Berjalan…",
+      "runNote": "Setiap pengujian bertanya kepada model dua kali (jawaban dan penilaian), dan ini dihitung dalam pemakaian bulanan agen.",
+      "noRuns": "Belum ada eksekusi pengujian.",
+      "comparison": "Hasil eksekusi pengujian terakhir, per pengujian",
+      "test": "Pengujian",
+      "score": "{passed}/{total} lulus",
+      "progress": "{done} dari {total} selesai",
+      "failed": "Dihentikan",
+      "removedTest": "Pengujian yang dihapus",
+      "judgeUnclear": "Jawaban penilai tidak dapat dibaca.",
+      "noAnswer": "Tidak ada jawaban.",
+      "answer": "Jawaban",
+      "targets": {
+        "current": "Instruksi saat ini",
+        "draft": "Draf",
+        "version": "Versi {number}"
+      },
+      "verdicts": {
+        "pass": "Lulus",
+        "fail": "Gagal",
+        "unjudged": "Belum dinilai",
+        "error": "Kesalahan"
+      },
+      "draft": {
+        "title": "Draf instruksi",
+        "help": "Ubah instruksi di sini dan jalankan pengujian dengannya sebelum semua eksekusi memakainya. Menerbitkan akan menyimpannya sebagai instruksi agen.",
+        "start": "Mulai draf",
+        "published": "Diterbitkan: eksekusi agen kini mengikuti instruksi ini.",
+        "savedBy": "Disimpan oleh {name}, {time}.",
+        "same": "Sama dengan instruksi saat ini.",
+        "save": "Simpan draf",
+        "saveFirst": "Simpan draf terlebih dahulu",
+        "test": "Jalankan pengujian pada draf",
+        "publish": "Terbitkan",
+        "confirmPublish": "Terbitkan draf? Eksekusi agen akan mengikutinya mulai sekarang.",
+        "discard": "Buang draf",
+        "confirmDiscard": "Buang draf?"
+      }
     }
   },
   "analytics": {

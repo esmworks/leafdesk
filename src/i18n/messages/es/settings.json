@@ -413,7 +413,8 @@
       "history": "Historial",
       "chat": "Chat",
       "general": "General",
-      "allTriggers": "Todo"
+      "allTriggers": "Todo",
+      "tests": "Pruebas"
     },
     "sections": {
       "instructions": "Instrucciones",
@@ -807,7 +808,9 @@
       "fromMail": "Correo para {name}",
       "deferred": "Retenida hasta que terminen sus horas de silencio ({time}); un propietario puede aprobarla ahora.",
       "fromChain": "Paso {step} de {total} de la cadena «{name}»",
-      "removedChain": "una cadena eliminada"
+      "removedChain": "una cadena eliminada",
+      "ratedBad": "Valorada como mala",
+      "ratedGood": "Valorada como buena"
     },
     "usage": {
       "thisMonth": "Este mes: {usage}",
@@ -929,7 +932,20 @@
         "chainName": "Ponle un nombre a la cadena.",
         "chainNameLength": "El nombre de una cadena puede tener como máximo 80 caracteres.",
         "chainSteps": "Una cadena tiene de 2 a 8 pasos, cada uno con un agente.",
-        "chainAgent": "Elige agentes de este espacio de trabajo que puedas editar y que no estén archivados."
+        "chainAgent": "Elige agentes de este espacio de trabajo que puedas editar y que no estén archivados.",
+        "runUnfinished": "Solo se puede valorar una ejecución terminada.",
+        "rating": "Elige buena o mala.",
+        "feedbackNote": "La nota es demasiado larga.",
+        "draftLength": "El borrador es demasiado largo.",
+        "noDraft": "No hay borrador.",
+        "evalInput": "Escribe la tarea.",
+        "evalInputLength": "La tarea es demasiado larga.",
+        "evalNameLength": "El nombre es demasiado largo.",
+        "evalCriteriaLength": "Los criterios son demasiado largos.",
+        "tooManyEvals": "El agente ya tiene tantas pruebas como puede.",
+        "evalTarget": "Elige qué instrucciones probar.",
+        "noEvals": "Añade primero una prueba.",
+        "evalRunning": "Ya se están ejecutando pruebas."
       },
       "noteEmpty": "Escribe qué debe recordar el agente.",
       "noteTooLong": "Una nota puede tener como máximo {max} caracteres.",
@@ -1214,6 +1230,80 @@
       "setupRest": "API REST",
       "setupRestHelp": "Un agente con token lee su trabajo con esta solicitud. Define LEAFDESK_TOKEN con el token.",
       "setupLimits": "Solo la aplicación o el token vinculado aquí puede actuar como este agente. Desconectarlo, pausarlo o archivarlo termina su acceso de inmediato."
+    },
+    "feedback": {
+      "question": "¿Qué tal lo hizo?",
+      "good": "Buena",
+      "bad": "Mala",
+      "note": "Nota",
+      "notePlaceholderBad": "¿Qué salió mal? Quienes se ocupan del agente lo leen.",
+      "notePlaceholderGood": "¿Qué hizo bien? (opcional)",
+      "saveNote": "Guardar nota",
+      "addTest": "Convertir en prueba",
+      "testAdded": "Añadida a las pruebas",
+      "openTests": "Abrir las pruebas",
+      "summary": "Valoraciones de los últimos {days} días:",
+      "goodShare": "{share} % buenas",
+      "badNotes": "{count, plural, one {# nota sobre una ejecución mala} other {# notas sobre ejecuciones malas}}"
+    },
+    "tests": {
+      "help": "Las pruebas muestran si el agente sigue haciendo bien su trabajo tras un cambio. Cada prueba es una tarea y, en palabras, lo que hace una buena respuesta; un modelo juzga cada respuesta. Las pruebas se ejecutan sin herramientas: no leen ni cambian nada.",
+      "cases": "{count, plural, =0 {Pruebas} one {# prueba} other {# pruebas}}",
+      "add": "Añadir una prueba",
+      "empty": "Aún no hay pruebas. Añade las tareas que debe hacer bien o convierte en una una ejecución valorada como mala desde Ejecuciones.",
+      "untitled": "Prueba {number}",
+      "criteriaShort": "Una buena respuesta:",
+      "noCriteria": "Sin criterios: lees la respuesta tú mismo.",
+      "edit": "Editar prueba",
+      "delete": "Eliminar prueba",
+      "confirmDelete": "¿Eliminar esta prueba?",
+      "name": "Nombre (opcional)",
+      "namePlaceholder": "Un breve resumen del caso",
+      "input": "Tarea",
+      "inputPlaceholder": "La tarea tal como alguien se la daría al agente",
+      "criteria": "Lo que hace una buena respuesta",
+      "criteriaPlaceholder": "Por ejemplo: nombra al cliente, ofrece un reembolso solo dentro de 30 días, no pasa de 150 palabras",
+      "runs": "Ejecuciones de pruebas",
+      "target": "Instrucciones que probar",
+      "run": "{count, plural, one {Ejecutar # prueba} other {Ejecutar # pruebas}}",
+      "running": "Ejecutando…",
+      "runNote": "Cada prueba consulta al modelo dos veces (la respuesta y el juicio), lo que cuenta en el uso mensual del agente.",
+      "noRuns": "Aún no hay ejecuciones de pruebas.",
+      "comparison": "Resultados de las últimas ejecuciones de pruebas, prueba por prueba",
+      "test": "Prueba",
+      "score": "{passed}/{total} superadas",
+      "progress": "{done} de {total} hechas",
+      "failed": "Detenida",
+      "removedTest": "Prueba eliminada",
+      "judgeUnclear": "No se pudo leer la respuesta del juez.",
+      "noAnswer": "Sin respuesta.",
+      "answer": "Respuesta",
+      "targets": {
+        "current": "Instrucciones actuales",
+        "draft": "Borrador",
+        "version": "Versión {number}"
+      },
+      "verdicts": {
+        "pass": "Superada",
+        "fail": "Fallida",
+        "unjudged": "Sin juzgar",
+        "error": "Error"
+      },
+      "draft": {
+        "title": "Borrador de instrucciones",
+        "help": "Cambia aquí las instrucciones y ejecuta las pruebas con ellas antes de que todas las ejecuciones las reciban. Publicar las guarda como instrucciones del agente.",
+        "start": "Empezar un borrador",
+        "published": "Publicado: las ejecuciones del agente siguen ahora estas instrucciones.",
+        "savedBy": "Guardado por {name}, {time}.",
+        "same": "Igual que las instrucciones actuales.",
+        "save": "Guardar borrador",
+        "saveFirst": "Guarda primero el borrador",
+        "test": "Ejecutar pruebas con el borrador",
+        "publish": "Publicar",
+        "confirmPublish": "¿Publicar el borrador? Las ejecuciones del agente lo seguirán a partir de ahora.",
+        "discard": "Descartar borrador",
+        "confirmDiscard": "¿Descartar el borrador?"
+      }
     }
   },
   "analytics": {

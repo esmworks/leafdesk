@@ -413,7 +413,8 @@
       "history": "Histórico",
       "chat": "Chat",
       "general": "Geral",
-      "allTriggers": "Tudo"
+      "allTriggers": "Tudo",
+      "tests": "Testes"
     },
     "sections": {
       "instructions": "Instruções",
@@ -807,7 +808,9 @@
       "fromMail": "E-mail para {name}",
       "deferred": "Retida até o fim das horas de silêncio ({time}); um proprietário pode aprová-la agora.",
       "fromChain": "Etapa {step} de {total} da cadeia “{name}”",
-      "removedChain": "uma cadeia excluída"
+      "removedChain": "uma cadeia excluída",
+      "ratedBad": "Avaliada como ruim",
+      "ratedGood": "Avaliada como boa"
     },
     "usage": {
       "thisMonth": "Este mês: {usage}",
@@ -929,7 +932,20 @@
         "chainName": "Dê um nome à cadeia.",
         "chainNameLength": "O nome de uma cadeia pode ter no máximo 80 caracteres.",
         "chainSteps": "Uma cadeia tem de 2 a 8 etapas, cada uma com um agente.",
-        "chainAgent": "Escolha agentes deste espaço de trabalho que você pode editar e que não estão arquivados."
+        "chainAgent": "Escolha agentes deste espaço de trabalho que você pode editar e que não estão arquivados.",
+        "runUnfinished": "Só uma execução concluída pode ser avaliada.",
+        "rating": "Escolha boa ou ruim.",
+        "feedbackNote": "A nota é longa demais.",
+        "draftLength": "O rascunho é longo demais.",
+        "noDraft": "Não há rascunho.",
+        "evalInput": "Escreva a tarefa.",
+        "evalInputLength": "A tarefa é longa demais.",
+        "evalNameLength": "O nome é longo demais.",
+        "evalCriteriaLength": "Os critérios são longos demais.",
+        "tooManyEvals": "O agente já tem o máximo de testes permitido.",
+        "evalTarget": "Escolha quais instruções testar.",
+        "noEvals": "Adicione um teste primeiro.",
+        "evalRunning": "Os testes já estão em execução."
       },
       "noteEmpty": "Escreva o que o agente deve lembrar.",
       "noteTooLong": "Uma nota pode ter no máximo {max} caracteres.",
@@ -1214,6 +1230,80 @@
       "setupRest": "API REST",
       "setupRestHelp": "Um agente com token lê seu trabalho com esta requisição. Defina LEAFDESK_TOKEN com o token.",
       "setupLimits": "Somente o aplicativo ou o token vinculado aqui pode agir como este agente. Desconectá-lo, pausá-lo ou arquivá-lo encerra o acesso imediatamente."
+    },
+    "feedback": {
+      "question": "Como se saiu?",
+      "good": "Boa",
+      "bad": "Ruim",
+      "note": "Nota",
+      "notePlaceholderBad": "O que deu errado? Quem cuida do agente lê isto.",
+      "notePlaceholderGood": "O que fez bem? (opcional)",
+      "saveNote": "Salvar nota",
+      "addTest": "Transformar em teste",
+      "testAdded": "Adicionado aos testes",
+      "openTests": "Abrir os testes",
+      "summary": "Avaliações dos últimos {days} dias:",
+      "goodShare": "{share}% boas",
+      "badNotes": "{count, plural, one {# nota sobre uma execução ruim} other {# notas sobre execuções ruins}}"
+    },
+    "tests": {
+      "help": "Os testes mostram se o agente ainda faz bem o seu trabalho após uma mudança. Cada teste é uma tarefa e, em palavras, o que uma boa resposta faz; um modelo julga cada resposta. Os testes rodam sem ferramentas: não leem nem alteram nada.",
+      "cases": "{count, plural, =0 {Testes} one {# teste} other {# testes}}",
+      "add": "Adicionar um teste",
+      "empty": "Ainda não há testes. Adicione as tarefas que ele precisa acertar ou transforme em teste uma execução avaliada como ruim em Execuções.",
+      "untitled": "Teste {number}",
+      "criteriaShort": "Uma boa resposta:",
+      "noCriteria": "Sem critérios: você mesmo lê a resposta.",
+      "edit": "Editar teste",
+      "delete": "Excluir teste",
+      "confirmDelete": "Excluir este teste?",
+      "name": "Nome (opcional)",
+      "namePlaceholder": "Um breve resumo do caso",
+      "input": "Tarefa",
+      "inputPlaceholder": "A tarefa como alguém a daria ao agente",
+      "criteria": "O que uma boa resposta faz",
+      "criteriaPlaceholder": "Por exemplo: cita o cliente, oferece reembolso apenas em até 30 dias, fica abaixo de 150 palavras",
+      "runs": "Execuções de testes",
+      "target": "Instruções a testar",
+      "run": "{count, plural, one {Executar # teste} other {Executar # testes}}",
+      "running": "Executando…",
+      "runNote": "Cada teste consulta o modelo duas vezes (a resposta e o julgamento), o que conta no uso mensal do agente.",
+      "noRuns": "Ainda não há execuções de testes.",
+      "comparison": "Resultados das últimas execuções de testes, teste por teste",
+      "test": "Teste",
+      "score": "{passed}/{total} aprovados",
+      "progress": "{done} de {total} concluídos",
+      "failed": "Interrompida",
+      "removedTest": "Teste excluído",
+      "judgeUnclear": "Não foi possível ler a resposta do juiz.",
+      "noAnswer": "Sem resposta.",
+      "answer": "Resposta",
+      "targets": {
+        "current": "Instruções atuais",
+        "draft": "Rascunho",
+        "version": "Versão {number}"
+      },
+      "verdicts": {
+        "pass": "Aprovado",
+        "fail": "Reprovado",
+        "unjudged": "Não julgado",
+        "error": "Erro"
+      },
+      "draft": {
+        "title": "Rascunho das instruções",
+        "help": "Altere as instruções aqui e execute os testes com elas antes que todas as execuções as recebam. Publicar as salva como instruções do agente.",
+        "start": "Começar um rascunho",
+        "published": "Publicado: as execuções do agente agora seguem estas instruções.",
+        "savedBy": "Salvo por {name}, {time}.",
+        "same": "Igual às instruções atuais.",
+        "save": "Salvar rascunho",
+        "saveFirst": "Salve o rascunho primeiro",
+        "test": "Executar testes no rascunho",
+        "publish": "Publicar",
+        "confirmPublish": "Publicar o rascunho? As execuções do agente passam a segui-lo.",
+        "discard": "Descartar rascunho",
+        "confirmDiscard": "Descartar o rascunho?"
+      }
     }
   },
   "analytics": {

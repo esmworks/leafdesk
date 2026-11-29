@@ -413,7 +413,8 @@
       "history": "历史",
       "chat": "对话",
       "general": "常规",
-      "allTriggers": "全部"
+      "allTriggers": "全部",
+      "tests": "测试"
     },
     "sections": {
       "instructions": "指令",
@@ -807,7 +808,9 @@
       "fromMail": "发给 {name} 的邮件",
       "deferred": "暂缓至安静时段结束（{time}）；所有者现在即可批准。",
       "fromChain": "链“{name}”的第 {step} 步，共 {total} 步",
-      "removedChain": "已删除的链"
+      "removedChain": "已删除的链",
+      "ratedBad": "已评为差",
+      "ratedGood": "已评为好"
     },
     "usage": {
       "thisMonth": "本月：{usage}",
@@ -929,7 +932,20 @@
         "chainName": "请为链命名。",
         "chainNameLength": "链的名称最多 80 个字符。",
         "chainSteps": "一条链有 2 到 8 个步骤，每个步骤对应一个智能体。",
-        "chainAgent": "请选择此工作区中你可以编辑且未归档的智能体。"
+        "chainAgent": "请选择此工作区中你可以编辑且未归档的智能体。",
+        "runUnfinished": "只能评价已结束的运行。",
+        "rating": "请选择好或差。",
+        "feedbackNote": "备注过长。",
+        "draftLength": "草稿过长。",
+        "noDraft": "没有草稿。",
+        "evalInput": "请填写任务。",
+        "evalInputLength": "任务过长。",
+        "evalNameLength": "名称过长。",
+        "evalCriteriaLength": "标准过长。",
+        "tooManyEvals": "该智能体的测试数量已达上限。",
+        "evalTarget": "请选择要测试的说明。",
+        "noEvals": "请先添加测试。",
+        "evalRunning": "测试已在运行。"
       },
       "noteEmpty": "请写下智能体应记住的内容。",
       "noteTooLong": "每条笔记最多 {max} 个字符。",
@@ -1214,6 +1230,80 @@
       "setupRest": "REST API",
       "setupRestHelp": "使用令牌的智能体通过此请求读取自己的工作。请将 LEAFDESK_TOKEN 设为该令牌。",
       "setupLimits": "只有此处绑定的应用或令牌才能以该智能体的身份行事。断开连接、暂停或归档该智能体会立即终止其访问。"
+    },
+    "feedback": {
+      "question": "表现如何?",
+      "good": "好",
+      "bad": "差",
+      "note": "备注",
+      "notePlaceholderBad": "哪里出了问题?负责此智能体的人会阅读这条备注。",
+      "notePlaceholderGood": "哪些做得好?(可选)",
+      "saveNote": "保存备注",
+      "addTest": "设为测试",
+      "testAdded": "已添加到测试",
+      "openTests": "打开测试",
+      "summary": "最近 {days} 天的评价:",
+      "goodShare": "{share}% 为好",
+      "badNotes": "{count, plural, other {# 条关于较差运行的备注}}"
+    },
+    "tests": {
+      "help": "测试可显示智能体在更改后是否仍能做好工作。每个测试是一项任务,以及用文字描述的好回答应做到什么;由模型评判每个回答。测试在没有工具的情况下运行:不读取也不更改任何内容。",
+      "cases": "{count, plural, =0 {测试} other {# 个测试}}",
+      "add": "添加测试",
+      "empty": "还没有测试。添加它必须做对的任务,或在“运行”中把评为差的运行设为测试。",
+      "untitled": "测试 {number}",
+      "criteriaShort": "好的回答:",
+      "noCriteria": "无标准:由你自己阅读回答。",
+      "edit": "编辑测试",
+      "delete": "删除测试",
+      "confirmDelete": "删除此测试?",
+      "name": "名称(可选)",
+      "namePlaceholder": "对该用例的简短概括",
+      "input": "任务",
+      "inputPlaceholder": "别人交给智能体时的任务原文",
+      "criteria": "好的回答应做到什么",
+      "criteriaPlaceholder": "例如:提及客户姓名,仅在 30 天内提供退款,不超过 150 字",
+      "runs": "测试运行",
+      "target": "要测试的说明",
+      "run": "{count, plural, other {运行 # 个测试}}",
+      "running": "运行中…",
+      "runNote": "每个测试会向模型提问两次(回答和评判),计入智能体的每月用量。",
+      "noRuns": "还没有测试运行。",
+      "comparison": "最近几次测试运行的结果,按测试列出",
+      "test": "测试",
+      "score": "{passed}/{total} 通过",
+      "progress": "已完成 {done}/{total}",
+      "failed": "已停止",
+      "removedTest": "已删除的测试",
+      "judgeUnclear": "无法读取评判的回答。",
+      "noAnswer": "没有回答。",
+      "answer": "回答",
+      "targets": {
+        "current": "当前说明",
+        "draft": "草稿",
+        "version": "版本 {number}"
+      },
+      "verdicts": {
+        "pass": "通过",
+        "fail": "未通过",
+        "unjudged": "未评判",
+        "error": "错误"
+      },
+      "draft": {
+        "title": "说明草稿",
+        "help": "在此修改说明,并在所有运行使用它之前先用它运行测试。发布会将其保存为智能体的说明。",
+        "start": "开始草稿",
+        "published": "已发布:智能体的运行现在遵循这些说明。",
+        "savedBy": "由 {name} 保存,{time}。",
+        "same": "与当前说明相同。",
+        "save": "保存草稿",
+        "saveFirst": "请先保存草稿",
+        "test": "用草稿运行测试",
+        "publish": "发布",
+        "confirmPublish": "发布草稿?从现在起智能体的运行将遵循它。",
+        "discard": "丢弃草稿",
+        "confirmDiscard": "丢弃草稿?"
+      }
     }
   },
   "analytics": {

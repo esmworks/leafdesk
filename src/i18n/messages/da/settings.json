@@ -413,7 +413,8 @@
       "history": "Historik",
       "chat": "Chat",
       "general": "Generelt",
-      "allTriggers": "Alle"
+      "allTriggers": "Alle",
+      "tests": "Test"
     },
     "sections": {
       "instructions": "Instruktioner",
@@ -807,7 +808,9 @@
       "fromMail": "E-mail til {name}",
       "deferred": "Venter til dens stille timer er slut ({time}); en ejer kan godkende den nu.",
       "fromChain": "Trin {step} af {total} i kæden “{name}”",
-      "removedChain": "en slettet kæde"
+      "removedChain": "en slettet kæde",
+      "ratedBad": "Bedømt dårlig",
+      "ratedGood": "Bedømt god"
     },
     "usage": {
       "thisMonth": "Denne måned: {usage}",
@@ -929,7 +932,20 @@
         "chainName": "Giv kæden et navn.",
         "chainNameLength": "En kædes navn må højst have 80 tegn.",
         "chainSteps": "En kæde har 2 til 8 trin, hver med en agent.",
-        "chainAgent": "Vælg agenter i dette arbejdsområde, som du kan redigere, og som ikke er arkiveret."
+        "chainAgent": "Vælg agenter i dette arbejdsområde, som du kan redigere, og som ikke er arkiveret.",
+        "runUnfinished": "Kun en afsluttet kørsel kan bedømmes.",
+        "rating": "Vælg god eller dårlig.",
+        "feedbackNote": "Noten er for lang.",
+        "draftLength": "Kladden er for lang.",
+        "noDraft": "Der er ingen kladde.",
+        "evalInput": "Skriv opgaven.",
+        "evalInputLength": "Opgaven er for lang.",
+        "evalNameLength": "Navnet er for langt.",
+        "evalCriteriaLength": "Kriterierne er for lange.",
+        "tooManyEvals": "Agenten har allerede så mange test, som den må.",
+        "evalTarget": "Vælg hvilke instruktioner der skal testes.",
+        "noEvals": "Tilføj først en test.",
+        "evalRunning": "Testene kører allerede."
       },
       "noteEmpty": "Skriv, hvad agenten skal huske.",
       "noteTooLong": "En note må højst have {max} tegn.",
@@ -1214,6 +1230,80 @@
       "setupRest": "REST API",
       "setupRestHelp": "En agent med et token læser sit arbejde med denne forespørgsel. Sæt LEAFDESK_TOKEN til tokenet.",
       "setupLimits": "Kun den app eller det token, der er bundet her, kan handle som denne agent. Afbrydes den, eller pauses eller arkiveres agenten, ophører adgangen med det samme."
+    },
+    "feedback": {
+      "question": "Hvordan gik det?",
+      "good": "God",
+      "bad": "Dårlig",
+      "note": "Note",
+      "notePlaceholderBad": "Hvad gik galt? Dem, der passer agenten, læser dette.",
+      "notePlaceholderGood": "Hvad gjorde den godt? (valgfrit)",
+      "saveNote": "Gem note",
+      "addTest": "Gør til en test",
+      "testAdded": "Føjet til testene",
+      "openTests": "Åbn testene",
+      "summary": "Bedømt de seneste {days} dage:",
+      "goodShare": "{share} % gode",
+      "badNotes": "{count, plural, one {# note om en dårlig kørsel} other {# noter om dårlige kørsler}}"
+    },
+    "tests": {
+      "help": "Test viser, om agenten stadig gør sit arbejde godt efter en ændring. Hver test er en opgave og, med ord, hvad et godt svar gør; en model bedømmer hvert svar. Test kører uden værktøjer: de læser og ændrer intet.",
+      "cases": "{count, plural, =0 {Test} one {# test} other {# test}}",
+      "add": "Tilføj en test",
+      "empty": "Ingen test endnu. Tilføj de opgaver, den skal klare rigtigt, eller gør en kørsel bedømt dårlig til en under Kørsler.",
+      "untitled": "Test {number}",
+      "criteriaShort": "Et godt svar:",
+      "noCriteria": "Ingen kriterier: du læser selv svaret.",
+      "edit": "Rediger test",
+      "delete": "Slet test",
+      "confirmDelete": "Slet denne test?",
+      "name": "Navn (valgfrit)",
+      "namePlaceholder": "En kort beskrivelse af sagen",
+      "input": "Opgave",
+      "inputPlaceholder": "Opgaven, som nogen ville give den til agenten",
+      "criteria": "Hvad et godt svar gør",
+      "criteriaPlaceholder": "For eksempel: nævner kunden, tilbyder kun refusion inden for 30 dage, holder sig under 150 ord",
+      "runs": "Testkørsler",
+      "target": "Instruktioner, der skal testes",
+      "run": "{count, plural, one {Kør # test} other {Kør # test}}",
+      "running": "Kører…",
+      "runNote": "Hver test spørger modellen to gange (svaret og bedømmelsen), hvilket tæller med i agentens månedlige forbrug.",
+      "noRuns": "Ingen testkørsler endnu.",
+      "comparison": "Resultater af de seneste testkørsler, test for test",
+      "test": "Test",
+      "score": "{passed}/{total} bestået",
+      "progress": "{done} af {total} færdige",
+      "failed": "Stoppet",
+      "removedTest": "Slettet test",
+      "judgeUnclear": "Bedømmerens svar kunne ikke læses.",
+      "noAnswer": "Intet svar.",
+      "answer": "Svar",
+      "targets": {
+        "current": "Nuværende instruktioner",
+        "draft": "Kladde",
+        "version": "Version {number}"
+      },
+      "verdicts": {
+        "pass": "Bestået",
+        "fail": "Ikke bestået",
+        "unjudged": "Ikke bedømt",
+        "error": "Fejl"
+      },
+      "draft": {
+        "title": "Kladde af instruktionerne",
+        "help": "Ret instruktionerne her, og kør testene på dem, før alle kørsler får dem. Udgivelse gemmer dem som agentens instruktioner.",
+        "start": "Start en kladde",
+        "published": "Udgivet: agentens kørsler følger nu disse instruktioner.",
+        "savedBy": "Gemt af {name}, {time}.",
+        "same": "Det samme som de nuværende instruktioner.",
+        "save": "Gem kladde",
+        "saveFirst": "Gem kladden først",
+        "test": "Kør test på kladden",
+        "publish": "Udgiv",
+        "confirmPublish": "Udgiv kladden? Agentens kørsler følger den fra nu af.",
+        "discard": "Kassér kladde",
+        "confirmDiscard": "Kassér kladden?"
+      }
     }
   },
   "analytics": {
