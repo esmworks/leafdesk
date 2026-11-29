@@ -215,7 +215,8 @@ export function guessProposal(path: string, records: Record<string, unknown>[], 
 
 /**
  * A proposal as the person (or a model) sent it, checked against the fields found: unknown fields
- * and kinds are dropped, names trimmed and made unique; null without a key and title among them.
+ * and kinds are dropped, names trimmed and made unique, beside the key's property (named
+ * `fieldName(keyField)`) too; null without a key and title among them.
  */
 export function checkProposal(value: unknown, fields: JsonField[], path: string): JsonProposal | null {
   if (!isRecord(value)) return null;
@@ -223,7 +224,7 @@ export function checkProposal(value: unknown, fields: JsonField[], path: string)
   const keyField = typeof value.keyField === "string" ? value.keyField : "";
   const titleField = typeof value.titleField === "string" ? value.titleField : "";
   if (!known.has(keyField) || !known.has(titleField)) return null;
-  const taken = new Set<string>();
+  const taken = new Set<string>([fieldName(keyField).toLowerCase()]);
   const list = Array.isArray(value.fields) ? value.fields : [];
   const out: JsonProposal["fields"] = [];
   for (const item of list) {

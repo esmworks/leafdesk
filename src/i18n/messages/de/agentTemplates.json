@@ -84,8 +84,6 @@
     "requestedBy": "Angefragt von",
     "board": "Board",
     "automation": "{agent} bei neuen Anfragen ausführen",
-    "notifyAutomation": "Den Anfragenden benachrichtigen, wenn eine Anfrage erledigt ist",
-    "notifyMessage": "{agent} hat Ihre Anfrage erledigt.",
     "task": "Erledige diese Anfrage.",
     "instructions": "Du betreibst die gemeinsame Pipeline {database}: Jede Zeile ist eine Anfrage, die jemand eingetragen hat, und jeder Durchlauf bearbeitet eine Zeile.\n\nWas du mit einer Anfrage tust:\n{job}\n\nWenn du fertig bist, lege das Ergebnis auf der Seite der Zeile ab, schreibe eine einzeilige Zusammenfassung in {result} und setze {status} auf {done}. Wenn du es nicht kannst oder dir nicht sicher bist, setze {status} auf {review} und schreibe in {result}, was sich eine Person ansehen soll. Arbeite nur an der Zeile, die du bekommen hast."
   }

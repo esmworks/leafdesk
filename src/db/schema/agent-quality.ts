@@ -1,4 +1,4 @@
-import { boolean, check, index, integer, jsonb, pgTable, primaryKey, text, timestamp } from "drizzle-orm/pg-core";
+import { boolean, check, index, integer, jsonb, pgTable, primaryKey, text, timestamp, uniqueIndex } from "drizzle-orm/pg-core";
 import { sql } from "drizzle-orm";
 import type { AgentEvalResult, AgentEvalTarget, AgentRunRating } from "@/lib/agent-quality";
 import { agentRun, workspaceAgent } from "./agents";
@@ -76,8 +76,9 @@ export const agentEvalCase = pgTable(
 
 /**
  * One run of an agent's tests against a setup of its instructions (`target`): the instructions now,
- * the draft, or a saved version. `results` holds each test's answer and verdict as it comes in;
- * a run left `running` by a stopped server reads as failed (evals.ts STALE_MS).
+ * the draft, or a saved version. `results` holds each test's answer and verdict as it comes in,
+ * `updatedAt` when the last came; a run left `running` by a stopped server reads as failed
+ * (evals.ts STALE_MS). One runs at a time per agent.
  */
 export const agentEvalRun = pgTable(
   "agent_eval_run",
@@ -102,6 +103,11 @@ export const agentEvalRun = pgTable(
     startedBy: text("started_by").references(() => user.id, { onDelete: "set null" }),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     finishedAt: timestamp("finished_at", { withTimezone: true }),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
-  (t) => [index("agent_eval_run_agent_idx").on(t.agentId, t.createdAt), check("agent_eval_run_status_check", sql`${t.status} in ('running', 'done', 'failed')`)],
+  (t) => [
+    index("agent_eval_run_agent_idx").on(t.agentId, t.createdAt),
+    uniqueIndex("agent_eval_run_running_idx").on(t.agentId).where(sql`${t.status} = 'running'`),
+    check("agent_eval_run_status_check", sql`${t.status} in ('running', 'done', 'failed')`),
+  ],
 );

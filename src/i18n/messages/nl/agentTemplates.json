@@ -84,8 +84,6 @@
     "requestedBy": "Aangevraagd door",
     "board": "Bord",
     "automation": "{agent} uitvoeren op nieuwe verzoeken",
-    "notifyAutomation": "De aanvrager laten weten wanneer een verzoek klaar is",
-    "notifyMessage": "{agent} heeft je verzoek afgerond.",
     "task": "Voer dit verzoek uit.",
     "instructions": "Je beheert de gedeelde pijplijn {database}: elke rij is een verzoek dat iemand heeft toegevoegd, en elke run werkt aan één rij.\n\nWat je met een verzoek doet:\n{job}\n\nAls je klaar bent, zet je het resultaat op de pagina van de rij, schrijf je een samenvatting van één regel in {result} en zet je {status} op {done}. Lukt het niet, of twijfel je, zet {status} dan op {review} en zeg in {result} waar iemand naar moet kijken. Werk alleen aan de rij die je kreeg."
   }

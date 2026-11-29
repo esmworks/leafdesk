@@ -84,8 +84,6 @@
     "requestedBy": "İsteyen",
     "board": "Pano",
     "automation": "Yeni isteklerde {agent} ajanını çalıştır",
-    "notifyAutomation": "İstek tamamlanınca isteyene haber ver",
-    "notifyMessage": "{agent} isteğinizi tamamladı.",
     "task": "Bu isteği yap.",
     "instructions": "{database} adlı paylaşılan iş hattını yürütüyorsun: her satır birinin eklediği bir istek ve her çalışma tek bir satır üzerinde iş yapar.\n\nBir istekle yaptığın iş:\n{job}\n\nİşin bitince sonucu satırın sayfasına koy, {result} alanına tek satırlık bir özet yaz ve {status} alanını {done} yap. Yapamazsan ya da emin değilsen {status} alanını {review} yap ve {result} alanında bir kişinin neye bakması gerektiğini söyle. Yalnızca sana verilen satır üzerinde çalış."
   }

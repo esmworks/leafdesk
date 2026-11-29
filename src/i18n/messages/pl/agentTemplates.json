@@ -84,8 +84,6 @@
     "requestedBy": "Zlecający",
     "board": "Tablica",
     "automation": "Uruchamiaj {agent} dla nowych próśb",
-    "notifyAutomation": "Powiadom zlecającego, gdy prośba jest gotowa",
-    "notifyMessage": "{agent} zrealizował Twoją prośbę.",
     "task": "Zrealizuj tę prośbę.",
     "instructions": "Prowadzisz wspólny potok {database}: każdy wiersz to prośba dodana przez kogoś, a każdy przebieg zajmuje się jednym wierszem.\n\nCo robisz z prośbą:\n{job}\n\nGdy skończysz, umieść wynik na stronie wiersza, wpisz jednozdaniowe podsumowanie w {result} i ustaw {status} na {done}. Jeśli nie dasz rady albo nie masz pewności, ustaw {status} na {review} i napisz w {result}, na co ma spojrzeć człowiek. Pracuj tylko nad wierszem, który dostałeś."
   }

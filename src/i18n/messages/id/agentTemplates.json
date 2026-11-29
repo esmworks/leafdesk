@@ -84,8 +84,6 @@
     "requestedBy": "Diminta oleh",
     "board": "Papan",
     "automation": "Jalankan {agent} pada permintaan baru",
-    "notifyAutomation": "Beri tahu peminta saat permintaan selesai",
-    "notifyMessage": "{agent} telah menyelesaikan permintaan Anda.",
     "task": "Kerjakan permintaan ini.",
     "instructions": "Kamu menjalankan alur kerja bersama {database}: setiap baris adalah permintaan yang ditambahkan seseorang, dan setiap eksekusi mengerjakan satu baris.\n\nYang kamu lakukan dengan sebuah permintaan:\n{job}\n\nSetelah selesai, taruh hasilnya di halaman baris, tulis ringkasan satu baris di {result}, dan ubah {status} menjadi {done}. Jika kamu tidak bisa atau ragu, ubah {status} menjadi {review} dan tulis di {result} apa yang perlu dilihat seseorang. Kerjakan hanya baris yang diberikan kepadamu."
   }

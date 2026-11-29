@@ -8,7 +8,9 @@
  * A test answers with the agent's system prompt, instructions and skills, but without tools: it
  * reads and changes nothing, so it can run as often as an editor likes. It runs in this process
  * after the request that started it, writing each result as it comes; one left running by a
- * stopped server reads as failed after STALE_MS.
+ * stopped server reads as failed STALE_MS after its last result (`updated_at`). One runs at a time
+ * per agent (a unique index on its running row); each test first checks the run is still its own
+ * and the agent's monthly limit, ending it otherwise.
  */
 import { and, asc, count, desc, eq, inArray, lt, notInArray } from "drizzle-orm";
 import { db } from "@/db";
@@ -39,7 +41,7 @@ import { agentWithLevel } from "./sharing";
 import { agentSkillRoom, runSkills } from "./skills";
 import { addAgentUsage, overMonthlyLimit } from "./usage";
 
-/** A test run still `running` this long after it started was left by a stopped server. */
+/** A test run still `running` this long after its last result was left by a stopped server. */
 export const STALE_MS = 15 * 60_000;
 
 /** What a test's answer is told on top of the agent's own system prompt. */
@@ -134,7 +136,7 @@ export async function deleteAgentEvalCase(userId: string, agentId: string, caseI
 // --------------------------------------------------------------------------------- test runs
 
 function runView(row: typeof agentEvalRun.$inferSelect, now = Date.now()): AgentEvalRunView {
-  const stale = row.status === "running" && now - row.createdAt.getTime() > STALE_MS;
+  const stale = row.status === "running" && now - row.updatedAt.getTime() > STALE_MS;
   return {
     id: row.id,
     target: row.target,
@@ -192,16 +194,20 @@ export async function startAgentEvalRun(userId: string, agentId: string, target:
     .orderBy(asc(agentEvalCase.position), asc(agentEvalCase.createdAt));
   if (!cases.length) throw new AgentError("invalid", "There are no tests", { reason: "noEvals" });
   const running = await db
-    .select({ id: agentEvalRun.id, createdAt: agentEvalRun.createdAt })
+    .select({ id: agentEvalRun.id, updatedAt: agentEvalRun.updatedAt })
     .from(agentEvalRun)
     .where(and(eq(agentEvalRun.agentId, agent.id), eq(agentEvalRun.status, "running")));
-  if (running.some((r) => Date.now() - r.createdAt.getTime() <= STALE_MS)) throw new AgentError("invalid", "Tests are running", { reason: "evalRunning" });
+  if (running.some((r) => Date.now() - r.updatedAt.getTime() <= STALE_MS)) throw new AgentError("invalid", "Tests are running", { reason: "evalRunning" });
+  // A stale run's process, if it still lives, sees it is no longer running and stops.
   if (running.length) await db.update(agentEvalRun).set({ status: "failed", error: "stopped", finishedAt: new Date() }).where(inArray(agentEvalRun.id, running.map((r) => r.id)));
 
+  // The unique index on the running row lets one start win when two come at once.
   const [row] = await db
     .insert(agentEvalRun)
     .values({ agentId: agent.id, workspaceId: agent.workspaceId, target: aim, total: cases.length, startedBy: userId })
+    .onConflictDoNothing()
     .returning();
+  if (!row) throw new AgentError("invalid", "Tests are running", { reason: "evalRunning" });
   // Only the newest EVAL_RUNS_KEPT stay.
   const kept = db.select({ id: agentEvalRun.id }).from(agentEvalRun).where(eq(agentEvalRun.agentId, agent.id)).orderBy(desc(agentEvalRun.createdAt)).limit(EVAL_RUNS_KEPT);
   await db.delete(agentEvalRun).where(and(eq(agentEvalRun.agentId, agent.id), notInArray(agentEvalRun.id, kept), lt(agentEvalRun.createdAt, row.createdAt)));
@@ -229,6 +235,14 @@ async function processEvalRun(
   const feature = agent.model === "fast" ? "agent.fast" : "agent";
   const results: AgentEvalResult[] = [];
   for (const test of cases) {
+    // Stopped meanwhile (taken as stale by a new start), or the agent spent its month: no more calls.
+    const [current] = await db.select({ status: agentEvalRun.status }).from(agentEvalRun).where(eq(agentEvalRun.id, runId));
+    if (current?.status !== "running") return;
+    if (await overMonthlyLimit(agent)) {
+      const { passed, judged } = tally(results);
+      await db.update(agentEvalRun).set({ results, passed, judged, status: "failed", error: "limitReached", finishedAt: new Date() }).where(eq(agentEvalRun.id, runId));
+      return;
+    }
     let result: AgentEvalResult;
     try {
       const answer = await complete({
@@ -271,8 +285,11 @@ async function processEvalRun(
     }
     results.push(result);
     const { passed } = tally(results);
-    await db.update(agentEvalRun).set({ results, passed }).where(eq(agentEvalRun.id, runId));
+    await db.update(agentEvalRun).set({ results, passed, updatedAt: new Date() }).where(and(eq(agentEvalRun.id, runId), eq(agentEvalRun.status, "running")));
   }
   const { passed, judged } = tally(results);
-  await db.update(agentEvalRun).set({ results, passed, judged, status: "done", finishedAt: new Date() }).where(eq(agentEvalRun.id, runId));
+  await db
+    .update(agentEvalRun)
+    .set({ results, passed, judged, status: "done", finishedAt: new Date(), updatedAt: new Date() })
+    .where(and(eq(agentEvalRun.id, runId), eq(agentEvalRun.status, "running")));
 }

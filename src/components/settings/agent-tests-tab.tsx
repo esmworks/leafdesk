@@ -6,7 +6,6 @@ import { useFormatter, useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import {
   deleteAgentEvalCaseAction,
-  listAgentVersionsAction,
   publishAgentDraftAction,
   saveAgentDraftAction,
   saveAgentEvalCaseAction,
@@ -344,7 +343,7 @@ function RunsPanel({ workspaceId, agent, state, running, onChanged }: { workspac
 
   useEffect(() => {
     let live = true;
-    listAgentVersionsAction(workspaceId, agent.id)
+    read("agentVersions", workspaceId, agent.id)
       .then((res) => live && res.ok && setVersions(res.data))
       .catch(() => undefined);
     return () => {
@@ -476,7 +475,7 @@ function RunRow({ run, cases }: { run: AgentEvalRunView; cases: AgentEvalCaseVie
       {open && (
         <ol className="mt-2 ms-6 space-y-3">
           {run.results.map((r) => (
-            <ResultItem key={r.caseId} result={r} name={names.get(r.caseId) ?? r.name ?? t("removedTest")} />
+            <ResultItem key={r.caseId} result={r} name={names.get(r.caseId) ?? (r.name || t("removedTest"))} />
           ))}
           {run.status === "running" && <li className="text-xs text-fg-muted">{t("progress", { done: run.results.length, total: run.total })}</li>}
         </ol>

@@ -60,6 +60,7 @@ import { Fragment, useEffect, useId, useRef, useState } from "react";
 import { useReorderDrag, type ReorderDragHandlers } from "@/components/use-reorder-drag";
 import { useDirection } from "@/components/direction";
 import { Button, cn, Input, MenuItem, MenuSeparator } from "@/components/ui";
+import { lazyPart } from "@/components/lazy-part";
 import { isComputed, isDerived, isRequirable, PROPERTY_TYPES, STATUS_GROUPS, type StatusGroup } from "@/lib/property-types";
 import type { RowButtonOptions } from "@/lib/row-buttons";
 import { pageLabel } from "@/lib/labels";
@@ -97,7 +98,7 @@ const NumberFormatEditor = dynamic(() => import("./number-format-menu").then((m)
 const NumberDisplayEditor = dynamic(() => import("./number-format-menu").then((m) => m.NumberDisplayEditor));
 const RowButtonEditor = dynamic(() => import("./row-button-menu").then((m) => m.RowButtonEditor));
 /** An AI check's form (lib/ai-checks.ts), loaded when it is picked. */
-const AiCheckForm = dynamic(() => import("./ai-check-form").then((m) => m.AiCheckForm));
+const AiCheckForm = lazyPart(() => import("./ai-check-form").then((m) => m.AiCheckForm));
 
 /**
  * Name + type picker used by the table "+" header and the row page "Add property". The name also

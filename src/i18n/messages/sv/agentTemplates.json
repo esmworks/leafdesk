@@ -84,8 +84,6 @@
     "requestedBy": "Beställd av",
     "board": "Tavla",
     "automation": "Kör {agent} på nya förfrågningar",
-    "notifyAutomation": "Meddela den som frågade när en förfrågan är klar",
-    "notifyMessage": "{agent} har slutfört din förfrågan.",
     "task": "Utför den här förfrågan.",
     "instructions": "Du driver den delade pipelinen {database}: varje rad är en förfrågan som någon lagt till, och varje körning arbetar med en rad.\n\nDet här gör du med en förfrågan:\n{job}\n\nNär du är klar lägger du resultatet på radens sida, skriver en sammanfattning på en rad i {result} och sätter {status} till {done}. Om du inte klarar det, eller är osäker, sätter du {status} till {review} och skriver i {result} vad en person ska titta på. Arbeta bara med raden du fick."
   }

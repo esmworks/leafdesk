@@ -84,8 +84,6 @@
     "requestedBy": "Demandé par",
     "board": "Tableau",
     "automation": "Lancer {agent} sur les nouvelles demandes",
-    "notifyAutomation": "Prévenir l’auteur quand une demande est terminée",
-    "notifyMessage": "{agent} a terminé votre demande.",
     "task": "Traite cette demande.",
     "instructions": "Tu gères la chaîne partagée {database} : chaque ligne est une demande ajoutée par quelqu’un, et chaque exécution traite une ligne.\n\nCe que tu fais d’une demande :\n{job}\n\nQuand tu as fini, mets le résultat dans la page de la ligne, écris un résumé d’une ligne dans {result} et passe {status} à {done}. Si tu n’y arrives pas, ou si tu as un doute, passe {status} à {review} et indique dans {result} ce qu’une personne doit regarder. Ne travaille que sur la ligne qui t’a été donnée."
   }

@@ -84,8 +84,6 @@
     "requestedBy": "Người yêu cầu",
     "board": "Bảng",
     "automation": "Chạy {agent} với yêu cầu mới",
-    "notifyAutomation": "Báo cho người yêu cầu khi yêu cầu xong",
-    "notifyMessage": "{agent} đã hoàn thành yêu cầu của bạn.",
     "task": "Hãy xử lý yêu cầu này.",
     "instructions": "Bạn vận hành quy trình dùng chung {database}: mỗi hàng là một yêu cầu do ai đó thêm vào, và mỗi lần chạy làm việc trên một hàng.\n\nViệc bạn làm với một yêu cầu:\n{job}\n\nKhi xong, hãy đặt kết quả vào trang của hàng, viết tóm tắt một dòng ở {result} và đặt {status} thành {done}. Nếu không làm được hoặc không chắc, hãy đặt {status} thành {review} và ghi ở {result} điều một người cần xem. Chỉ làm việc trên hàng được giao."
   }

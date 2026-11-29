@@ -84,8 +84,6 @@
     "requestedBy": "요청자",
     "board": "보드",
     "automation": "새 요청에서 {agent} 실행",
-    "notifyAutomation": "요청이 완료되면 요청자에게 알리기",
-    "notifyMessage": "{agent}이(가) 요청을 완료했습니다.",
     "task": "이 요청을 처리하세요.",
     "instructions": "당신은 공유 파이프라인 {database}을(를) 운영합니다. 각 행은 누군가 추가한 요청이며, 각 실행은 한 행을 처리합니다.\n\n요청에 대해 할 일:\n{job}\n\n끝나면 결과를 행의 페이지에 넣고, {result}에 한 줄 요약을 쓰고, {status}을(를) {done}(으)로 바꾸세요. 할 수 없거나 확실하지 않으면 {status}을(를) {review}(으)로 바꾸고 사람이 무엇을 봐야 하는지 {result}에 쓰세요. 받은 행만 처리하세요."
   }

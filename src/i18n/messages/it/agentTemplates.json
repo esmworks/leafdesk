@@ -84,8 +84,6 @@
     "requestedBy": "Richiesto da",
     "board": "Bacheca",
     "automation": "Esegui {agent} sulle nuove richieste",
-    "notifyAutomation": "Avvisa chi l’ha chiesta quando una richiesta è fatta",
-    "notifyMessage": "{agent} ha completato la tua richiesta.",
     "task": "Evadi questa richiesta.",
     "instructions": "Gestisci il flusso condiviso {database}: ogni riga è una richiesta aggiunta da qualcuno e ogni esecuzione lavora su una riga.\n\nCosa fai con una richiesta:\n{job}\n\nQuando hai finito, metti il risultato nella pagina della riga, scrivi un riepilogo di una riga in {result} e imposta {status} su {done}. Se non ci riesci, o non sei sicuro, imposta {status} su {review} e scrivi in {result} cosa deve controllare una persona. Lavora solo sulla riga che ti è stata data."
   }

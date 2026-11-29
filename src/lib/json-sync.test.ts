@@ -44,6 +44,8 @@ describe("JSON feeds", () => {
     );
     expect(checked).toEqual({ path: "data", keyField: "id", titleField: "name", fields: [{ field: "site", name: "Web", kind: "url" }, { field: "tags", name: "web (2)", kind: "text" }] });
     expect(checkProposal({ keyField: "missing", titleField: "name" }, fields, "data")).toBeNull();
+    // The key's property is named after its field: a kept field can't take that name.
+    expect(checkProposal({ keyField: "id", titleField: "name", fields: [{ field: "plan", name: "ID" }] }, describeRecords([{ id: 1, name: "a", plan: "b" }]), "")?.fields[0].name).toBe("ID (2)");
   });
 
   it("writes values by kind", () => {

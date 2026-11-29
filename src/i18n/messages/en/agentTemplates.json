@@ -84,8 +84,6 @@
     "requestedBy": "Requested by",
     "board": "Board",
     "automation": "Run {agent} on new requests",
-    "notifyAutomation": "Tell whoever asked when a request is done",
-    "notifyMessage": "{agent} finished your request.",
     "task": "Do this request.",
     "instructions": "You run the shared pipeline {database}: each row is a request someone added, and each run works on one row.\n\nWhat you do with a request:\n{job}\n\nWhen you are done, put the result in the row's page, write a one-line summary in {result} and set {status} to {done}. If you can't do it, or aren't sure, set {status} to {review} and say in {result} what a person should look at. Work only on the row you were given."
   }

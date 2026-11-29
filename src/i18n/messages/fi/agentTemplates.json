@@ -84,8 +84,6 @@
     "requestedBy": "Pyytäjä",
     "board": "Taulu",
     "automation": "Aja {agent} uusille pyynnöille",
-    "notifyAutomation": "Kerro pyytäjälle, kun pyyntö on valmis",
-    "notifyMessage": "{agent} sai pyyntösi valmiiksi.",
     "task": "Hoida tämä pyyntö.",
     "instructions": "Hoidat jaettua putkea {database}: jokainen rivi on jonkun lisäämä pyyntö, ja jokainen ajo käsittelee yhtä riviä.\n\nMitä teet pyynnölle:\n{job}\n\nKun olet valmis, lisää tulos rivin sivulle, kirjoita yhden rivin yhteenveto kenttään {result} ja aseta {status} tilaan {done}. Jos et pysty siihen tai et ole varma, aseta {status} tilaan {review} ja kerro kentässä {result}, mitä ihmisen pitäisi katsoa. Käsittele vain sinulle annettua riviä."
   }

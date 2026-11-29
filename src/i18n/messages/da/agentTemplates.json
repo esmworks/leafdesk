@@ -84,8 +84,6 @@
     "requestedBy": "Bestilt af",
     "board": "Tavle",
     "automation": "Kør {agent} på nye forespørgsler",
-    "notifyAutomation": "Giv besked til den, der bad om den, når en forespørgsel er færdig",
-    "notifyMessage": "{agent} har afsluttet din forespørgsel.",
     "task": "Udfør denne forespørgsel.",
     "instructions": "Du driver den delte pipeline {database}: hver række er en forespørgsel, som nogen har tilføjet, og hver kørsel arbejder på én række.\n\nDet gør du med en forespørgsel:\n{job}\n\nNår du er færdig, så læg resultatet på rækkens side, skriv et resumé på én linje i {result}, og sæt {status} til {done}. Hvis du ikke kan, eller ikke er sikker, så sæt {status} til {review} og skriv i {result}, hvad en person skal se på. Arbejd kun på den række, du fik."
   }

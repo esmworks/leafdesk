@@ -2,7 +2,7 @@
  * End-to-end check of a shared pipeline set up in one step (server/agents/pipeline.ts), against the
  * database: the request database in the team's space with its status, result, requester and board,
  * the agent with the job in its instructions, a new request marked Doing and handed to the agent,
- * and whoever asked told when it is Done; a name or job missing is refused before anything is made.
+ * and whoever asked told when the agent marks it Done (they follow the row they added); a name or job missing is refused before anything is made.
  * Creates its own users and workspace and deletes them afterwards.
  *
  *   pnpm tsx scripts/agent-pipeline-e2e.ts
@@ -18,13 +18,14 @@ try {
 
 const { and, eq, inArray, sql } = await import("drizzle-orm");
 const { db } = await import("@/db");
-const { agentRun, databaseAutomation, databaseView, notification, page, teamspace, user, workspace, workspaceAgent, workspaceMember } = await import("@/db/schema");
+const { agentRun, databaseAutomation, databaseView, page, teamspace, user, workspace, workspaceAgent, workspaceMember } = await import("@/db/schema");
 const { registerCollab } = await import("@/server/collab/bridge");
 const { createCollab } = await import("@/server/collab/service");
 const databases = await import("@/server/databases");
 const { createPipeline } = await import("@/server/agents/pipeline");
 const { getAgent, AgentError } = await import("@/server/agents/manage");
 const { flushAutomations } = await import("@/server/automations/run");
+const { pendingRowUpdates, rowFollowers } = await import("@/server/row-follow");
 
 const RUN = `agent-pipeline-e2e-${Date.now().toString(36)}`;
 const { hocuspocus, service } = createCollab();
@@ -86,7 +87,7 @@ try {
   const made = await getAgent(ids.owner, agent.id);
   check(made.instructions.includes("JOB-MARK") && made.instructions.includes("Sonuç") && made.instructions.includes("İnceleme gerekiyor"), "the agent's instructions hold the job and the database's own names", made.instructions);
   const autos = await db.select({ name: databaseAutomation.name }).from(databaseAutomation).where(eq(databaseAutomation.databaseId, databaseId));
-  check(autos.length === 2, "two automations: one hands new requests to the agent, one tells whoever asked", autos);
+  check(autos.length === 1, "one automation hands new requests to the agent", autos);
 
   // ── A request goes through ──────────────────────────────────────────────────────────────────
   const [request] = await databases.createRows(ids.member, databaseId, [{ title: "Q3 review deck" }]);
@@ -98,10 +99,15 @@ try {
   check(runs.length === 1, "and handed to the agent");
 
   const done = status.options.options!.find((o) => o.name === "Tamamlandı")!;
-  await databases.updateRowProperties(ids.owner, request.id, { [status.id]: done.id });
-  await flushAutomations();
-  const told = await db.select({ userId: notification.userId }).from(notification).where(and(eq(notification.workspaceId, workspaceId), eq(notification.userId, ids.member)));
-  check(told.length > 0, "whoever asked hears when it is Done (a created-by property names them)");
+  // The agent marks it Done, as its instructions say: an automation on that change wouldn't run.
+  const [agentUser] = await db.select({ userId: workspaceAgent.userId }).from(workspaceAgent).where(eq(workspaceAgent.id, agent.id));
+  await databases.updateRowProperties(agentUser.userId, request.id, { [status.id]: done.id });
+  const told = await pendingRowUpdates([request.id]);
+  check(
+    told.some((u) => u.actorId === agentUser.userId) && (await rowFollowers(request.id))?.includes(ids.member),
+    "whoever asked follows their request and hears when the agent marks it Done",
+    told,
+  );
 
   console.log(`\n${passed} checks passed`);
 } finally {

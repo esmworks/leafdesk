@@ -3,7 +3,8 @@
 import { RefreshCw } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
-import { getJsonSyncAction, stopJsonSyncAction, syncJsonNowAction, updateJsonSyncAction } from "@/app/actions/json-sync";
+import { stopJsonSyncAction, syncJsonNowAction, updateJsonSyncAction } from "@/app/actions/json-sync";
+import { read } from "@/components/read";
 import { Button, Dialog, DialogBody, DialogHeader, selectClass } from "@/components/ui";
 import { JIRA_INTERVALS, jiraIntervalKey } from "@/lib/jira-sync";
 import type { JsonSyncView } from "@/lib/json-sync";
@@ -31,7 +32,7 @@ export default function JsonSyncDialog({ databaseId, onClose, onChanged }: { dat
 
   useEffect(() => {
     let live = true;
-    getJsonSyncAction(databaseId).then(
+    read("jsonSync", databaseId).then(
       (result) => live && (result.ok ? setSync(result.data) : (setSync(null), setError(result.error))),
       () => live && (setSync(null), setError(tc("genericError"))),
     );

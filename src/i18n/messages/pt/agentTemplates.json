@@ -84,8 +84,6 @@
     "requestedBy": "Pedido por",
     "board": "Quadro",
     "automation": "Executar {agent} nos novos pedidos",
-    "notifyAutomation": "Avisar quem pediu quando um pedido for concluído",
-    "notifyMessage": "{agent} concluiu o seu pedido.",
     "task": "Atenda este pedido.",
     "instructions": "Você cuida do fluxo compartilhado {database}: cada linha é um pedido que alguém adicionou, e cada execução trabalha em uma linha.\n\nO que você faz com um pedido:\n{job}\n\nAo terminar, coloque o resultado na página da linha, escreva um resumo de uma linha em {result} e mude {status} para {done}. Se não conseguir, ou não tiver certeza, mude {status} para {review} e diga em {result} o que uma pessoa deve olhar. Trabalhe só na linha que recebeu."
   }

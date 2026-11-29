@@ -750,9 +750,9 @@ questions) can go through one agent that a few people look after: the sidebar's 
 *New agent* → *Shared pipeline* takes a name and what the agent does with each request, and makes
 a database in the workspace's default teamspace (*Status*: To do, Doing, Needs review, Done;
 *Result*; *Requested by*; a board by status), an agent with those instructions, an automation that
-marks each new request Doing once it has a title and runs the agent on it, and one that tells
-whoever asked when it is Done. The agent marks a request Done, or Needs review with what a person
-should look at. Everything it makes is ordinary: change the agent, its tests, the automations'
+marks each new request Doing once it has a title and runs the agent on it. The agent marks a
+request Done, or Needs review with what a person should look at; whoever asked follows the row they
+added, so they hear in their inbox when it changes. Everything it makes is ordinary: change the agent, its tests, the automations'
 volume and the database as you like. It opens on the new database.
 
 **Rating runs.** Under a finished run in the agent's *Runs* section, anyone who sees the run

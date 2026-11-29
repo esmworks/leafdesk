@@ -10,7 +10,7 @@
   with what a good answer does; *Run tests* answers them with the instructions now, a draft or a
   saved version, without tools, and a model judges each answer, the latest runs shown side by side.
   A draft of the instructions is tested before *Publish* makes it the agent's instructions. A bad
-  run becomes a test in one click. Migration 0216.
+  run becomes a test in one click. Migrations 0216 and 0217.
 - **Start an agent's automation small.** A *Run an agent* step's new *Volume* starts at most so many
   runs a day and runs on only a percent of rows, always the same ones; the rest are skipped with
   `dailyLimit` or `sampledOut` in the run history. Over MCP: `daily_limit` and `sample_percent`.
@@ -20,8 +20,8 @@
   a select that AI fills in against rules you write, from each row's values and page, again as the
   row changes. Over MCP: `update_database_property` `required`.
 - **Shared pipelines.** *New agent* → *Shared pipeline* sets up, in one step, a request database
-  in the team's space with a status board, an agent that does each request and the automations
-  that hand it new requests and tell whoever asked when one is done.
+  in the team's space with a status board, an agent that does each request and the automation
+  that hands it new requests; whoever asked follows their row and hears when it is done.
 - **Sync any JSON feed.** Import's *JSON feed* tab keeps a database in step with any address that
   answers a list of records as JSON, with a header such as an API key. It lists the records' fields
   and the AI proposes the key, the title and the fields worth keeping, which you change before it is

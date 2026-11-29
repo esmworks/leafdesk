@@ -84,8 +84,6 @@
     "requestedBy": "Bestilt av",
     "board": "Tavle",
     "automation": "Kjør {agent} på nye forespørsler",
-    "notifyAutomation": "Gi beskjed til den som spurte når en forespørsel er ferdig",
-    "notifyMessage": "{agent} har fullført forespørselen din.",
     "task": "Utfør denne forespørselen.",
     "instructions": "Du driver den delte pipelinen {database}: hver rad er en forespørsel noen har lagt inn, og hver kjøring jobber med én rad.\n\nDette gjør du med en forespørsel:\n{job}\n\nNår du er ferdig, legger du resultatet på radens side, skriver et sammendrag på én linje i {result} og setter {status} til {done}. Hvis du ikke får det til, eller er usikker, setter du {status} til {review} og skriver i {result} hva en person bør se på. Jobb bare med raden du fikk."
   }

@@ -84,8 +84,6 @@
     "requestedBy": "请求人",
     "board": "看板",
     "automation": "对新请求运行 {agent}",
-    "notifyAutomation": "请求完成时通知请求人",
-    "notifyMessage": "{agent} 已完成你的请求。",
     "task": "处理这个请求。",
     "instructions": "你负责共享流水线 {database}:每一行是某人添加的请求,每次运行处理一行。\n\n你对请求要做的事:\n{job}\n\n完成后,把结果放在该行的页面中,在 {result} 中写一行摘要,并把 {status} 设为“{done}”。如果做不到或不确定,把 {status} 设为“{review}”,并在 {result} 中说明需要人查看什么。只处理交给你的那一行。"
   }

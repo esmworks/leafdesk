@@ -84,8 +84,6 @@
     "requestedBy": "Solicitado por",
     "board": "Tablero",
     "automation": "Ejecutar {agent} con las nuevas solicitudes",
-    "notifyAutomation": "Avisar a quien la pidió cuando una solicitud esté hecha",
-    "notifyMessage": "{agent} terminó tu solicitud.",
     "task": "Atiende esta solicitud.",
     "instructions": "Llevas el flujo compartido {database}: cada fila es una solicitud que alguien añadió y cada ejecución trabaja en una fila.\n\nLo que haces con una solicitud:\n{job}\n\nCuando termines, pon el resultado en la página de la fila, escribe un resumen de una línea en {result} y pon {status} en {done}. Si no puedes hacerlo, o no estás seguro, pon {status} en {review} y di en {result} qué debe revisar una persona. Trabaja solo en la fila que te dieron."
   }

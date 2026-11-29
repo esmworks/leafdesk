@@ -1225,6 +1225,10 @@ export async function updateRowsProperties(
   const ids = bulkRowIds(rowIds);
   await requireDatabase(userId, databaseId, "view");
   const normalized = await normalizeRowProperties(userId, databaseId, patch, {}, { check: false, dependencies: false });
+  // A required value can't be emptied in bulk either (lib/required-values): checked once, as the
+  // rows' own values aren't read here.
+  const emptied = missingRequired((await getProperties(databaseId)).filter((p) => p.id in normalized), normalized)[0];
+  if (emptied) throw new PropertyValueError(`"${emptied.name}" is required: it can't be left empty`, "requiredValue", { property: emptied.name });
   const found = await rowsWithAccess(userId, databaseId, ids, "content");
   // Rows where property access keeps the user from these values are skipped like rows they can't edit.
   const access = await propertyAccessFor(userId, databaseId);
