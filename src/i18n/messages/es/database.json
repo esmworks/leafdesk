@@ -1586,7 +1586,8 @@
         "needThreshold": "Escribe el número con el que comparar.",
         "needButton": "Elige el botón que la ejecuta.",
         "needChannel": "Elige el canal donde publicar.",
-        "needChannelMessage": "Escribe el mensaje que se publicará."
+        "needChannelMessage": "Escribe el mensaje que se publicará.",
+        "badVolume": "El límite diario es un número entero del 1 al 1000, y la muestra un porcentaje del 1 al 100."
       },
       "agent": "Agente",
       "chooseAgent": "Elige un agente…",
@@ -1630,7 +1631,14 @@
       "message": "Mensaje (opcional)",
       "messagePlaceholder": "Por ejemplo: Ha llegado un pedido nuevo.",
       "relationPlaceholder": "Una variable con filas, como {template}",
-      "clearVariable": "Usar un valor en lugar de una variable"
+      "clearVariable": "Usar un valor en lugar de una variable",
+      "agentVolume": "Volumen",
+      "agentDailyLimitBefore": "Como máximo",
+      "agentDailyLimitAfter": "ejecuciones al día",
+      "agentNoLimit": "Sin límite",
+      "agentSampleBefore": "Solo en el",
+      "agentSampleAfter": "% de las filas",
+      "agentVolumeHelp": "Empieza poco a poco mientras el agente se gana la confianza: las filas que pasan del límite o quedan fuera de la muestra se omiten, y la muestra siempre tiene las mismas filas."
     },
     "webhook": {
       "title": "Firma del webhook",
@@ -1721,7 +1729,9 @@
         "emailOff": "El correo en las filas está desactivado",
         "noPerson": "Omitido: ningún cambio de una persona inició esta ejecución",
         "tooLate": "Omitido: ha pasado demasiado tiempo desde el cambio para celebrarlo",
-        "templateGone": "La plantilla de fila ya no existe"
+        "templateGone": "La plantilla de fila ya no existe",
+        "sampledOut": "Omitida: la fila está fuera de la muestra del agente",
+        "dailyLimit": "Omitida: el agente alcanzó su límite diario para esta automatización"
       },
       "waitingApproval": "Esperando aprobación",
       "approval": {

@@ -1586,7 +1586,8 @@
         "needThreshold": "Gib die Zahl zum Vergleichen ein.",
         "needButton": "Wähle die Schaltfläche, die sie auslöst.",
         "needChannel": "Wähle den Kanal, in dem gepostet wird.",
-        "needChannelMessage": "Schreibe die Nachricht, die gepostet wird."
+        "needChannelMessage": "Schreibe die Nachricht, die gepostet wird.",
+        "badVolume": "Die Tagesgrenze ist eine ganze Zahl von 1 bis 1000, die Stichprobe ein Prozentsatz von 1 bis 100."
       },
       "agent": "Agent",
       "chooseAgent": "Agenten wählen…",
@@ -1630,7 +1631,14 @@
       "message": "Nachricht (optional)",
       "messagePlaceholder": "Zum Beispiel: Eine neue Bestellung ist eingegangen.",
       "relationPlaceholder": "Eine Variable mit Zeilen, etwa {template}",
-      "clearVariable": "Einen Wert statt einer Variablen verwenden"
+      "clearVariable": "Einen Wert statt einer Variablen verwenden",
+      "agentVolume": "Umfang",
+      "agentDailyLimitBefore": "Höchstens",
+      "agentDailyLimitAfter": "Durchläufe pro Tag",
+      "agentNoLimit": "Keine Grenze",
+      "agentSampleBefore": "Nur bei",
+      "agentSampleAfter": "% der Zeilen",
+      "agentVolumeHelp": "Fangen Sie klein an, während der Agent Vertrauen gewinnt: Zeilen über der Grenze oder außerhalb der Stichprobe werden übersprungen, und es sind immer dieselben Zeilen in der Stichprobe."
     },
     "webhook": {
       "title": "Webhook-Signatur",
@@ -1721,7 +1729,9 @@
         "emailOff": "E-Mails in Zeilen sind ausgeschaltet",
         "noPerson": "Übersprungen: Diesen Lauf hat keine Änderung einer Person gestartet",
         "tooLate": "Übersprungen: zu lange nach der Änderung, um sie zu feiern",
-        "templateGone": "Die Zeilenvorlage gibt es nicht mehr"
+        "templateGone": "Die Zeilenvorlage gibt es nicht mehr",
+        "sampledOut": "Übersprungen: Die Zeile liegt außerhalb der Stichprobe des Agenten",
+        "dailyLimit": "Übersprungen: Der Agent hat seine Tagesgrenze für diese Automatisierung erreicht"
       },
       "waitingApproval": "Wartet auf Freigabe",
       "approval": {

@@ -1586,7 +1586,8 @@
         "needThreshold": "Masukkan angka pembanding.",
         "needButton": "Pilih tombol yang menjalankannya.",
         "needChannel": "Pilih kanal tujuan posting.",
-        "needChannelMessage": "Tulis pesan yang akan diposting."
+        "needChannelMessage": "Tulis pesan yang akan diposting.",
+        "badVolume": "Batas harian berupa bilangan bulat dari 1 sampai 1000, dan sampel berupa persentase dari 1 sampai 100."
       },
       "agent": "Agen",
       "chooseAgent": "Pilih agen…",
@@ -1630,7 +1631,14 @@
       "message": "Pesan (opsional)",
       "messagePlaceholder": "Misalnya: Pesanan baru masuk.",
       "relationPlaceholder": "Variabel berisi baris, seperti {template}",
-      "clearVariable": "Gunakan nilai sebagai ganti variabel"
+      "clearVariable": "Gunakan nilai sebagai ganti variabel",
+      "agentVolume": "Volume",
+      "agentDailyLimitBefore": "Paling banyak",
+      "agentDailyLimitAfter": "eksekusi sehari",
+      "agentNoLimit": "Tanpa batas",
+      "agentSampleBefore": "Hanya pada",
+      "agentSampleAfter": "% baris",
+      "agentVolumeHelp": "Mulailah dari kecil selagi agen mendapatkan kepercayaan: baris yang melewati batas atau di luar sampel dilewati, dan sampel selalu berisi baris yang sama."
     },
     "webhook": {
       "title": "Penandatanganan webhook",
@@ -1721,7 +1729,9 @@
         "emailOff": "Email di baris dinonaktifkan",
         "noPerson": "Dilewati: tidak ada perubahan dari seseorang yang memulai eksekusi ini",
         "tooLate": "Dilewati: terlalu lama setelah perubahan untuk dirayakan",
-        "templateGone": "Templat baris sudah tidak ada"
+        "templateGone": "Templat baris sudah tidak ada",
+        "sampledOut": "Dilewati: baris berada di luar sampel agen",
+        "dailyLimit": "Dilewati: agen telah mencapai batas hariannya untuk otomatisasi ini"
       },
       "waitingApproval": "Menunggu persetujuan",
       "approval": {

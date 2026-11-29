@@ -1586,7 +1586,8 @@
         "needThreshold": "Voer het getal in om mee te vergelijken.",
         "needButton": "Kies de knop die hem start.",
         "needChannel": "Kies het kanaal om in te plaatsen.",
-        "needChannelMessage": "Schrijf het bericht dat geplaatst moet worden."
+        "needChannelMessage": "Schrijf het bericht dat geplaatst moet worden.",
+        "badVolume": "De daglimiet is een geheel getal van 1 tot 1000 en de steekproef een percentage van 1 tot 100."
       },
       "agent": "Agent",
       "chooseAgent": "Kies een agent…",
@@ -1630,7 +1631,14 @@
       "message": "Bericht (optioneel)",
       "messagePlaceholder": "Bijvoorbeeld: Er is een nieuwe bestelling binnengekomen.",
       "relationPlaceholder": "Een variabele met rijen, zoals {template}",
-      "clearVariable": "Een waarde gebruiken in plaats van een variabele"
+      "clearVariable": "Een waarde gebruiken in plaats van een variabele",
+      "agentVolume": "Volume",
+      "agentDailyLimitBefore": "Hoogstens",
+      "agentDailyLimitAfter": "runs per dag",
+      "agentNoLimit": "Geen limiet",
+      "agentSampleBefore": "Alleen op",
+      "agentSampleAfter": "% van de rijen",
+      "agentVolumeHelp": "Begin klein terwijl de agent vertrouwen wint: rijen boven de limiet of buiten de steekproef worden overgeslagen, en de steekproef bevat altijd dezelfde rijen."
     },
     "webhook": {
       "title": "Webhook-ondertekening",
@@ -1721,7 +1729,9 @@
         "emailOff": "E-mail op rijen staat uit",
         "noPerson": "Overgeslagen: deze uitvoering is niet door de wijziging van een persoon gestart",
         "tooLate": "Overgeslagen: te lang na de wijziging om die nog te vieren",
-        "templateGone": "Het rijsjabloon bestaat niet meer"
+        "templateGone": "Het rijsjabloon bestaat niet meer",
+        "sampledOut": "Overgeslagen: de rij valt buiten de steekproef van de agent",
+        "dailyLimit": "Overgeslagen: de agent heeft zijn daglimiet voor deze automatisering bereikt"
       },
       "waitingApproval": "Wacht op goedkeuring",
       "approval": {

@@ -1586,7 +1586,8 @@
         "needThreshold": "Karşılaştırılacak sayıyı girin.",
         "needButton": "Onu çalıştıracak butonu seçin.",
         "needChannel": "Mesajın gönderileceği kanalı seçin.",
-        "needChannelMessage": "Gönderilecek mesajı yazın."
+        "needChannelMessage": "Gönderilecek mesajı yazın.",
+        "badVolume": "Günlük sınır 1 ile 1000 arasında bir tam sayı, örneklem ise 1 ile 100 arasında bir yüzde olmalı."
       },
       "agent": "Ajan",
       "chooseAgent": "Bir ajan seçin…",
@@ -1630,7 +1631,14 @@
       "message": "Mesaj (isteğe bağlı)",
       "messagePlaceholder": "Örneğin: Yeni bir sipariş geldi.",
       "relationPlaceholder": "Satır içeren bir değişken, örneğin {template}",
-      "clearVariable": "Değişken yerine bir değer kullan"
+      "clearVariable": "Değişken yerine bir değer kullan",
+      "agentVolume": "Hacim",
+      "agentDailyLimitBefore": "Günde en fazla",
+      "agentDailyLimitAfter": "çalışma",
+      "agentNoLimit": "Sınır yok",
+      "agentSampleBefore": "Satırların yalnızca",
+      "agentSampleAfter": "%'sinde",
+      "agentVolumeHelp": "Ajan güven kazanırken küçük başlayın: sınırı aşan ya da örneklem dışında kalan satırlar atlanır; örneklemdeki satırlar hep aynıdır."
     },
     "webhook": {
       "title": "Webhook imzası",
@@ -1721,7 +1729,9 @@
         "emailOff": "Satırlarda e-posta kapalı",
         "noPerson": "Atlandı: bu çalışmayı bir kişinin değişikliği başlatmadı",
         "tooLate": "Atlandı: kutlamak için değişikliğin üzerinden çok zaman geçti",
-        "templateGone": "Satır şablonu artık yok"
+        "templateGone": "Satır şablonu artık yok",
+        "sampledOut": "Atlandı: satır ajanın örnekleminin dışında",
+        "dailyLimit": "Atlandı: ajan bu otomasyon için günlük sınırına ulaştı"
       },
       "waitingApproval": "Onay bekliyor",
       "approval": {

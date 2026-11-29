@@ -1586,7 +1586,8 @@
         "needThreshold": "Enter the number to compare with.",
         "needButton": "Choose the button that runs it.",
         "needChannel": "Choose the channel to post in.",
-        "needChannelMessage": "Write the message to post."
+        "needChannelMessage": "Write the message to post.",
+        "badVolume": "The daily limit is a whole number from 1 to 1000, and the sample a percent from 1 to 100."
       },
       "agent": "Agent",
       "chooseAgent": "Choose an agent…",
@@ -1630,7 +1631,14 @@
       "message": "Message (optional)",
       "messagePlaceholder": "For example: A new order came in.",
       "relationPlaceholder": "A variable with rows, such as {template}",
-      "clearVariable": "Use a value instead of a variable"
+      "clearVariable": "Use a value instead of a variable",
+      "agentVolume": "Volume",
+      "agentDailyLimitBefore": "At most",
+      "agentDailyLimitAfter": "runs a day",
+      "agentNoLimit": "No limit",
+      "agentSampleBefore": "Only on",
+      "agentSampleAfter": "% of rows",
+      "agentVolumeHelp": "Start small while the agent earns trust: rows past the limit or outside the sample are skipped, and the same rows are always in the sample."
     },
     "webhook": {
       "title": "Webhook signing",
@@ -1721,7 +1729,9 @@
         "emailOff": "Email on rows is off",
         "noPerson": "Skipped: no person's change started this run",
         "tooLate": "Skipped: too long after the change to celebrate it",
-        "templateGone": "The row template no longer exists"
+        "templateGone": "The row template no longer exists",
+        "sampledOut": "Skipped: the row is outside the agent's sample",
+        "dailyLimit": "Skipped: the agent reached its daily limit for this automation"
       },
       "waitingApproval": "Waiting for approval",
       "approval": {

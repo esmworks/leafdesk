@@ -1586,7 +1586,8 @@
         "needThreshold": "Inserisci il numero con cui confrontare.",
         "needButton": "Scegli il pulsante che la avvia.",
         "needChannel": "Scegli il canale in cui pubblicare.",
-        "needChannelMessage": "Scrivi il messaggio da pubblicare."
+        "needChannelMessage": "Scrivi il messaggio da pubblicare.",
+        "badVolume": "Il limite giornaliero è un numero intero da 1 a 1000, il campione una percentuale da 1 a 100."
       },
       "agent": "Agente",
       "chooseAgent": "Scegli un agente…",
@@ -1630,7 +1631,14 @@
       "message": "Messaggio (facoltativo)",
       "messagePlaceholder": "Ad esempio: È arrivato un nuovo ordine.",
       "relationPlaceholder": "Una variabile con righe, come {template}",
-      "clearVariable": "Usa un valore invece di una variabile"
+      "clearVariable": "Usa un valore invece di una variabile",
+      "agentVolume": "Volume",
+      "agentDailyLimitBefore": "Al massimo",
+      "agentDailyLimitAfter": "esecuzioni al giorno",
+      "agentNoLimit": "Nessun limite",
+      "agentSampleBefore": "Solo sul",
+      "agentSampleAfter": "% delle righe",
+      "agentVolumeHelp": "Inizia in piccolo mentre l’agente si guadagna fiducia: le righe oltre il limite o fuori dal campione vengono saltate, e nel campione ci sono sempre le stesse righe."
     },
     "webhook": {
       "title": "Firma del webhook",
@@ -1721,7 +1729,9 @@
         "emailOff": "Le email sulle righe sono disattivate",
         "noPerson": "Saltato: nessuna modifica di una persona ha avviato questa esecuzione",
         "tooLate": "Saltato: è passato troppo tempo dalla modifica per festeggiarla",
-        "templateGone": "Il modello di riga non esiste più"
+        "templateGone": "Il modello di riga non esiste più",
+        "sampledOut": "Saltata: la riga è fuori dal campione dell’agente",
+        "dailyLimit": "Saltata: l’agente ha raggiunto il limite giornaliero per questa automazione"
       },
       "waitingApproval": "In attesa di approvazione",
       "approval": {

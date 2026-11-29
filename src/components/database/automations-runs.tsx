@@ -54,6 +54,8 @@ const STEP_CODES = [
   "disabled",
   "rowGone",
   "alreadyEnrolled",
+  "sampledOut",
+  "dailyLimit",
   "sequenceGone",
   "noMailbox",
   "noAddress",

@@ -1586,7 +1586,8 @@
         "needThreshold": "请输入要比较的数字。",
         "needButton": "选择运行它的按钮。",
         "needChannel": "请选择要发帖的频道。",
-        "needChannelMessage": "请填写要发布的消息。"
+        "needChannelMessage": "请填写要发布的消息。",
+        "badVolume": "每日上限须为 1 到 1000 的整数,样本须为 1 到 100 的百分比。"
       },
       "agent": "智能体",
       "chooseAgent": "选择智能体…",
@@ -1630,7 +1631,14 @@
       "message": "消息（可选）",
       "messagePlaceholder": "例如：来了一笔新订单。",
       "relationPlaceholder": "包含行的变量，例如 {template}",
-      "clearVariable": "使用值而不是变量"
+      "clearVariable": "使用值而不是变量",
+      "agentVolume": "数量",
+      "agentDailyLimitBefore": "每天最多",
+      "agentDailyLimitAfter": "次运行",
+      "agentNoLimit": "无限制",
+      "agentSampleBefore": "仅对",
+      "agentSampleAfter": "% 的行运行",
+      "agentVolumeHelp": "在智能体赢得信任前先从小规模开始:超出上限或不在样本中的行会被跳过,样本中的行始终相同。"
     },
     "webhook": {
       "title": "Webhook 签名",
@@ -1721,7 +1729,9 @@
         "emailOff": "行中的邮件已关闭",
         "noPerson": "已跳过：此次运行不是由某人的更改触发的",
         "tooLate": "已跳过：距更改时间过久，不再庆祝",
-        "templateGone": "行模板已不存在"
+        "templateGone": "行模板已不存在",
+        "sampledOut": "已跳过:该行不在智能体的样本中",
+        "dailyLimit": "已跳过:智能体已达到此自动化的每日上限"
       },
       "waitingApproval": "等待审批",
       "approval": {

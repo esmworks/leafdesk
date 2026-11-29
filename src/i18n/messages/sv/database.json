@@ -1586,7 +1586,8 @@
         "needThreshold": "Ange talet att jämföra med.",
         "needButton": "Välj knappen som kör den.",
         "needChannel": "Välj kanalen att skriva i.",
-        "needChannelMessage": "Skriv meddelandet som ska skickas."
+        "needChannelMessage": "Skriv meddelandet som ska skickas.",
+        "badVolume": "Dagsgränsen är ett heltal från 1 till 1000 och urvalet en procentsats från 1 till 100."
       },
       "agent": "Agent",
       "chooseAgent": "Välj en agent…",
@@ -1630,7 +1631,14 @@
       "message": "Meddelande (valfritt)",
       "messagePlaceholder": "Till exempel: En ny beställning har kommit in.",
       "relationPlaceholder": "En variabel med rader, till exempel {template}",
-      "clearVariable": "Använd ett värde i stället för en variabel"
+      "clearVariable": "Använd ett värde i stället för en variabel",
+      "agentVolume": "Volym",
+      "agentDailyLimitBefore": "Högst",
+      "agentDailyLimitAfter": "körningar per dag",
+      "agentNoLimit": "Ingen gräns",
+      "agentSampleBefore": "Bara på",
+      "agentSampleAfter": "% av raderna",
+      "agentVolumeHelp": "Börja i liten skala medan agenten förtjänar förtroende: rader över gränsen eller utanför urvalet hoppas över, och urvalet har alltid samma rader."
     },
     "webhook": {
       "title": "Webhook-signering",
@@ -1721,7 +1729,9 @@
         "emailOff": "E-post på rader är avstängt",
         "noPerson": "Överhoppat: ingen persons ändring startade den här körningen",
         "tooLate": "Överhoppat: för lång tid efter ändringen för att fira den",
-        "templateGone": "Radmallen finns inte längre"
+        "templateGone": "Radmallen finns inte längre",
+        "sampledOut": "Överhoppad: raden ligger utanför agentens urval",
+        "dailyLimit": "Överhoppad: agenten har nått sin dagsgräns för den här automatiseringen"
       },
       "waitingApproval": "Väntar på godkännande",
       "approval": {

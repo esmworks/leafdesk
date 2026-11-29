@@ -1586,7 +1586,8 @@
         "needThreshold": "Saisissez le nombre à comparer.",
         "needButton": "Choisissez le bouton qui la lance.",
         "needChannel": "Choisissez le canal où publier.",
-        "needChannelMessage": "Rédigez le message à publier."
+        "needChannelMessage": "Rédigez le message à publier.",
+        "badVolume": "La limite quotidienne est un nombre entier de 1 à 1000, et l’échantillon un pourcentage de 1 à 100."
       },
       "agent": "Agent",
       "chooseAgent": "Choisir un agent…",
@@ -1630,7 +1631,14 @@
       "message": "Message (facultatif)",
       "messagePlaceholder": "Par exemple : Une nouvelle commande est arrivée.",
       "relationPlaceholder": "Une variable contenant des lignes, comme {template}",
-      "clearVariable": "Utiliser une valeur au lieu d’une variable"
+      "clearVariable": "Utiliser une valeur au lieu d’une variable",
+      "agentVolume": "Volume",
+      "agentDailyLimitBefore": "Au plus",
+      "agentDailyLimitAfter": "exécutions par jour",
+      "agentNoLimit": "Aucune limite",
+      "agentSampleBefore": "Seulement sur",
+      "agentSampleAfter": "% des lignes",
+      "agentVolumeHelp": "Commencez petit pendant que l’agent gagne la confiance : les lignes au-delà de la limite ou hors de l’échantillon sont ignorées, et l’échantillon contient toujours les mêmes lignes."
     },
     "webhook": {
       "title": "Signature du webhook",
@@ -1721,7 +1729,9 @@
         "emailOff": "Les e-mails sur les lignes sont désactivés",
         "noPerson": "Ignoré : aucune modification d’une personne n’a lancé cette exécution",
         "tooLate": "Ignoré : trop longtemps après la modification pour la fêter",
-        "templateGone": "Le modèle de ligne n’existe plus"
+        "templateGone": "Le modèle de ligne n’existe plus",
+        "sampledOut": "Ignorée : la ligne est hors de l’échantillon de l’agent",
+        "dailyLimit": "Ignorée : l’agent a atteint sa limite quotidienne pour cette automatisation"
       },
       "waitingApproval": "En attente d’approbation",
       "approval": {

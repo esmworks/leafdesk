@@ -1586,7 +1586,8 @@
         "needThreshold": "Anna luku, johon verrataan.",
         "needButton": "Valitse painike, joka käynnistää sen.",
         "needChannel": "Valitse kanava, jolle julkaistaan.",
-        "needChannelMessage": "Kirjoita julkaistava viesti."
+        "needChannelMessage": "Kirjoita julkaistava viesti.",
+        "badVolume": "Päivittäinen raja on kokonaisluku 1–1000 ja otos prosentti 1–100."
       },
       "agent": "Agentti",
       "chooseAgent": "Valitse agentti…",
@@ -1630,7 +1631,14 @@
       "message": "Viesti (valinnainen)",
       "messagePlaceholder": "Esimerkiksi: Uusi tilaus saapui.",
       "relationPlaceholder": "Muuttuja, jossa on rivejä, kuten {template}",
-      "clearVariable": "Käytä arvoa muuttujan sijaan"
+      "clearVariable": "Käytä arvoa muuttujan sijaan",
+      "agentVolume": "Määrä",
+      "agentDailyLimitBefore": "Enintään",
+      "agentDailyLimitAfter": "ajoa päivässä",
+      "agentNoLimit": "Ei rajaa",
+      "agentSampleBefore": "Vain",
+      "agentSampleAfter": "% riveistä",
+      "agentVolumeHelp": "Aloita pienesti, kun agentti ansaitsee luottamusta: rajan ylittävät ja otoksen ulkopuoliset rivit ohitetaan, ja otoksessa ovat aina samat rivit."
     },
     "webhook": {
       "title": "Webhookin allekirjoitus",
@@ -1721,7 +1729,9 @@
         "emailOff": "Rivien sähköposti on pois käytöstä",
         "noPerson": "Ohitettu: tätä ajoa ei käynnistänyt kenenkään henkilön muutos",
         "tooLate": "Ohitettu: muutoksesta on liian kauan juhlittavaksi",
-        "templateGone": "Rivimallia ei enää ole"
+        "templateGone": "Rivimallia ei enää ole",
+        "sampledOut": "Ohitettu: rivi on agentin otoksen ulkopuolella",
+        "dailyLimit": "Ohitettu: agentti saavutti tämän automaation päivärajansa"
       },
       "waitingApproval": "Odottaa hyväksyntää",
       "approval": {

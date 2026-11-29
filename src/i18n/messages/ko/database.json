@@ -1586,7 +1586,8 @@
         "needThreshold": "비교할 숫자를 입력하세요.",
         "needButton": "실행할 버튼을 선택하세요.",
         "needChannel": "게시할 채널을 선택하세요.",
-        "needChannelMessage": "게시할 메시지를 작성하세요."
+        "needChannelMessage": "게시할 메시지를 작성하세요.",
+        "badVolume": "하루 한도는 1~1000 사이의 정수, 표본은 1~100 사이의 백분율이어야 합니다."
       },
       "agent": "에이전트",
       "chooseAgent": "에이전트 선택…",
@@ -1630,7 +1631,14 @@
       "message": "메시지(선택 사항)",
       "messagePlaceholder": "예: 새 주문이 들어왔습니다.",
       "relationPlaceholder": "행이 담긴 변수, 예: {template}",
-      "clearVariable": "변수 대신 값 사용"
+      "clearVariable": "변수 대신 값 사용",
+      "agentVolume": "실행량",
+      "agentDailyLimitBefore": "하루 최대",
+      "agentDailyLimitAfter": "회 실행",
+      "agentNoLimit": "제한 없음",
+      "agentSampleBefore": "행의",
+      "agentSampleAfter": "%에만 실행",
+      "agentVolumeHelp": "에이전트가 신뢰를 얻을 때까지 작게 시작하세요. 한도를 넘거나 표본 밖에 있는 행은 건너뛰며, 표본에는 항상 같은 행이 들어갑니다."
     },
     "webhook": {
       "title": "웹훅 서명",
@@ -1721,7 +1729,9 @@
         "emailOff": "행의 이메일이 꺼져 있음",
         "noPerson": "건너뜀: 사람의 변경으로 시작된 실행이 아닙니다",
         "tooLate": "건너뜀: 변경 후 너무 오래 지나 축하하지 않았습니다",
-        "templateGone": "행 템플릿이 더 이상 없습니다"
+        "templateGone": "행 템플릿이 더 이상 없습니다",
+        "sampledOut": "건너뜀: 행이 에이전트의 표본 밖에 있습니다",
+        "dailyLimit": "건너뜀: 에이전트가 이 자동화의 하루 한도에 도달했습니다"
       },
       "waitingApproval": "승인 대기 중",
       "approval": {

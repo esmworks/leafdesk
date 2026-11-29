@@ -1586,7 +1586,8 @@
         "needThreshold": "Wpisz liczbę do porównania.",
         "needButton": "Wybierz przycisk, który ją uruchamia.",
         "needChannel": "Wybierz kanał, na którym ma się pojawić wiadomość.",
-        "needChannelMessage": "Napisz wiadomość do opublikowania."
+        "needChannelMessage": "Napisz wiadomość do opublikowania.",
+        "badVolume": "Limit dzienny to liczba całkowita od 1 do 1000, a próbka to procent od 1 do 100."
       },
       "agent": "Agent",
       "chooseAgent": "Wybierz agenta…",
@@ -1630,7 +1631,14 @@
       "message": "Wiadomość (opcjonalnie)",
       "messagePlaceholder": "Na przykład: Wpłynęło nowe zamówienie.",
       "relationPlaceholder": "Zmienna z wierszami, np. {template}",
-      "clearVariable": "Użyj wartości zamiast zmiennej"
+      "clearVariable": "Użyj wartości zamiast zmiennej",
+      "agentVolume": "Liczba",
+      "agentDailyLimitBefore": "Najwyżej",
+      "agentDailyLimitAfter": "przebiegów dziennie",
+      "agentNoLimit": "Bez limitu",
+      "agentSampleBefore": "Tylko dla",
+      "agentSampleAfter": "% wierszy",
+      "agentVolumeHelp": "Zacznij od małej skali, zanim agent zyska zaufanie: wiersze ponad limit lub spoza próbki są pomijane, a w próbce są zawsze te same wiersze."
     },
     "webhook": {
       "title": "Podpisywanie webhooków",
@@ -1721,7 +1729,9 @@
         "emailOff": "E-maile w wierszach są wyłączone",
         "noPerson": "Pominięto: tego przebiegu nie uruchomiła zmiana żadnej osoby",
         "tooLate": "Pominięto: od zmiany minęło zbyt dużo czasu, by ją świętować",
-        "templateGone": "Szablon wiersza już nie istnieje"
+        "templateGone": "Szablon wiersza już nie istnieje",
+        "sampledOut": "Pominięto: wiersz jest poza próbką agenta",
+        "dailyLimit": "Pominięto: agent osiągnął dzienny limit dla tej automatyzacji"
       },
       "waitingApproval": "Czeka na zatwierdzenie",
       "approval": {

@@ -19,6 +19,7 @@ import { MAX_AGENT_PROMPT } from "@/lib/agents";
 import {
   hasActor,
   hasRow,
+  MAX_AGENT_DAILY_LIMIT,
   MAX_APPROVAL_DAYS,
   MAX_AUTOMATION_ACTIONS,
   MAX_AUTOMATION_NAME,
@@ -800,6 +801,39 @@ function RunAgentEditor({
       <p className="text-xs text-fg-faint">
         {!editable ? t("agentOwnersOnly") : chosen ? t("agentAccess", { agent: chosen.name }) : t("agentAccessAny")}
       </p>
+      {/* How many runs it starts while the agent earns trust; anyone who manages the automation changes it. */}
+      <fieldset className="space-y-1.5">
+        <legend className="mb-1 text-xs text-fg-muted">{t("agentVolume")}</legend>
+        <label className="flex flex-wrap items-center gap-1.5 text-sm">
+          {t("agentDailyLimitBefore")}
+          <Input
+            type="number"
+            inputMode="numeric"
+            min={1}
+            max={MAX_AGENT_DAILY_LIMIT}
+            value={action.dailyLimit}
+            placeholder={t("agentNoLimit")}
+            onChange={(e) => onChange({ ...action, dailyLimit: e.target.value })}
+            className="h-7 w-24"
+          />
+          {t("agentDailyLimitAfter")}
+        </label>
+        <label className="flex flex-wrap items-center gap-1.5 text-sm">
+          {t("agentSampleBefore")}
+          <Input
+            type="number"
+            inputMode="numeric"
+            min={1}
+            max={100}
+            value={action.sample}
+            placeholder="100"
+            onChange={(e) => onChange({ ...action, sample: e.target.value })}
+            className="h-7 w-20"
+          />
+          {t("agentSampleAfter")}
+        </label>
+        <p className="text-xs text-fg-faint">{t("agentVolumeHelp")}</p>
+      </fieldset>
     </div>
   );
 }

@@ -11,6 +11,9 @@
   saved version, without tools, and a model judges each answer, the latest runs shown side by side.
   A draft of the instructions is tested before *Publish* makes it the agent's instructions. A bad
   run becomes a test in one click. Migration 0216.
+- **Start an agent's automation small.** A *Run an agent* step's new *Volume* starts at most so many
+  runs a day and runs on only a percent of rows, always the same ones; the rest are skipped with
+  `dailyLimit` or `sampledOut` in the run history. Over MCP: `daily_limit` and `sample_percent`.
 
 - **A Dokploy template.** `deploy/dokploy/leafdesk` runs the published image beside its own
   PostgreSQL as one Dokploy Compose service, with the auth secret and the database password made

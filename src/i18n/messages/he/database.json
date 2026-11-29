@@ -1586,7 +1586,8 @@
         "needThreshold": "יש להזין את המספר להשוואה.",
         "needButton": "בחרו את הכפתור שמפעיל אותה.",
         "needChannel": "יש לבחור את הערוץ לפרסום.",
-        "needChannelMessage": "יש לכתוב את ההודעה לפרסום."
+        "needChannelMessage": "יש לכתוב את ההודעה לפרסום.",
+        "badVolume": "המגבלה היומית היא מספר שלם בין 1 ל־1000, והמדגם הוא אחוז בין 1 ל־100."
       },
       "agent": "סוכן",
       "chooseAgent": "בחירת סוכן…",
@@ -1630,7 +1631,14 @@
       "message": "הודעה (לא חובה)",
       "messagePlaceholder": "לדוגמה: הגיעה הזמנה חדשה.",
       "relationPlaceholder": "משתנה עם שורות, כמו {template}",
-      "clearVariable": "שימוש בערך במקום במשתנה"
+      "clearVariable": "שימוש בערך במקום במשתנה",
+      "agentVolume": "היקף",
+      "agentDailyLimitBefore": "לכל היותר",
+      "agentDailyLimitAfter": "הרצות ביום",
+      "agentNoLimit": "ללא הגבלה",
+      "agentSampleBefore": "רק על",
+      "agentSampleAfter": "% מהשורות",
+      "agentVolumeHelp": "התחילו בקטן בזמן שהסוכן צובר אמון: שורות מעבר למגבלה או מחוץ למדגם מדולגות, ובמדגם יש תמיד אותן שורות."
     },
     "webhook": {
       "title": "חתימת webhook",
@@ -1721,7 +1729,9 @@
         "emailOff": "האימייל בשורות כבוי",
         "noPerson": "דולג: ההרצה לא התחילה משינוי של אדם",
         "tooLate": "דולג: עבר יותר מדי זמן מהשינוי כדי לחגוג אותו",
-        "templateGone": "תבנית השורה כבר לא קיימת"
+        "templateGone": "תבנית השורה כבר לא קיימת",
+        "sampledOut": "דולג: השורה מחוץ למדגם של הסוכן",
+        "dailyLimit": "דולג: הסוכן הגיע למגבלה היומית שלו באוטומציה הזו"
       },
       "waitingApproval": "ממתינה לאישור",
       "approval": {

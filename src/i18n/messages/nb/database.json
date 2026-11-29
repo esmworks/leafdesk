@@ -1586,7 +1586,8 @@
         "needThreshold": "Skriv inn tallet det skal sammenlignes med.",
         "needButton": "Velg knappen som kjører den.",
         "needChannel": "Velg kanalen det skal legges ut i.",
-        "needChannelMessage": "Skriv meldingen som skal legges ut."
+        "needChannelMessage": "Skriv meldingen som skal legges ut.",
+        "badVolume": "Den daglige grensen er et heltall fra 1 til 1000, og utvalget en prosent fra 1 til 100."
       },
       "agent": "Agent",
       "chooseAgent": "Velg en agent…",
@@ -1630,7 +1631,14 @@
       "message": "Melding (valgfritt)",
       "messagePlaceholder": "For eksempel: En ny bestilling har kommet inn.",
       "relationPlaceholder": "En variabel med rader, for eksempel {template}",
-      "clearVariable": "Bruk en verdi i stedet for en variabel"
+      "clearVariable": "Bruk en verdi i stedet for en variabel",
+      "agentVolume": "Mengde",
+      "agentDailyLimitBefore": "Høyst",
+      "agentDailyLimitAfter": "kjøringer om dagen",
+      "agentNoLimit": "Ingen grense",
+      "agentSampleBefore": "Bare på",
+      "agentSampleAfter": "% av radene",
+      "agentVolumeHelp": "Start i det små mens agenten gjør seg fortjent til tillit: rader over grensen eller utenfor utvalget hoppes over, og utvalget har alltid de samme radene."
     },
     "webhook": {
       "title": "Signering av webhooks",
@@ -1721,7 +1729,9 @@
         "emailOff": "E-post på rader er slått av",
         "noPerson": "Hoppet over: kjøringen ble ikke startet av en endring fra en person",
         "tooLate": "Hoppet over: for lenge etter endringen til å feire den",
-        "templateGone": "Radmalen finnes ikke lenger"
+        "templateGone": "Radmalen finnes ikke lenger",
+        "sampledOut": "Hoppet over: raden er utenfor agentens utvalg",
+        "dailyLimit": "Hoppet over: agenten har nådd sin daglige grense for denne automatiseringen"
       },
       "waitingApproval": "Venter på godkjenning",
       "approval": {

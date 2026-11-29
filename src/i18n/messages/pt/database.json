@@ -1586,7 +1586,8 @@
         "needThreshold": "Digite o número para comparar.",
         "needButton": "Escolha o botão que a executa.",
         "needChannel": "Escolha o canal onde publicar.",
-        "needChannelMessage": "Escreva a mensagem a publicar."
+        "needChannelMessage": "Escreva a mensagem a publicar.",
+        "badVolume": "O limite diário é um número inteiro de 1 a 1000, e a amostra uma porcentagem de 1 a 100."
       },
       "agent": "Agente",
       "chooseAgent": "Escolha um agente…",
@@ -1630,7 +1631,14 @@
       "message": "Mensagem (opcional)",
       "messagePlaceholder": "Por exemplo: Chegou um novo pedido.",
       "relationPlaceholder": "Uma variável com linhas, como {template}",
-      "clearVariable": "Usar um valor em vez de uma variável"
+      "clearVariable": "Usar um valor em vez de uma variável",
+      "agentVolume": "Volume",
+      "agentDailyLimitBefore": "No máximo",
+      "agentDailyLimitAfter": "execuções por dia",
+      "agentNoLimit": "Sem limite",
+      "agentSampleBefore": "Só em",
+      "agentSampleAfter": "% das linhas",
+      "agentVolumeHelp": "Comece pequeno enquanto o agente ganha confiança: linhas além do limite ou fora da amostra são ignoradas, e a amostra tem sempre as mesmas linhas."
     },
     "webhook": {
       "title": "Assinatura do webhook",
@@ -1721,7 +1729,9 @@
         "emailOff": "O e-mail nas linhas está desativado",
         "noPerson": "Ignorado: nenhuma alteração de uma pessoa iniciou esta execução",
         "tooLate": "Ignorado: passou tempo demais desde a alteração para celebrá-la",
-        "templateGone": "O modelo de linha já não existe"
+        "templateGone": "O modelo de linha já não existe",
+        "sampledOut": "Ignorada: a linha está fora da amostra do agente",
+        "dailyLimit": "Ignorada: o agente atingiu o limite diário desta automação"
       },
       "waitingApproval": "Aguardando aprovação",
       "approval": {

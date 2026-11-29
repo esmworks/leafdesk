@@ -1586,7 +1586,8 @@
         "needThreshold": "比較する数値を入力してください。",
         "needButton": "実行するボタンを選んでください。",
         "needChannel": "投稿先のチャンネルを選択してください。",
-        "needChannelMessage": "投稿するメッセージを入力してください。"
+        "needChannelMessage": "投稿するメッセージを入力してください。",
+        "badVolume": "1 日の上限は 1〜1000 の整数、サンプルは 1〜100 のパーセントで指定してください。"
       },
       "agent": "エージェント",
       "chooseAgent": "エージェントを選択…",
@@ -1630,7 +1631,14 @@
       "message": "メッセージ（任意）",
       "messagePlaceholder": "例：新しい注文が届きました。",
       "relationPlaceholder": "行を含む変数（例：{template}）",
-      "clearVariable": "変数の代わりに値を使う"
+      "clearVariable": "変数の代わりに値を使う",
+      "agentVolume": "実行量",
+      "agentDailyLimitBefore": "1 日あたり最大",
+      "agentDailyLimitAfter": "回まで実行",
+      "agentNoLimit": "上限なし",
+      "agentSampleBefore": "行の",
+      "agentSampleAfter": "% のみ",
+      "agentVolumeHelp": "エージェントが信頼を得るまでは小さく始めましょう。上限を超えた行やサンプル外の行はスキップされ、サンプルに入る行は常に同じです。"
     },
     "webhook": {
       "title": "Webhookの署名",
@@ -1721,7 +1729,9 @@
         "emailOff": "行のメールがオフです",
         "noPerson": "スキップ: この実行は人による変更で始まっていません",
         "tooLate": "スキップ: 変更から時間がたちすぎています",
-        "templateGone": "行テンプレートはもう存在しません"
+        "templateGone": "行テンプレートはもう存在しません",
+        "sampledOut": "スキップ: 行がエージェントのサンプル外です",
+        "dailyLimit": "スキップ: エージェントはこのオートメーションの 1 日の上限に達しました"
       },
       "waitingApproval": "承認待ち",
       "approval": {

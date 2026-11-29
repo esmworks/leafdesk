@@ -1586,7 +1586,8 @@
         "needThreshold": "Indtast tallet, der skal sammenlignes med.",
         "needButton": "Vælg den knap, der kører den.",
         "needChannel": "Vælg den kanal, der skal skrives i.",
-        "needChannelMessage": "Skriv den besked, der skal sendes."
+        "needChannelMessage": "Skriv den besked, der skal sendes.",
+        "badVolume": "Den daglige grænse er et helt tal fra 1 til 1000, og stikprøven en procent fra 1 til 100."
       },
       "agent": "Agent",
       "chooseAgent": "Vælg en agent…",
@@ -1630,7 +1631,14 @@
       "message": "Besked (valgfri)",
       "messagePlaceholder": "For eksempel: Der er kommet en ny ordre.",
       "relationPlaceholder": "En variabel med rækker, såsom {template}",
-      "clearVariable": "Brug en værdi i stedet for en variabel"
+      "clearVariable": "Brug en værdi i stedet for en variabel",
+      "agentVolume": "Mængde",
+      "agentDailyLimitBefore": "Højst",
+      "agentDailyLimitAfter": "kørsler om dagen",
+      "agentNoLimit": "Ingen grænse",
+      "agentSampleBefore": "Kun på",
+      "agentSampleAfter": "% af rækkerne",
+      "agentVolumeHelp": "Start i det små, mens agenten gør sig fortjent til tillid: rækker over grænsen eller uden for stikprøven springes over, og stikprøven indeholder altid de samme rækker."
     },
     "webhook": {
       "title": "Webhook-signering",
@@ -1721,7 +1729,9 @@
         "emailOff": "E-mail på rækker er slået fra",
         "noPerson": "Sprunget over: ingen persons ændring startede denne kørsel",
         "tooLate": "Sprunget over: for længe efter ændringen til at fejre den",
-        "templateGone": "Rækkeskabelonen findes ikke længere"
+        "templateGone": "Rækkeskabelonen findes ikke længere",
+        "sampledOut": "Sprunget over: rækken er uden for agentens stikprøve",
+        "dailyLimit": "Sprunget over: agenten har nået sin daglige grænse for denne automatisering"
       },
       "waitingApproval": "Venter på godkendelse",
       "approval": {

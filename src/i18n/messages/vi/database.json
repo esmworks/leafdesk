@@ -1586,7 +1586,8 @@
         "needThreshold": "Hãy nhập số để so sánh.",
         "needButton": "Chọn nút chạy nó.",
         "needChannel": "Hãy chọn kênh để đăng.",
-        "needChannelMessage": "Hãy viết tin nhắn cần đăng."
+        "needChannelMessage": "Hãy viết tin nhắn cần đăng.",
+        "badVolume": "Giới hạn hằng ngày là số nguyên từ 1 đến 1000, còn mẫu là phần trăm từ 1 đến 100."
       },
       "agent": "Tác tử",
       "chooseAgent": "Chọn một tác tử…",
@@ -1630,7 +1631,14 @@
       "message": "Thông điệp (không bắt buộc)",
       "messagePlaceholder": "Ví dụ: Có một đơn hàng mới.",
       "relationPlaceholder": "Một biến chứa các hàng, chẳng hạn {template}",
-      "clearVariable": "Dùng một giá trị thay cho biến"
+      "clearVariable": "Dùng một giá trị thay cho biến",
+      "agentVolume": "Khối lượng",
+      "agentDailyLimitBefore": "Tối đa",
+      "agentDailyLimitAfter": "lần chạy mỗi ngày",
+      "agentNoLimit": "Không giới hạn",
+      "agentSampleBefore": "Chỉ trên",
+      "agentSampleAfter": "% số hàng",
+      "agentVolumeHelp": "Hãy bắt đầu nhỏ trong khi tác tử tạo dựng lòng tin: các hàng vượt giới hạn hoặc nằm ngoài mẫu sẽ bị bỏ qua, và mẫu luôn gồm cùng các hàng."
     },
     "webhook": {
       "title": "Ký webhook",
@@ -1721,7 +1729,9 @@
         "emailOff": "Email trên hàng đã bị tắt",
         "noPerson": "Đã bỏ qua: không có thay đổi của ai đã bắt đầu lần chạy này",
         "tooLate": "Đã bỏ qua: quá lâu sau thay đổi để ăn mừng",
-        "templateGone": "Mẫu hàng không còn tồn tại"
+        "templateGone": "Mẫu hàng không còn tồn tại",
+        "sampledOut": "Đã bỏ qua: hàng nằm ngoài mẫu của tác tử",
+        "dailyLimit": "Đã bỏ qua: tác tử đã đạt giới hạn hằng ngày cho tự động hóa này"
       },
       "waitingApproval": "Đang chờ phê duyệt",
       "approval": {

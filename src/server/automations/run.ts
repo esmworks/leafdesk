@@ -1,11 +1,12 @@
 import { createHash } from "node:crypto";
 import { and, eq, inArray, lte, sql } from "drizzle-orm";
 import { db } from "@/db";
-import { automationRun, automationVersion, databaseAutomation, databaseView, notification, page, user, type AutomationDefinition } from "@/db/schema";
+import { agentRun, automationRun, automationVersion, databaseAutomation, databaseView, notification, page, user, type AutomationDefinition } from "@/db/schema";
 import {
   APPROVAL_TEST_CODE,
   FINISHED_RUN_STATUSES,
   forEachOf,
+  inSample,
   hasRow,
   httpRetriable,
   isDynamicValue,
@@ -345,6 +346,12 @@ export async function processRun(run: Run) {
           const liveSet = await liveIds();
           result = await notify(ctx, row ?? null, { ...action, propertyIds: action.propertyIds.filter((id) => liveSet.has(id)) }, ctx.scope);
         } else if (action.type === "run_agent" && !action.forEach) {
+          // A run its volume holds back (a daily limit, a sample) is skipped, not failed.
+          const held = step.agentRunId ? null : await agentRampHold(automation.id, action, run.rowId!);
+          if (held) {
+            Object.assign(step, { status: "skipped", code: held });
+            continue;
+          }
           // Queued once (a retry of the run doesn't queue it again); it runs apart, as the agent.
           const prompt = resolveText(action.prompt, ctx.scope).value;
           step.agentRunId ??= (
@@ -979,6 +986,27 @@ const followUpFailure = (error: unknown): EnrollOutcome[] => {
 const followUpCode = (code: SequenceErrorCode | undefined) => (code === "notFound" ? "sequenceGone" : (code ?? "error"));
 
 /** Does a row step once for each found row, each with `{{item.…}}` set to that row. */
+/**
+ * Why a "Run an agent" step starts no run on this row, if its volume holds it back: the row is out
+ * of its sample (`sampledOut`, the same row always), or the automation started its daily limit of
+ * the agent's runs today, UTC (`dailyLimit`; runs started at the same moment may pass it by one).
+ */
+async function agentRampHold(automationId: string, action: Extract<AutomationAction, { type: "run_agent" }>, rowId: string): Promise<"sampledOut" | "dailyLimit" | null> {
+  if (action.sample !== undefined && !inSample(`${automationId}:${rowId}`, action.sample)) return "sampledOut";
+  if (action.dailyLimit === undefined) return null;
+  const [{ started }] = await db
+    .select({ started: sql<number>`count(*)`.mapWith(Number) })
+    .from(agentRun)
+    .where(
+      and(
+        eq(agentRun.agentId, action.agentId),
+        sql`${agentRun.source}->>'automationId' = ${automationId}`,
+        sql`${agentRun.createdAt} >= date_trunc('day', now() at time zone 'utc') at time zone 'utc'`,
+      ),
+    );
+  return started >= action.dailyLimit ? "dailyLimit" : null;
+}
+
 async function forEach(ctx: StepContext, action: AutomationAction, step: AutomationStep): Promise<StepResult> {
   const over = forEachOf(action)!;
   const rows = foundRows(ctx, over);
@@ -999,6 +1027,12 @@ async function forEach(ctx: StepContext, action: AutomationAction, step: Automat
         notified += result.notified ?? 0;
         outputs.push(result.output);
       } else if (action.type === "run_agent") {
+        const held = agentRunIds[n] ? null : await agentRampHold(ctx.automation.id, action, item.id);
+        if (held) {
+          items.push({ rowId: item.id, title: item.title, status: "skipped", code: held });
+          outputs.push(null);
+          continue;
+        }
         // A run taken again finds the agent runs it already queued (startTriggered is idempotent per row).
         const prompt = resolveText(action.prompt, scope).value;
         const webhookRun = ctx.run.origin === "incoming_webhook";
