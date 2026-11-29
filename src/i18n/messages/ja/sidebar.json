@@ -416,7 +416,9 @@
     "removeGroup": "グループを削除",
     "groupName": "グループ名",
     "emptyGroup": "ここにエージェントをドラッグ",
-    "other": "その他のエージェント"
+    "other": "その他のエージェント",
+    "newPipeline": "共有パイプライン",
+    "newPipelineHint": "リクエスト用データベース、エージェント、それらをつなぐオートメーション"
   },
   "agentChains": {
     "heading": "チェーン",

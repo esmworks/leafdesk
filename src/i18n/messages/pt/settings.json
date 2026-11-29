@@ -945,7 +945,9 @@
         "tooManyEvals": "O agente já tem o máximo de testes permitido.",
         "evalTarget": "Escolha quais instruções testar.",
         "noEvals": "Adicione um teste primeiro.",
-        "evalRunning": "Os testes já estão em execução."
+        "evalRunning": "Os testes já estão em execução.",
+        "pipelineName": "Dê um nome ao fluxo (até 80 caracteres).",
+        "pipelineJob": "Diga o que o agente faz com cada pedido."
       },
       "noteEmpty": "Escreva o que o agente deve lembrar.",
       "noteTooLong": "Uma nota pode ter no máximo {max} caracteres.",
@@ -1304,6 +1306,22 @@
         "discard": "Descartar rascunho",
         "confirmDiscard": "Descartar o rascunho?"
       }
+    },
+    "pipeline": {
+      "title": "Criar um fluxo compartilhado",
+      "help": "Um fluxo compartilhado reúne num só lugar o trabalho que sua equipe pede repetidamente: qualquer pessoa adiciona um pedido como linha e um agente o faz. Você cuida do agente (instruções, testes e avaliações); os demais só adicionam linhas.",
+      "name": "Nome",
+      "namePlaceholder": "Por exemplo: Apresentações, Notas de versão, Perguntas sobre dados",
+      "job": "O que o agente faz com cada pedido",
+      "jobPlaceholder": "Por exemplo: Faça a partir do pedido uma apresentação no nosso estilo: um slide de título, no máximo dez slides de conteúdo e um de encerramento. Use a página do guia da marca.",
+      "makes": "O que é criado",
+      "parts": {
+        "database": "Um banco de dados no espaço da equipe, com Status, Resultado e Pedido por, e um quadro por status",
+        "agent": "Um agente com estas instruções, que você pode testar e alterar",
+        "automation": "Uma automação que executa o agente em cada novo pedido, marcando-o Em andamento",
+        "notify": "Um aviso a quem pediu quando o pedido estiver Concluído"
+      },
+      "create": "Criar"
     }
   },
   "analytics": {

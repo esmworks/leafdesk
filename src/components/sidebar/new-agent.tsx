@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { AgentDescribeDialog } from "@/components/settings/agent-describe-dialog";
 import { AgentForm } from "@/components/settings/agent-dialog";
+import { AgentPipelineDialog } from "@/components/settings/agent-pipeline-dialog";
 import { Dialog, DialogHeader } from "@/components/ui";
 import type { AgentView } from "@/lib/agents";
 import type { AgentCreationInfo } from "@/server/agents/creation";
@@ -17,16 +18,20 @@ export function NewAgentDialog({
   info,
   onClose,
   onCreated,
+  onPipeline,
 }: {
   workspaceId: string;
-  kind: "blank" | "describe";
+  kind: "blank" | "describe" | "pipeline";
   info: AgentCreationInfo;
   onClose: () => void;
   /** The agent made; `kind` says where its settings go on (what it may open, or the rest). */
   onCreated: (agent: AgentView, kind: "blank" | "describe") => void;
+  /** A pipeline was set up: its request database opens. */
+  onPipeline?: (databaseId: string) => void;
 }) {
   const t = useTranslations("settings.agents");
   const tc = useTranslations("common");
+  if (kind === "pipeline") return <AgentPipelineDialog workspaceId={workspaceId} onClose={onClose} onCreated={(_agent, databaseId) => (onPipeline ? onPipeline(databaseId) : onClose())} />;
   if (kind === "describe" && info.ai === "on") {
     return (
       <AgentDescribeDialog

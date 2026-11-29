@@ -945,7 +945,9 @@
         "tooManyEvals": "Agenten har allerede så mange tester som den kan ha.",
         "evalTarget": "Velg hvilke instruksjoner som skal testes.",
         "noEvals": "Legg til en test først.",
-        "evalRunning": "Testene kjører allerede."
+        "evalRunning": "Testene kjører allerede.",
+        "pipelineName": "Gi pipelinen et navn (opptil 80 tegn).",
+        "pipelineJob": "Skriv hva agenten gjør med hver forespørsel."
       },
       "noteEmpty": "Skriv hva agenten skal huske.",
       "noteTooLong": "Et notat kan ha høyst {max} tegn.",
@@ -1304,6 +1306,22 @@
         "discard": "Forkast utkast",
         "confirmDiscard": "Forkaste utkastet?"
       }
+    },
+    "pipeline": {
+      "title": "Sett opp en delt pipeline",
+      "help": "En delt pipeline samler arbeid teamet ber om igjen og igjen på ett sted: alle legger inn en forespørsel som en rad, og en agent gjør jobben. Du tar deg av agenten (instruksjoner, tester og vurderinger); alle andre legger bare inn rader.",
+      "name": "Navn",
+      "namePlaceholder": "For eksempel: Presentasjoner, Versjonsnotater, Dataspørsmål",
+      "job": "Hva agenten gjør med hver forespørsel",
+      "jobPlaceholder": "For eksempel: Lag en presentasjon i vår stil ut fra forespørselen: et tittellysbilde, høyst ti innholdslysbilder og et avslutningslysbilde. Bruk siden med merkevareguiden.",
+      "makes": "Hva som opprettes",
+      "parts": {
+        "database": "En database i teamets område med Status, Resultat og Bestilt av, og en tavle etter status",
+        "agent": "En agent med disse instruksjonene, som du kan teste og endre",
+        "automation": "En automatisering som kjører agenten på hver ny forespørsel og markerer den Pågår",
+        "notify": "En melding til den som spurte når forespørselen er Ferdig"
+      },
+      "create": "Sett opp"
     }
   },
   "analytics": {

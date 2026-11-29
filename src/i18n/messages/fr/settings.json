@@ -945,7 +945,9 @@
         "tooManyEvals": "L’agent a déjà autant de tests que possible.",
         "evalTarget": "Choisissez les instructions à tester.",
         "noEvals": "Ajoutez d’abord un test.",
-        "evalRunning": "Des tests sont déjà en cours."
+        "evalRunning": "Des tests sont déjà en cours.",
+        "pipelineName": "Donnez un nom à la chaîne (80 caractères au plus).",
+        "pipelineJob": "Indiquez ce que l’agent fait de chaque demande."
       },
       "noteEmpty": "Écrivez ce que l’agent doit retenir.",
       "noteTooLong": "Une note peut contenir au plus {max} caractères.",
@@ -1304,6 +1306,22 @@
         "discard": "Abandonner le brouillon",
         "confirmDiscard": "Abandonner le brouillon ?"
       }
+    },
+    "pipeline": {
+      "title": "Créer une chaîne partagée",
+      "help": "Une chaîne partagée regroupe le travail que votre équipe demande encore et encore : chacun ajoute une demande en tant que ligne, et un agent la traite. Vous vous occupez de l’agent (instructions, tests et évaluations) ; les autres ajoutent simplement des lignes.",
+      "name": "Nom",
+      "namePlaceholder": "Par exemple : Présentations, Notes de version, Questions de données",
+      "job": "Ce que l’agent fait de chaque demande",
+      "jobPlaceholder": "Par exemple : Crée à partir de la demande une présentation dans notre style : une diapositive de titre, au plus dix diapositives de contenu et une de conclusion. Utilise la page de la charte graphique.",
+      "makes": "Ce qui est créé",
+      "parts": {
+        "database": "Une base de données dans l’espace de l’équipe, avec Statut, Résultat et Demandé par, et un tableau par statut",
+        "agent": "Un agent avec ces instructions, que vous pouvez tester et modifier",
+        "automation": "Une automatisation qui lance l’agent sur chaque nouvelle demande et la passe En cours",
+        "notify": "Un avis à l’auteur quand la demande est terminée"
+      },
+      "create": "Créer"
     }
   },
   "analytics": {

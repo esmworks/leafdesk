@@ -945,7 +945,9 @@
         "tooManyEvals": "The agent has as many tests as it may.",
         "evalTarget": "Choose which instructions to test.",
         "noEvals": "Add a test first.",
-        "evalRunning": "Tests are already running."
+        "evalRunning": "Tests are already running.",
+        "pipelineName": "Name the pipeline (up to 80 characters).",
+        "pipelineJob": "Say what the agent does with each request."
       },
       "noteEmpty": "Write what the agent should remember.",
       "noteTooLong": "A note can have at most {max} characters.",
@@ -1304,6 +1306,22 @@
         "discard": "Discard draft",
         "confirmDiscard": "Discard the draft?"
       }
+    },
+    "pipeline": {
+      "title": "Set up a shared pipeline",
+      "help": "A shared pipeline turns work your team asks for again and again into one place: anyone adds a request as a row, and an agent does it. You look after the agent (its instructions, tests and ratings); everyone else just adds rows.",
+      "name": "Name",
+      "namePlaceholder": "For example: Slide decks, Release notes, Data questions",
+      "job": "What the agent does with each request",
+      "jobPlaceholder": "For example: Make a slide deck in our style from the request: a title slide, at most ten content slides and a closing slide. Use the brand guide page.",
+      "makes": "What it makes",
+      "parts": {
+        "database": "A database in the team's space, with Status, Result and Requested by, and a board by status",
+        "agent": "An agent with these instructions, which you can test and change",
+        "automation": "An automation that runs the agent on each new request, marking it Doing",
+        "notify": "A notice to whoever asked when the request is Done"
+      },
+      "create": "Set it up"
     }
   },
   "analytics": {

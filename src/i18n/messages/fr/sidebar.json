@@ -416,7 +416,9 @@
     "removeGroup": "Supprimer le groupe",
     "groupName": "Nom du groupe",
     "emptyGroup": "Faites glisser des agents ici",
-    "other": "Autres agents"
+    "other": "Autres agents",
+    "newPipeline": "Chaîne partagée",
+    "newPipelineHint": "Une base de demandes, un agent et les automatisations qui les relient"
   },
   "agentChains": {
     "heading": "Chaînes",

@@ -19,11 +19,19 @@
   give it, while rows people add start empty and show what they still need. *+* → *AI check* adds
   a select that AI fills in against rules you write, from each row's values and page, again as the
   row changes. Over MCP: `update_database_property` `required`.
+- **Shared pipelines.** *New agent* → *Shared pipeline* sets up, in one step, a request database
+  in the team's space with a status board, an agent that does each request and the automations
+  that hand it new requests and tell whoever asked when one is done.
 
 - **A Dokploy template.** `deploy/dokploy/leafdesk` runs the published image beside its own
   PostgreSQL as one Dokploy Compose service, with the auth secret and the database password made
   when it is created; `pnpm tsx scripts/dokploy-template.ts` prints it for Dokploy's Import (see
   docs/self-hosting.md).
+
+### Fixed
+
+- **Automations notify the people a created-by or last-edited-by property names.** A *Notify* step
+  naming such a property found no one, since those people aren't kept in the row's values.
 
 ## 0.9.0 — 2026-11-19
 

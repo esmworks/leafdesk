@@ -945,7 +945,9 @@
         "tooManyEvals": "Agen sudah memiliki jumlah pengujian maksimum.",
         "evalTarget": "Pilih instruksi yang akan diuji.",
         "noEvals": "Tambahkan pengujian terlebih dahulu.",
-        "evalRunning": "Pengujian sudah berjalan."
+        "evalRunning": "Pengujian sudah berjalan.",
+        "pipelineName": "Beri nama alur kerja (hingga 80 karakter).",
+        "pipelineJob": "Tulis apa yang dilakukan agen dengan setiap permintaan."
       },
       "noteEmpty": "Tulis apa yang harus diingat agen.",
       "noteTooLong": "Catatan dapat memiliki paling banyak {max} karakter.",
@@ -1304,6 +1306,22 @@
         "discard": "Buang draf",
         "confirmDiscard": "Buang draf?"
       }
+    },
+    "pipeline": {
+      "title": "Siapkan alur kerja bersama",
+      "help": "Alur kerja bersama mengumpulkan pekerjaan yang terus diminta tim Anda di satu tempat: siapa pun menambahkan permintaan sebagai baris, dan agen mengerjakannya. Anda mengurus agennya (instruksi, pengujian, dan penilaian); yang lain cukup menambahkan baris.",
+      "name": "Nama",
+      "namePlaceholder": "Misalnya: Presentasi, Catatan rilis, Pertanyaan data",
+      "job": "Yang dilakukan agen dengan setiap permintaan",
+      "jobPlaceholder": "Misalnya: Buat presentasi dengan gaya kami dari permintaan: satu slide judul, paling banyak sepuluh slide isi, dan satu slide penutup. Gunakan halaman panduan merek.",
+      "makes": "Yang dibuat",
+      "parts": {
+        "database": "Database di ruang tim dengan Status, Hasil, dan Diminta oleh, serta papan per status",
+        "agent": "Agen dengan instruksi ini, yang bisa Anda uji dan ubah",
+        "automation": "Otomatisasi yang menjalankan agen pada setiap permintaan baru dan menandainya Dikerjakan",
+        "notify": "Pemberitahuan kepada peminta saat permintaan Selesai"
+      },
+      "create": "Siapkan"
     }
   },
   "analytics": {

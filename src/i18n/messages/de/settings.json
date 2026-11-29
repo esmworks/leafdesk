@@ -945,7 +945,9 @@
         "tooManyEvals": "Der Agent hat bereits so viele Tests wie möglich.",
         "evalTarget": "Wählen Sie, welche Anweisungen getestet werden.",
         "noEvals": "Fügen Sie zuerst einen Test hinzu.",
-        "evalRunning": "Die Tests laufen bereits."
+        "evalRunning": "Die Tests laufen bereits.",
+        "pipelineName": "Geben Sie der Pipeline einen Namen (bis zu 80 Zeichen).",
+        "pipelineJob": "Beschreiben Sie, was der Agent mit jeder Anfrage tut."
       },
       "noteEmpty": "Schreiben Sie, was sich der Agent merken soll.",
       "noteTooLong": "Eine Notiz darf höchstens {max} Zeichen haben.",
@@ -1304,6 +1306,22 @@
         "discard": "Entwurf verwerfen",
         "confirmDiscard": "Entwurf verwerfen?"
       }
+    },
+    "pipeline": {
+      "title": "Gemeinsame Pipeline einrichten",
+      "help": "Eine gemeinsame Pipeline bündelt Arbeit, die Ihr Team immer wieder anfragt, an einem Ort: Jeder trägt eine Anfrage als Zeile ein, und ein Agent erledigt sie. Sie kümmern sich um den Agenten (Anweisungen, Tests und Bewertungen); alle anderen tragen nur Zeilen ein.",
+      "name": "Name",
+      "namePlaceholder": "Zum Beispiel: Präsentationen, Versionshinweise, Datenfragen",
+      "job": "Was der Agent mit jeder Anfrage tut",
+      "jobPlaceholder": "Zum Beispiel: Erstelle aus der Anfrage eine Präsentation in unserem Stil: eine Titelfolie, höchstens zehn Inhaltsfolien und eine Schlussfolie. Nutze die Seite mit dem Markenleitfaden.",
+      "makes": "Was angelegt wird",
+      "parts": {
+        "database": "Eine Datenbank im Bereich des Teams mit Status, Ergebnis und Angefragt von, und ein Board nach Status",
+        "agent": "Ein Agent mit diesen Anweisungen, die Sie testen und ändern können",
+        "automation": "Eine Automatisierung, die den Agenten bei jeder neuen Anfrage ausführt und sie auf In Arbeit setzt",
+        "notify": "Eine Benachrichtigung an den Anfragenden, wenn die Anfrage erledigt ist"
+      },
+      "create": "Einrichten"
     }
   },
   "analytics": {

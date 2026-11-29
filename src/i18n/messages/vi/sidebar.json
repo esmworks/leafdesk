@@ -416,7 +416,9 @@
     "removeGroup": "Xóa nhóm",
     "groupName": "Tên nhóm",
     "emptyGroup": "Kéo tác nhân vào đây",
-    "other": "Tác nhân khác"
+    "other": "Tác nhân khác",
+    "newPipeline": "Quy trình dùng chung",
+    "newPipelineHint": "Cơ sở dữ liệu yêu cầu, một tác tử và các tự động hóa nối chúng"
   },
   "agentChains": {
     "heading": "Chuỗi",

@@ -18,6 +18,7 @@ import { isDatabaseErrorCode, PropertyValueError } from "@/lib/properties";
 import { AccessError } from "@/server/access";
 import { isAiError } from "@/server/ai";
 import { installBuiltinAgent } from "@/server/agents/builtin";
+import { createPipeline } from "@/server/agents/pipeline";
 import { agentCreationInfo } from "@/server/agents/creation";
 import { createAgentFromDraft, draftAgent, type DraftedAgentInput } from "@/server/agents/draft";
 import { duplicateAgent } from "@/server/agents/duplicate";
@@ -69,7 +70,7 @@ import { requireUserId } from "@/server/session";
 // messages in production.
 
 /** Reasons an `invalid` error names, each with its own message. */
-const INVALID_REASONS = ["runUnfinished", "rating", "feedbackNote", "draftLength", "noDraft", "evalInput", "evalInputLength", "evalNameLength", "evalCriteriaLength", "tooManyEvals", "evalTarget", "noEvals", "evalRunning", "name", "icon", "level", "template", "database", "property", "option", "rules", "pages", "limit", "task", "taskLength", "repeat", "helpers", "manager", "managerLoop", "shareLevel", "mailRecipients", "requestTokens", "requestNote", "noLimit", "mailbox", "quietHours", "dailyChangeLimit", "chainName", "chainNameLength", "chainSteps", "chainAgent"] as const;
+const INVALID_REASONS = ["pipelineName", "pipelineJob", "runUnfinished", "rating", "feedbackNote", "draftLength", "noDraft", "evalInput", "evalInputLength", "evalNameLength", "evalCriteriaLength", "tooManyEvals", "evalTarget", "noEvals", "evalRunning", "name", "icon", "level", "template", "database", "property", "option", "rules", "pages", "limit", "task", "taskLength", "repeat", "helpers", "manager", "managerLoop", "shareLevel", "mailRecipients", "requestTokens", "requestNote", "noLimit", "mailbox", "quietHours", "dailyChangeLimit", "chainName", "chainNameLength", "chainSteps", "chainAgent"] as const;
 type InvalidReason = (typeof INVALID_REASONS)[number];
 const isInvalidReason = (value: unknown): value is InvalidReason => (INVALID_REASONS as readonly unknown[]).includes(value);
 
@@ -487,6 +488,12 @@ export async function builtinAgentPropertiesAction(workspaceId: string, database
 export async function installBuiltinAgentAction(workspaceId: string, setup: BuiltinAgentSetup) {
   const locale = await getLocale();
   return run(workspaceId, (userId) => installBuiltinAgent(userId, workspaceId, setup, { locale }), { refresh: true });
+}
+
+/** Sets up a shared pipeline (server/agents/pipeline.ts): a request database, its agent and automations, in the person's language. */
+export async function createPipelineAction(workspaceId: string, value: { name: string; job: string }) {
+  const locale = await getLocale();
+  return run(workspaceId, (userId) => createPipeline(userId, workspaceId, { name: value?.name, job: value?.job }, { locale }), { refresh: true });
 }
 
 /** A draft of an agent doing what `description` says (server/agents/draft.ts); nothing is saved. */

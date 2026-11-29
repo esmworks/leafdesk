@@ -945,7 +945,9 @@
         "tooManyEvals": "Agentilla on jo niin monta testiä kuin sillä voi olla.",
         "evalTarget": "Valitse testattavat ohjeet.",
         "noEvals": "Lisää ensin testi.",
-        "evalRunning": "Testit ovat jo käynnissä."
+        "evalRunning": "Testit ovat jo käynnissä.",
+        "pipelineName": "Anna putkelle nimi (enintään 80 merkkiä).",
+        "pipelineJob": "Kerro, mitä agentti tekee jokaiselle pyynnölle."
       },
       "noteEmpty": "Kirjoita, mitä agentin pitäisi muistaa.",
       "noteTooLong": "Muistiinpanossa voi olla enintään {max} merkkiä.",
@@ -1304,6 +1306,22 @@
         "discard": "Hylkää luonnos",
         "confirmDiscard": "Hylätäänkö luonnos?"
       }
+    },
+    "pipeline": {
+      "title": "Luo jaettu putki",
+      "help": "Jaettu putki kokoaa yhteen paikkaan työn, jota tiimisi pyytää yhä uudelleen: kuka tahansa lisää pyynnön rivinä, ja agentti hoitaa sen. Sinä huolehdit agentista (ohjeet, testit ja arviot); muut vain lisäävät rivejä.",
+      "name": "Nimi",
+      "namePlaceholder": "Esimerkiksi: Esitykset, Julkaisutiedot, Datakysymykset",
+      "job": "Mitä agentti tekee jokaiselle pyynnölle",
+      "jobPlaceholder": "Esimerkiksi: Tee pyynnöstä esitys tyylillämme: otsikkodia, enintään kymmenen sisältödiaa ja loppudia. Käytä brändiohjesivua.",
+      "makes": "Mitä luodaan",
+      "parts": {
+        "database": "Tietokanta tiimin tilaan, jossa on Tila, Tulos ja Pyytäjä, sekä taulu tilan mukaan",
+        "agent": "Agentti näillä ohjeilla, joita voit testata ja muuttaa",
+        "automation": "Automaatio, joka ajaa agentin jokaiselle uudelle pyynnölle ja merkitsee sen Työn alla -tilaan",
+        "notify": "Ilmoitus pyytäjälle, kun pyyntö on Valmis"
+      },
+      "create": "Luo"
     }
   },
   "analytics": {

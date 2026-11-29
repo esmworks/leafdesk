@@ -745,6 +745,16 @@ the same way, and is recorded in the audit log; an archived agent is restored fi
 before history began start with their setup at that time as version 1. Versions go with workspace
 backups. Over MCP: `list_agent_versions` and `restore_agent_version`.
 
+**Shared pipelines.** Work a team asks for again and again (slide decks, release notes, data
+questions) can go through one agent that a few people look after: the sidebar's *Agents* tab →
+*New agent* → *Shared pipeline* takes a name and what the agent does with each request, and makes
+a database in the workspace's default teamspace (*Status*: To do, Doing, Needs review, Done;
+*Result*; *Requested by*; a board by status), an agent with those instructions, an automation that
+marks each new request Doing once it has a title and runs the agent on it, and one that tells
+whoever asked when it is Done. The agent marks a request Done, or Needs review with what a person
+should look at. Everything it makes is ordinary: change the agent, its tests, the automations'
+volume and the database as you like. It opens on the new database.
+
 **Rating runs.** Under a finished run in the agent's *Runs* section, anyone who sees the run
 (everyone who can edit the agent sees all of them, the others the runs they started) marks it
 *Good* or *Bad* and may add a note saying why. Each person has one rating per run; clicking it again

@@ -945,7 +945,9 @@
         "tooManyEvals": "El agente ya tiene tantas pruebas como puede.",
         "evalTarget": "Elige qué instrucciones probar.",
         "noEvals": "Añade primero una prueba.",
-        "evalRunning": "Ya se están ejecutando pruebas."
+        "evalRunning": "Ya se están ejecutando pruebas.",
+        "pipelineName": "Ponle un nombre al flujo (hasta 80 caracteres).",
+        "pipelineJob": "Indica qué hace el agente con cada solicitud."
       },
       "noteEmpty": "Escribe qué debe recordar el agente.",
       "noteTooLong": "Una nota puede tener como máximo {max} caracteres.",
@@ -1304,6 +1306,22 @@
         "discard": "Descartar borrador",
         "confirmDiscard": "¿Descartar el borrador?"
       }
+    },
+    "pipeline": {
+      "title": "Crear un flujo compartido",
+      "help": "Un flujo compartido reúne en un solo lugar el trabajo que tu equipo pide una y otra vez: cualquiera añade una solicitud como fila y un agente la hace. Tú te ocupas del agente (instrucciones, pruebas y valoraciones); los demás solo añaden filas.",
+      "name": "Nombre",
+      "namePlaceholder": "Por ejemplo: Presentaciones, Notas de versión, Preguntas de datos",
+      "job": "Qué hace el agente con cada solicitud",
+      "jobPlaceholder": "Por ejemplo: Haz una presentación con nuestro estilo a partir de la solicitud: una diapositiva de título, como máximo diez de contenido y una de cierre. Usa la página de la guía de marca.",
+      "makes": "Qué se crea",
+      "parts": {
+        "database": "Una base de datos en el espacio del equipo, con Estado, Resultado y Solicitado por, y un tablero por estado",
+        "agent": "Un agente con estas instrucciones, que puedes probar y cambiar",
+        "automation": "Una automatización que ejecuta el agente con cada nueva solicitud y la marca En curso",
+        "notify": "Un aviso a quien la pidió cuando la solicitud esté Hecha"
+      },
+      "create": "Crear"
     }
   },
   "analytics": {

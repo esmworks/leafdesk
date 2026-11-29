@@ -945,7 +945,9 @@
         "tooManyEvals": "L’agente ha già tutti i test che può avere.",
         "evalTarget": "Scegli quali istruzioni testare.",
         "noEvals": "Aggiungi prima un test.",
-        "evalRunning": "I test sono già in esecuzione."
+        "evalRunning": "I test sono già in esecuzione.",
+        "pipelineName": "Dai un nome al flusso (fino a 80 caratteri).",
+        "pipelineJob": "Scrivi cosa fa l’agente con ogni richiesta."
       },
       "noteEmpty": "Scrivi cosa deve ricordare l’agente.",
       "noteTooLong": "Una nota può avere al massimo {max} caratteri.",
@@ -1304,6 +1306,22 @@
         "discard": "Scarta bozza",
         "confirmDiscard": "Scartare la bozza?"
       }
+    },
+    "pipeline": {
+      "title": "Crea un flusso condiviso",
+      "help": "Un flusso condiviso raccoglie in un solo posto il lavoro che il tuo team chiede di continuo: chiunque aggiunge una richiesta come riga e un agente la evade. Tu ti occupi dell’agente (istruzioni, test e valutazioni); gli altri aggiungono solo righe.",
+      "name": "Nome",
+      "namePlaceholder": "Per esempio: Presentazioni, Note di rilascio, Domande sui dati",
+      "job": "Cosa fa l’agente con ogni richiesta",
+      "jobPlaceholder": "Per esempio: Prepara dalla richiesta una presentazione nel nostro stile: una slide di titolo, al massimo dieci slide di contenuto e una di chiusura. Usa la pagina della guida del marchio.",
+      "makes": "Cosa viene creato",
+      "parts": {
+        "database": "Un database nello spazio del team, con Stato, Risultato e Richiesto da, e una bacheca per stato",
+        "agent": "Un agente con queste istruzioni, che puoi testare e cambiare",
+        "automation": "Un’automazione che esegue l’agente su ogni nuova richiesta segnandola In corso",
+        "notify": "Un avviso a chi l’ha chiesta quando la richiesta è Fatta"
+      },
+      "create": "Crea"
     }
   },
   "analytics": {

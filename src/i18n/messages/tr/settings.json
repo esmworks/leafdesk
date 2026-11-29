@@ -945,7 +945,9 @@
         "tooManyEvals": "Ajanın olabilecek en fazla testi var.",
         "evalTarget": "Hangi talimatların test edileceğini seçin.",
         "noEvals": "Önce bir test ekleyin.",
-        "evalRunning": "Testler zaten çalışıyor."
+        "evalRunning": "Testler zaten çalışıyor.",
+        "pipelineName": "İş hattına bir ad verin (en fazla 80 karakter).",
+        "pipelineJob": "Ajanın her istekle ne yapacağını yazın."
       },
       "noteEmpty": "Ajanın neyi hatırlaması gerektiğini yazın.",
       "noteTooLong": "Bir not en fazla {max} karakter olabilir.",
@@ -1304,6 +1306,22 @@
         "discard": "Taslağı at",
         "confirmDiscard": "Taslak atılsın mı?"
       }
+    },
+    "pipeline": {
+      "title": "Paylaşılan iş hattı kur",
+      "help": "Paylaşılan bir iş hattı, ekibinizin tekrar tekrar istediği işi tek bir yere toplar: herkes isteği bir satır olarak ekler, bir ajan da yapar. Siz ajanla ilgilenirsiniz (talimatları, testleri ve puanları); diğer herkes yalnızca satır ekler.",
+      "name": "Ad",
+      "namePlaceholder": "Örneğin: Sunumlar, Sürüm notları, Veri soruları",
+      "job": "Ajan her istekle ne yapar",
+      "jobPlaceholder": "Örneğin: İstekten bizim tarzımızda bir sunum hazırla: bir başlık slaytı, en fazla on içerik slaytı ve bir kapanış slaytı. Marka rehberi sayfasını kullan.",
+      "makes": "Neler oluşturulur",
+      "parts": {
+        "database": "Ekibin alanında Durum, Sonuç ve İsteyen alanları olan bir veritabanı ve duruma göre bir pano",
+        "agent": "Bu talimatlarla, test edip değiştirebileceğiniz bir ajan",
+        "automation": "Her yeni istekte ajanı çalıştıran ve isteği Yapılıyor olarak işaretleyen bir otomasyon",
+        "notify": "İstek Tamamlandı olduğunda isteyene bir bildirim"
+      },
+      "create": "Kur"
     }
   },
   "analytics": {

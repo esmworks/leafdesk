@@ -416,7 +416,9 @@
     "removeGroup": "Hapus grup",
     "groupName": "Nama grup",
     "emptyGroup": "Seret agen ke sini",
-    "other": "Agen lainnya"
+    "other": "Agen lainnya",
+    "newPipeline": "Alur kerja bersama",
+    "newPipelineHint": "Database permintaan, agen, dan otomatisasi yang menghubungkannya"
   },
   "agentChains": {
     "heading": "Rantai",

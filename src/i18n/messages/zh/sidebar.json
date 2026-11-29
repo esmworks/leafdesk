@@ -416,7 +416,9 @@
     "removeGroup": "删除分组",
     "groupName": "分组名称",
     "emptyGroup": "把智能体拖到这里",
-    "other": "其他智能体"
+    "other": "其他智能体",
+    "newPipeline": "共享流水线",
+    "newPipelineHint": "请求数据库、智能体以及连接它们的自动化"
   },
   "agentChains": {
     "heading": "链",

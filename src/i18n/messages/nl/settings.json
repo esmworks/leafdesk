@@ -945,7 +945,9 @@
         "tooManyEvals": "De agent heeft al zoveel tests als mag.",
         "evalTarget": "Kies welke instructies u test.",
         "noEvals": "Voeg eerst een test toe.",
-        "evalRunning": "Er lopen al tests."
+        "evalRunning": "Er lopen al tests.",
+        "pipelineName": "Geef de pijplijn een naam (tot 80 tekens).",
+        "pipelineJob": "Zeg wat de agent met elk verzoek doet."
       },
       "noteEmpty": "Schrijf wat de agent moet onthouden.",
       "noteTooLong": "Een notitie mag maximaal {max} tekens hebben.",
@@ -1304,6 +1306,22 @@
         "discard": "Concept weggooien",
         "confirmDiscard": "Concept weggooien?"
       }
+    },
+    "pipeline": {
+      "title": "Gedeelde pijplijn opzetten",
+      "help": "Een gedeelde pijplijn bundelt werk waar je team steeds weer om vraagt op één plek: iedereen voegt een verzoek toe als rij, en een agent voert het uit. Jij zorgt voor de agent (instructies, tests en beoordelingen); de rest voegt alleen rijen toe.",
+      "name": "Naam",
+      "namePlaceholder": "Bijvoorbeeld: Presentaties, Release-notes, Datavragen",
+      "job": "Wat de agent met elk verzoek doet",
+      "jobPlaceholder": "Bijvoorbeeld: Maak van het verzoek een presentatie in onze stijl: een titeldia, hoogstens tien inhoudsdia's en een slotdia. Gebruik de pagina met de huisstijlgids.",
+      "makes": "Wat er wordt gemaakt",
+      "parts": {
+        "database": "Een database in de ruimte van het team, met Status, Resultaat en Aangevraagd door, en een bord per status",
+        "agent": "Een agent met deze instructies, die je kunt testen en aanpassen",
+        "automation": "Een automatisering die de agent op elk nieuw verzoek uitvoert en het op Bezig zet",
+        "notify": "Een melding aan de aanvrager wanneer het verzoek Klaar is"
+      },
+      "create": "Opzetten"
     }
   },
   "analytics": {

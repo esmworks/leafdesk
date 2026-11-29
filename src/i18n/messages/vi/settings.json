@@ -945,7 +945,9 @@
         "tooManyEvals": "Tác tử đã có số bài kiểm thử tối đa.",
         "evalTarget": "Chọn hướng dẫn cần kiểm thử.",
         "noEvals": "Hãy thêm một bài kiểm thử trước.",
-        "evalRunning": "Kiểm thử đang chạy."
+        "evalRunning": "Kiểm thử đang chạy.",
+        "pipelineName": "Đặt tên cho quy trình (tối đa 80 ký tự).",
+        "pipelineJob": "Hãy viết tác tử làm gì với mỗi yêu cầu."
       },
       "noteEmpty": "Hãy viết điều tác tử nên ghi nhớ.",
       "noteTooLong": "Một ghi chú có tối đa {max} ký tự.",
@@ -1304,6 +1306,22 @@
         "discard": "Bỏ bản nháp",
         "confirmDiscard": "Bỏ bản nháp?"
       }
+    },
+    "pipeline": {
+      "title": "Thiết lập quy trình dùng chung",
+      "help": "Quy trình dùng chung gom về một nơi những việc nhóm bạn yêu cầu lặp đi lặp lại: ai cũng thêm yêu cầu dưới dạng một hàng, và một tác tử thực hiện. Bạn chăm lo cho tác tử (hướng dẫn, kiểm thử và đánh giá); mọi người khác chỉ cần thêm hàng.",
+      "name": "Tên",
+      "namePlaceholder": "Ví dụ: Bản trình bày, Ghi chú phát hành, Câu hỏi dữ liệu",
+      "job": "Tác tử làm gì với mỗi yêu cầu",
+      "jobPlaceholder": "Ví dụ: Làm bản trình bày theo phong cách của chúng tôi từ yêu cầu: một trang tiêu đề, tối đa mười trang nội dung và một trang kết. Dùng trang hướng dẫn thương hiệu.",
+      "makes": "Những gì được tạo",
+      "parts": {
+        "database": "Một cơ sở dữ liệu trong không gian của nhóm, có Trạng thái, Kết quả và Người yêu cầu, cùng một bảng theo trạng thái",
+        "agent": "Một tác tử với các hướng dẫn này, bạn có thể kiểm thử và thay đổi",
+        "automation": "Một tự động hóa chạy tác tử với mỗi yêu cầu mới và đánh dấu Đang làm",
+        "notify": "Một thông báo cho người yêu cầu khi yêu cầu Xong"
+      },
+      "create": "Thiết lập"
     }
   },
   "analytics": {

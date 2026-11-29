@@ -945,7 +945,9 @@
         "tooManyEvals": "Agenten har redan så många tester som den får ha.",
         "evalTarget": "Välj vilka instruktioner som ska testas.",
         "noEvals": "Lägg till ett test först.",
-        "evalRunning": "Testerna körs redan."
+        "evalRunning": "Testerna körs redan.",
+        "pipelineName": "Ge pipelinen ett namn (upp till 80 tecken).",
+        "pipelineJob": "Skriv vad agenten gör med varje förfrågan."
       },
       "noteEmpty": "Skriv vad agenten ska komma ihåg.",
       "noteTooLong": "En anteckning kan ha högst {max} tecken.",
@@ -1304,6 +1306,22 @@
         "discard": "Släng utkast",
         "confirmDiscard": "Släng utkastet?"
       }
+    },
+    "pipeline": {
+      "title": "Skapa en delad pipeline",
+      "help": "En delad pipeline samlar arbete som teamet ber om gång på gång på ett ställe: vem som helst lägger till en förfrågan som en rad, och en agent utför den. Du tar hand om agenten (instruktioner, tester och bedömningar); alla andra lägger bara till rader.",
+      "name": "Namn",
+      "namePlaceholder": "Till exempel: Presentationer, Versionsanteckningar, Datafrågor",
+      "job": "Vad agenten gör med varje förfrågan",
+      "jobPlaceholder": "Till exempel: Gör en presentation i vår stil utifrån förfrågan: en titelbild, högst tio innehållsbilder och en avslutande bild. Använd sidan med varumärkesguiden.",
+      "makes": "Vad som skapas",
+      "parts": {
+        "database": "En databas i teamets utrymme med Status, Resultat och Beställd av, och en tavla efter status",
+        "agent": "En agent med dessa instruktioner, som du kan testa och ändra",
+        "automation": "En automatisering som kör agenten på varje ny förfrågan och markerar den Pågår",
+        "notify": "Ett meddelande till den som frågade när förfrågan är Klar"
+      },
+      "create": "Skapa"
     }
   },
   "analytics": {

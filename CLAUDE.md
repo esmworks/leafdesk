@@ -437,6 +437,8 @@ BlockNote on Yjs; Tailwind v4; next-intl. Node 24, pnpm 11. A separate Electron 
   edit is routed to its manager (`routeForPerson`: chat state `viaManager`, mentions in pages and
   channels). The team columns stay out of agent versions (`AGENT_SETTINGS_LEFT_OUT`), since a
   restore writes columns unchecked.
+  Shared pipelines (`agents/pipeline.ts`): a request database, its agent and two automations made
+  in one step through the ordinary functions, texts in agentTemplates.json `pipeline`.
   Run ratings and tests: `agents/feedback.ts` (`agent_run_feedback`, read beside `listAgentRuns`
   in the action, not in `viewRuns`) and `agents/evals.ts` (pure `lib/agent-quality.ts`): a test
   answers through `agentSystemPrompt` with no tools, in this process after the request (a row left

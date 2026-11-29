@@ -416,7 +416,9 @@
     "removeGroup": "Remove group",
     "groupName": "Group name",
     "emptyGroup": "Drag agents here",
-    "other": "Other agents"
+    "other": "Other agents",
+    "newPipeline": "Shared pipeline",
+    "newPipelineHint": "A request database, an agent and the automations that connect them"
   },
   "agentChains": {
     "heading": "Chains",

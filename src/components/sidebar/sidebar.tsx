@@ -21,6 +21,7 @@ import {
   Inbox,
   Keyboard,
   LayoutTemplate,
+  Factory,
   Library,
   Link2,
   LogOut as LeaveIcon,
@@ -300,7 +301,7 @@ export function Sidebar({
   // The agents' group whose name is being written, and the New agent dialog with what it needs.
   const [renamingAgentGroup, setRenamingAgentGroup] = useState<string | null>(null);
   const [agentCreation, setAgentCreation] = useState<AgentCreationInfo | null>(null);
-  const [newAgent, setNewAgent] = useState<"blank" | "describe" | null>(null);
+  const [newAgent, setNewAgent] = useState<"blank" | "describe" | "pipeline" | null>(null);
   const [newChain, setNewChain] = useState(false);
   const [expanded, setExpanded] = useState<Set<string>>(() => new Set());
   const [searchOpen, setSearchOpen] = useState(false);
@@ -1681,6 +1682,17 @@ export function Sidebar({
                 >
                   {t("agentList.newTemplate")}
                 </MenuItem>
+                <MenuItem
+                  icon={<Factory className="h-4 w-4" />}
+                  disabled={!canCreateAgents}
+                  title={t("agentList.newPipelineHint")}
+                  onClick={() => {
+                    close();
+                    setNewAgent("pipeline");
+                  }}
+                >
+                  {t("agentList.newPipeline")}
+                </MenuItem>
                 <MenuSeparator />
                 <MenuItem
                   icon={<Workflow className="h-4 w-4" />}
@@ -2188,6 +2200,13 @@ export function Sidebar({
               .catch(() => {});
             // Next, as Settings > Agents goes on: what a blank one may open, or a drafted one's settings.
             router.push(agentSettingsPath(workspaceId, agent.id, kind === "blank" ? "access" : "settings"));
+          }}
+          onPipeline={(databaseId) => {
+            setNewAgent(null);
+            read("sidebarAgents", workspaceId)
+              .then((result) => result.ok && setAgents(result.data))
+              .catch(() => {});
+            router.push(`/w/${workspaceId}/p/${databaseId}`);
           }}
         />
       )}

@@ -416,7 +416,9 @@
     "removeGroup": "Groep verwijderen",
     "groupName": "Groepsnaam",
     "emptyGroup": "Sleep agents hierheen",
-    "other": "Overige agents"
+    "other": "Overige agents",
+    "newPipeline": "Gedeelde pijplijn",
+    "newPipelineHint": "Een database voor verzoeken, een agent en de automatiseringen ertussen"
   },
   "agentChains": {
     "heading": "Ketens",

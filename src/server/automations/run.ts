@@ -791,6 +791,23 @@ async function moveToTrash(automation: Automation, runAs: string, rowId: string)
  * Tells the action's people, and whoever its person properties name in the row now, as long as
  * they can open the row (the database, for a run without a row). Returns how many were told.
  */
+/**
+ * The people a row names in these person properties. Created by and last edited by aren't kept in
+ * the row's values: they are the page's own `createdBy` and `updatedBy`.
+ */
+async function peopleOfRow(row: Pick<Row, "id" | "properties">, propertyIds: string[]): Promise<string[]> {
+  if (!propertyIds.length) return [];
+  const [found] = await db.select({ databaseId: page.parentId, createdBy: page.createdBy, updatedBy: page.updatedBy }).from(page).where(eq(page.id, row.id));
+  const types = new Map(found?.databaseId ? (await getProperties(found.databaseId)).map((p) => [p.id, p.type]) : []);
+  return propertyIds.flatMap((id) => {
+    const type = types.get(id);
+    if (type === "created_by") return found?.createdBy ? [found.createdBy] : [];
+    if (type === "last_edited_by") return found?.updatedBy ? [found.updatedBy] : [];
+    const value = row.properties[id];
+    return Array.isArray(value) ? value.filter((v): v is string => typeof v === "string") : [];
+  });
+}
+
 async function notify(
   ctx: StepContext,
   row: Pick<Row, "id" | "workspaceId" | "properties"> | null,
@@ -801,12 +818,7 @@ async function notify(
   const message = action.message ? resolveText(action.message, scope) : null;
   const text = message?.value.trim() ? message.value.trim().slice(0, 2000) : null;
   const input = missingNote({ message: text }, message?.missing ?? []);
-  const fromRow = row
-    ? action.propertyIds.flatMap((id) => {
-        const value = row.properties[id];
-        return Array.isArray(value) ? value.filter((v): v is string => typeof v === "string") : [];
-      })
-    : [];
+  const fromRow = row ? await peopleOfRow(row, action.propertyIds) : [];
   const candidates = [...new Set([...action.userIds, ...fromRow])];
   if (!candidates.length) return { input, output: { notified: 0 }, notified: 0 };
   const pageId = row?.id ?? automation.databaseId;

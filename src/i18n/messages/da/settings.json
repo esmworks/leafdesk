@@ -945,7 +945,9 @@
         "tooManyEvals": "Agenten har allerede så mange test, som den må.",
         "evalTarget": "Vælg hvilke instruktioner der skal testes.",
         "noEvals": "Tilføj først en test.",
-        "evalRunning": "Testene kører allerede."
+        "evalRunning": "Testene kører allerede.",
+        "pipelineName": "Giv pipelinen et navn (op til 80 tegn).",
+        "pipelineJob": "Skriv, hvad agenten gør med hver forespørgsel."
       },
       "noteEmpty": "Skriv, hvad agenten skal huske.",
       "noteTooLong": "En note må højst have {max} tegn.",
@@ -1304,6 +1306,22 @@
         "discard": "Kassér kladde",
         "confirmDiscard": "Kassér kladden?"
       }
+    },
+    "pipeline": {
+      "title": "Opret en delt pipeline",
+      "help": "En delt pipeline samler arbejde, som teamet beder om igen og igen, ét sted: alle tilføjer en forespørgsel som en række, og en agent udfører den. Du passer agenten (instruktioner, test og bedømmelser); alle andre tilføjer bare rækker.",
+      "name": "Navn",
+      "namePlaceholder": "For eksempel: Præsentationer, Udgivelsesnoter, Dataspørgsmål",
+      "job": "Hvad agenten gør med hver forespørgsel",
+      "jobPlaceholder": "For eksempel: Lav en præsentation i vores stil ud fra forespørgslen: et titelslide, højst ti indholdsslides og et afslutningsslide. Brug siden med brandguiden.",
+      "makes": "Hvad der oprettes",
+      "parts": {
+        "database": "En database i teamets område med Status, Resultat og Bestilt af og en tavle efter status",
+        "agent": "En agent med disse instruktioner, som du kan teste og ændre",
+        "automation": "En automatisering, der kører agenten på hver ny forespørgsel og markerer den I gang",
+        "notify": "En besked til den, der bad om det, når forespørgslen er Færdig"
+      },
+      "create": "Opret"
     }
   },
   "analytics": {

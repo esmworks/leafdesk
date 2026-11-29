@@ -945,7 +945,9 @@
         "tooManyEvals": "Agent ma już tyle testów, ile może.",
         "evalTarget": "Wybierz instrukcje do przetestowania.",
         "noEvals": "Najpierw dodaj test.",
-        "evalRunning": "Testy już trwają."
+        "evalRunning": "Testy już trwają.",
+        "pipelineName": "Nazwij potok (do 80 znaków).",
+        "pipelineJob": "Napisz, co agent robi z każdą prośbą."
       },
       "noteEmpty": "Napisz, co agent ma zapamiętać.",
       "noteTooLong": "Notatka może mieć najwyżej {max, plural, one {# znak} few {# znaki} many {# znaków} other {# znaku}}.",
@@ -1304,6 +1306,22 @@
         "discard": "Odrzuć wersję roboczą",
         "confirmDiscard": "Odrzucić wersję roboczą?"
       }
+    },
+    "pipeline": {
+      "title": "Utwórz wspólny potok",
+      "help": "Wspólny potok zbiera w jednym miejscu pracę, o którą zespół prosi raz po raz: każdy dodaje prośbę jako wiersz, a agent ją wykonuje. Ty opiekujesz się agentem (instrukcjami, testami i ocenami); pozostali tylko dodają wiersze.",
+      "name": "Nazwa",
+      "namePlaceholder": "Na przykład: Prezentacje, Informacje o wydaniu, Pytania o dane",
+      "job": "Co agent robi z każdą prośbą",
+      "jobPlaceholder": "Na przykład: Przygotuj z prośby prezentację w naszym stylu: slajd tytułowy, najwyżej dziesięć slajdów z treścią i slajd końcowy. Korzystaj ze strony z księgą marki.",
+      "makes": "Co zostanie utworzone",
+      "parts": {
+        "database": "Baza danych w przestrzeni zespołu z polami Status, Wynik i Zlecający oraz tablica według statusu",
+        "agent": "Agent z tymi instrukcjami, które możesz testować i zmieniać",
+        "automation": "Automatyzacja, która uruchamia agenta przy każdej nowej prośbie i oznacza ją W toku",
+        "notify": "Powiadomienie dla zlecającego, gdy prośba jest Gotowa"
+      },
+      "create": "Utwórz"
     }
   },
   "analytics": {
