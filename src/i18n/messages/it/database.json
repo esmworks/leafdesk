@@ -2554,5 +2554,11 @@
   },
   "crmSync": {
     "overwrite": "{source} è la fonte: le proprietà sincronizzate e i titoli delle righe vengono riscritti a ogni sincronizzazione, quindi modificali là. Le proprietà che aggiungi tu restano come sono e le righe i cui record sono eliminati alla fonte non vengono toccate."
+  },
+  "jsonSync": {
+    "button": "Sincronizzato da un feed JSON",
+    "buttonPaused": "Sincronizzazione del feed JSON in pausa",
+    "title": "Sincronizzazione del feed JSON",
+    "overwrite": "Ogni sincronizzazione scrive i valori del feed sulle proprietà sincronizzate di ogni riga; le altre proprietà e le pagine restano come sono. Per leggere un altro indirizzo o inviare un’altra intestazione, ferma questa sincronizzazione e configurala di nuovo."
   }
 }

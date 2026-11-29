@@ -22,6 +22,10 @@
 - **Shared pipelines.** *New agent* → *Shared pipeline* sets up, in one step, a request database
   in the team's space with a status board, an agent that does each request and the automations
   that hand it new requests and tell whoever asked when one is done.
+- **Sync any JSON feed.** Import's *JSON feed* tab keeps a database in step with any address that
+  answers a list of records as JSON, with a header such as an API key. It lists the records' fields
+  and the AI proposes the key, the title and the fields worth keeping, which you change before it is
+  set up.
 
 - **A Dokploy template.** `deploy/dokploy/leafdesk` runs the published image beside its own
   PostgreSQL as one Dokploy Compose service, with the auth secret and the database password made

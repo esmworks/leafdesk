@@ -2554,5 +2554,11 @@
   },
   "crmSync": {
     "overwrite": "{source} er kilden: de synkroniserte egenskapene og radtitlene skrives over ved hver synkronisering, så endre dem der. Egenskaper du selv legger til, forblir som de er, og rader der posten er slettet ved kilden, røres ikke."
+  },
+  "jsonSync": {
+    "button": "Synkronisert fra en JSON-feed",
+    "buttonPaused": "Synkronisering fra JSON-feed satt på pause",
+    "title": "Synkronisering fra JSON-feed",
+    "overwrite": "Hver synkronisering skriver feedens verdier over hver rads synkroniserte egenskaper; andre egenskaper og sider blir som de er. For å lese en annen adresse eller sende en annen header stopper du denne synkroniseringen og setter den opp på nytt."
   }
 }

@@ -1439,6 +1439,17 @@
   refused token or a deleted *Number* property pauses it. In the database's sync dialog people with
   full access can change which pull requests it takes, how often, the token, sync now or stop.
   Tested against a stand-in GitHub (`scripts/github-pulls-sync-e2e.ts`), not yet the real API.
+- **Sync any JSON feed**: Import's *JSON feed* tab takes any address that answers a list of
+  records as JSON (an internal tool's API, a vendor's export), a header to send with it (an API
+  key) and, if the list isn't found by itself, where it is (`data.items`). *Read the feed* lists the
+  fields of its records with a few values each and has the AI propose which field finds each record
+  again, which names it, and which fields to keep under which names (from their names alone where
+  AI is off); you change any of it, then set it up. The database gets a text property for the key,
+  one for each field kept (text, number, checkbox, date or link) and a row per record, and keeps in
+  step as the other syncs do (records that went keep their rows). The address and header are kept
+  sealed; its dialog shows the address without its query and the header's name only. Its calls
+  reach public addresses, and the servers in `CONNECTOR_ALLOWED_HOSTS` only for a sync an owner
+  set up. To read another address or header, stop it and set it up again.
 - **Sync Zendesk tickets**: Import's Zendesk tab takes a Zendesk account (its subdomain, `acme`, or
   address), an email address and an API token of an agent with the admin role (which exporting
   tickets requires; the token is kept sealed and never shown again) and makes a database whose rows

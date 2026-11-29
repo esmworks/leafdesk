@@ -2554,5 +2554,11 @@
   },
   "crmSync": {
     "overwrite": "{source} jest źródłem: zsynchronizowane właściwości i tytuły wierszy są nadpisywane przy każdej synchronizacji, więc zmieniaj je tam. Właściwości dodane przez Ciebie pozostają bez zmian, a wiersze, których rekordy usunięto w źródle, nie są ruszane."
+  },
+  "jsonSync": {
+    "button": "Synchronizowane z kanału JSON",
+    "buttonPaused": "Synchronizacja z kanałem JSON wstrzymana",
+    "title": "Synchronizacja z kanałem JSON",
+    "overwrite": "Każda synchronizacja zapisuje wartości z kanału na synchronizowanych właściwościach każdego wiersza; pozostałe właściwości i strony zostają bez zmian. Aby odczytywać inny adres lub wysyłać inny nagłówek, zatrzymaj tę synchronizację i skonfiguruj ją od nowa."
   }
 }

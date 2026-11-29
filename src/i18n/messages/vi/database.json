@@ -2554,5 +2554,11 @@
   },
   "crmSync": {
     "overwrite": "{source} là nguồn: các thuộc tính được đồng bộ và tiêu đề dòng được ghi đè sau mỗi lần đồng bộ, vì vậy hãy thay đổi ở đó. Các thuộc tính bạn tự thêm vẫn giữ nguyên, và các dòng có bản ghi bị xóa ở nguồn sẽ không bị động đến."
+  },
+  "jsonSync": {
+    "button": "Được đồng bộ từ nguồn JSON",
+    "buttonPaused": "Đã tạm dừng đồng bộ nguồn JSON",
+    "title": "Đồng bộ nguồn JSON",
+    "overwrite": "Mỗi lần đồng bộ ghi giá trị của nguồn đè lên các thuộc tính được đồng bộ của mỗi hàng; các thuộc tính và trang khác giữ nguyên. Để đọc địa chỉ khác hoặc gửi tiêu đề khác, hãy dừng đồng bộ này và thiết lập lại."
   }
 }

@@ -2554,5 +2554,11 @@
   },
   "crmSync": {
     "overwrite": "{source} is the source: the synced properties and row titles are written over on each sync, so change them there. Properties you add yourself stay as they are, and rows of records that are deleted at the source are left alone."
+  },
+  "jsonSync": {
+    "button": "Synced from a JSON feed",
+    "buttonPaused": "JSON feed sync paused",
+    "title": "JSON feed sync",
+    "overwrite": "Each sync writes the feed's values over the synced properties of each row; other properties and pages are left as they are. To read another address or send another header, stop this sync and set it up again."
   }
 }

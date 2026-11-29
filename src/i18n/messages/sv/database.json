@@ -2554,5 +2554,11 @@
   },
   "crmSync": {
     "overwrite": "{source} är källan: de synkroniserade egenskaperna och radtitlarna skrivs över vid varje synkronisering, så ändra dem där. Egenskaper du lägger till själv förblir som de är, och rader vars post raderats vid källan rörs inte."
+  },
+  "jsonSync": {
+    "button": "Synkroniserad från ett JSON-flöde",
+    "buttonPaused": "Synkronisering från JSON-flöde pausad",
+    "title": "Synkronisering från JSON-flöde",
+    "overwrite": "Varje synkronisering skriver flödets värden över varje rads synkroniserade egenskaper; andra egenskaper och sidor lämnas som de är. För att läsa en annan adress eller skicka en annan rubrik stoppar du den här synkroniseringen och sätter upp den igen."
   }
 }

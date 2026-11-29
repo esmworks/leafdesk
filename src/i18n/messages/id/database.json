@@ -2554,5 +2554,11 @@
   },
   "crmSync": {
     "overwrite": "{source} adalah sumbernya: properti yang disinkronkan dan judul baris ditimpa pada setiap sinkronisasi, jadi ubahlah di sana. Properti yang Anda tambahkan sendiri tetap apa adanya, dan baris yang rekamannya dihapus di sumber tidak disentuh."
+  },
+  "jsonSync": {
+    "button": "Disinkronkan dari feed JSON",
+    "buttonPaused": "Sinkronisasi feed JSON dijeda",
+    "title": "Sinkronisasi feed JSON",
+    "overwrite": "Setiap sinkronisasi menulis nilai dari feed di atas properti yang disinkronkan pada setiap baris; properti dan halaman lain tetap seperti semula. Untuk membaca alamat lain atau mengirim header lain, hentikan sinkronisasi ini lalu siapkan lagi."
   }
 }

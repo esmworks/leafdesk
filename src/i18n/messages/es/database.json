@@ -2554,5 +2554,11 @@
   },
   "crmSync": {
     "overwrite": "{source} es la fuente: las propiedades sincronizadas y los títulos de las filas se sobrescriben en cada sincronización, así que cámbialos allí. Las propiedades que añadas tú se quedan como están, y las filas cuyos registros se eliminen en el origen no se tocan."
+  },
+  "jsonSync": {
+    "button": "Sincronizada desde una fuente JSON",
+    "buttonPaused": "Sincronización de la fuente JSON en pausa",
+    "title": "Sincronización de la fuente JSON",
+    "overwrite": "Cada sincronización escribe los valores de la fuente sobre las propiedades sincronizadas de cada fila; las demás propiedades y las páginas quedan como están. Para leer otra dirección o enviar otra cabecera, detén esta sincronización y configúrala de nuevo."
   }
 }

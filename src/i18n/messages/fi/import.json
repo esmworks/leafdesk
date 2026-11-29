@@ -22,7 +22,8 @@
     "googleDocs": "Google Docs",
     "web": "Verkkosivu",
     "zendesk": "Zendesk",
-    "salesforce": "Salesforce"
+    "salesforce": "Salesforce",
+    "json": "JSON-syöte"
   },
   "destination": "Sijainti",
   "topLevel": "Työtilan ylin taso",
@@ -623,6 +624,46 @@
       "invalidSite": "Leafdesk ei tavoita tätä osoitetta.",
       "invalidInput": "Täytä My Domain -osoite, kuluttaja-avain ja salaisuus ja valitse objekti.",
       "alreadyRunning": "Synkronointi on käynnissä. Yritä hetken päästä uudelleen."
+    }
+  },
+  "json": {
+    "help": "Pidä tietokanta ajan tasalla minkä tahansa osoitteen kanssa, joka palauttaa tietueluettelon JSON-muodossa: sisäisen työkalun API, toimittajan vienti. Lue se ensin: löydetyt kentät luetellaan, ja säilyttämisen arvoiset ehdotetaan.",
+    "url": "Osoite",
+    "headerName": "Otsakkeen nimi (valinnainen)",
+    "headerValue": "Otsakkeen arvo",
+    "headerHelp": "Jokaisen pyynnön mukana lähetettävä otsake, kuten API-avain. Se ja osoite tallennetaan sinetöityinä eikä niitä koskaan näytetä.",
+    "path": "Missä tietueet ovat (valinnainen)",
+    "pathPlaceholder": "Löytyy itsestään, tai polku kuten data.items",
+    "read": "Lue syöte",
+    "reading": "Luetaan…",
+    "found": "{count, plural, one {# tietue} other {# tietuetta}}, {fields, plural, one {# kenttä} other {# kenttää}}.",
+    "proposedByModel": "Tekoäly ehdotti säilytettävät kentät; muuta niitä mielesi mukaan.",
+    "proposedByGuess": "Säilytettävät kentät arvattiin nimien perusteella; muuta niitä mielesi mukaan.",
+    "noFields": "Tietueista ei löytynyt luettavia kenttiä.",
+    "keyField": "Kenttä, joka löytää jokaisen tietueen",
+    "titleField": "Kenttä, joka nimeää jokaisen tietueen",
+    "fields": "{count} / enintään {max} kenttää säilytetään",
+    "propertyName": "Ominaisuuden nimi kentälle {field}",
+    "kind": "Kentän {field} laji",
+    "kinds": {
+      "text": "Teksti",
+      "number": "Numero",
+      "checkbox": "Valintaruutu",
+      "date": "Päivämäärä",
+      "url": "Linkki"
+    },
+    "errors": {
+      "invalidSite": "Ei osoite, jota synkronointi voi lukea: anna julkinen https-osoite.",
+      "invalidInput": "Jokin annettu ei kelpaa: tarkista otsake ja valitut kentät.",
+      "unauthorized": "Syöte hylkäsi pyynnön. Tarkista otsake.",
+      "forbidden": "Syöte ei salli tätä pyyntöä.",
+      "notFound": "Tästä osoitteesta ei vastattu JSON-muodossa.",
+      "unreachable": "Syötteeseen ei saatu yhteyttä tai se vastasi virheellä. Synkronointi yrittää uudelleen ensi kerralla.",
+      "keyGone": "Avainominaisuus poistettiin tai sen tyyppi muuttui, joten tietueita ei voi yhdistää riveihin.",
+      "runAsGone": "Synkronoinnin määrittäneellä henkilöllä ei ole enää tiliä.",
+      "accessLost": "Henkilö, jona synkronointi ajetaan, ei voi enää muokata tätä tietokantaa.",
+      "alreadyRunning": "Synkronointi on jo käynnissä.",
+      "failed": "Synkronointi epäonnistui. Se yrittää uudelleen ensi kerralla."
     }
   }
 }

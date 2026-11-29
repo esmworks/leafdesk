@@ -14,6 +14,7 @@ const PostgresSyncDialog = dynamic(() => import("./postgres-sync-dialog"));
 const SheetsSyncDialog = dynamic(() => import("./sheets-sync-dialog"));
 const GcalSyncDialog = dynamic(() => import("./gcal-sync-dialog"));
 const CrmSyncDialog = dynamic(() => import("./crm-sync-dialog"));
+const JsonSyncDialog = dynamic(() => import("./json-sync-dialog"));
 const SyncWriteStatus = dynamic(() => import("./sync-write-status"));
 
 const ZendeskSyncDialog = (props: { databaseId: string; onClose: () => void; onChanged: () => void }) => <CrmSyncDialog source="zendesk" {...props} />;
@@ -28,13 +29,14 @@ const DIALOGS = {
   gcal: GcalSyncDialog,
   zendesk: ZendeskSyncDialog,
   salesforce: SalesforceSyncDialog,
+  json: JsonSyncDialog,
 };
 /** The texts of each source's button, under `database`. */
-const SOURCE_TEXTS = { jira: "jiraSync", github: "githubPulls", ical: "icalSync", postgres: "postgresSync", sheets: "sheetsSync", gcal: "gcalSync", zendesk: "zendeskSync", salesforce: "salesforceSync" } as const;
+const SOURCE_TEXTS = { jira: "jiraSync", github: "githubPulls", ical: "icalSync", postgres: "postgresSync", sheets: "sheetsSync", gcal: "gcalSync", zendesk: "zendeskSync", salesforce: "salesforceSync", json: "jsonSync" } as const;
 
 /**
  * Shows that a database is synced from Jira, GitHub, a calendar, PostgreSQL, Google Sheets,
- * Google Calendar, Zendesk or Salesforce (with a mark when the sync is paused or its last run failed), and opens the
+ * Google Calendar, Zendesk, Salesforce or a JSON feed (with a mark when the sync is paused or its last run failed), and opens the
  * sync's dialog. A Google Sheets or Google Calendar sync that writes back also shows the rows
  * waiting to be written, with Write now for those who may run it, or that writing failed.
  */

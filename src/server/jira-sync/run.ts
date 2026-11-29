@@ -10,6 +10,7 @@ import { runGithubPulls } from "@/server/github-pulls/run";
 import { runGcal } from "@/server/gcal-sync/run";
 import { runIcal } from "@/server/ical-sync/run";
 import { runPostgres } from "@/server/postgres-sync/run";
+import { runJson } from "@/server/json-sync/run";
 import { runSalesforce } from "@/server/salesforce-sync/run";
 import { runSheets } from "@/server/sheets-sync/run";
 import { runZendesk } from "@/server/zendesk-sync/run";
@@ -120,6 +121,7 @@ async function runSource(sync: SyncRow, database: SyncedDatabase, runAs: string)
   if (sync.source === "gcal") return runGcal(sync, database, runAs);
   if (sync.source === "zendesk") return runZendesk(sync, database, runAs);
   if (sync.source === "salesforce") return runSalesforce(sync, database, runAs);
+  if (sync.source === "json") return runJson(sync, database, runAs);
   const auth = openJson<JiraAuth>(sync.secrets);
   const issues = await searchIssues(sync.siteUrl, auth, jqlOf(sync.query as JiraQuery));
   const rows = issues.map((issue) => issueRow(issue, sync.siteUrl)).filter((row): row is JiraRow => row !== null);

@@ -2554,5 +2554,11 @@
   },
   "crmSync": {
     "overwrite": "Kaynak {source}: eşitlenen özellikler ve satır başlıkları her eşitlemede üzerine yazılır; bu yüzden değişiklikleri orada yapın. Kendi eklediğiniz özellikler olduğu gibi kalır, kaynakta kaydı silinen satırlara dokunulmaz."
+  },
+  "jsonSync": {
+    "button": "Bir JSON akışından eşitlendi",
+    "buttonPaused": "JSON akışı eşitlemesi duraklatıldı",
+    "title": "JSON akışı eşitlemesi",
+    "overwrite": "Her eşitleme, akışın değerlerini her satırın eşitlenen özelliklerinin üzerine yazar; diğer özellikler ve sayfalar olduğu gibi kalır. Başka bir adresi okumak ya da başka bir başlık göndermek için bu eşitlemeyi durdurup yeniden kurun."
   }
 }

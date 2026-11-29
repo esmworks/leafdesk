@@ -22,7 +22,8 @@
     "googleDocs": "Google Docs",
     "web": "Página web",
     "zendesk": "Zendesk",
-    "salesforce": "Salesforce"
+    "salesforce": "Salesforce",
+    "json": "Fuente JSON"
   },
   "destination": "Colocar dentro de",
   "topLevel": "Nivel superior del espacio de trabajo",
@@ -623,6 +624,46 @@
       "invalidSite": "Leafdesk no puede llegar a esa dirección.",
       "invalidInput": "Rellena la dirección de My Domain, la clave y el secreto de consumidor, y elige un objeto.",
       "alreadyRunning": "Hay una sincronización en curso. Inténtalo de nuevo en un momento."
+    }
+  },
+  "json": {
+    "help": "Mantén una base de datos sincronizada con cualquier dirección que devuelva una lista de registros en JSON: la API de una herramienta interna, la exportación de un proveedor. Léela primero: se muestran los campos encontrados y se proponen los que vale la pena conservar.",
+    "url": "Dirección",
+    "headerName": "Nombre de la cabecera (opcional)",
+    "headerValue": "Valor de la cabecera",
+    "headerHelp": "Una cabecera que se envía con cada solicitud, como una clave de API. Ella y la dirección se guardan selladas y nunca se muestran.",
+    "path": "Dónde están los registros (opcional)",
+    "pathPlaceholder": "Se encuentra solo, o una ruta como data.items",
+    "read": "Leer la fuente",
+    "reading": "Leyendo…",
+    "found": "{count, plural, one {# registro} other {# registros}} con {fields, plural, one {# campo} other {# campos}}.",
+    "proposedByModel": "La IA propuso los campos que conservar; cámbialos como quieras.",
+    "proposedByGuess": "Los campos que conservar se dedujeron de sus nombres; cámbialos como quieras.",
+    "noFields": "No se encontraron campos legibles en los registros.",
+    "keyField": "Campo que encuentra cada registro",
+    "titleField": "Campo que da nombre a cada registro",
+    "fields": "{count} de un máximo de {max} campos conservados",
+    "propertyName": "Nombre de la propiedad para {field}",
+    "kind": "Tipo de {field}",
+    "kinds": {
+      "text": "Texto",
+      "number": "Número",
+      "checkbox": "Casilla",
+      "date": "Fecha",
+      "url": "Enlace"
+    },
+    "errors": {
+      "invalidSite": "No es una dirección que una sincronización pueda leer: indica una dirección https pública.",
+      "invalidInput": "Algo de lo indicado no es válido: revisa la cabecera y los campos elegidos.",
+      "unauthorized": "La fuente rechazó la solicitud. Revisa la cabecera.",
+      "forbidden": "La fuente no permite esta solicitud.",
+      "notFound": "Nada respondió en JSON en esta dirección.",
+      "unreachable": "No se pudo acceder a la fuente o respondió con un error. La sincronización lo intentará de nuevo la próxima vez.",
+      "keyGone": "La propiedad clave se eliminó o cambió de tipo, así que los registros no pueden asociarse a filas.",
+      "runAsGone": "La persona que configuró la sincronización ya no tiene cuenta.",
+      "accessLost": "La persona con la que se ejecuta la sincronización ya no puede editar esta base de datos.",
+      "alreadyRunning": "La sincronización ya está en curso.",
+      "failed": "La sincronización falló. Lo intentará de nuevo la próxima vez."
     }
   }
 }

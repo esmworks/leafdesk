@@ -22,7 +22,8 @@
     "googleDocs": "Google Docs",
     "web": "Webside",
     "zendesk": "Zendesk",
-    "salesforce": "Salesforce"
+    "salesforce": "Salesforce",
+    "json": "JSON-feed"
   },
   "destination": "Placér under",
   "topLevel": "Øverste niveau i arbejdsområdet",
@@ -623,6 +624,46 @@
       "invalidSite": "Det er ikke en adresse, Leafdesk kan nå.",
       "invalidInput": "Udfyld My Domain-adressen, consumer key og secret, og vælg et objekt.",
       "alreadyRunning": "En synkronisering kører. Prøv igen om et øjeblik."
+    }
+  },
+  "json": {
+    "help": "Hold en database i takt med enhver adresse, der svarer med en liste af poster som JSON: et internt værktøjs API, en leverandørs eksport. Læs den først: de fundne felter vises, og dem, der er værd at gemme, foreslås.",
+    "url": "Adresse",
+    "headerName": "Headernavn (valgfrit)",
+    "headerValue": "Headerværdi",
+    "headerHelp": "En header, der sendes med hver forespørgsel, f.eks. en API-nøgle. Den og adressen gemmes forseglet og vises aldrig.",
+    "path": "Hvor posterne er (valgfrit)",
+    "pathPlaceholder": "Findes af sig selv, eller en sti som data.items",
+    "read": "Læs feedet",
+    "reading": "Læser…",
+    "found": "{count, plural, one {# post} other {# poster}} med {fields, plural, one {# felt} other {# felter}}.",
+    "proposedByModel": "AI har foreslået de felter, der skal gemmes; ret dem, som du vil.",
+    "proposedByGuess": "Felterne, der skal gemmes, er gættet ud fra deres navne; ret dem, som du vil.",
+    "noFields": "Der blev ikke fundet felter at læse i posterne.",
+    "keyField": "Felt, der finder hver post",
+    "titleField": "Felt, der navngiver hver post",
+    "fields": "{count} af højst {max} felter gemt",
+    "propertyName": "Egenskabsnavn for {field}",
+    "kind": "Type for {field}",
+    "kinds": {
+      "text": "Tekst",
+      "number": "Tal",
+      "checkbox": "Afkrydsningsfelt",
+      "date": "Dato",
+      "url": "Link"
+    },
+    "errors": {
+      "invalidSite": "Ikke en adresse, en synkronisering kan læse: angiv en offentlig https-adresse.",
+      "invalidInput": "Noget angivet er ugyldigt: tjek headeren og de valgte felter.",
+      "unauthorized": "Feedet afviste forespørgslen. Tjek headeren.",
+      "forbidden": "Feedet tillader ikke denne forespørgsel.",
+      "notFound": "Intet svarede med JSON på denne adresse.",
+      "unreachable": "Feedet kunne ikke nås eller svarede med en fejl. Synkroniseringen prøver igen næste gang.",
+      "keyGone": "Nøgleegenskaben blev slettet eller skiftede type, så poster ikke kan matches med rækker.",
+      "runAsGone": "Personen, der satte synkroniseringen op, har ikke længere en konto.",
+      "accessLost": "Personen, synkroniseringen kører som, kan ikke længere redigere denne database.",
+      "alreadyRunning": "Synkroniseringen kører allerede.",
+      "failed": "Synkroniseringen mislykkedes. Den prøver igen næste gang."
     }
   }
 }

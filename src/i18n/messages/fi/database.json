@@ -2554,5 +2554,11 @@
   },
   "crmSync": {
     "overwrite": "{source} on lähde: synkronoidut ominaisuudet ja rivien otsikot ylikirjoitetaan jokaisella synkronoinnilla, joten muuta niitä siellä. Itse lisäämäsi ominaisuudet säilyvät, ja rivit, joiden tietue on poistettu lähteestä, jätetään rauhaan."
+  },
+  "jsonSync": {
+    "button": "Synkronoitu JSON-syötteestä",
+    "buttonPaused": "JSON-syötteen synkronointi keskeytetty",
+    "title": "JSON-syötteen synkronointi",
+    "overwrite": "Jokainen synkronointi kirjoittaa syötteen arvot kunkin rivin synkronoitujen ominaisuuksien päälle; muut ominaisuudet ja sivut jäävät ennalleen. Jos haluat lukea toisen osoitteen tai lähettää toisen otsakkeen, pysäytä tämä synkronointi ja määritä se uudelleen."
   }
 }

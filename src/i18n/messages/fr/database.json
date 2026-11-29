@@ -2554,5 +2554,11 @@
   },
   "crmSync": {
     "overwrite": "{source} est la source : les propriétés synchronisées et les titres des lignes sont réécrits à chaque synchronisation, modifiez-les donc là-bas. Les propriétés que vous ajoutez restent telles quelles, et les lignes dont l'enregistrement est supprimé à la source ne sont pas touchées."
+  },
+  "jsonSync": {
+    "button": "Synchronisé depuis un flux JSON",
+    "buttonPaused": "Synchronisation du flux JSON en pause",
+    "title": "Synchronisation du flux JSON",
+    "overwrite": "Chaque synchronisation écrit les valeurs du flux sur les propriétés synchronisées de chaque ligne ; les autres propriétés et les pages restent telles quelles. Pour lire une autre adresse ou envoyer un autre en-tête, arrêtez cette synchronisation et configurez-la à nouveau."
   }
 }

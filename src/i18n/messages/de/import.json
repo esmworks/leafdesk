@@ -22,7 +22,8 @@
     "googleDocs": "Google Docs",
     "web": "Webseite",
     "zendesk": "Zendesk",
-    "salesforce": "Salesforce"
+    "salesforce": "Salesforce",
+    "json": "JSON-Feed"
   },
   "destination": "Einfügen unter",
   "topLevel": "Oberste Ebene des Workspace",
@@ -623,6 +624,46 @@
       "invalidSite": "Diese Adresse kann Leafdesk nicht erreichen.",
       "invalidInput": "Gib die My-Domain-Adresse, Consumer Key und Secret ein und wähle ein Objekt.",
       "alreadyRunning": "Eine Synchronisierung läuft. Versuche es gleich noch einmal."
+    }
+  },
+  "json": {
+    "help": "Halten Sie eine Datenbank mit jeder Adresse synchron, die eine Liste von Datensätzen als JSON liefert: die API eines internen Tools, den Export eines Anbieters. Lesen Sie ihn zuerst: Die gefundenen Felder werden aufgelistet, die lohnenden vorgeschlagen.",
+    "url": "Adresse",
+    "headerName": "Header-Name (optional)",
+    "headerValue": "Header-Wert",
+    "headerHelp": "Ein Header, der mit jeder Anfrage gesendet wird, etwa ein API-Schlüssel. Er und die Adresse werden versiegelt gespeichert und nie angezeigt.",
+    "path": "Wo die Datensätze stehen (optional)",
+    "pathPlaceholder": "Wird selbst gefunden, oder ein Pfad wie data.items",
+    "read": "Feed lesen",
+    "reading": "Wird gelesen…",
+    "found": "{count, plural, one {# Datensatz} other {# Datensätze}} mit {fields, plural, one {# Feld} other {# Feldern}}.",
+    "proposedByModel": "Die KI hat die zu behaltenden Felder vorgeschlagen; ändern Sie sie nach Belieben.",
+    "proposedByGuess": "Die zu behaltenden Felder wurden aus ihren Namen geschätzt; ändern Sie sie nach Belieben.",
+    "noFields": "In den Datensätzen wurden keine lesbaren Felder gefunden.",
+    "keyField": "Feld, das jeden Datensatz wiederfindet",
+    "titleField": "Feld, das jeden Datensatz benennt",
+    "fields": "{count} von höchstens {max} Feldern behalten",
+    "propertyName": "Eigenschaftsname für {field}",
+    "kind": "Art von {field}",
+    "kinds": {
+      "text": "Text",
+      "number": "Zahl",
+      "checkbox": "Kontrollkästchen",
+      "date": "Datum",
+      "url": "Link"
+    },
+    "errors": {
+      "invalidSite": "Keine Adresse, die eine Synchronisierung lesen kann: Geben Sie eine öffentliche https-Adresse an.",
+      "invalidInput": "Eine Angabe ist ungültig: Prüfen Sie den Header und die gewählten Felder.",
+      "unauthorized": "Der Feed hat die Anfrage abgelehnt. Prüfen Sie den Header.",
+      "forbidden": "Der Feed erlaubt diese Anfrage nicht.",
+      "notFound": "Unter dieser Adresse kam keine JSON-Antwort.",
+      "unreachable": "Der Feed war nicht erreichbar oder hat mit einem Fehler geantwortet. Die Synchronisierung versucht es beim nächsten Mal erneut.",
+      "keyGone": "Die Schlüsseleigenschaft wurde gelöscht oder hat ihren Typ geändert, daher können Datensätze keinen Zeilen zugeordnet werden.",
+      "runAsGone": "Die Person, die die Synchronisierung eingerichtet hat, hat kein Konto mehr.",
+      "accessLost": "Die Person, als die die Synchronisierung läuft, kann diese Datenbank nicht mehr bearbeiten.",
+      "alreadyRunning": "Die Synchronisierung läuft bereits.",
+      "failed": "Die Synchronisierung ist fehlgeschlagen. Sie versucht es beim nächsten Mal erneut."
     }
   }
 }

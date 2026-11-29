@@ -22,7 +22,8 @@
     "googleDocs": "Google Docs",
     "web": "Page web",
     "zendesk": "Zendesk",
-    "salesforce": "Salesforce"
+    "salesforce": "Salesforce",
+    "json": "Flux JSON"
   },
   "destination": "Placer sous",
   "topLevel": "Niveau supérieur de l’espace de travail",
@@ -623,6 +624,46 @@
       "invalidSite": "Leafdesk ne peut pas joindre cette adresse.",
       "invalidInput": "Renseignez l'adresse My Domain, la clé client et le secret, et choisissez un objet.",
       "alreadyRunning": "Une synchronisation est en cours. Réessayez dans un instant."
+    }
+  },
+  "json": {
+    "help": "Gardez une base de données synchronisée avec toute adresse qui renvoie une liste d’enregistrements en JSON : l’API d’un outil interne, l’export d’un fournisseur. Lisez-le d’abord : les champs trouvés sont listés, et ceux qui valent la peine sont proposés.",
+    "url": "Adresse",
+    "headerName": "Nom de l’en-tête (facultatif)",
+    "headerValue": "Valeur de l’en-tête",
+    "headerHelp": "Un en-tête envoyé avec chaque requête, comme une clé d’API. Lui et l’adresse sont conservés scellés et jamais affichés.",
+    "path": "Où sont les enregistrements (facultatif)",
+    "pathPlaceholder": "Trouvé automatiquement, ou un chemin comme data.items",
+    "read": "Lire le flux",
+    "reading": "Lecture…",
+    "found": "{count, plural, one {# enregistrement} other {# enregistrements}} avec {fields, plural, one {# champ} other {# champs}}.",
+    "proposedByModel": "L’IA a proposé les champs à garder ; modifiez-les à votre guise.",
+    "proposedByGuess": "Les champs à garder ont été devinés d’après leurs noms ; modifiez-les à votre guise.",
+    "noFields": "Aucun champ lisible n’a été trouvé dans les enregistrements.",
+    "keyField": "Champ qui retrouve chaque enregistrement",
+    "titleField": "Champ qui nomme chaque enregistrement",
+    "fields": "{count} champs gardés sur {max} au plus",
+    "propertyName": "Nom de propriété pour {field}",
+    "kind": "Type de {field}",
+    "kinds": {
+      "text": "Texte",
+      "number": "Nombre",
+      "checkbox": "Case à cocher",
+      "date": "Date",
+      "url": "Lien"
+    },
+    "errors": {
+      "invalidSite": "Ce n’est pas une adresse qu’une synchronisation peut lire : donnez une adresse https publique.",
+      "invalidInput": "Une valeur donnée n’est pas valide : vérifiez l’en-tête et les champs choisis.",
+      "unauthorized": "Le flux a refusé la requête. Vérifiez l’en-tête.",
+      "forbidden": "Le flux n’autorise pas cette requête.",
+      "notFound": "Rien n’a répondu en JSON à cette adresse.",
+      "unreachable": "Le flux est injoignable ou a répondu par une erreur. La synchronisation réessaiera la prochaine fois.",
+      "keyGone": "La propriété clé a été supprimée ou a changé de type : les enregistrements ne peuvent plus être associés aux lignes.",
+      "runAsGone": "La personne qui a configuré la synchronisation n’a plus de compte.",
+      "accessLost": "La personne au nom de laquelle la synchronisation s’exécute ne peut plus modifier cette base de données.",
+      "alreadyRunning": "La synchronisation est déjà en cours.",
+      "failed": "La synchronisation a échoué. Elle réessaiera la prochaine fois."
     }
   }
 }

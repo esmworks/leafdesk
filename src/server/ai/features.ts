@@ -69,6 +69,9 @@ const PLANS: [feature: string, plan: AiFeaturePlan][] = [
   // An agent drafted from an owner's description: instructions it will follow alone, so the main
   // model, while the owner waits for one answer.
   ["agent.draft", { thinking: "medium" }],
+  // Which fields of a JSON feed a synced database keeps and their names, as a short JSON answer
+  // while the person setting it up waits: the fields are all there.
+  ["sync.map", { fast: true, thinking: "low" }],
   // Databases drafted from a description: a schema the person builds on, while they wait for it.
   ["build.plan", { thinking: "medium" }],
   // The home page's dashboard laid out from the workspace's databases, while an owner waits.

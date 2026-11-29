@@ -2554,5 +2554,11 @@
   },
   "crmSync": {
     "overwrite": "{source} is de bron: de gesynchroniseerde eigenschappen en rijtitels worden bij elke synchronisatie overschreven, wijzig ze dus daar. Eigenschappen die je zelf toevoegt blijven zoals ze zijn, en rijen waarvan het record aan de bron is verwijderd, blijven ongemoeid."
+  },
+  "jsonSync": {
+    "button": "Gesynchroniseerd vanuit een JSON-feed",
+    "buttonPaused": "Synchronisatie met JSON-feed gepauzeerd",
+    "title": "Synchronisatie met JSON-feed",
+    "overwrite": "Elke synchronisatie schrijft de waarden van de feed over de gesynchroniseerde eigenschappen van elke rij; andere eigenschappen en pagina's blijven zoals ze zijn. Om een ander adres te lezen of een andere header te sturen, stop je deze synchronisatie en stel je haar opnieuw in."
   }
 }
