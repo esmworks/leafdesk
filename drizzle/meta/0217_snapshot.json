@@ -1,6 +1,6 @@
 {
-  "id": "4166ad89-3ee8-4af0-b252-5ab15d1ac569",
-  "prevId": "3dee674b-370a-4ae1-952f-2e9935d03ca3",
+  "id": "e3c435ab-fd7d-42c8-8d3c-bfcb65f8be64",
+  "prevId": "19beb23a-1808-43f9-a6cd-db943ac8865c",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -23247,6 +23247,13 @@
           "primaryKey": false,
           "notNull": true,
           "default": true
+        },
+        "failed_runs": {
+          "name": "failed_runs",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
         },
         "next_run_at": {
           "name": "next_run_at",

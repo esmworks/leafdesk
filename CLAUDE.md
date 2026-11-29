@@ -263,7 +263,11 @@ BlockNote on Yjs; Tailwind v4; next-intl. Node 24, pnpm 11. A separate Electron 
 - **REST API.** One route table, `API_ROUTES` in `src/server/api/routes.ts` (`defineRoute`); the
   OpenAPI document is generated from it. Bearer tokens only (`api/tokens.ts`). `defineRoute` makes
   each query and body schema `.strict()`, so a field a route doesn't name answers 400 (a script
-  sending a path's id in the body too gets one).
+  sending a path's id in the body too gets one). `GET /memory` and MCP's `list_memory` are one
+  function, `mcp/memory-read.ts` `readMemory`. The coding-agent hook
+  `public/agent-hooks/leafdesk-hook.mjs` (plain Node, no build, served as a static file outside the
+  proxy's matcher; tested from `src/lib/agent-hook.test.ts` through its `.d.mts`) reads that and
+  `GET /search` with a token: a change to their answers' shape is a change to it.
 - **Skills** (`server/skills.ts`, pure part `lib/skills.ts`): pages or rows marked as reusable
   instructions; SKILL.md export is the page export route's `format=skill`, import is
   `api/skills/import` → `server/skill-import.ts` (unpacked by `import/archive.ts` `collectFiles`, read
@@ -650,7 +654,8 @@ several mailboxes, whose thread ids can repeat, so the list keys threads by `ite
   draft before after that); pictures in the text are the editor's `Picture` node, sent as `cid:`
   parts (`compose.ts` `inlineFiles`, form field `inline`), each uploaded once and carried over from
   the draft saved last by Content-ID, opened again as data URLs marked `data-cid`; a send waits
-  `MAIL_UNDO_SECONDS` in memory, `write.ts` `holdMail`, and is counted in `mail_send`, which with
+  `MAIL_UNDO_SECONDS` in memory, `write.ts` `holdMail` (sent at once as the server stops, `sendHeldNow`
+  in `server.ts` `shutdown`), and is counted in `mail_send`, which with
   `row_email` holds a mailbox to `MAX_SENDS_PER_HOUR` (both `write.ts` and `row-mail/send.ts` read both), which scripts skip with `sendHeld`;
   the list's mark of each thread's other party is `lib/sender-marks.ts` (`mail_message.sender_auth`
   from the first `Authentication-Results`, counted only for Google and Microsoft mailboxes, `fromReceiver`; kept by the indexer; pictures and logos only on a DMARC pass, logos fetched

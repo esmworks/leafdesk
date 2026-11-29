@@ -1,2 +1,0 @@
-ALTER TABLE "agent_eval_run" ADD COLUMN "updated_at" timestamp with time zone DEFAULT now() NOT NULL;--> statement-breakpoint
-CREATE UNIQUE INDEX "agent_eval_run_running_idx" ON "agent_eval_run" USING btree ("agent_id") WHERE "agent_eval_run"."status" = 'running';

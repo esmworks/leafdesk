@@ -10,7 +10,7 @@
   with what a good answer does; *Run tests* answers them with the instructions now, a draft or a
   saved version, without tools, and a model judges each answer, the latest runs shown side by side.
   A draft of the instructions is tested before *Publish* makes it the agent's instructions. A bad
-  run becomes a test in one click. Migrations 0216 and 0217.
+  run becomes a test in one click. Migration 0217.
 - **Start an agent's automation small.** A *Run an agent* step's new *Volume* starts at most so many
   runs a day and runs on only a percent of rows, always the same ones; the rest are skipped with
   `dailyLimit` or `sampledOut` in the run history. Over MCP: `daily_limit` and `sample_percent`.
@@ -26,7 +26,14 @@
   answers a list of records as JSON, with a header such as an API key. It lists the records' fields
   and the AI proposes the key, the title and the fields worth keeping, which you change before it is
   set up.
-
+- **Leafdesk's context in Claude Code and Codex without asking for it.** A hook command served at
+  `<APP_URL>/agent-hooks/leafdesk-hook.mjs` gives a coding agent what Leafdesk remembers about you
+  when a session starts, and the notes and pages that match each prompt, so the agent no longer
+  depends on calling the MCP tools first. It needs Node 18, `LEAFDESK_URL` and `LEAFDESK_TOKEN`, and
+  stays silent when anything fails (see docs/connections.md, *Context for coding agents*).
+- **The memory in the REST API.** `GET /api/v1/memory` reads the user's notes and summaries as
+  MCP's `list_memory` does, searches them with `query` and reads one with `memory_id`, under the
+  new token scope `memory:read` (*Memory* in a token's access).
 - **A Dokploy template.** `deploy/dokploy/leafdesk` runs the published image beside its own
   PostgreSQL as one Dokploy Compose service, with the auth secret and the database password made
   when it is created; `pnpm tsx scripts/dokploy-template.ts` prints it for Dokploy's Import (see
@@ -36,6 +43,19 @@
 
 - **Automations notify the people a created-by or last-edited-by property names.** A *Notify* step
   naming such a property found no one, since those people aren't kept in the row's values.
+- **A synced database no longer stops after one failed run.** A Google Sheets or Google Calendar
+  sync that met a spent Google quota, a rate limit or a short outage was paused as if Google had
+  refused it, and ran again only after *Sync now*; such answers now wait for the next run. Any
+  synced database (Jira, GitHub, calendars, PostgreSQL, Google Sheets and Calendar, Zendesk,
+  Salesforce) now pauses only once three runs in a row failed for a reason that won't pass; until
+  then the dialog shows the error and the schedule goes on. Migration 0216.
+- **Memory search finds a note from a Turkish word with an ending.** Searching the AI memory for
+  "farkı", "notlar" or "kitabı" now finds notes that say "fark", "not" or "kitap" (below notes
+  with the word itself), in the AI chat's memory search and MCP's `list_memory` alike.
+- **A message sent from the Mail tab just before the server stops still goes.** Sent mail waits
+  a few seconds on the server for *Undo*; a restart or a desktop app quit in those seconds lost it,
+  neither sent nor kept as a draft. The server now sends such messages at once as it stops and waits
+  for every send under way.
 
 ## 0.9.0 — 2026-11-19
 

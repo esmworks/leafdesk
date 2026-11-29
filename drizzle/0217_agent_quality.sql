@@ -31,6 +31,7 @@ CREATE TABLE "agent_eval_run" (
 	"started_by" text,
 	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
 	"finished_at" timestamp with time zone,
+	"updated_at" timestamp with time zone DEFAULT now() NOT NULL,
 	CONSTRAINT "agent_eval_run_status_check" CHECK ("agent_eval_run"."status" in ('running', 'done', 'failed'))
 );
 --> statement-breakpoint
@@ -58,4 +59,5 @@ ALTER TABLE "agent_run_feedback" ADD CONSTRAINT "agent_run_feedback_agent_id_wor
 ALTER TABLE "agent_run_feedback" ADD CONSTRAINT "agent_run_feedback_user_id_user_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."user"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 CREATE INDEX "agent_eval_case_agent_idx" ON "agent_eval_case" USING btree ("agent_id","position");--> statement-breakpoint
 CREATE INDEX "agent_eval_run_agent_idx" ON "agent_eval_run" USING btree ("agent_id","created_at");--> statement-breakpoint
+CREATE UNIQUE INDEX "agent_eval_run_running_idx" ON "agent_eval_run" USING btree ("agent_id") WHERE "agent_eval_run"."status" = 'running';--> statement-breakpoint
 CREATE INDEX "agent_run_feedback_agent_idx" ON "agent_run_feedback" USING btree ("agent_id","updated_at");
