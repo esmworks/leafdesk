@@ -657,7 +657,22 @@
     "oneRowHint": "Hver række kobler højst én side. Rækker med flere beholder dem, indtil de ændres.",
     "statusCheckbox": "Vis som afkrydsningsfelt",
     "statusCheckboxHint": "Et felt, der er afkrydset, mens status er færdig. Afkrydsning vælger den første færdige status, fjernelse den første at gøre-status.",
-    "icon": "Ikon"
+    "icon": "Ikon",
+    "required": "Påkrævet",
+    "requiredHint": "Rækker skal have en værdi: en værdi kan ikke tømmes, og rækker, som AI, agenter, automatiseringer og API'et tilføjer, skal angive den.",
+    "aiCheck": {
+      "entry": "AI-tjek",
+      "hint": "En egenskab, som AI udfylder ud fra dine regler, for at vise hvilke rækker der skal arbejdes på",
+      "title": "AI-tjek",
+      "help": "Skriv de regler, hver række skal opfylde. AI læser rækkens værdier og side, vælger en af de to muligheder og tjekker igen, hver gang rækken ændres.",
+      "rules": "Regler",
+      "rulesPlaceholder": "For eksempel: Nævner problemet. Siger, hvem det er til. Angiver, hvordan succes måles.",
+      "pass": "Godkendt",
+      "fail": "Skal rettes",
+      "passLabel": "Når alle regler er opfyldt",
+      "failLabel": "Ellers",
+      "defaultName": "Tjek"
+    }
   },
   "rowProperties": {
     "noProperties": "Ingen egenskaber",
@@ -670,7 +685,9 @@
     "pinned": "Fastgjorte egenskaber",
     "showBeside": "Vis ved siden af siden",
     "showAbove": "Vis over siden",
-    "copyValue": "Kopiér {name}"
+    "copyValue": "Kopiér {name}",
+    "required": "Påkrævet",
+    "requiredMissing": "Påkrævet, stadig tom"
   },
   "rowActivity": {
     "title": "Aktivitet",
@@ -1186,7 +1203,9 @@
     "deleteForeverOwners": "Kun arbejdsområdets ejere kan slette dette permanent. Det bliver i papirkurven, hvor det kan gendannes.",
     "invalidSlackUrl": "Ikke en adresse til en indgående Slack-webhook (https://hooks.slack.com/services/…).",
     "oneRow": "“{property}” kan kun koble én side. Vælg én.",
-    "invalidRelationOptions": "Disse relationsindstillinger kan ikke gemmes."
+    "invalidRelationOptions": "Disse relationsindstillinger kan ikke gemmes.",
+    "requiredValue": "“{property}” er påkrævet: den må ikke være tom.",
+    "requiredMissing": "“{property}” er påkrævet: angiv en værdi."
   },
   "formula": {
     "title": "Formel",

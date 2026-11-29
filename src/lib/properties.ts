@@ -146,6 +146,8 @@ export const DATABASE_ERROR_CODES = [
   "repeatSynced",
   "repeatTemplate",
   "deleteForeverOwners",
+  "requiredValue",
+  "requiredMissing",
 ] as const;
 export type DatabaseErrorCode = (typeof DATABASE_ERROR_CODES)[number];
 export type DatabaseErrorParams = Record<string, string>;

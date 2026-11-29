@@ -14,6 +14,11 @@
 - **Start an agent's automation small.** A *Run an agent* step's new *Volume* starts at most so many
   runs a day and runs on only a percent of rows, always the same ones; the rest are skipped with
   `dailyLimit` or `sampledOut` in the run history. Over MCP: `daily_limit` and `sample_percent`.
+- **Required properties and AI checks.** A property's menu makes it *Required*: a value once given
+  can't be emptied, and rows MCP, the REST API, the AI chat, agents, automations and buttons add must
+  give it, while rows people add start empty and show what they still need. *+* → *AI check* adds
+  a select that AI fills in against rules you write, from each row's values and page, again as the
+  row changes. Over MCP: `update_database_property` `required`.
 
 - **A Dokploy template.** `deploy/dokploy/leafdesk` runs the published image beside its own
   PostgreSQL as one Dokploy Compose service, with the auth secret and the database password made

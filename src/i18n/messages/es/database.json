@@ -657,7 +657,22 @@
     "oneRowHint": "Cada fila enlaza como máximo una página. Las filas con más las conservan hasta que se cambien.",
     "statusCheckbox": "Mostrar como casilla",
     "statusCheckboxHint": "Una casilla marcada mientras el estado está completado. Al marcarla se elige el primer estado completado; al desmarcarla, el primero pendiente.",
-    "icon": "Icono"
+    "icon": "Icono",
+    "required": "Obligatorio",
+    "requiredHint": "Las filas deben tener un valor: un valor no se puede vaciar, y las filas que añaden la IA, los agentes, las automatizaciones y la API deben darlo.",
+    "aiCheck": {
+      "entry": "Revisión con IA",
+      "hint": "Una propiedad que la IA rellena según tus reglas, para mostrar qué filas necesitan trabajo",
+      "title": "Revisión con IA",
+      "help": "Escribe las reglas que debe cumplir cada fila. La IA lee los valores y la página de la fila, elige una de las dos opciones y vuelve a revisar cada vez que la fila cambia.",
+      "rules": "Reglas",
+      "rulesPlaceholder": "Por ejemplo: nombra el problema. Dice para quién es. Indica cómo se mide el éxito.",
+      "pass": "Cumple",
+      "fail": "Necesita trabajo",
+      "passLabel": "Cuando cumple todas las reglas",
+      "failLabel": "Si no",
+      "defaultName": "Revisión"
+    }
   },
   "rowProperties": {
     "noProperties": "Sin propiedades",
@@ -670,7 +685,9 @@
     "pinned": "Propiedades fijadas",
     "showBeside": "Mostrar junto a la página",
     "showAbove": "Mostrar encima de la página",
-    "copyValue": "Copiar {name}"
+    "copyValue": "Copiar {name}",
+    "required": "Obligatorio",
+    "requiredMissing": "Obligatorio, aún vacío"
   },
   "rowActivity": {
     "title": "Actividad",
@@ -1186,7 +1203,9 @@
     "deleteForeverOwners": "Solo los propietarios del espacio pueden eliminar esto definitivamente. Se queda en la papelera, desde donde se puede restaurar.",
     "invalidSlackUrl": "No es la dirección de un webhook entrante de Slack (https://hooks.slack.com/services/…).",
     "oneRow": "«{property}» enlaza una sola página. Elige una.",
-    "invalidRelationOptions": "No se pueden guardar estos ajustes de relación."
+    "invalidRelationOptions": "No se pueden guardar estos ajustes de relación.",
+    "requiredValue": "«{property}» es obligatorio: no puede quedar vacío.",
+    "requiredMissing": "«{property}» es obligatorio: dale un valor."
   },
   "formula": {
     "title": "Fórmula",

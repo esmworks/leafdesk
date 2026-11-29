@@ -657,7 +657,22 @@
     "oneRowHint": "Each row links one page at most. Rows linking more keep them until they're changed.",
     "statusCheckbox": "Show as checkbox",
     "statusCheckboxHint": "A box ticked while the status is done. Ticking it picks the first done status, unticking the first to-do one.",
-    "icon": "Icon"
+    "icon": "Icon",
+    "required": "Required",
+    "requiredHint": "Rows must hold a value: a value can't be emptied, and rows added by AI, agents, automations and the API must give it.",
+    "aiCheck": {
+      "entry": "AI check",
+      "hint": "A property AI fills in against rules you write, to show which rows need work",
+      "title": "AI check",
+      "help": "Write the rules each row should meet. AI reads the row's values and page, picks one of the two options, and checks again whenever the row changes.",
+      "rules": "Rules",
+      "rulesPlaceholder": "For example: Names the problem. Says who it is for. States how success is measured.",
+      "pass": "Passes",
+      "fail": "Needs work",
+      "passLabel": "When it meets every rule",
+      "failLabel": "Otherwise",
+      "defaultName": "Check"
+    }
   },
   "rowProperties": {
     "noProperties": "No properties",
@@ -670,7 +685,9 @@
     "pinned": "Pinned properties",
     "showBeside": "Show beside the page",
     "showAbove": "Show above the page",
-    "copyValue": "Copy {name}"
+    "copyValue": "Copy {name}",
+    "required": "Required",
+    "requiredMissing": "Required, still empty"
   },
   "rowActivity": {
     "title": "Activity",
@@ -1186,7 +1203,9 @@
     "deleteForeverOwners": "Only the workspace’s owners can delete this for good. It stays in the trash, where it can be restored.",
     "invalidSlackUrl": "Not a Slack incoming webhook address (https://hooks.slack.com/services/…).",
     "oneRow": "“{property}” links one page. Pick one.",
-    "invalidRelationOptions": "These relation settings can’t be saved."
+    "invalidRelationOptions": "These relation settings can’t be saved.",
+    "requiredValue": "“{property}” is required: it can't be left empty.",
+    "requiredMissing": "“{property}” is required: give it a value."
   },
   "formula": {
     "title": "Formula",

@@ -657,7 +657,22 @@
     "oneRowHint": "各行にリンクできるのは1ページまでです。すでに複数リンクしている行は、変更されるまでそのままです。",
     "statusCheckbox": "チェックボックスで表示",
     "statusCheckboxHint": "ステータスが完了のあいだチェックが入ります。チェックすると最初の完了ステータス、外すと最初の未着手ステータスになります。",
-    "icon": "アイコン"
+    "icon": "アイコン",
+    "required": "必須",
+    "requiredHint": "行には値が必要です。値は空にできず、AI、エージェント、オートメーション、API が追加する行は値を指定する必要があります。",
+    "aiCheck": {
+      "entry": "AI チェック",
+      "hint": "作業が必要な行を示すために、あなたが書いたルールに沿って AI が入力するプロパティ",
+      "title": "AI チェック",
+      "help": "各行が満たすべきルールを書いてください。AI は行の値とページを読んで 2 つの選択肢のどちらかを選び、行が変わるたびに再チェックします。",
+      "rules": "ルール",
+      "rulesPlaceholder": "例: 課題を明記している。誰向けかを述べている。成功の測り方を示している。",
+      "pass": "合格",
+      "fail": "要修正",
+      "passLabel": "すべてのルールを満たすとき",
+      "failLabel": "それ以外",
+      "defaultName": "チェック"
+    }
   },
   "rowProperties": {
     "noProperties": "プロパティなし",
@@ -670,7 +685,9 @@
     "pinned": "固定したプロパティ",
     "showBeside": "ページの横に表示",
     "showAbove": "ページの上に表示",
-    "copyValue": "{name}をコピー"
+    "copyValue": "{name}をコピー",
+    "required": "必須",
+    "requiredMissing": "必須、まだ空です"
   },
   "rowActivity": {
     "title": "アクティビティ",
@@ -1186,7 +1203,9 @@
     "deleteForeverOwners": "これを完全に削除できるのはワークスペースのオーナーだけです。ゴミ箱に残り、そこから復元できます。",
     "invalidSlackUrl": "Slack の Incoming Webhook のアドレスではありません（https://hooks.slack.com/services/…）。",
     "oneRow": "「{property}」にリンクできるのは1ページだけです。1つ選んでください。",
-    "invalidRelationOptions": "このリレーションの設定は保存できません。"
+    "invalidRelationOptions": "このリレーションの設定は保存できません。",
+    "requiredValue": "「{property}」は必須です。空にはできません。",
+    "requiredMissing": "「{property}」は必須です。値を指定してください。"
   },
   "formula": {
     "title": "数式",

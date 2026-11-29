@@ -657,7 +657,22 @@
     "oneRowHint": "Każdy wiersz łączy się najwyżej z jedną stroną. Wiersze, które łączą więcej, zachowują je do czasu zmiany.",
     "statusCheckbox": "Pokaż jako pole wyboru",
     "statusCheckboxHint": "Pole zaznaczone, gdy status jest ukończony. Zaznaczenie wybiera pierwszy status ukończony, odznaczenie pierwszy do zrobienia.",
-    "icon": "Ikona"
+    "icon": "Ikona",
+    "required": "Wymagane",
+    "requiredHint": "Wiersze muszą mieć wartość: wartości nie można wyczyścić, a wiersze dodawane przez AI, agentów, automatyzacje i API muszą ją podać.",
+    "aiCheck": {
+      "entry": "Kontrola AI",
+      "hint": "Właściwość, którą AI wypełnia według Twoich reguł, aby pokazać, które wiersze wymagają pracy",
+      "title": "Kontrola AI",
+      "help": "Napisz reguły, które każdy wiersz powinien spełniać. AI czyta wartości i stronę wiersza, wybiera jedną z dwóch opcji i sprawdza ponownie przy każdej zmianie wiersza.",
+      "rules": "Reguły",
+      "rulesPlaceholder": "Na przykład: nazywa problem. Mówi, dla kogo jest. Podaje, jak mierzy się sukces.",
+      "pass": "Spełnia",
+      "fail": "Do poprawy",
+      "passLabel": "Gdy spełnia wszystkie reguły",
+      "failLabel": "W przeciwnym razie",
+      "defaultName": "Kontrola"
+    }
   },
   "rowProperties": {
     "noProperties": "Brak właściwości",
@@ -670,7 +685,9 @@
     "pinned": "Przypięte właściwości",
     "showBeside": "Pokaż obok strony",
     "showAbove": "Pokaż nad stroną",
-    "copyValue": "Kopiuj: {name}"
+    "copyValue": "Kopiuj: {name}",
+    "required": "Wymagane",
+    "requiredMissing": "Wymagane, wciąż puste"
   },
   "rowActivity": {
     "title": "Aktywność",
@@ -1186,7 +1203,9 @@
     "deleteForeverOwners": "Tylko właściciele przestrzeni mogą usunąć to trwale. Zostaje w koszu, skąd można to przywrócić.",
     "invalidSlackUrl": "To nie jest adres przychodzącego webhooka Slacka (https://hooks.slack.com/services/…).",
     "oneRow": "„{property}” łączy tylko jedną stronę. Wybierz jedną.",
-    "invalidRelationOptions": "Nie można zapisać tych ustawień relacji."
+    "invalidRelationOptions": "Nie można zapisać tych ustawień relacji.",
+    "requiredValue": "„{property}” jest wymagane: nie może pozostać puste.",
+    "requiredMissing": "„{property}” jest wymagane: podaj wartość."
   },
   "formula": {
     "title": "Formuła",

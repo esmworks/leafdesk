@@ -232,13 +232,13 @@ async function addRow(press: Press, step: Extract<ButtonStep, { type: "add_row" 
   const properties = await rowValues(press, step.databaseId, step.values);
   const title = resolveText(step.title, press.scope).value.trim();
   if (!step.template) {
-    await createRows(press.userId, step.databaseId, [{ title, properties }]);
+    await createRows(press.userId, step.databaseId, [{ title, properties }], { requireFilled: true });
     return;
   }
   // From a row template: the step's values go over the template's, its "today" is the clicker's.
   const template = await rowTemplateInput(step.databaseId, step.template);
   if (!template) throw new StepFailure("templateGone", "The row template is gone");
-  await createRow({ userId: press.userId }, step.databaseId, { title, properties, ...template, timeZone: press.timeZone });
+  await createRow({ userId: press.userId }, step.databaseId, { title, properties, ...template, timeZone: press.timeZone, requireFilled: true });
 }
 
 async function updateRows(press: Press, step: Extract<ButtonStep, { type: "update_rows" }>) {

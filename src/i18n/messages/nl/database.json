@@ -657,7 +657,22 @@
     "oneRowHint": "Elke rij koppelt hoogstens één pagina. Rijen met meer houden die tot ze worden gewijzigd.",
     "statusCheckbox": "Tonen als selectievakje",
     "statusCheckboxHint": "Een vakje dat is aangevinkt zolang de status klaar is. Aanvinken kiest de eerste klaar-status, uitvinken de eerste te-doen-status.",
-    "icon": "Pictogram"
+    "icon": "Pictogram",
+    "required": "Verplicht",
+    "requiredHint": "Rijen moeten een waarde hebben: een waarde kan niet worden leeggemaakt, en rijen die AI, agents, automatiseringen en de API toevoegen, moeten hem geven.",
+    "aiCheck": {
+      "entry": "AI-controle",
+      "hint": "Een eigenschap die AI invult volgens uw regels, om te tonen welke rijen werk nodig hebben",
+      "title": "AI-controle",
+      "help": "Schrijf de regels waaraan elke rij moet voldoen. AI leest de waarden en de pagina van de rij, kiest een van de twee opties en controleert opnieuw zodra de rij verandert.",
+      "rules": "Regels",
+      "rulesPlaceholder": "Bijvoorbeeld: noemt het probleem. Zegt voor wie het is. Geeft aan hoe succes wordt gemeten.",
+      "pass": "In orde",
+      "fail": "Moet beter",
+      "passLabel": "Als alle regels gelden",
+      "failLabel": "Anders",
+      "defaultName": "Controle"
+    }
   },
   "rowProperties": {
     "noProperties": "Geen eigenschappen",
@@ -670,7 +685,9 @@
     "pinned": "Vastgemaakte eigenschappen",
     "showBeside": "Naast de pagina tonen",
     "showAbove": "Boven de pagina tonen",
-    "copyValue": "{name} kopiëren"
+    "copyValue": "{name} kopiëren",
+    "required": "Verplicht",
+    "requiredMissing": "Verplicht, nog leeg"
   },
   "rowActivity": {
     "title": "Activiteit",
@@ -1186,7 +1203,9 @@
     "deleteForeverOwners": "Alleen de eigenaren van de werkruimte kunnen dit definitief verwijderen. Het blijft in de prullenbak, waar het kan worden teruggezet.",
     "invalidSlackUrl": "Geen adres van een inkomende Slack-webhook (https://hooks.slack.com/services/…).",
     "oneRow": "“{property}” koppelt maar één pagina. Kies er één.",
-    "invalidRelationOptions": "Deze relatie-instellingen kunnen niet worden opgeslagen."
+    "invalidRelationOptions": "Deze relatie-instellingen kunnen niet worden opgeslagen.",
+    "requiredValue": "‘{property}’ is verplicht: het mag niet leeg blijven.",
+    "requiredMissing": "‘{property}’ is verplicht: geef een waarde."
   },
   "formula": {
     "title": "Formule",

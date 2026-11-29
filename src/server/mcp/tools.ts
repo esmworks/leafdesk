@@ -45,6 +45,7 @@ import {
   isStackable,
 } from "@/lib/chart";
 import { formulaForStorage } from "@/lib/derived";
+import { isRequirable } from "@/lib/required-values";
 import { canBeUnique } from "@/lib/unique-values";
 import { formulaReferences } from "@/lib/property-access";
 import { withAllFormulaTypes } from "@/server/derived";
@@ -2765,6 +2766,10 @@ export function createMcpServer(principal: McpPrincipal, options: { actor?: Writ
           .boolean()
           .optional()
           .describe("Text, number, email, url or phone: no two rows may hold the same value (true; refused while two do) or any."),
+        required: z
+          .boolean()
+          .optional()
+          .describe("Value types (not computed ones or checkboxes): rows must hold a value (true): a write can't empty it, and rows created by tools must give it."),
       }),
       annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: false },
       scopeChallenge: requireWrite,
@@ -2788,6 +2793,7 @@ export function createMcpServer(principal: McpPrincipal, options: { actor?: Writ
       option_parents,
       one_row,
       unique,
+      required,
     }) =>
       runTool(async () => {
         assertWrite();
@@ -2806,7 +2812,12 @@ export function createMcpServer(principal: McpPrincipal, options: { actor?: Writ
           button?: RowButtonOptions;
           oneRow?: boolean;
           unique?: boolean;
+          required?: boolean;
         } = {};
+        if (required !== undefined) {
+          if (required && !isRequirable(prop.type)) throw new ToolInputError(`"${prop.name}" is a ${prop.type} property; it can't be required.`);
+          patch.required = required;
+        }
         if (unique !== undefined) {
           if (!canBeUnique(prop.type)) {
             throw new ToolInputError(`"${prop.name}" is a ${prop.type} property; only text, number, email, url and phone keep their values unique.`);

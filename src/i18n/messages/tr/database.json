@@ -657,7 +657,22 @@
     "oneRowHint": "Her satır en fazla bir sayfaya bağlanır. Daha fazlasına bağlı satırlar değiştirilene kadar onları korur.",
     "statusCheckbox": "Onay kutusu olarak göster",
     "statusCheckboxHint": "Durum tamamlandıyken işaretli bir kutu. İşaretlemek ilk tamamlandı durumunu, işareti kaldırmak ilk yapılacak durumunu seçer.",
-    "icon": "Simge"
+    "icon": "Simge",
+    "required": "Zorunlu",
+    "requiredHint": "Satırlarda bir değer olmalı: değer boşaltılamaz; yapay zekâ, ajanlar, otomasyonlar ve API'nin eklediği satırlar bunu vermek zorundadır.",
+    "aiCheck": {
+      "entry": "AI denetimi",
+      "hint": "Hangi satırların düzeltilmesi gerektiğini göstermek için yazdığınız kurallara göre yapay zekânın doldurduğu bir özellik",
+      "title": "AI denetimi",
+      "help": "Her satırın uyması gereken kuralları yazın. Yapay zekâ satırın değerlerini ve sayfasını okur, iki seçenekten birini seçer ve satır her değiştiğinde yeniden denetler.",
+      "rules": "Kurallar",
+      "rulesPlaceholder": "Örneğin: Sorunu adlandırır. Kimin için olduğunu söyler. Başarının nasıl ölçüleceğini belirtir.",
+      "pass": "Geçti",
+      "fail": "Düzeltilmeli",
+      "passLabel": "Tüm kurallara uyduğunda",
+      "failLabel": "Aksi hâlde",
+      "defaultName": "Denetim"
+    }
   },
   "rowProperties": {
     "noProperties": "Özellik yok",
@@ -670,7 +685,9 @@
     "pinned": "Sabitlenen özellikler",
     "showBeside": "Sayfanın yanında göster",
     "showAbove": "Sayfanın üstünde göster",
-    "copyValue": "{name} değerini kopyala"
+    "copyValue": "{name} değerini kopyala",
+    "required": "Zorunlu",
+    "requiredMissing": "Zorunlu, hâlâ boş"
   },
   "rowActivity": {
     "title": "Etkinlik",
@@ -1186,7 +1203,9 @@
     "deleteForeverOwners": "Bunu yalnızca çalışma alanının sahipleri kalıcı olarak silebilir. Çöp kutusunda kalır, oradan geri getirilebilir.",
     "invalidSlackUrl": "Bu bir Slack gelen webhook adresi değil (https://hooks.slack.com/services/…).",
     "oneRow": "“{property}” yalnızca bir sayfaya bağlanır. Birini seçin.",
-    "invalidRelationOptions": "Bu ilişki ayarları kaydedilemiyor."
+    "invalidRelationOptions": "Bu ilişki ayarları kaydedilemiyor.",
+    "requiredValue": "“{property}” zorunlu: boş bırakılamaz.",
+    "requiredMissing": "“{property}” zorunlu: bir değer verin."
   },
   "formula": {
     "title": "Formül",

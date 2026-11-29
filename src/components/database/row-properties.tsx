@@ -1,5 +1,6 @@
 "use client";
 
+import { isMissingValue, isRequirable } from "@/lib/required-values";
 import { Check, ChevronDown, ChevronRight, Copy, MessageSquare, PanelRight, PanelTop, Plus } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -576,6 +577,12 @@ function PropertyRow({
       <span className="truncate" title={description ? undefined : p.name} aria-description={description || undefined}>
         {p.name}
       </span>
+      {/* A required value still missing (lib/required-values): the row isn't complete yet. */}
+      {p.options.required && isRequirable(p.type) && (
+        <span className={cn("shrink-0", isMissingValue(value) ? "text-danger" : "text-fg-faint")} title={isMissingValue(value) ? t("requiredMissing") : t("required")}>
+          *<span className="sr-only">{isMissingValue(value) ? t("requiredMissing") : t("required")}</span>
+        </span>
+      )}
     </>
   );
   const stacked = variant === "pinned";

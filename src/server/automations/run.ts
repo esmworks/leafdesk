@@ -1090,12 +1090,12 @@ async function createRow(ctx: StepContext, action: Extract<AutomationAction, { t
     const template = await rowTemplateInput(action.databaseId, action.template);
     if (!template) throw Object.assign(new StepFailure("templateGone", "The row template is gone"), { input });
     const made = await asAutomation(() =>
-      createRowFromTemplate({ userId: ctx.runAs }, action.databaseId, { title: title.value.trim(), properties: patch, ...template, timeZone: ctx.timeZone }),
+      createRowFromTemplate({ userId: ctx.runAs }, action.databaseId, { title: title.value.trim(), properties: patch, ...template, timeZone: ctx.timeZone, requireFilled: true }),
     );
     const [row] = await db.select({ title: page.title }).from(page).where(eq(page.id, made.id));
     return { input, output: { id: made.id, title: pageLabel(row?.title ?? ""), url: rowUrl(database.workspaceId, made.id), created: true } };
   }
-  const [created] = await asAutomation(() => createRows(ctx.runAs, action.databaseId, [{ title: title.value.trim(), properties: patch }]));
+  const [created] = await asAutomation(() => createRows(ctx.runAs, action.databaseId, [{ title: title.value.trim(), properties: patch }], { requireFilled: true }));
   const output = { id: created.id, title: pageLabel(created.title), url: rowUrl(database.workspaceId, created.id), created: true };
   return { input, output };
 }
@@ -1133,7 +1133,7 @@ async function upsertRow(ctx: StepContext, action: Extract<AutomationAction, { t
   const properties = { ...patch };
   if (matchProp && properties[matchProp.id] === undefined) properties[matchProp.id] = coerceValue(matchProp, needle);
   const newTitle = matchProp ? (title?.value.trim() ?? "") : needle;
-  const [created] = await asAutomation(() => createRows(ctx.runAs, action.databaseId, [{ title: newTitle, properties }]));
+  const [created] = await asAutomation(() => createRows(ctx.runAs, action.databaseId, [{ title: newTitle, properties }], { requireFilled: true }));
   return { input, output: { id: created.id, title: pageLabel(created.title), url: rowUrl(database.workspaceId, created.id), created: true } };
 }
 

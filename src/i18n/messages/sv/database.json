@@ -657,7 +657,22 @@
     "oneRowHint": "Varje rad länkar till högst en sida. Rader som länkar fler behåller dem tills de ändras.",
     "statusCheckbox": "Visa som kryssruta",
     "statusCheckboxHint": "En ruta som är ikryssad medan statusen är klar. Att kryssa i väljer den första klar-statusen, att kryssa ur den första att göra-statusen.",
-    "icon": "Ikon"
+    "icon": "Ikon",
+    "required": "Obligatorisk",
+    "requiredHint": "Rader måste ha ett värde: ett värde kan inte tömmas, och rader som AI, agenter, automatiseringar och API:t lägger till måste ange det.",
+    "aiCheck": {
+      "entry": "AI-kontroll",
+      "hint": "En egenskap som AI fyller i enligt dina regler, för att visa vilka rader som behöver arbete",
+      "title": "AI-kontroll",
+      "help": "Skriv reglerna varje rad ska uppfylla. AI läser radens värden och sida, väljer ett av de två alternativen och kontrollerar igen varje gång raden ändras.",
+      "rules": "Regler",
+      "rulesPlaceholder": "Till exempel: Namnger problemet. Säger vem det är till för. Anger hur framgång mäts.",
+      "pass": "Godkänd",
+      "fail": "Behöver arbete",
+      "passLabel": "När alla regler uppfylls",
+      "failLabel": "Annars",
+      "defaultName": "Kontroll"
+    }
   },
   "rowProperties": {
     "noProperties": "Inga egenskaper",
@@ -670,7 +685,9 @@
     "pinned": "Fästa egenskaper",
     "showBeside": "Visa bredvid sidan",
     "showAbove": "Visa ovanför sidan",
-    "copyValue": "Kopiera {name}"
+    "copyValue": "Kopiera {name}",
+    "required": "Obligatorisk",
+    "requiredMissing": "Obligatorisk, fortfarande tom"
   },
   "rowActivity": {
     "title": "Aktivitet",
@@ -1186,7 +1203,9 @@
     "deleteForeverOwners": "Bara arbetsytans ägare kan radera detta permanent. Det ligger kvar i papperskorgen, där det kan återställas.",
     "invalidSlackUrl": "Inte adressen till en inkommande webhook i Slack (https://hooks.slack.com/services/…).",
     "oneRow": "”{property}” kan bara länka en sida. Välj en.",
-    "invalidRelationOptions": "De här relationsinställningarna kan inte sparas."
+    "invalidRelationOptions": "De här relationsinställningarna kan inte sparas.",
+    "requiredValue": "”{property}” är obligatorisk: den får inte lämnas tom.",
+    "requiredMissing": "”{property}” är obligatorisk: ange ett värde."
   },
   "formula": {
     "title": "Formel",

@@ -388,6 +388,13 @@
   - A person property can be limited to one person (*Limit to one person* in its menu): picking
     someone replaces whoever was there, and writes naming more are refused. Rows naming more when
     it is turned on keep them until they're changed.
+  - A property holding values (not a checkbox, formula, rollup or one filled in by the server) can
+    be *Required* (its menu, under *More settings* when it has several): its header and the row
+    page mark it with `*`, red on a row still missing it. A value once given can't be emptied by
+    anyone, and rows made with their values at once (MCP, the REST API, the AI chat, agents,
+    automations' *Add a row* and *Add or update a row*, buttons) must give it, the template's values
+    counting; rows people add in the app start empty and show what they still need. Over MCP:
+    `update_database_property` `required`.
   - A text, number, email, URL or phone property can keep its values unique (*Unique values* in
     its menu): no two rows may hold the same value, case and spaces aside, numbers by amount and
     phone numbers by their digits. Empty values don't count. It can't be turned on while two rows

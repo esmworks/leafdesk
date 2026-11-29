@@ -657,7 +657,22 @@
     "oneRowHint": "Jede Zeile verknüpft höchstens eine Seite. Zeilen mit mehreren behalten sie, bis sie geändert werden.",
     "statusCheckbox": "Als Kontrollkästchen anzeigen",
     "statusCheckboxHint": "Ein Kästchen, das angehakt ist, solange der Status erledigt ist. Anhaken wählt den ersten Erledigt-Status, Abhaken den ersten Zu-erledigen-Status.",
-    "icon": "Symbol"
+    "icon": "Symbol",
+    "required": "Pflichtfeld",
+    "requiredHint": "Zeilen müssen einen Wert haben: Ein Wert kann nicht geleert werden, und Zeilen, die KI, Agenten, Automatisierungen und die API hinzufügen, müssen ihn angeben.",
+    "aiCheck": {
+      "entry": "KI-Prüfung",
+      "hint": "Eine Eigenschaft, die KI anhand Ihrer Regeln ausfüllt, um zu zeigen, welche Zeilen Arbeit brauchen",
+      "title": "KI-Prüfung",
+      "help": "Schreiben Sie die Regeln, die jede Zeile erfüllen soll. Die KI liest die Werte und die Seite der Zeile, wählt eine der beiden Optionen und prüft erneut, sobald sich die Zeile ändert.",
+      "rules": "Regeln",
+      "rulesPlaceholder": "Zum Beispiel: Nennt das Problem. Sagt, für wen es ist. Gibt an, wie Erfolg gemessen wird.",
+      "pass": "Erfüllt",
+      "fail": "Überarbeiten",
+      "passLabel": "Wenn alle Regeln erfüllt sind",
+      "failLabel": "Sonst",
+      "defaultName": "Prüfung"
+    }
   },
   "rowProperties": {
     "noProperties": "Keine Eigenschaften",
@@ -670,7 +685,9 @@
     "pinned": "Angeheftete Eigenschaften",
     "showBeside": "Neben der Seite zeigen",
     "showAbove": "Über der Seite zeigen",
-    "copyValue": "{name} kopieren"
+    "copyValue": "{name} kopieren",
+    "required": "Pflichtfeld",
+    "requiredMissing": "Pflichtfeld, noch leer"
   },
   "rowActivity": {
     "title": "Aktivität",
@@ -1186,7 +1203,9 @@
     "deleteForeverOwners": "Nur die Eigentümer des Workspace können dies endgültig löschen. Es bleibt im Papierkorb und kann wiederhergestellt werden.",
     "invalidSlackUrl": "Keine Adresse eines eingehenden Slack-Webhooks (https://hooks.slack.com/services/…).",
     "oneRow": "„{property}“ verknüpft nur eine Seite. Wähle eine.",
-    "invalidRelationOptions": "Diese Relationseinstellungen lassen sich nicht speichern."
+    "invalidRelationOptions": "Diese Relationseinstellungen lassen sich nicht speichern.",
+    "requiredValue": "„{property}“ ist ein Pflichtfeld: Es darf nicht leer bleiben.",
+    "requiredMissing": "„{property}“ ist ein Pflichtfeld: Geben Sie einen Wert an."
   },
   "formula": {
     "title": "Formel",

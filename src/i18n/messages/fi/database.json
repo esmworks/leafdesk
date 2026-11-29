@@ -657,7 +657,22 @@
     "oneRowHint": "Kukin rivi linkittää enintään yhden sivun. Rivit, joilla on useampia, säilyttävät ne, kunnes niitä muutetaan.",
     "statusCheckbox": "Näytä valintaruutuna",
     "statusCheckboxHint": "Ruutu on valittuna, kun tila on valmis. Valitseminen asettaa ensimmäisen valmis-tilan, valinnan poistaminen ensimmäisen tekemättä-tilan.",
-    "icon": "Kuvake"
+    "icon": "Kuvake",
+    "required": "Pakollinen",
+    "requiredHint": "Riveillä on oltava arvo: arvoa ei voi tyhjentää, ja tekoälyn, agenttien, automaatioiden ja API:n lisäämien rivien on annettava se.",
+    "aiCheck": {
+      "entry": "Tekoälytarkistus",
+      "hint": "Ominaisuus, jonka tekoäly täyttää kirjoittamiesi sääntöjen mukaan näyttääkseen, mitkä rivit kaipaavat työtä",
+      "title": "Tekoälytarkistus",
+      "help": "Kirjoita säännöt, jotka jokaisen rivin on täytettävä. Tekoäly lukee rivin arvot ja sivun, valitsee toisen kahdesta vaihtoehdosta ja tarkistaa uudelleen aina, kun rivi muuttuu.",
+      "rules": "Säännöt",
+      "rulesPlaceholder": "Esimerkiksi: Nimeää ongelman. Kertoo, kenelle se on. Kertoo, miten onnistumista mitataan.",
+      "pass": "Kunnossa",
+      "fail": "Vaatii työtä",
+      "passLabel": "Kun kaikki säännöt täyttyvät",
+      "failLabel": "Muuten",
+      "defaultName": "Tarkistus"
+    }
   },
   "rowProperties": {
     "noProperties": "Ei ominaisuuksia",
@@ -670,7 +685,9 @@
     "pinned": "Kiinnitetyt ominaisuudet",
     "showBeside": "Näytä sivun vieressä",
     "showAbove": "Näytä sivun yläpuolella",
-    "copyValue": "Kopioi {name}"
+    "copyValue": "Kopioi {name}",
+    "required": "Pakollinen",
+    "requiredMissing": "Pakollinen, yhä tyhjä"
   },
   "rowActivity": {
     "title": "Toiminta",
@@ -1186,7 +1203,9 @@
     "deleteForeverOwners": "Vain työtilan omistajat voivat poistaa tämän pysyvästi. Se jää roskakoriin, josta sen voi palauttaa.",
     "invalidSlackUrl": "Tämä ei ole Slackin saapuvan webhookin osoite (https://hooks.slack.com/services/…).",
     "oneRow": "”{property}” voi linkittää vain yhden sivun. Valitse yksi.",
-    "invalidRelationOptions": "Näitä relaation asetuksia ei voi tallentaa."
+    "invalidRelationOptions": "Näitä relaation asetuksia ei voi tallentaa.",
+    "requiredValue": "”{property}” on pakollinen: sitä ei voi jättää tyhjäksi.",
+    "requiredMissing": "”{property}” on pakollinen: anna sille arvo."
   },
   "formula": {
     "title": "Kaava",

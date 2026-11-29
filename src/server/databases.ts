@@ -42,6 +42,7 @@ import type { FormulaError, FormulaResultType, FormulaStyle } from "@/lib/formul
 import { isEmptyValue, lostValues, planConversion, retypeViewConfig, type ConversionContext } from "@/lib/convert-property";
 import { dropPropertyReferences } from "@/lib/duplicate";
 import { keepDeleted, livePropertyValues, uniqueName, withoutDeleted, type DeletedProperty, type DeletedView } from "@/lib/deleted-schema";
+import { isMissingValue, isRequirable, missingRequired } from "@/lib/required-values";
 import { colorRuleFilters } from "@/lib/color-rules";
 import { filterConfigError, filterRules, mapFilterRules } from "@/lib/filters";
 import { defaultDashboardWidgets } from "@/lib/dashboard";
@@ -564,9 +565,37 @@ export async function normalizeRowProperties(
     } else out[prop.id] = normalized;
   }
   if (options.check !== false) access.requireValues({ properties: existing, createdBy: options.createdBy }, Object.keys(out));
+  // A required value once given stays given (lib/required-values): no write empties it.
+  if (!options.template) {
+    const emptied = missingRequired(
+      props.filter((p) => p.id in out && !isMissingValue(existing[p.id])),
+      out,
+    )[0];
+    if (emptied) throw new PropertyValueError(`"${emptied.name}" is required: it can't be left empty`, "requiredValue", { property: emptied.name });
+  }
   // Dependent selects (lib/dependent-options): what the write sets must fit, and what depends on
   // a value it changes follows, even a property the writer can't see (it follows the schema).
   return options.dependencies === false ? out : { ...out, ...followOrRefuse(all, props, existing, out) };
+}
+
+/**
+ * Refuses new rows that leave a required property (lib/required-values) empty, for writes that give
+ * a row's values at once (MCP, the REST API, the AI chat, agents, automations, buttons). Values are
+ * keyed by property id or name, as the writers give them; required properties the writer can't see
+ * aren't asked of them.
+ */
+export async function requireFilled(userId: string, databaseId: string, rows: { properties?: Record<string, unknown> | null }[]) {
+  const [all, access] = await Promise.all([getProperties(databaseId), propertyAccessFor(userId, databaseId)]);
+  const required = access.visible(all).filter((p) => p.options.required && isRequirable(p.type));
+  if (!required.length) return;
+  for (const row of rows) {
+    const given = Object.entries(row.properties ?? {});
+    const values = Object.fromEntries(
+      required.map((p) => [p.id, given.find(([key, value]) => (key === p.id || key.toLowerCase() === p.name.toLowerCase()) && !isMissingValue(value))?.[1]]),
+    );
+    const missing = missingRequired(required, values)[0];
+    if (missing) throw new PropertyValueError(`"${missing.name}" is required: give it a value`, "requiredMissing", { property: missing.name });
+  }
 }
 
 /**
@@ -1424,7 +1453,13 @@ export type NewRow = { title: string; properties?: Record<string, unknown> };
  * row's values are checked before anything is written and the rows go in with one insert, so a
  * bad value leaves the database unchanged and a retried import doesn't leave duplicates behind.
  */
-export async function createRows(userId: string, databaseId: string, rows: NewRow[]) {
+export async function createRows(
+  userId: string,
+  databaseId: string,
+  rows: NewRow[],
+  /** `requireFilled`: the rows come with their values at once and must give required ones (see requireFilled). */
+  { requireFilled: filled = false }: { requireFilled?: boolean } = {},
+) {
   const database = await requireDatabase(userId, databaseId, "content");
   if (database.archivedAt) throw withCode(new AccessError("Parent page is in the trash"), "parentInTrash");
   if (!rows.length) return [];
@@ -1432,6 +1467,7 @@ export async function createRows(userId: string, databaseId: string, rows: NewRo
   const values: Record<string, unknown>[] = [];
   for (const [i, row] of rows.entries()) {
     try {
+      if (filled) await requireFilled(userId, databaseId, [row]);
       values.push(await normalizeRowProperties(userId, databaseId, row.properties ?? {}));
     } catch (error) {
       if (error instanceof PropertyValueError) {
@@ -2258,9 +2294,14 @@ async function untrackedUpdateProperty(
      * (lib/unique-values). Refused while two rows do.
      */
     unique?: boolean;
+    /** Value types (lib/required-values): rows must hold a value; one given can't be emptied. */
+    required?: boolean;
   },
 ) {
   const prop = await requireProperty(userId, propertyId);
+  if (patch.required === true && !isRequirable(prop.type)) {
+    throw new PropertyValueError(`"${prop.name}" is a ${prop.type} property; it can't be required`, "unsupportedType", { type: prop.type });
+  }
   const icon = patch.icon === undefined ? undefined : patch.icon === null || patch.icon === "" ? null : parseIcon(patch.icon);
   if (icon === null && patch.icon) throw new PropertyValueError(`A property's icon is ${ICON_RULE}`, "invalidIcon");
   if (patch.statusDisplay !== undefined && prop.type !== "status") {
@@ -2397,6 +2438,7 @@ async function untrackedUpdateProperty(
   }
   if (patch.onePerson !== undefined) change((o) => (patch.onePerson === true ? { ...o, person: { single: true } } : without(o, "person")));
   if (patch.unique !== undefined) change((o) => (patch.unique === true ? { ...o, unique: true } : without(o, "unique")));
+  if (patch.required !== undefined) change((o) => (patch.required === true ? { ...o, required: true } : without(o, "required")));
   if (icon !== undefined) change((o) => (icon ? { ...o, icon } : without(o, "icon")));
   // Options of this property others depend on that go away leave their lists (lib/dependent-options).
   const dependents = removed.length ? dependentsOf(prop.id, siblings) : [];

@@ -657,7 +657,22 @@
     "oneRowHint": "Mỗi hàng chỉ liên kết tối đa một trang. Các hàng đang liên kết nhiều trang sẽ giữ nguyên cho đến khi được thay đổi.",
     "statusCheckbox": "Hiển thị dạng ô đánh dấu",
     "statusCheckboxHint": "Ô được đánh dấu khi trạng thái đã xong. Đánh dấu sẽ chọn trạng thái xong đầu tiên, bỏ đánh dấu sẽ chọn trạng thái cần làm đầu tiên.",
-    "icon": "Biểu tượng"
+    "icon": "Biểu tượng",
+    "required": "Bắt buộc",
+    "requiredHint": "Hàng phải có giá trị: không thể xóa trống giá trị, và các hàng do AI, tác tử, tự động hóa và API thêm phải cung cấp giá trị đó.",
+    "aiCheck": {
+      "entry": "Kiểm tra bằng AI",
+      "hint": "Thuộc tính do AI điền theo quy tắc bạn viết, để cho thấy hàng nào cần chỉnh sửa",
+      "title": "Kiểm tra bằng AI",
+      "help": "Hãy viết các quy tắc mà mỗi hàng cần đáp ứng. AI đọc giá trị và trang của hàng, chọn một trong hai tùy chọn và kiểm tra lại mỗi khi hàng thay đổi.",
+      "rules": "Quy tắc",
+      "rulesPlaceholder": "Ví dụ: Nêu rõ vấn đề. Nói rõ dành cho ai. Nêu cách đo lường thành công.",
+      "pass": "Đạt",
+      "fail": "Cần chỉnh sửa",
+      "passLabel": "Khi đáp ứng mọi quy tắc",
+      "failLabel": "Nếu không",
+      "defaultName": "Kiểm tra"
+    }
   },
   "rowProperties": {
     "noProperties": "Không có thuộc tính",
@@ -670,7 +685,9 @@
     "pinned": "Thuộc tính đã ghim",
     "showBeside": "Hiển thị bên cạnh trang",
     "showAbove": "Hiển thị phía trên trang",
-    "copyValue": "Sao chép {name}"
+    "copyValue": "Sao chép {name}",
+    "required": "Bắt buộc",
+    "requiredMissing": "Bắt buộc, vẫn còn trống"
   },
   "rowActivity": {
     "title": "Hoạt động",
@@ -1186,7 +1203,9 @@
     "deleteForeverOwners": "Chỉ chủ sở hữu không gian làm việc mới xóa vĩnh viễn được mục này. Nó vẫn ở trong thùng rác và có thể khôi phục từ đó.",
     "invalidSlackUrl": "Không phải địa chỉ webhook đến của Slack (https://hooks.slack.com/services/…).",
     "oneRow": "“{property}” chỉ liên kết một trang. Hãy chọn một.",
-    "invalidRelationOptions": "Không thể lưu các cài đặt quan hệ này."
+    "invalidRelationOptions": "Không thể lưu các cài đặt quan hệ này.",
+    "requiredValue": "“{property}” là bắt buộc: không được để trống.",
+    "requiredMissing": "“{property}” là bắt buộc: hãy nhập giá trị."
   },
   "formula": {
     "title": "Công thức",

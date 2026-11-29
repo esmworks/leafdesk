@@ -657,7 +657,22 @@
     "oneRowHint": "每行最多关联一个页面。已关联多个页面的行在修改前保持不变。",
     "statusCheckbox": "显示为复选框",
     "statusCheckboxHint": "状态为已完成时勾选。勾选会选择第一个已完成状态，取消勾选会选择第一个待办状态。",
-    "icon": "图标"
+    "icon": "图标",
+    "required": "必填",
+    "requiredHint": "行必须有值:值不能被清空,AI、智能体、自动化和 API 添加的行必须提供该值。",
+    "aiCheck": {
+      "entry": "AI 检查",
+      "hint": "由 AI 按照你写的规则填写的属性,用于显示哪些行需要改进",
+      "title": "AI 检查",
+      "help": "写下每一行应满足的规则。AI 会读取该行的值和页面,从两个选项中选一个,并在行每次更改时重新检查。",
+      "rules": "规则",
+      "rulesPlaceholder": "例如:写明问题。说明面向谁。说明如何衡量成功。",
+      "pass": "通过",
+      "fail": "需改进",
+      "passLabel": "满足全部规则时",
+      "failLabel": "否则",
+      "defaultName": "检查"
+    }
   },
   "rowProperties": {
     "noProperties": "没有属性",
@@ -670,7 +685,9 @@
     "pinned": "已固定的属性",
     "showBeside": "显示在页面旁边",
     "showAbove": "显示在页面上方",
-    "copyValue": "复制{name}"
+    "copyValue": "复制{name}",
+    "required": "必填",
+    "requiredMissing": "必填,仍为空"
   },
   "rowActivity": {
     "title": "动态",
@@ -1186,7 +1203,9 @@
     "deleteForeverOwners": "只有工作区所有者可以永久删除此项。它会留在废纸篓中，可以从那里恢复。",
     "invalidSlackUrl": "这不是 Slack 传入 Webhook 的地址（https://hooks.slack.com/services/…）。",
     "oneRow": "“{property}”只能关联一个页面。请选择一个。",
-    "invalidRelationOptions": "无法保存这些关联设置。"
+    "invalidRelationOptions": "无法保存这些关联设置。",
+    "requiredValue": "“{property}”为必填项:不能留空。",
+    "requiredMissing": "“{property}”为必填项:请填写一个值。"
   },
   "formula": {
     "title": "公式",

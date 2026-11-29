@@ -657,7 +657,22 @@
     "oneRowHint": "Chaque ligne relie une page au plus. Les lignes qui en relient davantage les gardent jusqu’à ce qu’on les modifie.",
     "statusCheckbox": "Afficher comme case à cocher",
     "statusCheckboxHint": "Une case cochée tant que le statut est terminé. La cocher choisit le premier statut terminé, la décocher le premier statut à faire.",
-    "icon": "Icône"
+    "icon": "Icône",
+    "required": "Obligatoire",
+    "requiredHint": "Les lignes doivent avoir une valeur : une valeur ne peut pas être vidée, et les lignes ajoutées par l’IA, les agents, les automatisations et l’API doivent la fournir.",
+    "aiCheck": {
+      "entry": "Contrôle IA",
+      "hint": "Une propriété que l’IA remplit selon vos règles, pour montrer quelles lignes sont à reprendre",
+      "title": "Contrôle IA",
+      "help": "Écrivez les règles que chaque ligne doit respecter. L’IA lit les valeurs et la page de la ligne, choisit l’une des deux options et vérifie à nouveau chaque fois que la ligne change.",
+      "rules": "Règles",
+      "rulesPlaceholder": "Par exemple : nomme le problème. Dit à qui c’est destiné. Indique comment le succès est mesuré.",
+      "pass": "Conforme",
+      "fail": "À reprendre",
+      "passLabel": "Si toutes les règles sont respectées",
+      "failLabel": "Sinon",
+      "defaultName": "Contrôle"
+    }
   },
   "rowProperties": {
     "noProperties": "Aucune propriété",
@@ -670,7 +685,9 @@
     "pinned": "Propriétés épinglées",
     "showBeside": "Afficher à côté de la page",
     "showAbove": "Afficher au-dessus de la page",
-    "copyValue": "Copier {name}"
+    "copyValue": "Copier {name}",
+    "required": "Obligatoire",
+    "requiredMissing": "Obligatoire, encore vide"
   },
   "rowActivity": {
     "title": "Activité",
@@ -1186,7 +1203,9 @@
     "deleteForeverOwners": "Seuls les propriétaires de l’espace peuvent supprimer ceci définitivement. Il reste dans la corbeille, d’où il peut être restauré.",
     "invalidSlackUrl": "Ce n’est pas l’adresse d’un webhook entrant Slack (https://hooks.slack.com/services/…).",
     "oneRow": "« {property} » ne relie qu’une page. Choisissez-en une.",
-    "invalidRelationOptions": "Ces réglages de relation ne peuvent pas être enregistrés."
+    "invalidRelationOptions": "Ces réglages de relation ne peuvent pas être enregistrés.",
+    "requiredValue": "« {property} » est obligatoire : elle ne peut pas rester vide.",
+    "requiredMissing": "« {property} » est obligatoire : donnez-lui une valeur."
   },
   "formula": {
     "title": "Formule",

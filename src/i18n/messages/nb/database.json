@@ -657,7 +657,22 @@
     "oneRowHint": "Hver rad kobler til høyst én side. Rader med flere beholder dem til de endres.",
     "statusCheckbox": "Vis som avkrysningsboks",
     "statusCheckboxHint": "En boks som er krysset av mens statusen er ferdig. Avkrysning velger den første ferdig-statusen, fjerning den første å gjøre-statusen.",
-    "icon": "Ikon"
+    "icon": "Ikon",
+    "required": "Påkrevd",
+    "requiredHint": "Rader må ha en verdi: en verdi kan ikke tømmes, og rader som KI, agenter, automatiseringer og API-et legger til, må oppgi den.",
+    "aiCheck": {
+      "entry": "KI-sjekk",
+      "hint": "En egenskap som KI fyller ut etter reglene dine, for å vise hvilke rader som trenger arbeid",
+      "title": "KI-sjekk",
+      "help": "Skriv reglene hver rad skal oppfylle. KI leser radens verdier og side, velger ett av de to alternativene og sjekker på nytt hver gang raden endres.",
+      "rules": "Regler",
+      "rulesPlaceholder": "For eksempel: Navngir problemet. Sier hvem det er for. Sier hvordan suksess måles.",
+      "pass": "Godkjent",
+      "fail": "Må forbedres",
+      "passLabel": "Når alle reglene er oppfylt",
+      "failLabel": "Ellers",
+      "defaultName": "Sjekk"
+    }
   },
   "rowProperties": {
     "noProperties": "Ingen egenskaper",
@@ -670,7 +685,9 @@
     "pinned": "Festede egenskaper",
     "showBeside": "Vis ved siden av sideinnholdet",
     "showAbove": "Vis over sideinnholdet",
-    "copyValue": "Kopier {name}"
+    "copyValue": "Kopier {name}",
+    "required": "Påkrevd",
+    "requiredMissing": "Påkrevd, fortsatt tom"
   },
   "rowActivity": {
     "title": "Aktivitet",
@@ -1186,7 +1203,9 @@
     "deleteForeverOwners": "Bare eierne av arbeidsområdet kan slette dette permanent. Det blir liggende i papirkurven, der det kan gjenopprettes.",
     "invalidSlackUrl": "Ikke en adresse til en innkommende webhook i Slack (https://hooks.slack.com/services/…).",
     "oneRow": "«{property}» kan bare koble til én side. Velg én.",
-    "invalidRelationOptions": "Disse relasjonsinnstillingene kan ikke lagres."
+    "invalidRelationOptions": "Disse relasjonsinnstillingene kan ikke lagres.",
+    "requiredValue": "«{property}» er påkrevd: den kan ikke stå tom.",
+    "requiredMissing": "«{property}» er påkrevd: oppgi en verdi."
   },
   "formula": {
     "title": "Formel",

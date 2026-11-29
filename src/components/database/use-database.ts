@@ -32,7 +32,7 @@ import {
   restoreRowsAction,
   type ActionResult,
 } from "@/app/actions/databases";
-import { addAutofillPropertyAction, refreshAutofillAction, setAutofillAction } from "@/app/actions/ai";
+import { addAiCheckPropertyAction, addAutofillPropertyAction, refreshAutofillAction, setAutofillAction } from "@/app/actions/ai";
 import { archivePageAction, restorePageAction, setPageIconAction } from "@/app/actions/pages";
 import { showToast } from "@/components/toast";
 import { repeatNote } from "./row-repeat";
@@ -746,6 +746,14 @@ export function useDatabase(
         );
       },
 
+      /** Makes rows hold a value of the property, or lets them leave it empty (lib/required-values). */
+      setRequired(prop: Property, on: boolean) {
+        const { required: _old, ...rest } = prop.options;
+        return mutateSchema(patchProperty(prop.id, { options: on ? { ...rest, required: true } : rest }), () =>
+          updatePropertyAction(prop.id, { required: on }),
+        );
+      },
+
       /** Limits a relation to one linked row a row, or lifts the limit (as setOnePerson does for people). */
       setOneRow(prop: Property, on: boolean) {
         const relation = prop.options.relation;
@@ -913,6 +921,12 @@ export function useDatabase(
       addAutofillProperty(name: string, config: AiAutofillConfig, rowIds: string[]) {
         if (rowIds.length > MAX_AUTOFILL_ROWS) setError(ta("tooManyRows", { max: MAX_AUTOFILL_ROWS }));
         return mutateSchema((s) => s, () => addAutofillPropertyAction(databaseId, name, config, rowIds.slice(0, MAX_AUTOFILL_ROWS)));
+      },
+
+      /** Adds an AI check (lib/ai-checks.ts), checked at once for `rowIds` (the view's rows). */
+      addAiCheck(name: string, rules: string, labels: { pass: string; fail: string }, rowIds: string[]) {
+        if (rowIds.length > MAX_AUTOFILL_ROWS) setError(ta("tooManyRows", { max: MAX_AUTOFILL_ROWS }));
+        return mutateSchema((s) => s, () => addAiCheckPropertyAction(databaseId, name, rules, labels, rowIds.slice(0, MAX_AUTOFILL_ROWS)));
       },
 
       /** Works the AI values of these rows out again (one row's refresh, or all rows of a view). */
