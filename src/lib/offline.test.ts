@@ -24,6 +24,7 @@ import {
   wantedPages,
   isCacheablePagePath,
   isOfflineStore,
+  mailStoreName,
   offlineStateKey,
   PAGE_PATH,
   pageCacheName,
@@ -46,13 +47,14 @@ describe("offline storage names", () => {
   it("keeps every user's data under their own id", () => {
     expect(pageStoreName("u1", "p1")).toBe("leafdesk-u1-page-p1");
     expect(snapshotStoreName("u1")).toBe("leafdesk-u1-cache");
+    expect(mailStoreName("u1")).toBe("leafdesk-u1-mail");
     expect(pageCacheName("u1")).toBe("leafdesk-pages-u1");
     expect(offlineStateKey("u1")).toBe("leafdesk:offline:u1");
   });
 
   it("finds what another user left behind, and nothing else", () => {
-    const mine = [pageStoreName("u1", "p1"), snapshotStoreName("u1"), pageCacheName("u1"), offlineStateKey("u1")];
-    const theirs = [pageStoreName("u2", "p1"), snapshotStoreName("u2"), pageCacheName("u2"), offlineStateKey("u2")];
+    const mine = [pageStoreName("u1", "p1"), snapshotStoreName("u1"), mailStoreName("u1"), pageCacheName("u1"), offlineStateKey("u1")];
+    const theirs = [pageStoreName("u2", "p1"), snapshotStoreName("u2"), mailStoreName("u2"), pageCacheName("u2"), offlineStateKey("u2")];
     for (const name of mine) expect(belongsToSomeoneElse(name, "u1"), name).toBe(false);
     for (const name of theirs) expect(belongsToSomeoneElse(name, "u1"), name).toBe(true);
     // A user id that starts like another one is still someone else.

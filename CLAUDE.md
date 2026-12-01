@@ -612,7 +612,10 @@ BlockNote on Yjs; Tailwind v4; next-intl. Node 24, pnpm 11. A separate Electron 
   `updatedAt`, which the sweep changes; a server can drop one silently, leaving its commands waiting
   minutes for the socket timeout, so work someone waits on passes `within` (closed then, throwing
   `ConnectionLost`, which `readBody` tries once more on a new connection); bodies held a few minutes in memory, `body-cache.ts`, and in
-  the tab, `components/mail/mail-cache.ts`; HTML cleaned by `html.ts` into a sandboxed frame, drawn in the
+  the tab, `components/mail/mail-cache.ts`, which also keeps mailboxes, lists' first pages, threads and
+  bodies on the device (`components/mail/mail-local.ts`, IndexedDB `lib/offline.ts` `mailStoreName`, wiped
+  with the offline copies; limits pure in `lib/mail-local.ts`): shown first, replaced by the server's answer,
+  so a new place reading a mailbox's list or thread writes through `keepList`/`keepThread`; HTML cleaned by `html.ts` into a sandboxed frame, drawn in the
   page's colors when `plain-html.ts` finds only default ones, else on white; attachments open in
   the file viewer, never a tab of their own (`lib/mail-attachments.ts` `attachmentForViewer`: its
   `elsewhere` addresses are `view=pdf` for the PDF frame and `api/mail/attachment/preview` for

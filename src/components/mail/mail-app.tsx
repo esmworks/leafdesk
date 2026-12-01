@@ -27,12 +27,13 @@ import {
   type MailThreadItem,
   type MailUndoneSend,
 } from "@/lib/mail-client";
+import { mailLocalKey } from "@/lib/mail-local";
 import type { MailSection, SenderRuleKind } from "@/lib/mail-senders";
 import { senderDomain } from "@/lib/sender-domain";
 import { highlightParts } from "@/lib/search-highlight";
 import { GO_MS, goLetter } from "@/lib/shortcuts";
 import type { ComposeMode } from "./compose-start";
-import { loadAhead } from "./mail-cache";
+import { cachedList, findList, keepList, loadAhead } from "./mail-cache";
 import { countUnread, loadMailboxes, mailHref, onCompose, pickOpen, putFolders, putMailbox, useMailboxes, useWhen, type MailOpen } from "./mail-store";
 import { MailboxMark, useFolderName } from "./mail-sidebar";
 import { SenderMark } from "./sender-mark";
@@ -58,7 +59,8 @@ const aheadOf = (item: MailThreadItem) => loadAhead([item.messageId]);
 /** A thread in the list: its id is its mailbox's, and all inboxes list several mailboxes. */
 const itemKey = (item: Pick<MailThreadItem, "mailboxId" | "threadId">) => `${item.mailboxId}|${item.threadId}`;
 
-type List = { items: MailThreadItem[]; next: string | null; loading: boolean; error: string | null };
+/** `stale`: the items are the list's first page as last read on this device, shown until the server answers. */
+type List = { items: MailThreadItem[]; next: string | null; loading: boolean; error: string | null; stale?: boolean };
 
 /** When a snooze ends, as the list and its toast say it: "Nov 2, 8:00 AM". */
 const untilText = (locale: string, until: Date | string) => new Intl.DateTimeFormat(locale, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }).format(new Date(until));
@@ -319,6 +321,8 @@ export function MailApp({ workspaceId, ai }: { workspaceId: string; ai: boolean 
   // What the list shows: an answer or an Undo for another mailbox, folder or search is dropped.
   const listKey = box && folder ? `${all ? ALL_INBOXES : box.id}|${listFolder ?? ""}|${section ?? ""}` : null;
   const shownKey = listKey ? `${listKey}|${query}` : null;
+  // A list without a search is kept on the device (mail-cache.ts), so it shows at once next time.
+  const keptKey = listKey && !query ? mailLocalKey.list(workspaceId, listKey) : null;
   const shown = useRef(shownKey);
   useEffect(() => {
     shown.current = shownKey;
@@ -362,8 +366,11 @@ export function MailApp({ workspaceId, ai }: { workspaceId: string; ai: boolean 
       if (!result?.ok) return setList((l) => ({ ...l, loading: false, error: result?.error ?? t("loadFailed") }));
       if (result.data.otherUnread !== undefined) setOtherUnread(result.data.otherUnread);
       const skip = new Set([...pending.current.values()].flatMap((p) => p.keys));
+      const fresh = result.data.items.filter((i) => !skip.has(itemKey(i)));
+      if (!cursor && keptKey) keepList(keptKey, { items: fresh, next: result.data.next });
       setList((l) => {
-        const fresh = result.data.items.filter((i) => !skip.has(itemKey(i)));
+        // What the device kept goes whole: some of it may have moved or gone since.
+        if (!cursor && l.stale) return { items: fresh, next: result.data.next, loading: false, error: null };
         const had = new Set(l.items.map(itemKey));
         if (cursor) return { items: [...l.items, ...fresh.filter((i) => !had.has(itemKey(i)))], next: result.data.next, loading: false, error: null };
         // A refresh of the first page keeps what was loaded further down.
@@ -373,7 +380,7 @@ export function MailApp({ workspaceId, ai }: { workspaceId: string; ai: boolean 
         return { items: [...fresh, ...older], next: older.length ? l.next : result.data.next, loading: false, error: null };
       });
     },
-    [all, starred, box, folder, listFolder, section, shownKey, query, workspaceId, t],
+    [all, starred, box, folder, listFolder, section, shownKey, keptKey, query, workspaceId, t],
   );
 
   // All inboxes list the mailboxes read so far: another one read lists it too.
@@ -381,7 +388,15 @@ export function MailApp({ workspaceId, ai }: { workspaceId: string; ai: boolean 
   const inboxesKey = inboxes.map((i) => `${i.mailboxId}|${i.folderId}`).join();
   useEffect(() => {
     if (!box?.folders || !folder) return;
-    setList({ items: [], next: null, loading: true, error: null });
+    // The list as last read shows while it is read again: from this tab's memory at once, else from the device.
+    const held = keptKey ? cachedList(keptKey) : null;
+    setList({ items: held?.items ?? [], next: null, loading: true, error: null, stale: true });
+    if (keptKey && !held) {
+      const key = shownKey;
+      void findList(keptKey).then((stored) => {
+        if (stored && shown.current === key) setList((l) => (l.stale && !l.items.length ? { ...l, items: stored.items } : l));
+      });
+    }
     void loadPage(null);
     // loadPage follows box, folder and query; new folder counts (a refresh) leave the list as it is.
   }, [listKey, !!box?.folders, query, inboxesKey]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -982,7 +997,7 @@ export function MailApp({ workspaceId, ai }: { workspaceId: string; ai: boolean 
                   onMenu={openMenu}
                 />
               ))}
-              {list.loading && <div className="py-3 text-center text-xs text-fg-faint">{t("loading")}</div>}
+              {list.loading && !list.stale && <div className="py-3 text-center text-xs text-fg-faint">{t("loading")}</div>}
             </>
           )}
         </div>

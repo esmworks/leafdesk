@@ -2,8 +2,11 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useSyncExternalStore } from "react";
+import { useOffline } from "@/components/offline/offline-context";
 import { read } from "@/components/read";
 import { ALL_INBOXES, STARRED, type MailboxTabView, type MailFolderView } from "@/lib/mail-client";
+import { mailLocalKey } from "@/lib/mail-local";
+import { keepOnlyMailboxes, setMailOwner, storedMail, storeMail } from "./mail-local";
 
 /**
  * The person's mailboxes and folders in the workspace, shared by the sidebar's Mail tab and the
@@ -35,11 +38,25 @@ function set(next: Partial<State>) {
 export function loadMailboxes(workspaceId: string) {
   if (state.workspaceId !== workspaceId) set({ workspaceId, boxes: null, error: null });
   if (loading?.workspaceId === workspaceId) return loading.done;
+  let came = false;
+  // The mailboxes and folders as last read on this device show while they are read again.
+  if (!state.boxes)
+    void storedMail<MailboxTabView[]>(mailLocalKey.boxes(workspaceId)).then((stored) => {
+      if (stored && !came && state.workspaceId === workspaceId && !state.boxes) set({ boxes: stored });
+    });
   const done = read("mailboxes", workspaceId)
     .then((result) => {
+      came = true;
       if (state.workspaceId !== workspaceId) return;
       set(result.ok ? { boxes: result.data, error: null } : { error: result.error });
-      if (result.ok) askAgainWhileReading(workspaceId, result.data);
+      if (result.ok) {
+        askAgainWhileReading(workspaceId, result.data);
+        keepBoxes();
+        keepOnlyMailboxes(
+          workspaceId,
+          result.data.map((b) => b.id),
+        );
+      }
     })
     .catch(() => {
       if (state.workspaceId === workspaceId) set({ error: OFFLINE });
@@ -68,6 +85,9 @@ function askAgainWhileReading(workspaceId: string, boxes: MailboxTabView[]) {
 
 export function useMailboxes(workspaceId: string) {
   const t = useTranslations("mail");
+  // Whose copy on the device the Mail tab reads and keeps (mail-local.ts); set before the first read below.
+  const userId = useOffline()?.userId ?? null;
+  setMailOwner(userId, workspaceId);
   const current = useSyncExternalStore(
     subscribe,
     () => state,
@@ -77,7 +97,9 @@ export function useMailboxes(workspaceId: string) {
     if (current.workspaceId !== workspaceId || (!current.boxes && !current.error)) void loadMailboxes(workspaceId);
   }, [workspaceId, current.workspaceId, current.boxes, current.error]);
   if (current.workspaceId !== workspaceId) return { workspaceId, boxes: null, error: null };
-  return current.error === OFFLINE ? { ...current, error: t("loadFailed") } : current;
+  // Unreachable with the mailboxes as last read on this device: those show, as the rest of the tab does.
+  if (current.error === OFFLINE) return { ...current, error: current.boxes ? null : t("loadFailed") };
+  return current;
 }
 
 /** Unread mail in the inboxes of all the mailboxes. */
@@ -115,16 +137,31 @@ export function watchInboxUnread(workspaceId: string, onCount: (count: number) =
   };
 }
 
+/** Keeps the mailboxes and folders as the server last said them on the device, to show first next time. */
+function keepBoxes() {
+  const { workspaceId, boxes } = state;
+  if (!workspaceId || !boxes) return;
+  void storeMail(
+    mailLocalKey.boxes(workspaceId),
+    "boxes",
+    boxes.map((b) => b.id),
+    boxes,
+    JSON.stringify(boxes).length * 2,
+  );
+}
+
 /** Puts a mailbox's newer view in place (after it was opened or refreshed). */
 export function putMailbox(box: MailboxTabView) {
   if (!state.boxes) return;
   set({ boxes: state.boxes.map((b) => (b.id === box.id ? box : b)) });
+  keepBoxes();
 }
 
 /** Puts a mailbox's folders in place. */
 export function putFolders(mailboxId: string, folders: MailFolderView[]) {
   if (!state.boxes) return;
   set({ boxes: state.boxes.map((b) => (b.id === mailboxId ? { ...b, folders } : b)) });
+  keepBoxes();
 }
 
 /** Changes a folder's unread count by `delta` at once, before the server says so. */

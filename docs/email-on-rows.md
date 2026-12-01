@@ -110,10 +110,12 @@ opens Mail (every mailbox of theirs at once, in the background, so the others sh
 counts too) and kept up to date by the minute's read. While Mail is open in front, the server
 also keeps one more connection to each of the person's mailboxes waiting on the inbox (IMAP IDLE):
 new mail shows in the list within seconds, without asking; the messages themselves, their HTML and their
-files are read from the mail server when a thread is opened, and aren't stored: a message read is
-held in the server's memory for up to 10 minutes, never written, and the first threads of the list
-and those beside the open one are read ahead, so they open at once (reading ahead leaves them
-unread). HTML mail is shown
+files are read from the mail server when a thread is opened, and the server doesn't store them: a
+message read is held in the server's memory for up to 10 minutes, never written, and the first
+threads of the list and those beside the open one are read ahead, so they open at once (reading
+ahead leaves them unread). Your own browser or desktop app keeps the lists, threads and messages
+you opened, so they open at once the next time and stay readable offline, and removes them when
+you sign out ([Install and offline use](desktop-and-offline.md)). HTML mail is shown
 cleaned, in a frame of its own, and images from other sites stay out until *Show images* (they tell
 the sender the mail was opened, and from where); a message whose images were shown shows them
 again the next time it opens, in any folder. *Always show from this sender* loads them at once in

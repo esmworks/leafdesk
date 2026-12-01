@@ -22,6 +22,15 @@ you opened stay readable offline; they are read-only until the connection is bac
 sharing, comments, favorites, search, the inbox, new pages and the other actions that need the
 server (their buttons say so).
 
+**Mail on this device.** The Mail tab keeps its mailboxes and folders, the first 60 threads of each
+list, and the threads and messages you opened, in IndexedDB as well. Opening Mail, a folder or a
+message you read before shows that copy at once while the server is asked what changed, and it
+stays readable when the server can't be reached. Messages never change, so a copy is shown as it
+is; lists and threads are replaced by the server's answer. Messages you haven't opened for 60
+days, and the oldest once they take 100 MB together, are removed, as is everything of a mailbox
+taken out of the workspace. The server still keeps no message: they are read from the mail server
+the first time (see [Email on rows](email-on-rows.md)).
+
 **Downloaded pages.** *Available offline* in a page's ⋯ menu (under *More actions*), or in the menu beside it in the
 sidebar, downloads it to this device now: its content, a database's rows or a row's values, and
 the files and images it shows (up to 10 MB each, 50 MB per page); *Include sub-pages* (*Include
@@ -38,7 +47,7 @@ server turns down the collaboration connection of a tab from another build, and 
 load a page's offline copy before it knows it runs the server's build (offline: the build another
 tab of this browser last met). Each `next build` gets its own id; development has none.
 
-**Privacy.** Offline copies are kept per user and removed when you sign out (after a warning if
+**Privacy.** Offline copies, mail included, are kept per user and removed when you sign out (after a warning if
 some edits haven't reached the server yet), when someone else signs in on the same browser, and,
 for a page, as soon as the server says it is gone or no longer shared with you. The collaboration
 token is never stored. A browser profile shared by several people without signing out still

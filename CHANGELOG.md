@@ -43,6 +43,15 @@
   when it is created; `pnpm tsx scripts/dokploy-template.ts` prints it for Dokploy's Import (see
   docs/self-hosting.md).
 
+### Changed
+
+- **Mail opens from this device first.** The Mail tab keeps its mailboxes and folders, each list's
+  first threads and the threads and messages you opened in the browser or desktop app (IndexedDB,
+  per user, wiped on sign-out with the offline copies of pages), so opening Mail, a folder or a
+  message read before shows it at once while the server is asked what changed, and it stays
+  readable offline. Messages not opened for 60 days, and the oldest past 100 MB, go. The server
+  still stores no message.
+
 ### Fixed
 
 - **Automations notify the people a created-by or last-edited-by property names.** A *Notify* step

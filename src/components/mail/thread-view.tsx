@@ -19,7 +19,7 @@ import { attachmentForViewer, attachmentUrl } from "@/lib/mail-attachments";
 import { type ComposeMode, replyAllAdds } from "./compose-start";
 import { discardDraftAction, forgetImageSenderAction, trustImageSenderAction, unsubscribeAction } from "@/app/actions/mail";
 import { showToast } from "@/components/toast";
-import { cachedBody, cachedThread, forgetBodies, keepBody, keepThread } from "./mail-cache";
+import { cachedBody, cachedThread, findBody, findThread, forgetBodies, keepBody, keepThread } from "./mail-cache";
 import { MailFrame } from "./mail-frame";
 import { SenderMark } from "./sender-mark";
 import { useWhen } from "./mail-store";
@@ -614,23 +614,26 @@ export function ThreadView({
   const loadBody = useCallback(
     (id: string, seen: boolean, images = false) => {
       asked.current.add(id);
-      const held = cachedBody(id, images);
-      // Shown from this tab's memory; asked again only to mark it read.
-      if (held) {
+      // Shown from what was read before (this tab's memory or the device); asked again only to mark it read.
+      const show = (held: MailBody) => {
         setBodies((b) => ({ ...b, [id]: { body: held, error: null, loading: false } }));
         if (!seen) void read("mailBody", { id, images }).then((result) => result.ok && onRead()).catch(() => {});
-        return;
-      }
+      };
+      const held = cachedBody(id, images);
+      if (held) return show(held);
       setBodies((b) => ({ ...b, [id]: { body: b[id]?.body ?? null, error: null, loading: true } }));
-      void read("mailBody", { id, images })
-        .then((result) => {
-          if (result.ok) keepBody(id, result.data);
-          setBodies((b) => ({ ...b, [id]: result.ok ? { body: result.data, error: null, loading: false } : { body: null, error: result.error, loading: false } }));
-          if (result.ok && !seen) onRead();
-        })
-        .catch(() => setBodies((b) => ({ ...b, [id]: { body: null, error: t("loadFailed"), loading: false } })));
+      void findBody(id, images).then((stored) => {
+        if (stored) return show(stored);
+        void read("mailBody", { id, images })
+          .then((result) => {
+            if (result.ok) keepBody(id, box.id, result.data);
+            setBodies((b) => ({ ...b, [id]: result.ok ? { body: result.data, error: null, loading: false } : { body: null, error: result.error, loading: false } }));
+            if (result.ok && !seen) onRead();
+          })
+          .catch(() => setBodies((b) => ({ ...b, [id]: { body: null, error: t("loadFailed"), loading: false } })));
+      });
     },
-    [onRead, t],
+    [box.id, onRead, t],
   );
 
   /** Always shows images from a sender, or stops, and reads again the sender's messages on screen. */
@@ -648,9 +651,23 @@ export function ThreadView({
     let live = true;
     setError(null);
     if (first && !asked.current.has(first.id)) loadBody(first.id, !first.unread);
+    let came = false;
+    // A copy read before (this tab's memory, else the device) shows while it is read again, and stays when the server can't be reached.
+    let copy = !!thread;
+    if (!thread)
+      void findThread(box.id, folder.id, threadId).then((stored) => {
+        if (!live || came || !stored) return;
+        copy = true;
+        setError(null);
+        setThread(stored);
+        const opened = opensFirst(stored);
+        setOpen((was) => new Set([...was, ...opened]));
+        for (const m of stored.messages) if (opened.has(m.id) && !asked.current.has(m.id)) loadBody(m.id, m.seen);
+      });
     void read("mailThread", { mailboxId: box.id, threadId, folderId: folder.id })
       .then((result) => {
         if (!live) return;
+        came = true;
         if (!result.ok) return setError(result.error);
         keepThread(box.id, folder.id, result.data);
         setThread(result.data);
@@ -658,7 +675,7 @@ export function ThreadView({
         setOpen((was) => new Set([...was, ...opened]));
         for (const m of result.data.messages) if (opened.has(m.id) && !asked.current.has(m.id)) loadBody(m.id, m.seen);
       })
-      .catch(() => live && setError(t("loadFailed")));
+      .catch(() => live && !copy && setError(t("loadFailed")));
     return () => {
       live = false;
     };
@@ -689,7 +706,7 @@ export function ThreadView({
           if (held) return held;
           const result = await read("mailBody", { id: m.id });
           if (!result.ok) return null;
-          keepBody(m.id, result.data);
+          keepBody(m.id, box.id, result.data);
           if (!m.seen) onRead();
           return result.data;
         }),

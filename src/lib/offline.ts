@@ -5,6 +5,8 @@
  *
  * - IndexedDB `leafdesk-<userId>-page-<pageId>`: the page's Yjs document (y-indexeddb).
  * - IndexedDB `leafdesk-<userId>-cache`: last loaded sidebar trees and database rows (read-only).
+ * - IndexedDB `leafdesk-<userId>-mail`: the Mail tab's folders, lists, threads and messages read
+ *   (lib/mail-local.ts, components/mail/mail-local.ts).
  * - localStorage `leafdesk:offline:<userId>`: recently opened pages, pages with unsent edits, the
  *   pages downloaded for offline use and what was downloaded of each.
  * - Cache Storage `leafdesk-pages-<userId>`: the HTML of recently opened and downloaded pages
@@ -59,6 +61,8 @@ export const FILE_PATH = /^\/api\/files\/[\w-]+$/;
 
 export const pageStoreName = (userId: string, pageId: string) => `${OFFLINE_DB_PREFIX}${userId}-page-${pageId}`;
 export const snapshotStoreName = (userId: string) => `${OFFLINE_DB_PREFIX}${userId}-cache`;
+/** The Mail tab's copy of folders, lists, threads and messages read (lib/mail-local.ts). */
+export const mailStoreName = (userId: string) => `${OFFLINE_DB_PREFIX}${userId}-mail`;
 export const pageCacheName = (userId: string) => `${PAGE_CACHE_PREFIX}${userId}`;
 export const offlineStateKey = (userId: string) => `${OFFLINE_STATE_PREFIX}${userId}`;
 
@@ -70,7 +74,7 @@ export function isOfflineStore(name: string) {
   return (
     name.startsWith(PAGE_CACHE_PREFIX) ||
     name.startsWith(OFFLINE_STATE_PREFIX) ||
-    /^leafdesk-.+-(?:page-.+|cache)$/.test(name)
+    /^leafdesk-.+-(?:page-.+|cache|mail)$/.test(name)
   );
 }
 
@@ -83,6 +87,7 @@ export function belongsToSomeoneElse(name: string, userId: string) {
   const own = [
     `${OFFLINE_DB_PREFIX}${userId}-page-`,
     snapshotStoreName(userId),
+    mailStoreName(userId),
     pageCacheName(userId),
     offlineStateKey(userId),
   ];
