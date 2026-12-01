@@ -94,6 +94,7 @@ const { messagesHooks, MAX_MESSAGE_FRAME_BYTES } = await import("./src/server/me
 const { MESSAGES_PATH } = await import("./src/lib/message-wire");
 const { startMessageTimers } = await import("./src/server/messages/scheduled");
 const { startShipCardChecks } = await import("./src/server/messages/ship-cards");
+const { startWorkBlockNotices } = await import("./src/server/work-block-notices");
 
 const { hocuspocus, service } = createCollab();
 registerCollab(service);
@@ -279,6 +280,7 @@ server.listen(port, hostname, () => {
   startSequences();
   startMessageTimers();
   startShipCardChecks();
+  startWorkBlockNotices();
   // Keeps databases synced from Jira and GitHub in step, each as often as it was set to.
   startDatabaseSyncs();
   // Answers people's questions to the AI chat from Telegram, when the server has a bot.

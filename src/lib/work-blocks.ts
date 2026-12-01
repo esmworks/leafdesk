@@ -105,3 +105,28 @@ export function matchesTaskFilter(task: Pick<TaskToPlan, "title" | "detail">, qu
   const text = `${task.title} ${task.detail ?? ""}`.toLocaleLowerCase();
   return words.every((w) => text.includes(w));
 }
+
+/** How late a block's start notice may still go: a server stopped or asleep longer sends none. */
+export const WORK_BLOCK_NOTICE_LATE_MS = 10 * 60_000;
+/** How long Later puts a start notice off. */
+export const WORK_BLOCK_LATER_MINUTES = 10;
+
+/**
+ * When a block's start notice is first due: its start, unless that has passed (`now`), so a block
+ * planned or moved onto the present isn't announced to the person who just put it there.
+ */
+export const firstNoticeAt = (startsAt: Date, now: Date): Date | null => (startsAt.getTime() > now.getTime() ? startsAt : null);
+
+/** Whether a notice due at `noticeAt` goes now: due, not too late, and the block not over. */
+export function noticeDue(noticeAt: Date | null, endsAt: Date, now: Date): boolean {
+  if (!noticeAt) return false;
+  const at = noticeAt.getTime();
+  const t = now.getTime();
+  return at <= t && at > t - WORK_BLOCK_NOTICE_LATE_MS && endsAt.getTime() > t;
+}
+
+/** When Later's notice is due, or null when the block is over by then. */
+export function laterNoticeAt(endsAt: Date, now: Date): Date | null {
+  const at = new Date(now.getTime() + WORK_BLOCK_LATER_MINUTES * 60_000);
+  return at.getTime() < endsAt.getTime() ? at : null;
+}

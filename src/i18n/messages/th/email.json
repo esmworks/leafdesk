@@ -325,7 +325,10 @@
     "quizFailed": "{actor} ใช้สิทธิ์ทำแบบทดสอบหมดแล้ว ({score}%)",
     "approvalRequested": "{actor} ขอให้คุณอนุมัติหน้านี้",
     "approvalDecided": "{outcome, select, approved {อนุมัติแล้ว: {actor} ให้การอนุมัติสุดท้ายที่ต้องการ} other {{actor} ขอให้แก้ไขหน้านี้}}",
-    "bookingMade": "{name} จองเวลาวันที่ {date}"
+    "bookingMade": "{name} จองเวลาวันที่ {date}",
+    "workBlockUntitled": "เวลาที่วางแผนไว้",
+    "workBlockStarts": "เวลาที่คุณวางแผนไว้เริ่มแล้ว · {minutes} นาที",
+    "workBlockLater": "อีก {minutes} นาที"
   },
   "agentReply": {
     "aiOff": "ฉันตอบไม่ได้: AI ถูกปิดในพื้นที่ทำงานนี้",

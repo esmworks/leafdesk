@@ -325,7 +325,10 @@
     "quizFailed": "{actor}がクイズの受験回数を使い切りました（{score}%）",
     "approvalRequested": "{actor} さんがこのページの承認を依頼しています",
     "approvalDecided": "{outcome, select, approved {承認されました: 最後に必要な承認を {actor} さんが行いました} other {{actor} さんがこのページへの変更を依頼しました}}",
-    "bookingMade": "{name} さんが {date} の時間を予約しました"
+    "bookingMade": "{name} さんが {date} の時間を予約しました",
+    "workBlockUntitled": "予定した時間",
+    "workBlockStarts": "予定した時間が始まりました · {minutes}分",
+    "workBlockLater": "{minutes}分後"
   },
   "agentReply": {
     "aiOff": "回答できません: このワークスペースでは AI がオフになっています。",

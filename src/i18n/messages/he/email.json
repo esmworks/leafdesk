@@ -325,7 +325,10 @@
     "quizFailed": "{actor} ניצל את כל הניסיונות בבוחן ({score}%)",
     "approvalRequested": "{actor} מבקש/ת שתאשרו את הדף הזה",
     "approvalDecided": "{outcome, select, approved {אושר: {actor} נתן/ה את האישור האחרון שנדרש} other {{actor} ביקש/ה שינויים בדף הזה}}",
-    "bookingMade": "{name} הזמין/ה זמן ב־{date}"
+    "bookingMade": "{name} הזמין/ה זמן ב־{date}",
+    "workBlockUntitled": "זמן מתוכנן",
+    "workBlockStarts": "הזמן שתכננת מתחיל עכשיו · {minutes} דק׳",
+    "workBlockLater": "בעוד {minutes} דק׳"
   },
   "agentReply": {
     "aiOff": "אין באפשרותי לענות: הבינה המלאכותית כבויה בסביבת העבודה הזו.",

@@ -91,10 +91,17 @@ export const workBlock = pgTable(
     title: text("title").notNull().default(""),
     startsAt: timestamp("starts_at", { withTimezone: true }).notNull(),
     endsAt: timestamp("ends_at", { withTimezone: true }).notNull(),
+    /**
+     * When the person's devices are told the block starts (server/work-block-notices.ts): its start
+     * when planned or moved, ten minutes on when they put it off, null once told (or never, for a
+     * block planned to start already).
+     */
+    noticeAt: timestamp("notice_at", { withTimezone: true }),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [
     index("work_block_user_idx").on(t.userId, t.startsAt),
+    index("work_block_notice_idx").on(t.noticeAt).where(sql`${t.noticeAt} is not null`),
     index("work_block_page_idx").on(t.pageId),
     check("work_block_length_check", sql`${t.endsAt} >= ${t.startsAt} + interval '15 minutes' and ${t.endsAt} <= ${t.startsAt} + interval '12 hours'`),
   ],

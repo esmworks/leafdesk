@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { workBlockItem } from "./calendar-items";
 import {
+  firstNoticeAt,
   hoursAndMinutes,
+  laterNoticeAt,
+  noticeDue,
   matchesTaskFilter,
   plannedMinutes,
   resizedEnd,
@@ -90,5 +93,27 @@ describe("work blocks", () => {
     expect(item).toMatchObject({ id: "block:b", kind: "block", date: "2026-11-10T10:00:00.000Z/2026-11-10T11:00:00.000Z", moves: { allDay: false }, done: true });
     // Done already: nothing to mark.
     expect(item.task).toEqual({ ref: { type: "row", rowId: "row" }, markable: false });
+  });
+});
+
+describe("start notices", () => {
+  const at = (minutes: number) => new Date(Date.UTC(2026, 11, 1, 9, 0) + minutes * 60_000);
+  it("are due at the start, unless it has passed", () => {
+    expect(firstNoticeAt(at(30), at(0))).toEqual(at(30));
+    expect(firstNoticeAt(at(0), at(0))).toBeNull();
+    expect(firstNoticeAt(at(-5), at(0))).toBeNull();
+  });
+  it("go only while due, not too late and the block not over", () => {
+    const ends = at(60);
+    expect(noticeDue(at(0), ends, at(-1))).toBe(false);
+    expect(noticeDue(at(0), ends, at(0))).toBe(true);
+    expect(noticeDue(at(0), ends, at(9))).toBe(true);
+    expect(noticeDue(at(0), ends, at(10))).toBe(false);
+    expect(noticeDue(at(55), ends, at(60))).toBe(false);
+    expect(noticeDue(null, ends, at(0))).toBe(false);
+  });
+  it("are put off ten minutes, never past the block's end", () => {
+    expect(laterNoticeAt(at(60), at(5))).toEqual(at(15));
+    expect(laterNoticeAt(at(60), at(50))).toBeNull();
   });
 });

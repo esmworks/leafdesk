@@ -538,7 +538,10 @@ BlockNote on Yjs; Tailwind v4; next-intl. Node 24, pnpm 11. A separate Electron 
   Time a person plans for a task (item kind `block`, table `work_block`) is `server/work-blocks.ts`
   (pure part `lib/work-blocks.ts`): theirs alone, read with the page's access each time, moved and
   resized through `moveCalendarItem`; a ticked to-do leaves `page_task`, so a block keeps the
-  title it was planned with. The page's To plan list is `read("tasksToPlan")`.
+  title it was planned with. The page's To plan list is `read("tasksToPlan")`. A block's start
+  is pushed by `server/work-block-notices.ts` (`work_block.notice_at`, set to the start by every
+  plan or move still ahead, claimed in one update; the push's `block`/`later` fields and the
+  Later route `api/work-blocks/[id]/later`, never the inbox's `tag`/`snooze`).
 - **Booking links and calendar writes**: `server/calendar-events.ts` writes an event as a row of a gcal
   database synced both ways (`direction: "both"`; a read-only sync would drop it), the only writable
   calendars; `server/booking.ts` (pure slots in `lib/booking.ts`, table `booking_link`, left out of

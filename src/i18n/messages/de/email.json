@@ -325,7 +325,10 @@
     "quizFailed": "{actor} hat keine Versuche mehr für das Quiz ({score} %)",
     "approvalRequested": "{actor} bittet dich, diese Seite freizugeben",
     "approvalDecided": "{outcome, select, approved {Freigegeben: {actor} hat die letzte nötige Freigabe erteilt} other {{actor} hat Änderungen an dieser Seite angefordert}}",
-    "bookingMade": "{name} hat eine Zeit am {date} gebucht"
+    "bookingMade": "{name} hat eine Zeit am {date} gebucht",
+    "workBlockUntitled": "Geplante Zeit",
+    "workBlockStarts": "Deine geplante Zeit beginnt jetzt · {minutes} Min.",
+    "workBlockLater": "In {minutes} Min."
   },
   "agentReply": {
     "aiOff": "Ich kann nicht antworten: KI ist in diesem Workspace ausgeschaltet.",

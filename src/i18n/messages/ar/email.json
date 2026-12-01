@@ -325,7 +325,10 @@
     "quizFailed": "استنفد {actor} محاولاته في الاختبار ({score}%)",
     "approvalRequested": "يطلب منك {actor} الموافقة على هذه الصفحة",
     "approvalDecided": "{outcome, select, approved {تمت الموافقة: منح {actor} آخر موافقة مطلوبة} other {طلب {actor} تغييرات على هذه الصفحة}}",
-    "bookingMade": "حجز {name} وقتًا في {date}"
+    "bookingMade": "حجز {name} وقتًا في {date}",
+    "workBlockUntitled": "وقت مخطط",
+    "workBlockStarts": "بدأ الوقت الذي خططت له · {minutes} د",
+    "workBlockLater": "بعد {minutes} د"
   },
   "agentReply": {
     "aiOff": "لا أستطيع الرد: الذكاء الاصطناعي متوقف في مساحة العمل هذه.",

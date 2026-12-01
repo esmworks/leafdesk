@@ -4,6 +4,9 @@
 
 ### Added
 
+- **A notification when planned time starts.** A block planned for a task on the Calendar pushes a
+  notification to your devices as it starts, naming the task and its length; it opens the task, and
+  *In 10 min* tells you again later. Migration 0218.
 - **Add a task from any app with the desktop app.** A second global shortcut (Ctrl+Option+N on
   macOS, Ctrl+Shift+Alt+N elsewhere) opens a small window with My tasks' New task form for the
   workspace the app shows, closing once the task is added; *Go → Quick Add Task Shortcut* picks

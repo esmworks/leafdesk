@@ -325,7 +325,10 @@
     "quizFailed": "{actor} testte deneme haklarını bitirdi (%{score})",
     "approvalRequested": "{actor} bu sayfayı onaylamanızı istiyor",
     "approvalDecided": "{outcome, select, approved {Onaylandı: gereken son onayı {actor} verdi} other {{actor} bu sayfada değişiklik istedi}}",
-    "bookingMade": "{name}, {date} için bir saat ayırttı"
+    "bookingMade": "{name}, {date} için bir saat ayırttı",
+    "workBlockUntitled": "Planlanan zaman",
+    "workBlockStarts": "Planladığınız zaman başladı · {minutes} dk",
+    "workBlockLater": "{minutes} dk sonra"
   },
   "agentReply": {
     "aiOff": "Yanıt veremiyorum: bu çalışma alanında yapay zekâ kapalı.",

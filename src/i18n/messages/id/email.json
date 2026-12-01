@@ -325,7 +325,10 @@
     "quizFailed": "{actor} kehabisan kesempatan pada kuis ({score}%)",
     "approvalRequested": "{actor} meminta Anda menyetujui halaman ini",
     "approvalDecided": "{outcome, select, approved {Disetujui: {actor} memberi persetujuan terakhir yang diperlukan} other {{actor} meminta perubahan pada halaman ini}}",
-    "bookingMade": "{name} memesan waktu pada {date}"
+    "bookingMade": "{name} memesan waktu pada {date}",
+    "workBlockUntitled": "Waktu terencana",
+    "workBlockStarts": "Waktu yang Anda rencanakan dimulai sekarang · {minutes} mnt",
+    "workBlockLater": "{minutes} mnt lagi"
   },
   "agentReply": {
     "aiOff": "Saya tidak dapat menjawab: AI dimatikan di ruang kerja ini.",

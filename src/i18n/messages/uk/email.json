@@ -325,7 +325,10 @@
     "quizFailed": "{actor} — спроби в тесті вичерпано ({score}%)",
     "approvalRequested": "{actor} просить вас погодити цю сторінку",
     "approvalDecided": "{outcome, select, approved {Погоджено: {actor} дав(ла) останнє потрібне погодження} other {{actor} запитав(ла) зміни на цій сторінці}}",
-    "bookingMade": "{name} записався(-лась) на {date}"
+    "bookingMade": "{name} записався(-лась) на {date}",
+    "workBlockUntitled": "Запланований час",
+    "workBlockStarts": "Запланований час почався · {minutes} хв",
+    "workBlockLater": "За {minutes} хв"
   },
   "agentReply": {
     "aiOff": "Не можу відповісти: ШІ вимкнено в цьому робочому просторі.",

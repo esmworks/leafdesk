@@ -346,6 +346,8 @@ function readPush(data) {
     tag: text(message.tag),
     read: text(message.read),
     snooze: text(message.snooze),
+    block: text(message.block),
+    later: text(message.later),
     unread: Number.isSafeInteger(message.unread) && message.unread >= 0 ? message.unread : null,
   };
 }
@@ -366,6 +368,11 @@ function showPush(message) {
     if (message.read) actions.push({ action: "read", title: message.read });
     if (message.snooze) actions.push({ action: "snooze", title: message.snooze });
     if (actions.length) options.actions = actions;
+  }
+  // A planned block starting: Later puts its notice off (see notificationclick).
+  if (message && message.block && message.later) {
+    options.data.block = message.block;
+    options.actions = [{ action: "later", title: message.later }];
   }
   return self.registration.showNotification((message && message.title) || "Leafdesk", options);
 }
@@ -388,6 +395,10 @@ self.addEventListener("notificationclick", (event) => {
   }
   if (event.action === "read" && data.id) {
     event.waitUntil(markRead(data.id));
+    return;
+  }
+  if (event.action === "later" && data.block) {
+    event.waitUntil(later(data.block));
     return;
   }
   event.waitUntil(openFromNotification(data.url));
@@ -417,6 +428,17 @@ async function markRead(id) {
       headers: { "X-Leafdesk-Read": "1" },
     });
     await badgeFrom(response);
+  } catch {}
+}
+
+/** Puts off a planned block's start notice, as the signed-in user, the way snooze does. */
+async function later(block) {
+  try {
+    await fetch(`/api/work-blocks/${encodeURIComponent(block)}/later`, {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "X-Leafdesk-Later": "1" },
+    });
   } catch {}
 }
 

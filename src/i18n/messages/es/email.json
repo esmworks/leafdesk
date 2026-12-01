@@ -325,7 +325,10 @@
     "quizFailed": "{actor} se quedó sin intentos en el cuestionario ({score} %)",
     "approvalRequested": "{actor} te pide que apruebes esta página",
     "approvalDecided": "{outcome, select, approved {Aprobada: {actor} dio la última aprobación necesaria} other {{actor} pidió cambios en esta página}}",
-    "bookingMade": "{name} reservó una hora el {date}"
+    "bookingMade": "{name} reservó una hora el {date}",
+    "workBlockUntitled": "Tiempo planificado",
+    "workBlockStarts": "Tu tiempo planificado empieza ahora · {minutes} min",
+    "workBlockLater": "En {minutes} min"
   },
   "agentReply": {
     "aiOff": "No puedo responder: la IA está desactivada en este espacio de trabajo.",

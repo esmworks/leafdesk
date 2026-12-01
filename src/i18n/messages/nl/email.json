@@ -325,7 +325,10 @@
     "quizFailed": "{actor} heeft geen pogingen meer voor de quiz ({score}%)",
     "approvalRequested": "{actor} vraagt je deze pagina goed te keuren",
     "approvalDecided": "{outcome, select, approved {Goedgekeurd: {actor} gaf de laatste nodige goedkeuring} other {{actor} vroeg wijzigingen aan deze pagina}}",
-    "bookingMade": "{name} heeft een tijd geboekt op {date}"
+    "bookingMade": "{name} heeft een tijd geboekt op {date}",
+    "workBlockUntitled": "Geplande tijd",
+    "workBlockStarts": "Je geplande tijd begint nu · {minutes} min",
+    "workBlockLater": "Over {minutes} min"
   },
   "agentReply": {
     "aiOff": "Ik kan niet antwoorden: AI staat uit in deze werkruimte.",

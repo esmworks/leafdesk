@@ -134,6 +134,9 @@
   steps, and right-click it (or use its ⋯) to open the task, mark it done (a row's status, a to-do
   ticked) or remove the block. A block of a done task stays, struck through; one whose task went
   to the trash, or that you can no longer open, stops showing (a restore brings it back).
+  When a block starts, devices you turned push notifications on for get a notification naming the
+  task and how long you planned; it opens the task, and *In 10 min* tells you again ten minutes
+  later. A ticked to-do, or a block planned onto a time already begun, gets none.
   *Booking links*: the calendar's *Booking links* button lists the links you made and makes new
   ones: a title, a length (15 minutes to 8 hours), the days and hours you can be booked (in your
   time zone), a buffer kept free around other entries, how many days ahead (up to 60), the least

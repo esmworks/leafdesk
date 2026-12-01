@@ -13,6 +13,7 @@ import { blockPath, isBlockId } from "@/lib/mentions";
 import { atLeast } from "@/lib/property-access";
 import { firstDoneOption, isDoneStatus, optionOf } from "@/lib/properties";
 import {
+  firstNoticeAt,
   MAX_BLOCKS_PER_TASK,
   sortTasksToPlan,
   workBlockLengthError,
@@ -88,7 +89,10 @@ export async function createWorkBlock(userId: string, workspaceId: string, ref: 
     .from(workBlock)
     .where(and(eq(workBlock.userId, userId), eq(workBlock.pageId, pageId), blockId === null ? isNull(workBlock.blockId) : eq(workBlock.blockId, blockId)));
   if (count >= MAX_BLOCKS_PER_TASK) throw new WorkBlockError("tooMany");
-  const [row] = await db.insert(workBlock).values({ userId, workspaceId, pageId, blockId, title, startsAt, endsAt }).returning({ id: workBlock.id });
+  const [row] = await db
+    .insert(workBlock)
+    .values({ userId, workspaceId, pageId, blockId, title, startsAt, endsAt, noticeAt: firstNoticeAt(startsAt, new Date()) })
+    .returning({ id: workBlock.id });
   return row.id;
 }
 
@@ -108,7 +112,8 @@ async function ownBlock(userId: string, workspaceId: string, id: string) {
 export async function moveWorkBlock(userId: string, workspaceId: string, id: string, startsAt: Date, endsAt: Date): Promise<void> {
   checkLength(startsAt, endsAt);
   const found = await ownBlock(userId, workspaceId, id);
-  await db.update(workBlock).set({ startsAt, endsAt }).where(eq(workBlock.id, found.id));
+  // Moved or resized: told of its start (again) only when that is still to come.
+  await db.update(workBlock).set({ startsAt, endsAt, noticeAt: firstNoticeAt(startsAt, new Date()) }).where(eq(workBlock.id, found.id));
 }
 
 /** Removes one of the person's blocks; the task stays as it is. */

@@ -325,7 +325,10 @@
     "quizFailed": "{actor} đã hết lượt làm bài kiểm tra ({score}%)",
     "approvalRequested": "{actor} đề nghị bạn phê duyệt trang này",
     "approvalDecided": "{outcome, select, approved {Đã duyệt: {actor} đã đưa ra phê duyệt cuối cùng cần thiết} other {{actor} đã yêu cầu thay đổi trang này}}",
-    "bookingMade": "{name} đã đặt lịch vào {date}"
+    "bookingMade": "{name} đã đặt lịch vào {date}",
+    "workBlockUntitled": "Thời gian đã lên kế hoạch",
+    "workBlockStarts": "Thời gian bạn đã lên kế hoạch bắt đầu · {minutes} phút",
+    "workBlockLater": "Sau {minutes} phút"
   },
   "agentReply": {
     "aiOff": "Tôi không thể trả lời: AI đang tắt trong không gian làm việc này.",

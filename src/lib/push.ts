@@ -82,7 +82,12 @@ export function isAllowedPushHost(url: URL, allowedHosts: readonly string[]) {
  * What a push message carries: the notification's two lines in the inbox, where it leads, and the
  * labels of its buttons: Mark as read, and Snooze (empty for what can't be snoozed).
  */
-export type PushPayload = { title: string; body: string; url: string; tag: string; read: string; snooze: string };
+/**
+ * `read` and `snooze` label an inbox item's buttons (the tag is its id); `block` names a planned
+ * block whose notice `later` (its button's label) puts off (server/work-block-notices.ts). A
+ * service worker from before a field ignores it.
+ */
+export type PushPayload = { title: string; body: string; url: string; tag: string; read: string; snooze: string; block?: string; later?: string };
 
 /**
  * Most bytes of a payload. Push services take about 4 KB after encryption; staying well under
