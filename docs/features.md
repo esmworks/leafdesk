@@ -133,7 +133,10 @@
   other items. Drag a block to move it, pull its bottom edge to change its length in 15-minute
   steps (both sit flush with another item's start or end when they come near one, so a block
   starts right as a meeting ending at :50 does), and right-click it (or use its ⋯) to open the task, mark it done (a row's status, a to-do
-  ticked) or remove the block. A block of a done task stays, struck through; one whose task went
+  ticked), add it to a Google Calendar or remove the block. *Add to …* lists each Google Calendar
+  synced both ways that you may write to (*Sync a Google Calendar calendar*): the event takes the task's title,
+  links back to it and moves when you move or resize the block; removing the block leaves the event
+  in your calendar. A block of a done task stays, struck through; one whose task went
   to the trash, or that you can no longer open, stops showing (a restore brings it back).
   When a block starts, devices you turned push notifications on for get a notification naming the
   task and how long you planned; it opens the task, and *In 10 min* tells you again ten minutes

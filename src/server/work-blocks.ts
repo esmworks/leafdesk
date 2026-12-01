@@ -9,6 +9,7 @@ import { and, eq, gt, inArray, isNull, lt, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { page, pageTask, workBlock } from "@/db/schema";
 import { workBlockItem, type CalendarItem } from "@/lib/calendar-items";
+import { env } from "@/lib/env";
 import { blockPath, isBlockId } from "@/lib/mentions";
 import { atLeast } from "@/lib/property-access";
 import { firstDoneOption, isDoneStatus, optionOf } from "@/lib/properties";
@@ -25,6 +26,7 @@ import {
 import { AccessError, accessRank, hasLevel, levelFromRank, pageVisibleTo, requireMembership, requirePageAccess } from "@/server/access";
 import { openAssignedRows } from "@/server/assigned";
 import { loadProperties } from "@/server/derived";
+import { CalendarEventError, createCalendarEvent, moveCalendarEvent } from "@/server/calendar-events";
 import { openPageTasks } from "@/server/page-tasks";
 import { propertyAccessFor } from "@/server/property-access";
 
@@ -37,7 +39,7 @@ export const TO_PLAN_LIMIT = 500;
  * task has as many blocks as it may.
  */
 export class WorkBlockError extends Error {
-  constructor(readonly code: "notFound" | "noAccess" | "tooShort" | "tooLong" | "invalid" | "notTask" | "tooMany") {
+  constructor(readonly code: "notFound" | "noAccess" | "tooShort" | "tooLong" | "invalid" | "notTask" | "tooMany" | "noCalendar") {
     super(`The planned time can't be changed (${code})`);
     this.name = "WorkBlockError";
   }
@@ -100,7 +102,15 @@ export async function createWorkBlock(userId: string, workspaceId: string, ref: 
 async function ownBlock(userId: string, workspaceId: string, id: string) {
   await requireMembership(userId, workspaceId);
   const [found] = await db
-    .select({ id: workBlock.id, pageId: workBlock.pageId })
+    .select({
+      id: workBlock.id,
+      pageId: workBlock.pageId,
+      blockId: workBlock.blockId,
+      title: workBlock.title,
+      startsAt: workBlock.startsAt,
+      endsAt: workBlock.endsAt,
+      eventRowId: workBlock.eventRowId,
+    })
     .from(workBlock)
     .where(and(eq(workBlock.id, id), eq(workBlock.userId, userId), eq(workBlock.workspaceId, workspaceId)));
   if (!found) throw new WorkBlockError("notFound");
@@ -114,6 +124,40 @@ export async function moveWorkBlock(userId: string, workspaceId: string, id: str
   const found = await ownBlock(userId, workspaceId, id);
   // Moved or resized: told of its start (again) only when that is still to come.
   await db.update(workBlock).set({ startsAt, endsAt, noticeAt: firstNoticeAt(startsAt, new Date()) }).where(eq(workBlock.id, found.id));
+  // Its calendar event follows; one gone or no longer the person's to change is let go.
+  if (found.eventRowId) {
+    const moved = await moveCalendarEvent(userId, workspaceId, found.eventRowId, startsAt, endsAt).catch((error: unknown) => {
+      console.error("[work blocks] moving the calendar event failed", error);
+      return true;
+    });
+    if (!moved) await db.update(workBlock).set({ eventRowId: null }).where(eq(workBlock.id, found.id));
+  }
+}
+
+/**
+ * Adds one of the person's blocks to a calendar of the workspace (`databaseId`, a Google Calendar
+ * synced both ways; server/calendar-events.ts) as an event with the task's title and a link back to
+ * it, kept on the block so moving the block moves the event. Removing the block leaves the event:
+ * nothing is deleted in a calendar. A block already added keeps its event.
+ */
+export async function addWorkBlockToCalendar(userId: string, workspaceId: string, id: string, databaseId: string): Promise<{ calendar: string }> {
+  const found = await ownBlock(userId, workspaceId, id);
+  const task = await taskPage(userId, workspaceId, found.pageId);
+  const title = (found.blockId !== null ? found.title : task.title) || task.title;
+  const href = found.blockId !== null ? blockPath(workspaceId, found.pageId, found.blockId) : `/w/${workspaceId}/p/${found.pageId}`;
+  try {
+    const event = await createCalendarEvent(
+      userId,
+      workspaceId,
+      { title, start: found.startsAt.toISOString(), end: found.endsAt.toISOString(), description: `${env.appUrl}${href}` },
+      databaseId,
+    );
+    await db.update(workBlock).set({ eventRowId: event.rowId }).where(eq(workBlock.id, found.id));
+    return { calendar: event.calendar };
+  } catch (error) {
+    if (error instanceof CalendarEventError) throw new WorkBlockError(error.code === "invalidTime" ? "invalid" : "noCalendar");
+    throw error;
+  }
 }
 
 /** Removes one of the person's blocks; the task stays as it is. */
@@ -136,6 +180,7 @@ export async function workBlockItems(userId: string, workspaceId: string, from: 
       title: workBlock.title,
       startsAt: workBlock.startsAt,
       endsAt: workBlock.endsAt,
+      eventRowId: workBlock.eventRowId,
       pageTitle: page.title,
       icon: page.icon,
       parentId: page.parentId,
@@ -189,6 +234,7 @@ export async function workBlockItems(userId: string, workspaceId: string, from: 
         done: !open,
         ref,
         markable: open && editable,
+        inCalendar: r.eventRowId !== null,
       });
     }
     const props = r.parentId ? (properties.get(r.parentId) ?? []) : [];
@@ -209,6 +255,7 @@ export async function workBlockItems(userId: string, workspaceId: string, from: 
       done,
       ref,
       markable,
+      inCalendar: r.eventRowId !== null,
     });
   });
 }

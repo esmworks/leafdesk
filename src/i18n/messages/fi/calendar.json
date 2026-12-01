@@ -57,7 +57,11 @@
     "openTask": "Avaa tehtävä",
     "markDone": "Merkitse tehtävä valmiiksi",
     "remove": "Poista lohko",
-    "resize": "Muuta kestoa vetämällä"
+    "resize": "Muuta kestoa vetämällä",
+    "addTo": "Lisää kalenteriin {calendar}",
+    "inCalendar": "Kalenterissasi",
+    "added": "Lisätty kalenteriin {calendar}. Tapahtuma siirtyy lohkon mukana.",
+    "eventStays": "Lohko poistettiin; sen tapahtuma jää kalenteriisi."
   },
   "blockErrors": {
     "notFound": "Tätä tehtävää ei voi enää suunnitella",
@@ -67,7 +71,8 @@
     "invalid": "Valitse päivä ja alkamisaika",
     "notTask": "Tämä ei ole yksi tehtävistäsi",
     "tooMany": "Tälle tehtävälle on jo suunniteltu niin paljon aikaa kuin mahdollista",
-    "failed": "Suunniteltua aikaa ei voitu muuttaa. Yritä uudelleen."
+    "failed": "Suunniteltua aikaa ei voitu muuttaa. Yritä uudelleen.",
+    "noCalendar": "Kalenteriin ei voi enää lisätä tapahtumia"
   },
   "booking": {
     "linksTitle": "Varauslinkit",

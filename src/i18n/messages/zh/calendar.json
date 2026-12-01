@@ -57,7 +57,11 @@
     "openTask": "打开任务",
     "markDone": "将任务标记为完成",
     "remove": "移除时间块",
-    "resize": "拖动以更改时长"
+    "resize": "拖动以更改时长",
+    "addTo": "添加到 {calendar}",
+    "inCalendar": "已在日历中",
+    "added": "已添加到 {calendar}。日程会随时间块一起移动。",
+    "eventStays": "时间块已删除；其日程仍保留在日历中。"
   },
   "blockErrors": {
     "notFound": "此任务已无法再计划",
@@ -67,7 +71,8 @@
     "invalid": "请选择日期和开始时间",
     "notTask": "这不是你的任务",
     "tooMany": "此任务的计划时间已达上限",
-    "failed": "无法更改计划时间，请重试。"
+    "failed": "无法更改计划时间，请重试。",
+    "noCalendar": "该日历已无法添加日程"
   },
   "booking": {
     "linksTitle": "预约链接",

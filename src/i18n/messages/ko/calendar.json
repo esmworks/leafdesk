@@ -57,7 +57,11 @@
     "openTask": "작업 열기",
     "markDone": "작업 완료로 표시",
     "remove": "블록 제거",
-    "resize": "끌어서 길이 변경"
+    "resize": "끌어서 길이 변경",
+    "addTo": "{calendar}에 추가",
+    "inCalendar": "캘린더에 있음",
+    "added": "{calendar}에 추가했습니다. 일정이 블록과 함께 이동합니다.",
+    "eventStays": "블록을 삭제했습니다. 일정은 캘린더에 남아 있습니다."
   },
   "blockErrors": {
     "notFound": "이 작업은 더 이상 계획할 수 없습니다",
@@ -67,7 +71,8 @@
     "invalid": "날짜와 시작 시간을 선택하세요",
     "notTask": "내 작업이 아닙니다",
     "tooMany": "이 작업에는 더 이상 시간을 계획할 수 없습니다",
-    "failed": "계획한 시간을 변경하지 못했습니다. 다시 시도하세요."
+    "failed": "계획한 시간을 변경하지 못했습니다. 다시 시도하세요.",
+    "noCalendar": "이 캘린더에는 더 이상 일정을 추가할 수 없습니다"
   },
   "booking": {
     "linksTitle": "예약 링크",

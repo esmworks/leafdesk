@@ -57,7 +57,11 @@
     "openTask": "Apri attività",
     "markDone": "Segna attività come completata",
     "remove": "Rimuovi blocco",
-    "resize": "Trascina per cambiare la durata"
+    "resize": "Trascina per cambiare la durata",
+    "addTo": "Aggiungi a {calendar}",
+    "inCalendar": "Nel tuo calendario",
+    "added": "Aggiunto a {calendar}. L’evento si sposta con il blocco.",
+    "eventStays": "Blocco rimosso; il suo evento resta nel tuo calendario."
   },
   "blockErrors": {
     "notFound": "Questa attività non può più essere pianificata",
@@ -67,7 +71,8 @@
     "invalid": "Scegli un giorno e un’ora di inizio",
     "notTask": "Questa non è una delle tue attività",
     "tooMany": "Questa attività ha già tutto il tempo pianificato possibile",
-    "failed": "Impossibile modificare il tempo pianificato. Riprova."
+    "failed": "Impossibile modificare il tempo pianificato. Riprova.",
+    "noCalendar": "Quel calendario non accetta più eventi"
   },
   "booking": {
     "linksTitle": "Link di prenotazione",

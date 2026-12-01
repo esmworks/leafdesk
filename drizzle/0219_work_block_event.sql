@@ -1,0 +1,2 @@
+ALTER TABLE "work_block" ADD COLUMN "event_row_id" text;--> statement-breakpoint
+ALTER TABLE "work_block" ADD CONSTRAINT "work_block_event_row_id_page_id_fk" FOREIGN KEY ("event_row_id") REFERENCES "public"."page"("id") ON DELETE set null ON UPDATE no action;

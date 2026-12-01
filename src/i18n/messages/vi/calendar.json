@@ -57,7 +57,11 @@
     "openTask": "Mở công việc",
     "markDone": "Đánh dấu công việc đã xong",
     "remove": "Xóa khối",
-    "resize": "Kéo để đổi thời lượng"
+    "resize": "Kéo để đổi thời lượng",
+    "addTo": "Thêm vào {calendar}",
+    "inCalendar": "Trong lịch của bạn",
+    "added": "Đã thêm vào {calendar}. Sự kiện sẽ di chuyển cùng khối.",
+    "eventStays": "Đã xóa khối; sự kiện vẫn còn trong lịch của bạn."
   },
   "blockErrors": {
     "notFound": "Không thể lên kế hoạch cho công việc này nữa",
@@ -67,7 +71,8 @@
     "invalid": "Hãy chọn ngày và giờ bắt đầu",
     "notTask": "Đây không phải công việc của bạn",
     "tooMany": "Công việc này đã có tối đa thời gian lên kế hoạch",
-    "failed": "Không thể thay đổi thời gian đã lên kế hoạch. Hãy thử lại."
+    "failed": "Không thể thay đổi thời gian đã lên kế hoạch. Hãy thử lại.",
+    "noCalendar": "Lịch đó không còn nhận sự kiện"
   },
   "booking": {
     "linksTitle": "Liên kết đặt lịch",

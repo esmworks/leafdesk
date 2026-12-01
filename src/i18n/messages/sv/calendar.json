@@ -57,7 +57,11 @@
     "openTask": "Öppna uppgift",
     "markDone": "Markera uppgift som klar",
     "remove": "Ta bort block",
-    "resize": "Dra för att ändra längden"
+    "resize": "Dra för att ändra längden",
+    "addTo": "Lägg till i {calendar}",
+    "inCalendar": "I din kalender",
+    "added": "Tillagd i {calendar}. Händelsen flyttas med blocket.",
+    "eventStays": "Blocket är borttaget; händelsen ligger kvar i din kalender."
   },
   "blockErrors": {
     "notFound": "Den här uppgiften kan inte planeras längre",
@@ -67,7 +71,8 @@
     "invalid": "Välj en dag och en starttid",
     "notTask": "Det här är inte en av dina uppgifter",
     "tooMany": "Den här uppgiften har redan så mycket planerad tid som den kan ha",
-    "failed": "Den planerade tiden kunde inte ändras. Försök igen."
+    "failed": "Den planerade tiden kunde inte ändras. Försök igen.",
+    "noCalendar": "Den kalendern tar inte längre emot händelser"
   },
   "booking": {
     "linksTitle": "Bokningslänkar",

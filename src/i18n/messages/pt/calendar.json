@@ -57,7 +57,11 @@
     "openTask": "Abrir tarefa",
     "markDone": "Marcar tarefa como concluída",
     "remove": "Remover bloco",
-    "resize": "Arraste para mudar a duração"
+    "resize": "Arraste para mudar a duração",
+    "addTo": "Adicionar a {calendar}",
+    "inCalendar": "Na sua agenda",
+    "added": "Adicionado a {calendar}. O evento acompanha o bloco.",
+    "eventStays": "O bloco foi removido; o evento continua na sua agenda."
   },
   "blockErrors": {
     "notFound": "Esta tarefa não pode mais ser planejada",
@@ -67,7 +71,8 @@
     "invalid": "Escolha um dia e um horário de início",
     "notTask": "Esta não é uma das suas tarefas",
     "tooMany": "Esta tarefa já tem todo o tempo planejado que comporta",
-    "failed": "Não foi possível alterar o tempo planejado. Tente de novo."
+    "failed": "Não foi possível alterar o tempo planejado. Tente de novo.",
+    "noCalendar": "Essa agenda não aceita mais eventos"
   },
   "booking": {
     "linksTitle": "Links de agendamento",

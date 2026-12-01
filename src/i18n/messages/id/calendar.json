@@ -57,7 +57,11 @@
     "openTask": "Buka tugas",
     "markDone": "Tandai tugas selesai",
     "remove": "Hapus blok",
-    "resize": "Seret untuk mengubah durasi"
+    "resize": "Seret untuk mengubah durasi",
+    "addTo": "Tambahkan ke {calendar}",
+    "inCalendar": "Di kalender Anda",
+    "added": "Ditambahkan ke {calendar}. Acara ikut berpindah bersama blok.",
+    "eventStays": "Blok dihapus; acaranya tetap ada di kalender Anda."
   },
   "blockErrors": {
     "notFound": "Tugas ini tidak bisa direncanakan lagi",
@@ -67,7 +71,8 @@
     "invalid": "Pilih hari dan waktu mulai",
     "notTask": "Ini bukan salah satu tugas Anda",
     "tooMany": "Tugas ini sudah memiliki waktu terencana sebanyak yang bisa ditampungnya",
-    "failed": "Tidak dapat mengubah waktu terencana. Coba lagi."
+    "failed": "Tidak dapat mengubah waktu terencana. Coba lagi.",
+    "noCalendar": "Kalender itu tidak lagi menerima acara"
   },
   "booking": {
     "linksTitle": "Tautan pemesanan",

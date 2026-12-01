@@ -97,6 +97,11 @@ export const workBlock = pgTable(
      * block planned to start already).
      */
     noticeAt: timestamp("notice_at", { withTimezone: true }),
+    /**
+     * The calendar event the person added the block to (server/work-blocks.ts
+     * `addWorkBlockToCalendar`): a row of a Google Calendar synced both ways, moved with the block.
+     */
+    eventRowId: text("event_row_id").references(() => page.id, { onDelete: "set null" }),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [

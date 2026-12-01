@@ -57,7 +57,11 @@
     "openTask": "Open task",
     "markDone": "Mark task done",
     "remove": "Remove block",
-    "resize": "Drag to change the length"
+    "resize": "Drag to change the length",
+    "addTo": "Add to {calendar}",
+    "inCalendar": "In your calendar",
+    "added": "Added to {calendar}. The event moves with the block.",
+    "eventStays": "The block is removed; its event stays in your calendar."
   },
   "blockErrors": {
     "notFound": "This task can't be planned anymore",
@@ -67,7 +71,8 @@
     "invalid": "Pick a day and a start time",
     "notTask": "This isn't one of your tasks",
     "tooMany": "This task has as much planned time as it can hold",
-    "failed": "Couldn't change the planned time. Try again."
+    "failed": "Couldn't change the planned time. Try again.",
+    "noCalendar": "That calendar can't take events anymore"
   },
   "booking": {
     "linksTitle": "Booking links",

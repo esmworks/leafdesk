@@ -5,7 +5,7 @@ import { dateMillis } from "@/lib/date-value";
 import type { GcalQuery } from "@/lib/gcal-sync";
 import type { IcalMapping } from "@/lib/ical-sync";
 import { requireMembership } from "@/server/access";
-import { createRows, insertRows, normalizeRowProperties, requireDatabase } from "@/server/databases";
+import { createRows, insertRows, normalizeRowProperties, requireDatabase, updateRowProperties } from "@/server/databases";
 
 /**
  * Writing events into the calendars of a workspace (the AI chat's `create_calendar_event`, and
@@ -126,6 +126,21 @@ export async function createCalendarEvent(
   const { title, properties } = eventValues(target, event);
   const [row] = await createRows(userId, target.databaseId, [{ title, properties }]);
   return { rowId: row.id, databaseId: target.databaseId, calendar: target.calendarName };
+}
+
+/**
+ * Moves an event row written here (a planned block's, server/work-blocks.ts) to new times, as the
+ * person; the sync writes the change back. False when the row is gone, in the trash or no longer a
+ * calendar they may change.
+ */
+export async function moveCalendarEvent(userId: string, workspaceId: string, rowId: string, start: Date, end: Date): Promise<boolean> {
+  const [row] = await db.select({ parentId: page.parentId, archivedAt: page.archivedAt }).from(page).where(eq(page.id, rowId));
+  if (!row?.parentId || row.archivedAt) return false;
+  const [target] = await targets(userId, workspaceId, row.parentId);
+  if (!target) return false;
+  const { properties } = eventValues(target, { title: "", start: start.toISOString(), end: end.toISOString() });
+  await updateRowProperties(userId, rowId, { [target.mapping.when!]: properties[target.mapping.when!] });
+  return true;
 }
 
 /**

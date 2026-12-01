@@ -3,7 +3,7 @@
 import { getLocale, getTimeZone } from "next-intl/server";
 import { parseDateValue } from "@/lib/date-value";
 import { WORK_BLOCK_MAX_MINUTES, WORK_BLOCK_MIN_MINUTES, type TaskToPlan, type WorkTaskRef } from "@/lib/work-blocks";
-import { createWorkBlock, deleteWorkBlock, tasksToPlan, WorkBlockError } from "@/server/work-blocks";
+import { addWorkBlockToCalendar, createWorkBlock, deleteWorkBlock, tasksToPlan, WorkBlockError } from "@/server/work-blocks";
 import { requireUserId } from "@/server/session";
 
 // Time planned for tasks on the Calendar (server/work-blocks.ts): the To plan list is a read, also
@@ -66,6 +66,17 @@ export async function removeWorkBlockAction(workspaceId: string, id: string): Pr
   try {
     await deleteWorkBlock(userId, workspaceId, id);
     return { ok: true, data: null };
+  } catch (error) {
+    return failed(error);
+  }
+}
+
+/** Adds one of the person's blocks to the calendar `databaseId` as an event that moves with it; answers the calendar's name. */
+export async function addWorkBlockToCalendarAction(workspaceId: string, id: string, databaseId: string): Promise<WorkBlockResult<{ calendar: string }>> {
+  const userId = await requireUserId();
+  if (!isText(workspaceId) || !isText(id) || !isText(databaseId)) throw new Error("Invalid block");
+  try {
+    return { ok: true, data: await addWorkBlockToCalendar(userId, workspaceId, id, databaseId) };
   } catch (error) {
     return failed(error);
   }

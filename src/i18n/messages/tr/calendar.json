@@ -57,7 +57,11 @@
     "openTask": "Görevi aç",
     "markDone": "Görevi tamamlandı olarak işaretle",
     "remove": "Bloğu kaldır",
-    "resize": "Süreyi değiştirmek için sürükle"
+    "resize": "Süreyi değiştirmek için sürükle",
+    "addTo": "{calendar} takvimine ekle",
+    "inCalendar": "Takviminizde",
+    "added": "{calendar} takvimine eklendi. Etkinlik blokla birlikte taşınır.",
+    "eventStays": "Blok kaldırıldı; etkinliği takviminizde duruyor."
   },
   "blockErrors": {
     "notFound": "Bu görev artık planlanamaz",
@@ -67,7 +71,8 @@
     "invalid": "Bir gün ve başlangıç saati seç",
     "notTask": "Bu senin görevlerinden biri değil",
     "tooMany": "Bu görev alabileceği kadar planlanmış zamana sahip",
-    "failed": "Planlanan zaman değiştirilemedi. Yeniden dene."
+    "failed": "Planlanan zaman değiştirilemedi. Yeniden dene.",
+    "noCalendar": "Bu takvime artık etkinlik eklenemiyor"
   },
   "booking": {
     "linksTitle": "Rezervasyon bağlantıları",

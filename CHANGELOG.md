@@ -4,6 +4,9 @@
 
 ### Added
 
+- **Put planned time on your Google Calendar.** A block's menu on the Calendar adds it to a Google
+  Calendar synced both ways as an event that links back to the task and moves with the block, so
+  others see the time as busy; removing the block leaves the event. Migration 0219.
 - **What your agents are doing, in one list.** The sidebar's *Agents* tab starts with *Now*: the
   runs you started that wait for you, work or wait their turn, and those that just ended, each
   opening its chat or run; *Clear* hides the ended ones.

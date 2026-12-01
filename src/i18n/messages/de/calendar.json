@@ -57,7 +57,11 @@
     "openTask": "Aufgabe öffnen",
     "markDone": "Aufgabe als erledigt markieren",
     "remove": "Block entfernen",
-    "resize": "Ziehen, um die Dauer zu ändern"
+    "resize": "Ziehen, um die Dauer zu ändern",
+    "addTo": "Zu {calendar} hinzufügen",
+    "inCalendar": "In deinem Kalender",
+    "added": "Zu {calendar} hinzugefügt. Der Termin wandert mit dem Block.",
+    "eventStays": "Der Block ist entfernt; sein Termin bleibt in deinem Kalender."
   },
   "blockErrors": {
     "notFound": "Diese Aufgabe kann nicht mehr geplant werden",
@@ -67,7 +71,8 @@
     "invalid": "Wähle einen Tag und eine Startzeit",
     "notTask": "Das ist keine deiner Aufgaben",
     "tooMany": "Für diese Aufgabe ist schon so viel Zeit geplant wie möglich",
-    "failed": "Die geplante Zeit konnte nicht geändert werden. Versuche es erneut."
+    "failed": "Die geplante Zeit konnte nicht geändert werden. Versuche es erneut.",
+    "noCalendar": "Dieser Kalender nimmt keine Termine mehr an"
   },
   "booking": {
     "linksTitle": "Buchungslinks",

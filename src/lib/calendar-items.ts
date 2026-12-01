@@ -37,6 +37,8 @@ export type CalendarItem = {
   done?: boolean;
   /** A planned block's task, and whether it can be marked done from the block (a status with a done option, or a to-do still open). */
   task?: { ref: WorkTaskRef; markable: boolean };
+  /** A planned block added to a calendar as an event, which moves with it. */
+  inCalendar?: true;
 };
 
 /**
@@ -54,6 +56,7 @@ export function workBlockItem(block: {
   done: boolean;
   ref: WorkTaskRef;
   markable: boolean;
+  inCalendar?: boolean;
 }): CalendarItem {
   return {
     id: `block:${block.id}`,
@@ -66,6 +69,7 @@ export function workBlockItem(block: {
     moves: { allDay: false },
     done: block.done,
     task: { ref: block.ref, markable: block.markable && !block.done },
+    ...(block.inCalendar ? { inCalendar: true as const } : {}),
   };
 }
 

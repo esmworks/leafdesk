@@ -57,7 +57,11 @@
     "openTask": "Ouvrir la tâche",
     "markDone": "Marquer la tâche comme terminée",
     "remove": "Retirer le bloc",
-    "resize": "Fais glisser pour changer la durée"
+    "resize": "Fais glisser pour changer la durée",
+    "addTo": "Ajouter à {calendar}",
+    "inCalendar": "Dans votre agenda",
+    "added": "Ajouté à {calendar}. L’événement suit le bloc.",
+    "eventStays": "Le bloc est supprimé ; son événement reste dans votre agenda."
   },
   "blockErrors": {
     "notFound": "Cette tâche ne peut plus être planifiée",
@@ -67,7 +71,8 @@
     "invalid": "Choisis un jour et une heure de début",
     "notTask": "Ce n’est pas une de tes tâches",
     "tooMany": "Cette tâche a déjà autant de temps planifié que possible",
-    "failed": "Impossible de modifier le temps planifié. Réessaie."
+    "failed": "Impossible de modifier le temps planifié. Réessaie.",
+    "noCalendar": "Cet agenda n’accepte plus d’événements"
   },
   "booking": {
     "linksTitle": "Liens de réservation",

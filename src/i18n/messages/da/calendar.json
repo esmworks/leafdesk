@@ -57,7 +57,11 @@
     "openTask": "Åbn opgave",
     "markDone": "Markér opgave som færdig",
     "remove": "Fjern blok",
-    "resize": "Træk for at ændre varigheden"
+    "resize": "Træk for at ændre varigheden",
+    "addTo": "Føj til {calendar}",
+    "inCalendar": "I din kalender",
+    "added": "Føjet til {calendar}. Begivenheden flytter med blokken.",
+    "eventStays": "Blokken er fjernet; dens begivenhed bliver i din kalender."
   },
   "blockErrors": {
     "notFound": "Denne opgave kan ikke længere planlægges",
@@ -67,7 +71,8 @@
     "invalid": "Vælg en dag og et starttidspunkt",
     "notTask": "Det er ikke en af dine opgaver",
     "tooMany": "Denne opgave har allerede så meget planlagt tid, som den kan have",
-    "failed": "Den planlagte tid kunne ikke ændres. Prøv igen."
+    "failed": "Den planlagte tid kunne ikke ændres. Prøv igen.",
+    "noCalendar": "Den kalender tager ikke længere imod begivenheder"
   },
   "booking": {
     "linksTitle": "Bookinglinks",
