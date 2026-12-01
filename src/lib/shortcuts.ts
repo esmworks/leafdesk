@@ -164,6 +164,8 @@ export const SHORTCUT_GROUPS: readonly ShortcutGroup[] = [
     shortcuts: [
       // A focused card or row of a list, gallery, calendar or timeline.
       { id: "openRow", combos: [["Enter"]] },
+      // A focused row or cell of any view (components/database/row-peek.tsx): held, or tapped to keep it.
+      { id: "peekRow", combos: [["Space"]] },
       // The row panel beside a view (components/database/row-panel.tsx), outside text fields.
       { id: "previousRow", combos: [["K"]] },
       { id: "nextRow", combos: [["J"]] },

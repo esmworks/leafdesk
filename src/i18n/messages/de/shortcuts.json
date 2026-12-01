@@ -108,6 +108,7 @@
     "messagesNextUnread": "Nächste oder vorherige ungelesene Unterhaltung öffnen (mit ↑)",
     "messagesReadAll": "Alle Unterhaltungen als gelesen markieren",
     "messagesNewLine": "Neue Zeile im Nachrichtenfeld beginnen",
-    "messagesEditLast": "Deine letzte Nachricht bearbeiten (in einem leeren Feld)"
+    "messagesEditLast": "Deine letzte Nachricht bearbeiten (in einem leeren Feld)",
+    "peekRow": "Fokussierte Zeile ansehen (halten oder kurz drücken, damit sie offen bleibt)"
   }
 }

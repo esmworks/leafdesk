@@ -108,6 +108,7 @@
     "messagesNextUnread": "Apri la conversazione da leggere successiva o precedente (con ↑)",
     "messagesReadAll": "Segna tutte le conversazioni come lette",
     "messagesNewLine": "Vai a capo nella casella del messaggio",
-    "messagesEditLast": "Modifica il tuo ultimo messaggio (con la casella vuota)"
+    "messagesEditLast": "Modifica il tuo ultimo messaggio (con la casella vuota)",
+    "peekRow": "Guarda la riga attiva (tieni premuto, o premi una volta per lasciarla aperta)"
   }
 }

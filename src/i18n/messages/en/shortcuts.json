@@ -108,6 +108,7 @@
     "messagesNextUnread": "Open the next or previous unread conversation (with ↑)",
     "messagesReadAll": "Mark every conversation read",
     "messagesNewLine": "Start a new line in the message box",
-    "messagesEditLast": "Edit your last message (in an empty box)"
+    "messagesEditLast": "Edit your last message (in an empty box)",
+    "peekRow": "Look at the focused row (hold, or tap to keep it open)"
   }
 }

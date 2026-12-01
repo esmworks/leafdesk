@@ -108,6 +108,7 @@
     "messagesNextUnread": "Mở cuộc trò chuyện chưa đọc tiếp theo hoặc trước đó (với ↑)",
     "messagesReadAll": "Đánh dấu mọi cuộc trò chuyện đã đọc",
     "messagesNewLine": "Xuống dòng trong ô tin nhắn",
-    "messagesEditLast": "Sửa tin nhắn cuối cùng của bạn (khi ô trống)"
+    "messagesEditLast": "Sửa tin nhắn cuối cùng của bạn (khi ô trống)",
+    "peekRow": "Xem nhanh hàng đang chọn (giữ phím, hoặc nhấn một lần để giữ mở)"
   }
 }

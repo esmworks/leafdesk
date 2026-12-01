@@ -108,6 +108,7 @@
     "messagesNextUnread": "Otwórz następną lub poprzednią nieprzeczytaną rozmowę (z ↑)",
     "messagesReadAll": "Oznacz wszystkie rozmowy jako przeczytane",
     "messagesNewLine": "Zacznij nowy wiersz w polu wiadomości",
-    "messagesEditLast": "Edytuj swoją ostatnią wiadomość (w pustym polu)"
+    "messagesEditLast": "Edytuj swoją ostatnią wiadomość (w pustym polu)",
+    "peekRow": "Podgląd zaznaczonego wiersza (przytrzymaj albo naciśnij raz, aby został otwarty)"
   }
 }

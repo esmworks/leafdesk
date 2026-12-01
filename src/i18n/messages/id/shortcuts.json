@@ -108,6 +108,7 @@
     "messagesNextUnread": "Buka percakapan belum dibaca berikutnya atau sebelumnya (dengan ↑)",
     "messagesReadAll": "Tandai semua percakapan sudah dibaca",
     "messagesNewLine": "Mulai baris baru di kotak pesan",
-    "messagesEditLast": "Edit pesan terakhir Anda (di kotak kosong)"
+    "messagesEditLast": "Edit pesan terakhir Anda (di kotak kosong)",
+    "peekRow": "Lihat baris yang difokuskan (tahan, atau tekan sekali agar tetap terbuka)"
   }
 }

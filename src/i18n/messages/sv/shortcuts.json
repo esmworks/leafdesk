@@ -108,6 +108,7 @@
     "messagesNextUnread": "Öppna nästa eller föregående olästa konversation (med ↑)",
     "messagesReadAll": "Markera alla konversationer som lästa",
     "messagesNewLine": "Börja en ny rad i meddelanderutan",
-    "messagesEditLast": "Redigera ditt senaste meddelande (i en tom ruta)"
+    "messagesEditLast": "Redigera ditt senaste meddelande (i en tom ruta)",
+    "peekRow": "Titta på den markerade raden (håll ned, eller tryck en gång för att hålla den öppen)"
   }
 }

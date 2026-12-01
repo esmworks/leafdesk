@@ -108,6 +108,7 @@
     "messagesNextUnread": "Abrir a próxima ou a anterior conversa não lida (com ↑)",
     "messagesReadAll": "Marcar todas as conversas como lidas",
     "messagesNewLine": "Começar uma nova linha na caixa de mensagem",
-    "messagesEditLast": "Editar sua última mensagem (com a caixa vazia)"
+    "messagesEditLast": "Editar sua última mensagem (com a caixa vazia)",
+    "peekRow": "Ver a linha em foco (mantenha pressionado, ou toque para deixá-la aberta)"
   }
 }

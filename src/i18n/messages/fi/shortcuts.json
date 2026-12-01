@@ -108,6 +108,7 @@
     "messagesNextUnread": "Avaa seuraava tai edellinen lukematon keskustelu (↑:n kanssa)",
     "messagesReadAll": "Merkitse kaikki keskustelut luetuiksi",
     "messagesNewLine": "Aloita uusi rivi viestikentässä",
-    "messagesEditLast": "Muokkaa viimeisintä viestiäsi (tyhjässä kentässä)"
+    "messagesEditLast": "Muokkaa viimeisintä viestiäsi (tyhjässä kentässä)",
+    "peekRow": "Katso valittua riviä (pidä painettuna tai paina kerran, niin se jää auki)"
   }
 }

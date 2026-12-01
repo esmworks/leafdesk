@@ -108,6 +108,7 @@
     "messagesNextUnread": "Het volgende of vorige ongelezen gesprek openen (met ↑)",
     "messagesReadAll": "Alle gesprekken als gelezen markeren",
     "messagesNewLine": "Een nieuwe regel beginnen in het berichtvak",
-    "messagesEditLast": "Je laatste bericht bewerken (in een leeg vak)"
+    "messagesEditLast": "Je laatste bericht bewerken (in een leeg vak)",
+    "peekRow": "Bekijk de geselecteerde rij (ingedrukt houden, of kort drukken om open te houden)"
   }
 }

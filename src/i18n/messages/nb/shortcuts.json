@@ -108,6 +108,7 @@
     "messagesNextUnread": "Åpne neste eller forrige uleste samtale (med ↑)",
     "messagesReadAll": "Merk alle samtaler som lest",
     "messagesNewLine": "Start en ny linje i meldingsfeltet",
-    "messagesEditLast": "Rediger den siste meldingen din (i et tomt felt)"
+    "messagesEditLast": "Rediger den siste meldingen din (i et tomt felt)",
+    "peekRow": "Se på raden i fokus (hold inne, eller trykk én gang for å holde den åpen)"
   }
 }

@@ -108,6 +108,7 @@
     "messagesNextUnread": "打开下一个或上一个未读会话（配合 ↑）",
     "messagesReadAll": "将所有会话标为已读",
     "messagesNewLine": "在消息框中换行",
-    "messagesEditLast": "编辑你的最后一条消息（输入框为空时）"
+    "messagesEditLast": "编辑你的最后一条消息（输入框为空时）",
+    "peekRow": "预览当前行（按住，或按一下保持打开）"
   }
 }

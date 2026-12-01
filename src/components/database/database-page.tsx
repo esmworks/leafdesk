@@ -40,6 +40,7 @@ import { RowRepeatsProvider, type RowRepeatsValue } from "./row-repeat";
 import { useIsOffline } from "@/components/offline/offline-context";
 import { ActiveRulesBar, ViewSearch, ViewTabs, ViewToolbar, type FilterRequest, type ViewExportFormat } from "./view-bar";
 import { saveDownload } from "./download";
+import { RowPeeks } from "./row-peek";
 import { timelineDates, ViewLayoutMenu } from "./view-settings";
 import { lazyPart } from "@/components/lazy-part";
 
@@ -597,6 +598,7 @@ export function DatabasePage({
               databaseTitle={snapshot.database.title}
               enabled={canManageAutomations}
             >
+              <RowPeeks />
               {/* Wide layout: controls sit in the page gutter, the board scrolls edge to edge. */}
               <RowOpenerContext value={opener}>
                 {/* The browser's own print command doesn't take the rows out either where export isn't

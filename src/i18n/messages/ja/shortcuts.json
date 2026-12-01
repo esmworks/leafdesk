@@ -108,6 +108,7 @@
     "messagesNextUnread": "次または前の未読の会話を開く（↑ と併用）",
     "messagesReadAll": "すべての会話を既読にする",
     "messagesNewLine": "メッセージ欄で改行する",
-    "messagesEditLast": "最後のメッセージを編集（入力欄が空のとき）"
+    "messagesEditLast": "最後のメッセージを編集（入力欄が空のとき）",
+    "peekRow": "フォーカス中の行をのぞく（押し続ける、または一度押すと開いたまま）"
   }
 }

@@ -108,6 +108,7 @@
     "messagesNextUnread": "Sonraki ya da önceki okunmamış yazışmayı aç (↑ ile)",
     "messagesReadAll": "Tüm yazışmaları okundu olarak işaretle",
     "messagesNewLine": "Mesaj kutusunda yeni satıra geç",
-    "messagesEditLast": "Son mesajınızı düzenleyin (boş kutuda)"
+    "messagesEditLast": "Son mesajınızı düzenleyin (boş kutuda)",
+    "peekRow": "Odaktaki satıra göz at (basılı tut ya da açık kalsın diye dokun)"
   }
 }

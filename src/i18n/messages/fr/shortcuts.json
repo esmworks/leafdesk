@@ -108,6 +108,7 @@
     "messagesNextUnread": "Ouvrir la conversation non lue suivante ou précédente (avec ↑)",
     "messagesReadAll": "Marquer toutes les conversations comme lues",
     "messagesNewLine": "Commencer une nouvelle ligne dans la zone de message",
-    "messagesEditLast": "Modifier votre dernier message (dans une zone vide)"
+    "messagesEditLast": "Modifier votre dernier message (dans une zone vide)",
+    "peekRow": "Aperçu de la ligne active (maintenir, ou appuyer brièvement pour le garder ouvert)"
   }
 }
