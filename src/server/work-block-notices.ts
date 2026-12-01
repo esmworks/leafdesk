@@ -7,7 +7,7 @@
  * whose notice is overdue by more than WORK_BLOCK_NOTICE_LATE_MS (a server stopped meanwhile) are
  * let go without one. No push service, no notices.
  */
-import { and, eq, gt, isNull, sql } from "drizzle-orm";
+import { and, eq, gt, isNull, lte, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { page, pageTask, workBlock } from "@/db/schema";
 import { blockPath } from "@/lib/mentions";
@@ -41,12 +41,15 @@ export function blockNoticePayload(notice: BlockNotice, t: PushTranslator): Push
 /** One round: claims the due notices, lets overdue ones go, and pushes those still the person's. Returns what it sent. */
 export async function runWorkBlockNotices(now = new Date()): Promise<BlockNotice[]> {
   const late = new Date(now.getTime() - WORK_BLOCK_NOTICE_LATE_MS);
-  await db.update(workBlock).set({ noticeAt: null }).where(sql`${workBlock.noticeAt} <= ${late}`);
+  // Raw SQL takes times as text: the driver sends a Date in a template as it is, and fails.
+  const nowText = now.toISOString();
+  const lateText = late.toISOString();
+  await db.update(workBlock).set({ noticeAt: null }).where(lte(workBlock.noticeAt, late));
   const claimed = await db.execute<{ id: string }>(sql`
     update work_block set notice_at = null
     where id in (
       select id from work_block
-      where notice_at <= ${now} and notice_at > ${late} and ends_at > ${now}
+      where notice_at <= ${nowText}::timestamptz and notice_at > ${lateText}::timestamptz and ends_at > ${nowText}::timestamptz
       order by notice_at
       limit ${PER_ROUND}
       for update skip locked

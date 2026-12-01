@@ -29,6 +29,7 @@ const { addProperty, createRows, getProperties, updateRowProperties } = await im
 const { setPagePermission } = await import("@/server/permissions");
 const { CalendarMoveError, calendarItems, moveCalendarItem } = await import("@/server/calendar");
 const { createWorkBlock, deleteWorkBlock, tasksToPlan, WorkBlockError } = await import("@/server/work-blocks");
+const { noticeLater, runWorkBlockNotices } = await import("@/server/work-block-notices");
 type CalendarItem = import("@/lib/calendar-items").CalendarItem;
 
 const RUN = `work-blocks-e2e-${Date.now().toString(36)}`;
@@ -209,6 +210,28 @@ try {
   await db.delete(pageTask).where(and(eq(pageTask.pageId, notes.id), eq(pageTask.blockId, todoBlock)));
   const ticked = byId(await blocksOf(alice), call);
   check(ticked?.done === true && ticked.title === "Call Ayşe", "a ticked to-do's block shows done, with the title it was planned with", ticked);
+
+  // ── Start notices ───────────────────────────────────────────────────────────────────────────
+  const rowOf = async (id: string) => (await db.select().from(workBlock).where(eq(workBlock.id, id)))[0]!;
+  const offerBlock = await rowOf(tuesday);
+  check(offerBlock.noticeAt?.getTime() === offerBlock.startsAt.getTime(), "a block still ahead waits to be told of at its start");
+  const minute = 60_000;
+  const start = offerBlock.startsAt.getTime();
+  const sentAt = async (ms: number) => (await runWorkBlockNotices(new Date(ms))).filter((n) => n.userId === alice);
+  check(!(await sentAt(start - minute)).some((n) => n.id === tuesday), "…not before it starts");
+  const told = (await sentAt(start + minute)).find((n) => n.id === tuesday);
+  check(
+    told?.title === "Offer for X" && told.minutes === Math.round((offerBlock.endsAt.getTime() - start) / minute) && told.url === `/w/${workspaceId}/p/${offer}`,
+    "…and once it has, naming the task, its length and what it opens",
+    told,
+  );
+  check((await rowOf(tuesday)).noticeAt === null && !(await sentAt(start + 2 * minute)).some((n) => n.id === tuesday), "…once");
+  check(!(await noticeLater(bob, tuesday)), "nobody else can put it off");
+  check(await noticeLater(alice, tuesday, new Date(start + minute)), "Later puts it off");
+  check(!(await sentAt(start + 5 * minute)).some((n) => n.id === tuesday), "…for ten minutes");
+  check((await sentAt(start + 12 * minute)).some((n) => n.id === tuesday), "…then tells again");
+  const callBlock = await rowOf(call);
+  check(!(await sentAt(callBlock.startsAt.getTime() + minute)).some((n) => n.id === call), "a ticked to-do's block tells nothing");
 
   // ── Removing ────────────────────────────────────────────────────────────────────────────────
   await deleteWorkBlock(alice, workspaceId, call);
