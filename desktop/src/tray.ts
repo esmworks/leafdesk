@@ -2,8 +2,8 @@
  * The menu bar item (the tray on Windows and Linux): what is on now in the person's Calendar and
  * the time left, or what comes next, and the rest of the day in its menu. main.ts reads the
  * server's `/api/desktop/today` (src/app/api/desktop/today in the web app, which says what it
- * sends) with the window's session cookie and the app's header, so it works with no window open,
- * and draws what this file works out. Pure, without Electron (tested).
+ * sends) with the window's session cookie and the app's header, so on macOS, where the app runs on
+ * without a window, it keeps going with none open; and draws what this file works out. Pure, without Electron (tested).
  */
 import { fill, type Strings } from "./strings.ts";
 

@@ -159,7 +159,8 @@ when another app already has the keys. Offline editing works as in the installed
 left (*Focus · 25 min left*), or what comes next and when; its menu lists the rest of today, and
 opens an item, the Calendar or Leafdesk. On Windows and Linux the same menu is in the system tray,
 with the title as its tooltip. It reads the workspace of the window's shown tab (else the one you
-viewed last) every five minutes and keeps counting down with no window open. Only items with a time
+viewed last) every five minutes; on macOS, where the app stays open without a window, it keeps
+counting down with none open. Only items with a time
 show: events, meetings, planned time for a task still open, timed tasks and reminders. *Go → Show in
 Menu Bar* (*Show in System Tray*) turns it off. A server older than the app shows an empty day.
 

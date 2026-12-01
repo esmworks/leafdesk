@@ -519,7 +519,7 @@ function syncAgentFiles() {
 }
 
 // The menu bar item (tray.ts): today's Calendar on the server the windows show, read with the
-// window's session cookie, so it keeps going with no window open.
+// window's session cookie, so it keeps going while the app runs without a window (macOS).
 let tray: Tray | null = null;
 let trayOrigin: string | undefined;
 let today: Today | null = null;
@@ -599,6 +599,8 @@ async function readTodayNow() {
     todayReading = false;
     drawTray();
   }
+  // The server changed while this read was out: read the new one's day now, not at the next tick.
+  if (trayOrigin && trayOrigin !== origin) void readTodayNow();
 }
 
 /** The title (macOS), the tooltip and the menu for now; the menu is built again only when it changed, so an open one stays. */
