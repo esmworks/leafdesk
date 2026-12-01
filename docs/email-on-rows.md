@@ -204,7 +204,8 @@ marks, stars or moves all of them at once (the keys and a right click on one of 
 Esc leaves the selection. The Mail tab works from the keyboard too: `j`/`k` next and previous,
 `e` archive, `b` snooze, `#` trash, `!` junk, `s` star, `u` unread, Shift+I read, `r`/`a`/`f` reply, reply all
 and forward, `c` a new message, `/` search, ⌘/Ctrl+Z undoes the last move, and `g` then `i`, `s`,
-`d`, `a` or `t` opens the inbox, sent mail, drafts, archive or trash; `?` lists them all, and the
+`d`, `a` or `t` opens the inbox, sent mail, drafts, archive or trash; a move opens the next thread,
+so holding `e`, `#` or `!` down, or pressing one twice within a moment, moves only the first; `?` lists them all, and the
 search box (⌘/Ctrl+K) has *Mail* and *New message* after `>`. *New message* opens beside the list,
 where the open thread would be, and Back closes it; a reply is written under the thread. Text can be bold, italic, underlined or struck
 through, with bulleted and numbered lists, quotes and links (⌘/Ctrl+K), and goes out as HTML with

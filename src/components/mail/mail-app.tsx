@@ -28,6 +28,7 @@ import {
   type MailUndoneSend,
 } from "@/lib/mail-client";
 import { mailLocalKey } from "@/lib/mail-local";
+import { MOVE_KEYS, moveKeyTaken } from "@/lib/mail-move-guard";
 import type { MailSection, SenderRuleKind } from "@/lib/mail-senders";
 import { senderDomain } from "@/lib/sender-domain";
 import { highlightParts } from "@/lib/search-highlight";
@@ -318,6 +319,8 @@ export function MailApp({ workspaceId, ai }: { workspaceId: string; ai: boolean 
   const lastUndo = useRef<{ undo: () => void; toast: number | undefined } | null>(null);
   // When g was pressed, for g i, g s, g d, g a and g t.
   const goPressed = useRef(0);
+  // When a move key last moved threads (lib/mail-move-guard.ts).
+  const lastMove = useRef(0);
   // What the list shows: an answer or an Undo for another mailbox, folder or search is dropped.
   const listKey = box && folder ? `${all ? ALL_INBOXES : box.id}|${listFolder ?? ""}|${section ?? ""}` : null;
   const shownKey = listKey ? `${listKey}|${query}` : null;
@@ -791,6 +794,11 @@ export function MailApp({ workspaceId, ai }: { workspaceId: string; ai: boolean 
       const run = keys[e.key];
       if (!run) return;
       e.preventDefault();
+      // A move opens the next thread: a held key or a quick second press doesn't move that one too.
+      if (MOVE_KEYS.has(e.key)) {
+        if (!moveKeyTaken(e.repeat, Date.now(), lastMove.current)) return;
+        lastMove.current = Date.now();
+      }
       run();
     };
     window.addEventListener("keydown", onKey);

@@ -74,6 +74,8 @@
 
 ### Changed
 
+- **Holding E in the Mail tab archives one thread.** A move key held down, or pressed again within
+  a moment, no longer moves the next thread that just opened as well; the same goes for `#` and `!`.
 - **Read notifications leave your other devices.** A notification read or archived in the inbox is
   taken down on that device at once, and on the others as their next push notification comes.
 - **Items dragged on the Calendar's week sit flush with their neighbours.** A block or event moved,
