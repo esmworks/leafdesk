@@ -5,8 +5,6 @@ import { onlyCloses } from "@/lib/card-markers";
 import { snippet } from "@/lib/message-text";
 import { MESSAGES_PATH, PING_EVERY_MS, type Bootstrap, type Changes, type ChannelView, type DraftView, type MembershipView, type MessageView, type PersonView, type Presence, type SavedView, type ScheduledView, type SectionView, type ServerFrame, type StatusView, type ThreadView } from "@/lib/message-wire";
 import { TYPING_EVERY_MS, TYPING_SHOWN_MS } from "@/lib/messages";
-import { fromMessagesCopy, messagesCopy } from "@/lib/messages-local";
-import { forgetMessages, storedMessages, storeMessages } from "./messages-local";
 
 /**
  * The browser's side of team messages: one websocket per tab to the workspace's Messages server
@@ -632,10 +630,15 @@ let restoreOpen = false;
 const RESTORE_WAIT_MS = 1500;
 let keepTimer: ReturnType<typeof setTimeout> | undefined;
 const KEEP_AFTER_MS = 5000;
+/** The copy's code, loaded as the store starts (it stays out of every page's first load). */
+const copyCode = () => import("./messages-local");
 
 /** Shows the workspace's copy from the device, unless the server's answer came first. */
 async function restore(workspaceId: string, userId: string | null) {
   if (!userId) return;
+  const code = await copyCode().catch(() => null);
+  if (!code) return;
+  const { fromMessagesCopy, storedMessages } = code;
   const copy = await storedMessages(userId, workspaceId);
   if (!copy || !restoreOpen || workspace !== workspaceId || owner !== userId || state.ready || rev) return;
   state = { ...empty(), ...fromMessagesCopy(copy), workspaceId, status: state.status, ready: true };
@@ -654,14 +657,16 @@ function keepNow() {
   clearTimeout(keepTimer);
   keepTimer = undefined;
   if (!owner || !workspace || !state.ready || !rev || state.status === "closed" || state.workspaceId !== workspace) return;
-  void storeMessages(owner, workspace, messagesCopy(state, rev));
+  const [person, place, now, at] = [owner, workspace, state, rev];
+  void copyCode().then(({ messagesCopy, storeMessages }) => storeMessages(person, place, messagesCopy(now, at))).catch(() => {});
 }
 
 /** The connection was ended for good (signed out, held back, removed): the copy goes too. */
 function forgetCopy() {
   clearTimeout(keepTimer);
   keepTimer = undefined;
-  if (owner && workspace) void forgetMessages(owner, workspace);
+  const [person, place] = [owner, workspace];
+  if (person && place) void copyCode().then(({ forgetMessages }) => forgetMessages(person, place)).catch(() => {});
 }
 
 // ----------------------------------------------------------------------------------- reading

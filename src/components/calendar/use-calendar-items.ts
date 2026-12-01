@@ -4,7 +4,9 @@ import { useCallback, useEffect, useState } from "react";
 import { useOffline } from "@/components/offline/offline-context";
 import { read } from "@/components/read";
 import type { CalendarItem } from "@/lib/calendar-items";
-import { storeCalendar, storedCalendar } from "./calendar-local";
+
+/** The device copy's code, loaded when first used (the sidebar's days are in every page's first load). */
+const copyCode = () => import("./calendar-local");
 
 /** How often the items are read again while the window is shown. */
 const CALENDAR_MS = 60_000;
@@ -25,17 +27,20 @@ export function useCalendarItems(workspaceId: string, from: string, to: string, 
       .then((result) => {
         if (!result) return;
         setItems({ key: `${from}/${to}`, items: result });
-        if (userId) void storeCalendar(userId, workspaceId, from, to, result);
+        if (userId) void copyCode().then(({ storeCalendar }) => storeCalendar(userId, workspaceId, from, to, result)).catch(() => {});
       })
       .catch(() => {});
   }, [workspaceId, from, to, userId]);
   useEffect(() => {
     if (!userId) return;
     let live = true;
-    void storedCalendar(userId, workspaceId, from, to).then((stored) => {
-      // Only until the server's answer for the range came.
-      if (live && stored) setItems((now) => (now?.key === `${from}/${to}` ? now : { key: `${from}/${to}`, items: stored }));
-    });
+    void copyCode()
+      .then(({ storedCalendar }) => storedCalendar(userId, workspaceId, from, to))
+      .then((stored) => {
+        // Only until the server's answer for the range came.
+        if (live && stored) setItems((now) => (now?.key === `${from}/${to}` ? now : { key: `${from}/${to}`, items: stored }));
+      })
+      .catch(() => {});
     return () => {
       live = false;
     };

@@ -202,8 +202,11 @@ import { gzipSync } from "node:zlib";
  * instead of one for both (about 10 kB, loaded once by a route either way), so all first loads
  * together rose 7 kB. The rating marks, the tests, the pipeline's dialog, the AI check's form and
  * the feed's tab and dialog load when shown.
+ * Team messages and the calendar kept on the device: the copies' code loads when first used, but
+ * the messages store's restoring and keeping, and its read marks waiting for the server's answer,
+ * run as it starts: about 1 kB to all first loads together, which stood at its budget: it rose 1 kB.
  */
-const BUDGET = { routeFirstLoad: 804, firstLoadShared: 1300, onDemandChunk: 450 };
+const BUDGET = { routeFirstLoad: 804, firstLoadShared: 1301, onDemandChunk: 450 };
 
 const NEXT = ".next";
 const kB = (bytes: number) => bytes / 1024;

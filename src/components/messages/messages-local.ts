@@ -3,11 +3,13 @@
 import { deviceStore } from "@/components/offline/device-store";
 import { entriesPastLimits, roughBytes, type DeviceCopyEntry } from "@/lib/device-copies";
 import { MESSAGES_LOCAL_WORKSPACES, messagesLocalKey, type MessagesCopy } from "@/lib/messages-local";
+export { fromMessagesCopy, messagesCopy } from "@/lib/messages-local";
 import { messagesStoreName } from "@/lib/offline";
 
 /**
  * Team messages as last seen, on this device (lib/messages-local.ts says what), in the person's own
- * database (components/offline/device-store.ts). Every function fails quietly.
+ * database (components/offline/device-store.ts). Every function fails quietly. store.ts imports
+ * this module lazily, with the copy's pure part, so it stays out of every page's first load.
  */
 
 const store = deviceStore<DeviceCopyEntry>(messagesStoreName);
