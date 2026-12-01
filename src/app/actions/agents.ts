@@ -63,6 +63,7 @@ import type { AgentRunFeedbackView, AgentRunRating } from "@/lib/agent-quality";
 import { viewStep } from "@/server/ai-chat";
 import { getProperties, requireDatabase } from "@/server/databases";
 import { requireUserId } from "@/server/session";
+import { agentActivity } from "@/server/agents/activity";
 
 // Agents (see server/agents/manage.ts): those who may create them do, and those they are shared
 // with (server/agents/sharing.ts) change, pause, archive and share them, choose what they may open
@@ -131,6 +132,11 @@ const input = (value: AgentInput): AgentInput => ({
 /** The agents the sidebar lists (sidebar.tsx), again after something changed. */
 export async function sidebarAgentsAction(workspaceId: string) {
   return run(workspaceId, (userId) => sidebarAgents(userId, workspaceId));
+}
+
+/** The agents tab's Now list: the person's runs going, waiting or just ended (server/agents/activity.ts). */
+export async function agentActivityAction(workspaceId: string) {
+  return run(workspaceId, (userId) => agentActivity(userId, workspaceId));
 }
 
 /** The chains of agents the person may run, for the sidebar's agents tab (server/agents/chains.ts). */

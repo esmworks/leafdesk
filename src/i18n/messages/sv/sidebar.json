@@ -498,5 +498,15 @@
     "empty": "Inget här än.",
     "location": "Plats",
     "date": "Datum"
+  },
+  "agentActivity": {
+    "heading": "Nu",
+    "clear": "Rensa",
+    "waiting": "Väntar på dig",
+    "running": "Arbetar",
+    "queued": "I kö",
+    "done": "Klar {time}",
+    "failed": "Misslyckades {time}",
+    "untitled": "En körning"
   }
 }

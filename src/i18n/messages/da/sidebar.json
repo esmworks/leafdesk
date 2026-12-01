@@ -498,5 +498,15 @@
     "empty": "Intet her endnu.",
     "location": "Placering",
     "date": "Dato"
+  },
+  "agentActivity": {
+    "heading": "Nu",
+    "clear": "Ryd",
+    "waiting": "Venter på dig",
+    "running": "Arbejder",
+    "queued": "I kø",
+    "done": "Færdig {time}",
+    "failed": "Mislykkedes {time}",
+    "untitled": "En kørsel"
   }
 }

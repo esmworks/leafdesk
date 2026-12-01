@@ -331,7 +331,10 @@ into the order you want, or use their menus (a right click or ⋯: move to a gro
 rename or remove a group); *⋯* in the tab's heading adds a group or sorts by name. The grouping is
 yours alone, on every device. **+** in the
 heading makes an agent from scratch or from a description the AI drafts, as *Settings → Agents*
-does, for those who may create agents.
+does, for those who may create agents. Above the agents, *Now* lists the runs you started (your
+chats, requests, mentions and schedules) that wait for you, work or wait their turn, then those
+that ended in the last three hours, each opening its chat or run; *Clear* hides the ended ones in
+this browser. It shows only while it has something to list.
 
 **Chatting with an agent.** Anyone the agent is shared with chats with it on its own page, which
 the sidebar's *Agents* tab opens (its *Settings* button opens its settings page), or in a page's

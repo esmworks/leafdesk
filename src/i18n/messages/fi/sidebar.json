@@ -498,5 +498,15 @@
     "empty": "Täällä ei ole vielä mitään.",
     "location": "Sijainti",
     "date": "Päivämäärä"
+  },
+  "agentActivity": {
+    "heading": "Nyt",
+    "clear": "Tyhjennä",
+    "waiting": "Odottaa sinua",
+    "running": "Työskentelee",
+    "queued": "Jonossa",
+    "done": "Valmis {time}",
+    "failed": "Epäonnistui {time}",
+    "untitled": "Ajo"
   }
 }

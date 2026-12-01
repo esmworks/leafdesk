@@ -498,5 +498,15 @@
     "empty": "아직 아무것도 없습니다.",
     "location": "위치",
     "date": "날짜"
+  },
+  "agentActivity": {
+    "heading": "지금",
+    "clear": "지우기",
+    "waiting": "내 응답 대기 중",
+    "running": "작업 중",
+    "queued": "대기열",
+    "done": "완료 {time}",
+    "failed": "실패 {time}",
+    "untitled": "실행"
   }
 }

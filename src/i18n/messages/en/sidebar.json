@@ -498,5 +498,15 @@
     "empty": "Nothing here yet.",
     "location": "Location",
     "date": "Date"
+  },
+  "agentActivity": {
+    "heading": "Now",
+    "clear": "Clear",
+    "waiting": "Waiting for you",
+    "running": "Working",
+    "queued": "Queued",
+    "done": "Done {time}",
+    "failed": "Failed {time}",
+    "untitled": "A run"
   }
 }

@@ -498,5 +498,15 @@
     "empty": "אין כאן עדיין כלום.",
     "location": "מיקום",
     "date": "תאריך"
+  },
+  "agentActivity": {
+    "heading": "עכשיו",
+    "clear": "ניקוי",
+    "waiting": "ממתין לך",
+    "running": "עובד",
+    "queued": "בתור",
+    "done": "הסתיים {time}",
+    "failed": "נכשל {time}",
+    "untitled": "הרצה"
   }
 }

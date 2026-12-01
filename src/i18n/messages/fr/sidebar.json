@@ -498,5 +498,15 @@
     "empty": "Rien ici pour l'instant.",
     "location": "Emplacement",
     "date": "Date"
+  },
+  "agentActivity": {
+    "heading": "Maintenant",
+    "clear": "Effacer",
+    "waiting": "Vous attend",
+    "running": "En cours",
+    "queued": "En file d’attente",
+    "done": "Terminé {time}",
+    "failed": "Échec {time}",
+    "untitled": "Une exécution"
   }
 }

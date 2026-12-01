@@ -498,5 +498,15 @@
     "empty": "ยังไม่มีอะไรที่นี่",
     "location": "ตำแหน่ง",
     "date": "วันที่"
+  },
+  "agentActivity": {
+    "heading": "ตอนนี้",
+    "clear": "ล้าง",
+    "waiting": "รอคุณอยู่",
+    "running": "กำลังทำงาน",
+    "queued": "อยู่ในคิว",
+    "done": "เสร็จแล้ว {time}",
+    "failed": "ล้มเหลว {time}",
+    "untitled": "การทำงาน"
   }
 }

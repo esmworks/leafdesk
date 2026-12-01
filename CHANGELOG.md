@@ -4,6 +4,9 @@
 
 ### Added
 
+- **What your agents are doing, in one list.** The sidebar's *Agents* tab starts with *Now*: the
+  runs you started that wait for you, work or wait their turn, and those that just ended, each
+  opening its chat or run; *Clear* hides the ended ones.
 - **An email when your account is signed in on a new device.** A sign-in from a browser and system
   none of your other sessions use tells you by email, with the IP address and a link to your sessions.
 - **A notification when planned time starts.** A block planned for a task on the Calendar pushes a

@@ -498,5 +498,15 @@
     "empty": "まだ何もありません。",
     "location": "場所",
     "date": "日付"
+  },
+  "agentActivity": {
+    "heading": "いま",
+    "clear": "クリア",
+    "waiting": "あなたの対応待ち",
+    "running": "作業中",
+    "queued": "順番待ち",
+    "done": "完了 {time}",
+    "failed": "失敗 {time}",
+    "untitled": "実行"
   }
 }

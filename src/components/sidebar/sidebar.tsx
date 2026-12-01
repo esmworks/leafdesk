@@ -130,6 +130,7 @@ const ReminderPrompt = lazyPart(() => import("./reminder-prompt").then((m) => m.
 const ArrivalCards = lazyPart(() => import("./arrival-cards").then((m) => m.ArrivalCards));
 const NewAgentDialog = lazyPart(() => import("./new-agent").then((m) => m.NewAgentDialog));
 const AgentChains = lazyPart(() => import("./agent-chains").then((m) => m.AgentChains));
+const AgentActivity = lazyPart(() => import("./agent-activity").then((m) => m.AgentActivity));
 // Loaded the first time the Mail tab opens: most people open it now and then.
 const TaskPanel = lazyPart(() => import("./task-panel").then((m) => m.TaskPanel));
 const MeetingPanel = lazyPart(() => import("./meeting-panel").then((m) => m.MeetingPanel));
@@ -2072,6 +2073,7 @@ export function Sidebar({
                 <ConversationList actionsSlot={chatActionsEl} />
               ) : shownTab === "agents" ? (
                 <>
+                  {!guest && agents.length > 0 && <AgentActivity workspaceId={workspaceId} agents={agents} offline={offline} />}
                   <AgentList
                     agents={agents}
                     workspaceId={workspaceId}

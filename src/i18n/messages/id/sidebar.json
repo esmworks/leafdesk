@@ -498,5 +498,15 @@
     "empty": "Belum ada apa-apa di sini.",
     "location": "Lokasi",
     "date": "Tanggal"
+  },
+  "agentActivity": {
+    "heading": "Sekarang",
+    "clear": "Bersihkan",
+    "waiting": "Menunggu Anda",
+    "running": "Bekerja",
+    "queued": "Dalam antrean",
+    "done": "Selesai {time}",
+    "failed": "Gagal {time}",
+    "untitled": "Sebuah proses"
   }
 }

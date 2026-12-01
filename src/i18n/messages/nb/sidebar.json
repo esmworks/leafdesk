@@ -498,5 +498,15 @@
     "empty": "Ingenting her ennå.",
     "location": "Plassering",
     "date": "Dato"
+  },
+  "agentActivity": {
+    "heading": "Nå",
+    "clear": "Tøm",
+    "waiting": "Venter på deg",
+    "running": "Jobber",
+    "queued": "I kø",
+    "done": "Ferdig {time}",
+    "failed": "Mislyktes {time}",
+    "untitled": "En kjøring"
   }
 }

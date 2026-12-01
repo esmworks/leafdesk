@@ -498,5 +498,15 @@
     "empty": "Chưa có gì ở đây.",
     "location": "Vị trí",
     "date": "Ngày"
+  },
+  "agentActivity": {
+    "heading": "Bây giờ",
+    "clear": "Xóa",
+    "waiting": "Đang chờ bạn",
+    "running": "Đang làm",
+    "queued": "Đang chờ lượt",
+    "done": "Xong {time}",
+    "failed": "Thất bại {time}",
+    "untitled": "Một lượt chạy"
   }
 }

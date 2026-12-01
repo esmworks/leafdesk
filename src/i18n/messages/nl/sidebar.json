@@ -498,5 +498,15 @@
     "empty": "Hier staat nog niets.",
     "location": "Locatie",
     "date": "Datum"
+  },
+  "agentActivity": {
+    "heading": "Nu",
+    "clear": "Wissen",
+    "waiting": "Wacht op jou",
+    "running": "Bezig",
+    "queued": "In de wachtrij",
+    "done": "Klaar {time}",
+    "failed": "Mislukt {time}",
+    "untitled": "Een run"
   }
 }
