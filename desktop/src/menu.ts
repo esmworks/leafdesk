@@ -21,6 +21,8 @@ type Actions = {
   backups?: { now: () => void; show: () => void; chooseFolder: () => void };
   /** The global shortcut to AI chat: the choices, the one picked (null: off), and whether another app has it. */
   shortcut: { choices: string[]; current: string | null; inUse: boolean; pick: (accelerator: string | null) => void };
+  /** The menu bar item with today's Calendar (tray.ts): whether it shows, and turning it on or off. */
+  tray: { shown: boolean; toggle: () => void };
   /** Agents' access to files on this computer (agent-files.ts): on or off, the folders, whether the server is connected and why not. */
   agentFiles: {
     enabled: boolean;
@@ -196,6 +198,7 @@ export function buildMenu(t: Strings, actions: Actions) {
         { label: t.goHome, accelerator: "CmdOrCtrl+Shift+H", click: focused(actions.goHome) },
         { type: "separator" },
         { label: t.menuAiShortcut, submenu: shortcutItems },
+        { label: mac ? t.menuTray : t.menuTrayOther, type: "checkbox", checked: actions.tray.shown, click: actions.tray.toggle },
       ],
     },
     {

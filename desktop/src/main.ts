@@ -12,14 +12,18 @@ import {
   globalShortcut,
   ipcMain,
   Menu,
+  nativeImage,
   nativeTheme,
   Notification,
+  powerMonitor,
   screen,
   session,
   shell,
   systemPreferences,
+  Tray,
   type BrowserWindowConstructorOptions,
   type IpcMainInvokeEvent,
+  type MenuItemConstructorOptions,
   type Rectangle,
   type Session,
   type WebContents,
@@ -34,6 +38,7 @@ import {
   answerCall,
   appendAudit,
   auditLine,
+  BRIDGE_HEADER,
   folderLabels,
   formatSize,
   MAX_FOLDERS,
@@ -56,6 +61,7 @@ import { addressCandidates, followsRedirect, hostOf, isLeafdeskManifest, needsHt
 import { loadSettings, saveSettings, type Settings } from "./settings.ts";
 import { direction, fill, isLocale, pickLocale, STRINGS, type Locale } from "./strings.ts";
 import { ClosedTabs, readIcon, readShade, readStripRoom, tabPath, windowsToRestore, type SavedWindow } from "./tabs.ts";
+import { itemLine, readToday, todayUrl, TODAY_READ_MS, TRAY_TICK_MS, trayView, type Today, type TodayItem } from "./tray.ts";
 import { startUpdates } from "./updates.ts";
 import { STRIP_HEIGHT, TabbedWindow } from "./windows.ts";
 
@@ -238,6 +244,12 @@ function start() {
   app.on("activate", () => {
     if (!BrowserWindow.getAllWindows().length) openWindows();
   });
+  app.on("browser-window-focus", () => {
+    if (tray && Date.now() - todayReadAt > TODAY_FRESH_MS) void readTodayNow();
+  });
+  powerMonitor.on("resume", () => {
+    if (tray) void readTodayNow();
+  });
 }
 
 /**
@@ -294,6 +306,14 @@ function refreshMenu() {
           applyShortcut();
         },
       },
+      tray: {
+        shown: settings.tray !== "off",
+        toggle: () => {
+          settings.tray = settings.tray === "off" ? undefined : "off";
+          save();
+          refreshMenu();
+        },
+      },
       agentFiles: {
         enabled: agentFilesSettings()?.enabled === true,
         folders: folderLabels(agentFilesSettings()?.folders ?? []),
@@ -308,6 +328,7 @@ function refreshMenu() {
   );
   // The menu is drawn again whenever the server, local mode or these settings change.
   syncAgentFiles();
+  syncTray();
 }
 
 function switchTab(window: TabbedWindow | undefined, step: number) {
@@ -495,6 +516,141 @@ function syncAgentFiles() {
   const origin = currentOrigin();
   const on = !!origin && (!isLocal() || localReady);
   agentFiles.update(on && origin ? { origin, folders: agentFolders() } : null);
+}
+
+// The menu bar item (tray.ts): today's Calendar on the server the windows show, read with the
+// window's session cookie, so it keeps going while the app runs without a window (macOS).
+let tray: Tray | null = null;
+let trayOrigin: string | undefined;
+let today: Today | null = null;
+let todayReadAt = 0;
+let todayReading = false;
+/** The last read found no session (the first start, before signing in): the next page loaded reads again. */
+let todaySignedOut = false;
+let trayMenuKey = "";
+const trayTimers: ReturnType<typeof setInterval>[] = [];
+/** A window coming forward reads the day again after this long, as signing in there may have changed it. */
+const TODAY_FRESH_MS = 60_000;
+
+/** Shows the item while it is on and a server is open (Leafdesk on this computer once it runs); takes it away otherwise. */
+function syncTray() {
+  const origin = currentOrigin();
+  if (settings.tray === "off" || !origin || (isLocal() && !localReady)) {
+    tray?.destroy();
+    tray = null;
+    trayOrigin = undefined;
+    today = null;
+    trayMenuKey = "";
+    trayTimers.splice(0).forEach(clearInterval);
+    return;
+  }
+  if (!tray) {
+    tray = new Tray(trayIcon());
+    // Windows opens the menu on a right click only; a left click shows the day too.
+    tray.on("click", () => {
+      if (process.platform !== "darwin") tray?.popUpContextMenu();
+    });
+    trayTimers.push(
+      setInterval(drawTray, TRAY_TICK_MS),
+      setInterval(() => void readTodayNow(), TODAY_READ_MS),
+    );
+  }
+  if (trayOrigin !== origin) {
+    trayOrigin = origin;
+    today = null;
+    void readTodayNow();
+  }
+  drawTray();
+}
+
+/** macOS: the brand's mark as a template, drawn in the menu bar's own colour. Elsewhere the app's icon. */
+function trayIcon() {
+  if (process.platform === "darwin") return nativeImage.createFromPath(path.join(APP_DIR, "build", "trayTemplate.png"));
+  const size = process.platform === "win32" ? 16 : 24;
+  return nativeImage.createFromPath(ICON).resize({ width: size, height: size });
+}
+
+/**
+ * Reads the day for the workspace of the shown tab (else the one viewed last), in this computer's
+ * time zone. Signed out, a server without the route or a workspace left show an empty day; a
+ * network failure keeps what was read last, whose times stay true.
+ */
+async function readTodayNow() {
+  const origin = trayOrigin;
+  if (!origin || todayReading) return;
+  todayReading = true;
+  todayReadAt = Date.now();
+  try {
+    const url = liveWindow()?.activeContents()?.getURL();
+    const workspace = url ? workspaceIn(url, origin) : undefined;
+    const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const get = (inWorkspace?: string) =>
+      session.defaultSession.fetch(todayUrl(origin, inWorkspace, timeZone), {
+        credentials: "include",
+        headers: { [BRIDGE_HEADER]: "1" },
+        redirect: "manual",
+        signal: AbortSignal.timeout(PROBE_TIMEOUT_MS),
+      });
+    let response = await get(workspace);
+    if (response.status === 404 && workspace) response = await get();
+    const read = response.ok ? readToday(await response.json().catch(() => null)) : null;
+    if (origin === trayOrigin) {
+      today = read;
+      todaySignedOut = response.status === 401;
+    }
+  } catch {
+    // Offline or the server down: the last day read stays.
+  } finally {
+    todayReading = false;
+    drawTray();
+  }
+  // The server changed while this read was out: read the new one's day now, not at the next tick.
+  if (trayOrigin && trayOrigin !== origin) void readTodayNow();
+}
+
+/**
+ * The tooltip and the menu for now: the icon carries no text, which would take the menu bar's room.
+ * The menu is built again only when it changed (the time left, once a minute), so an open one mostly stays.
+ */
+function drawTray() {
+  if (!tray) return;
+  const t = strings();
+  const now = Date.now();
+  const view = trayView(today?.items ?? [], now, t, locale);
+  tray.setToolTip(view.tooltip);
+  const line = (item: TodayItem): MenuItemConstructorOptions => ({ label: itemLine(item, now, locale), click: () => openFromTray(item.href ?? calendarPath()) });
+  const head = (label: string): MenuItemConstructorOptions => ({ label, enabled: false });
+  const template: MenuItemConstructorOptions[] = [
+    ...(view.now ? [head(view.left ? fill(t.trayTitleNow, { title: t.trayNow, left: view.left }) : t.trayNow), line(view.now)] : []),
+    ...(view.next ? [head(t.trayNext), line(view.next)] : []),
+    ...(view.later.length ? [head(t.trayLater), ...view.later.map(line)] : []),
+    ...(!view.now && !view.later.length ? [head(t.trayNothing)] : []),
+    { type: "separator" },
+    { label: t.trayOpenCalendar, click: () => openFromTray(calendarPath()) },
+    { label: t.trayOpenApp, click: () => openFromTray(null) },
+    { type: "separator" },
+    { label: t.trayQuit, click: () => app.quit() },
+  ];
+  const key = JSON.stringify(template.map((item) => item.label ?? item.type));
+  if (key === trayMenuKey) return;
+  trayMenuKey = key;
+  tray.setContextMenu(Menu.buildFromTemplate(template));
+}
+
+/** The Calendar of the workspace read, else the server's home. */
+const calendarPath = () => (today?.workspaceId ? `/w/${encodeURIComponent(today.workspaceId)}/calendar` : "/");
+
+/** Brings Leafdesk forward, on `page` in a new tab when one is given. */
+function openFromTray(page: string | null) {
+  if (process.platform === "darwin") app.focus({ steal: true });
+  const window = liveWindow();
+  if (!window) {
+    if (page) openWindow({ tabs: [{ path: page }], active: 0 });
+    else openWindows();
+    return;
+  }
+  bringForward(window);
+  if (page && currentOrigin()) window.addTab({ path: page });
 }
 
 /** Asks the person, in front of everything, whether an agent may write a file or move one to the trash. */
@@ -904,6 +1060,10 @@ function followNavigation(contents: WebContents, event: Electron.Event<{ url: st
 
 /** Navigation, new windows and tabs, failed loads and the context menu of a tab's page. */
 function guard(contents: WebContents) {
+  // Signing in sets the cookie the menu bar item reads with: read the day once the page after it loads.
+  contents.on("did-finish-load", () => {
+    if (tray && todaySignedOut && isServerPage(contents.getURL(), trayOrigin)) void readTodayNow();
+  });
   contents.on("will-navigate", (event) => followNavigation(contents, event));
   contents.on("will-redirect", (event) => {
     if (event.isMainFrame) followNavigation(contents, event);
