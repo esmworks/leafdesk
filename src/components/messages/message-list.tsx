@@ -80,6 +80,7 @@ export function MessageList({
   const member = useMessages((s) => s.memberships.get(channelId));
   const reads = useMessages((s) => s.reads.get(channelId));
   const status = useMessages((s) => s.status);
+  const fresh = useMessages((s) => s.fresh);
   const box = useRef<HTMLDivElement>(null);
   const [loading, setLoading] = useState<"before" | "after" | "first" | null>(null);
   const [atEnd, setAtEnd] = useState(true);
@@ -88,14 +89,17 @@ export function MessageList({
   const [unreadFrom, setUnreadFrom] = useState<number | null>(null);
   const [unreadAbove, setUnreadAbove] = useState(false);
   const opened = useRef<string | null>(null);
+  const firstLoad = useRef<string | null>(null);
   const anchor = useRef<{ id: string; top: number } | null>(null);
   const followEnd = useRef(true);
   const scrolledTo = useRef<string | null>(null);
 
   // First load: around the message asked for, else around the first unread one, else the newest.
+  // Shown from the copy on the device, again once the server's word came (where unread begins).
   useEffect(() => {
-    if (opened.current === channelId) return;
-    opened.current = channelId;
+    const key = `${channelId}\n${fresh}`;
+    if (opened.current === key) return;
+    opened.current = key;
     const m = messagesState().memberships.get(channelId);
     const c = messagesState().channels.get(channelId);
     setUnreadFrom(m && c && m.lastReadSeq < c.lastSeq ? m.lastReadSeq : null);
@@ -106,11 +110,17 @@ export function MessageList({
     const wantsAround = highlightId && !line?.ids.includes(highlightId) && !messagesState().messages.get(highlightId)?.threadId;
     const hasUnread = m && c && m.lastReadSeq < c.lastSeq && (c.lastSeq - m.lastReadSeq > 30 || !line);
     if (line && !wantsAround && !(hasUnread && line.hasAfter)) return;
+    // Asked for already while the copy showed: its answer is on the way.
+    if (firstLoad.current === channelId) return;
+    firstLoad.current = channelId;
     setLoading("first");
     void loadHistory(channelId, wantsAround ? { around: highlightId } : hasUnread && c.lastSeq - m.lastReadSeq > 30 ? { around: "unread" } : {})
       .catch(() => setFailed(true))
-      .finally(() => setLoading(null));
-  }, [channelId, highlightId]);
+      .finally(() => {
+        if (firstLoad.current === channelId) firstLoad.current = null;
+        setLoading(null);
+      });
+  }, [channelId, highlightId, fresh]);
 
   // A connection back after being away: the newest part again, unless older pages are being read.
   useEffect(() => {

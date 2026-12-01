@@ -199,7 +199,12 @@ BlockNote on Yjs; Tailwind v4; next-intl. Node 24, pnpm 11. A separate Electron 
   change's messages once for everyone, puts each person's in (`pollChoices`, `withChoices`), so a
   new place sending message views to a person passes `viewer`. A guest's connection carries `knows` (`sync.ts` `peopleFor`):
   presence and statuses about anyone else don't go to it. In the browser `components/messages/store.ts` holds what the socket brought:
-  unread is the server's count plus live messages past `countedTo`, the seq it counted. Pages
+  unread is the server's count plus live messages past `countedTo`, the seq it counted. It is kept
+  on the device too (`messages-local.ts`, pure part `lib/messages-local.ts`) and shown at once with
+  `ready`, the socket then going on from its `rev` by `sync`; `fresh` turns true only once the
+  server answered, so a choice made once as something opens (where unread begins, a draft) waits
+  for it or is made again then. A new part of the state the copy should hold goes into `KEPT` and
+  `messagesCopy`. Pages
   change the query with `history.pushState` (`lib/messages.ts` `messagesPath`), never the router.
   The AI's catch-up is the `catchUp` operation (`catch-up.ts`, prompt and answer pure in
   `catch-up-prompt.ts`, feature `messages.catchUp`): the client sends `since`, the seq read to when
@@ -513,7 +518,8 @@ BlockNote on Yjs; Tailwind v4; next-intl. Node 24, pnpm 11. A separate Electron 
   person's days from synced ical/gcal databases (rows picked in SQL by their When's first ten
   characters, then `dateOverlaps`; property access applies), meeting notes, `openAssignedRows` /
   `openPageTasks` and AI reminders still to come (`listNotifications` `pending`, kind `ai_reminder`);
-  pure part `lib/calendar-items.ts`, read through `read("calendarItems")`. Each
+  pure part `lib/calendar-items.ts`, read through `read("calendarItems")` (`use-calendar-items.ts`,
+  which shows the range's copy on the device first, `calendar-local.ts`). Each
   item's `moves` says whether the week may drag it; `moveCalendarItem` writes the drop by the item's
   id (a row's date, a planned meeting's `scheduledAt`, a to-do's first date mention, a reminder's
   `snoozedUntil` through `notifications.ts` `moveReminder`). An item's `href` is null for a reminder
@@ -613,7 +619,8 @@ BlockNote on Yjs; Tailwind v4; next-intl. Node 24, pnpm 11. A separate Electron 
   minutes for the socket timeout, so work someone waits on passes `within` (closed then, throwing
   `ConnectionLost`, which `readBody` tries once more on a new connection); bodies held a few minutes in memory, `body-cache.ts`, and in
   the tab, `components/mail/mail-cache.ts`, which also keeps mailboxes, lists' first pages, threads and
-  bodies on the device (`components/mail/mail-local.ts`, IndexedDB `lib/offline.ts` `mailStoreName`, wiped
+  bodies on the device (`components/mail/mail-local.ts` on `components/offline/device-store.ts`, the
+  per-person IndexedDB that messages and the calendar keep their copies in too; `lib/offline.ts` `mailStoreName`, wiped
   with the offline copies; limits pure in `lib/mail-local.ts`): shown first, replaced by the server's answer,
   so a new place reading a mailbox's list or thread writes through `keepList`/`keepThread`; HTML cleaned by `html.ts` into a sandboxed frame, drawn in the
   page's colors when `plain-html.ts` finds only default ones, else on white; attachments open in

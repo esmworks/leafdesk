@@ -4,6 +4,8 @@ import { useMemo, useSyncExternalStore } from "react";
 import { snippet } from "@/lib/message-text";
 import { MESSAGES_PATH, PING_EVERY_MS, type Bootstrap, type Changes, type ChannelView, type DraftView, type MembershipView, type MessageView, type PersonView, type Presence, type SavedView, type ScheduledView, type SectionView, type ServerFrame, type StatusView, type ThreadView } from "@/lib/message-wire";
 import { TYPING_EVERY_MS, TYPING_SHOWN_MS } from "@/lib/messages";
+import { fromMessagesCopy, messagesCopy } from "@/lib/messages-local";
+import { forgetMessages, storedMessages, storeMessages } from "./messages-local";
 
 /**
  * The browser's side of team messages: one websocket per tab to the workspace's Messages server
@@ -16,6 +18,9 @@ import { TYPING_EVERY_MS, TYPING_SHOWN_MS } from "@/lib/messages";
  * included, and changes are idempotent, so applying one twice is harmless. Sending is optimistic:
  * a message shows at once under the id the browser made for it, which the server keeps, so a send
  * retried after a lost connection is stored once.
+ *
+ * What it was told is also kept on the device (messages-local.ts): a page opening shows that at
+ * once and the socket goes on from its `rev` with a `sync`, as after a lost connection.
  */
 
 export type Pending = { id: string; channelId: string; threadId: string | null; body: string; fileIds: string[]; alsoInChannel: boolean; failed: boolean; createdAt: string };
@@ -31,6 +36,12 @@ export type MessagesState = {
   /** Why the server ended the connection for good (signed out, held back, removed). */
   closedReason: "signedOut" | "policy" | "removed" | null;
   ready: boolean;
+  /**
+   * What is shown came from the server since the workspace opened, not only from the copy on the
+   * device (`ready` is true with either): a choice made once as something opens (where unread
+   * begins, a draft) waits for it, or is made again when it turns true.
+   */
+  fresh: boolean;
   me: string;
   people: Map<string, PersonView>;
   presence: Record<string, Presence>;
@@ -64,6 +75,7 @@ const empty = (): MessagesState => ({
   status: "connecting",
   closedReason: null,
   ready: false,
+  fresh: false,
   me: "",
   people: new Map(),
   presence: {},
@@ -90,9 +102,13 @@ const empty = (): MessagesState => ({
 let state = empty();
 const listeners = new Set<() => void>();
 
+/** The parts of the state the copy on the device holds: a change to one of them is kept a little later. */
+const KEPT = new Set<string>(["ready", "people", "channels", "memberships", "threads", "drafts", "saved", "sections", "statuses", "scheduled", "messages", "timelines", "liveUnread", "countedTo"]);
+
 function set(next: Partial<MessagesState>) {
   state = { ...state, ...next };
   for (const l of listeners) l();
+  if (Object.keys(next).some((key) => KEPT.has(key))) keepSoon();
 }
 
 function subscribe(listener: () => void) {
@@ -391,6 +407,7 @@ function onFrame(frame: ServerFrame) {
       return;
     case "closed":
       set({ status: "closed", closedReason: frame.reason });
+      forgetCopy();
       return;
   }
 }
@@ -410,16 +427,22 @@ function dropOldTyping() {
 /** After hello: catches up (or loads afresh), then sends what waited. */
 async function start() {
   const ws = workspace;
+  // The copy on the device first, if it is on its way: then this is a sync, not a whole load. A
+  // read that hangs (storage blocked) waits a moment only, and then no longer shows.
+  await Promise.race([restoring, new Promise((resolve) => setTimeout(resolve, RESTORE_WAIT_MS))]);
+  restoreOpen = false;
+  if (ws !== workspace) return;
   try {
     if (rev > 0 && state.ready) {
-      const answer = await call<{ reset: true; rev: number } | (Changes & { reset?: false; people: PersonView[]; keep: Parameters<typeof dropMissing>[0] })>("sync", { since: rev });
+      const answer = await call<{ reset: true; rev: number } | (Changes & { reset?: false; people: PersonView[]; presence: Record<string, Presence>; keep: Parameters<typeof dropMissing>[0] })>("sync", { since: rev });
       if (ws !== workspace) return;
       if (answer.reset) await load();
       else {
-        set({ people: new Map(answer.people.map((p) => [p.id, p])) });
+        set({ people: new Map(answer.people.map((p) => [p.id, p])), presence: answer.presence ?? state.presence });
         apply(answer, "sync");
         dropMissing(answer.keep);
         rev = answer.rev;
+        set({ fresh: true });
       }
     } else await load();
   } catch {
@@ -451,7 +474,7 @@ async function load() {
   state = fresh;
   apply({ ...data, rev: data.rev }, "sync");
   rev = data.rev;
-  set({ ready: true });
+  set({ ready: true, fresh: true });
 }
 
 function connect() {
@@ -477,6 +500,7 @@ function connect() {
     // Signed out, held back or removed: no point trying again until the page loads.
     if (e.code === 4401 || e.code === 4403 || e.code === 4404 || state.status === "closed") {
       set({ status: "closed", closedReason: state.closedReason ?? (e.code === 4401 ? "signedOut" : e.code === 4403 ? "policy" : "removed") });
+      forgetCopy();
       return;
     }
     set({ status: "offline" });
@@ -528,6 +552,7 @@ let activeTimer: ReturnType<typeof setInterval> | undefined;
 function listen(on: boolean) {
   const method = on ? "addEventListener" : "removeEventListener";
   window[method]("online", reconnectNow);
+  window[method]("pagehide", keepNow);
   window[method]("focus", reportActive);
   window[method]("blur", reportActive);
   window[method]("keydown", onInput, { passive: true } as AddEventListenerOptions);
@@ -540,19 +565,24 @@ function listen(on: boolean) {
 function onVisible() {
   reportActive();
   if (document.visibilityState === "visible") reconnectNow();
+  else keepNow();
 }
 
 /**
  * Keeps the connection to `workspaceId` open while something uses it; returns what lets it go.
- * Another workspace's use closes the one before.
+ * Another workspace's use closes the one before. `userId` is the person signed in, whose copy on
+ * the device shows first; null (outside the signed-in app) keeps none.
  */
-export function holdConnection(workspaceId: string): () => void {
+export function holdConnection(workspaceId: string, userId: string | null): () => void {
   if (workspace !== workspaceId) {
     stop();
     workspace = workspaceId;
+    owner = userId;
     state = { ...empty(), workspaceId };
     rev = 0;
     for (const l of listeners) l();
+    restoreOpen = true;
+    restoring = restore(workspaceId, userId);
     listen(true);
     connect();
   }
@@ -571,6 +601,7 @@ export function holdConnection(workspaceId: string): () => void {
 
 function stop() {
   if (!workspace) return;
+  keepNow();
   listen(false);
   clearTimeout(retryTimer);
   clearInterval(pingTimer);
@@ -585,6 +616,49 @@ function stop() {
   waiting.clear();
   queued = [];
   workspace = null;
+}
+
+// ----------------------------------------------------------------------------------- the copy on the device
+
+/** Whose copy is kept: the person signed in, null outside the signed-in app. */
+let owner: string | null = null;
+/** The copy being read for the workspace opened: `start` waits for it, so it syncs from there. */
+let restoring: Promise<void> = Promise.resolve();
+/** Whether the copy may still show: no longer once `start` stopped waiting for it. */
+let restoreOpen = false;
+const RESTORE_WAIT_MS = 1500;
+let keepTimer: ReturnType<typeof setTimeout> | undefined;
+const KEEP_AFTER_MS = 5000;
+
+/** Shows the workspace's copy from the device, unless the server's answer came first. */
+async function restore(workspaceId: string, userId: string | null) {
+  if (!userId) return;
+  const copy = await storedMessages(userId, workspaceId);
+  if (!copy || !restoreOpen || workspace !== workspaceId || owner !== userId || state.ready || rev) return;
+  state = { ...empty(), ...fromMessagesCopy(copy), workspaceId, status: state.status, ready: true };
+  rev = copy.rev;
+  for (const l of listeners) l();
+}
+
+/** Keeps what changed a little later, once for many changes. */
+function keepSoon() {
+  if (keepTimer || !owner || !state.ready) return;
+  keepTimer = setTimeout(keepNow, KEEP_AFTER_MS);
+}
+
+/** Keeps the state now (the tab is hidden, closing or leaves the workspace). */
+function keepNow() {
+  clearTimeout(keepTimer);
+  keepTimer = undefined;
+  if (!owner || !workspace || !state.ready || !rev || state.status === "closed" || state.workspaceId !== workspace) return;
+  void storeMessages(owner, workspace, messagesCopy(state, rev));
+}
+
+/** The connection was ended for good (signed out, held back, removed): the copy goes too. */
+function forgetCopy() {
+  clearTimeout(keepTimer);
+  keepTimer = undefined;
+  if (owner && workspace) void forgetMessages(owner, workspace);
 }
 
 // ----------------------------------------------------------------------------------- reading
@@ -613,8 +687,8 @@ export function unreadOf(s: MessagesState, channelId: string): number {
 }
 
 /** Watches the person's unread for the rail: opens the connection while watched. */
-export function watchUnread(workspaceId: string, onChange: (summary: { count: number; dot: boolean }) => void): () => void {
-  const release = holdConnection(workspaceId);
+export function watchUnread(workspaceId: string, userId: string | null, onChange: (summary: { count: number; dot: boolean }) => void): () => void {
+  const release = holdConnection(workspaceId, userId);
   let last = "";
   const report = () => {
     if (state.workspaceId !== workspaceId) return;

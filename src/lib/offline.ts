@@ -7,6 +7,10 @@
  * - IndexedDB `leafdesk-<userId>-cache`: last loaded sidebar trees and database rows (read-only).
  * - IndexedDB `leafdesk-<userId>-mail`: the Mail tab's folders, lists, threads and messages read
  *   (lib/mail-local.ts, components/mail/mail-local.ts).
+ * - IndexedDB `leafdesk-<userId>-messages`: team messages as last seen, per workspace
+ *   (lib/messages-local.ts, components/messages/messages-local.ts).
+ * - IndexedDB `leafdesk-<userId>-calendar`: the calendar's days as last read
+ *   (components/calendar/calendar-local.ts).
  * - localStorage `leafdesk:offline:<userId>`: recently opened pages, pages with unsent edits, the
  *   pages downloaded for offline use and what was downloaded of each.
  * - Cache Storage `leafdesk-pages-<userId>`: the HTML of recently opened and downloaded pages
@@ -63,6 +67,10 @@ export const pageStoreName = (userId: string, pageId: string) => `${OFFLINE_DB_P
 export const snapshotStoreName = (userId: string) => `${OFFLINE_DB_PREFIX}${userId}-cache`;
 /** The Mail tab's copy of folders, lists, threads and messages read (lib/mail-local.ts). */
 export const mailStoreName = (userId: string) => `${OFFLINE_DB_PREFIX}${userId}-mail`;
+/** Team messages as last seen, one copy per workspace (lib/messages-local.ts). */
+export const messagesStoreName = (userId: string) => `${OFFLINE_DB_PREFIX}${userId}-messages`;
+/** The calendar's days as last read (components/calendar/calendar-local.ts). */
+export const calendarStoreName = (userId: string) => `${OFFLINE_DB_PREFIX}${userId}-calendar`;
 export const pageCacheName = (userId: string) => `${PAGE_CACHE_PREFIX}${userId}`;
 export const offlineStateKey = (userId: string) => `${OFFLINE_STATE_PREFIX}${userId}`;
 
@@ -74,7 +82,7 @@ export function isOfflineStore(name: string) {
   return (
     name.startsWith(PAGE_CACHE_PREFIX) ||
     name.startsWith(OFFLINE_STATE_PREFIX) ||
-    /^leafdesk-.+-(?:page-.+|cache|mail)$/.test(name)
+    /^leafdesk-.+-(?:page-.+|cache|mail|messages|calendar)$/.test(name)
   );
 }
 
@@ -88,6 +96,8 @@ export function belongsToSomeoneElse(name: string, userId: string) {
     `${OFFLINE_DB_PREFIX}${userId}-page-`,
     snapshotStoreName(userId),
     mailStoreName(userId),
+    messagesStoreName(userId),
+    calendarStoreName(userId),
     pageCacheName(userId),
     offlineStateKey(userId),
   ];

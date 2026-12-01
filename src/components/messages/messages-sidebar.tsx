@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
+import { useOffline } from "@/components/offline/offline-context";
 import { PanelEmpty, panelHeading, panelIcon, panelMeta, panelRow, panelRowActive, panelSection } from "@/components/sidebar/panel";
 import { useSidebar } from "@/components/sidebar/sidebar-context";
 import { cn } from "@/components/ui";
@@ -45,7 +46,8 @@ export function MessagesSidebar({ workspaceId }: { workspaceId: string }) {
   const sidebar = useSidebar();
   const params = useSearchParams();
   const at = messagesAt(params);
-  useEffect(() => holdConnection(workspaceId), [workspaceId]);
+  const userId = useOffline()?.userId ?? null;
+  useEffect(() => holdConnection(workspaceId, userId), [workspaceId, userId]);
   const s = useMessages((x) => x);
   const [folded, setFolded] = useState<Set<string>>(() => new Set());
   useEffect(() => setFolded(loadFolded()), []);

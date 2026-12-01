@@ -309,6 +309,7 @@ try {
   check(!caught.reset && !caught.keep.memberships.includes(secret), "and shows which memberships are gone");
   check(!caught.reset && !caught.keep.channels.includes(secret), "and channels no longer seen");
   check(!caught.reset && caught.people.find((p) => p.id === ids.ann)?.image === picture, "and the people as they are now (a picture set while away)");
+  check(!caught.reset && typeof caught.presence === "object" && caught.presence !== null, "and who is around (a tab opening from its copy on the device knows no one yet)");
   check((await sync(ids.bob, workspaceId, before + 10_000)).reset, "a cursor from the future answers reset");
 
   // ------------------------------------------------------------------ settings

@@ -110,6 +110,7 @@ export const Composer = forwardRef<
   const view = useView();
   const draft = useMessages((s) => s.drafts.get(draftKey(channelId, threadId)));
   const ready = useMessages((s) => s.ready);
+  const fresh = useMessages((s) => s.fresh);
   const area = useRef<HTMLTextAreaElement>(null);
   const [text, setText] = useState("");
   const [tokens, setTokens] = useState<Token[]>([]);
@@ -124,22 +125,29 @@ export const Composer = forwardRef<
   const [pollOpen, setPollOpen] = useState(false);
   const [when, setWhen] = useState("");
   const [dragging, setDragging] = useState(false);
-  const loadedFor = useRef<string | null>(null);
+  const loadedFor = useRef<{ key: string; fresh: boolean; text: string } | null>(null);
   const saveTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const lastSaved = useRef("");
   const selectAt = useRef<[number, number] | null>(null);
 
   // The draft kept for this place comes back when it opens (once per place: later changes are this box's own).
+  // One shown from the copy on the device is read again once the server's word came, unless the
+  // person wrote in the box meanwhile: it may have been sent or changed elsewhere.
   useEffect(() => {
     const key = draftKey(channelId, threadId);
-    if (!ready || loadedFor.current === key) return;
-    loadedFor.current = key;
+    const loaded = loadedFor.current;
+    if (!ready || (loaded?.key === key && (loaded.fresh || !fresh))) return;
+    if (loaded?.key === key && area.current && area.current.value !== loaded.text) {
+      loadedFor.current = { ...loaded, fresh };
+      return;
+    }
     const back = draft ? decodeBody(draft.body) : { text: "", tokens: [] };
+    loadedFor.current = { key, fresh, text: back.text };
     setText(back.text);
     setTokens(back.tokens);
     lastSaved.current = draft?.body ?? "";
     setUploads(draft?.fileIds.map((id) => ({ key: id, name: id, file: { id, url: "", name: t("file"), contentType: "", size: 0, width: null, height: null } })) ?? []);
-  }, [channelId, threadId, ready, draft, t]);
+  }, [channelId, threadId, ready, fresh, draft, t]);
 
   useImperativeHandle(ref, () => ({
     focus: () => area.current?.focus(),

@@ -8,7 +8,7 @@
 import { and, eq, gt, inArray, isNull, or, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { channel, channelMember, channelMessage, channelSection, messageDraft, messageStatus, messageThread, savedMessage, scheduledMessage, workspaceAgent } from "@/db/schema";
-import type { Bootstrap, Changes, PersonView } from "@/lib/message-wire";
+import type { Bootstrap, Changes, PersonView, Presence } from "@/lib/message-wire";
 import { user } from "@/db/schema";
 import { workspacePeople } from "@/server/workspaces";
 import { ensureStarted } from "./channels";
@@ -87,7 +87,7 @@ export async function bootstrap(userId: string, workspaceId: string): Promise<Bo
   };
 }
 
-export type SyncAnswer = (Changes & { reset?: false; people: PersonView[]; keep: { channels: string[]; memberships: string[]; drafts: string[]; saved: string[]; sections: string[]; scheduled: string[] } }) | { reset: true; rev: number };
+export type SyncAnswer = (Changes & { reset?: false; people: PersonView[]; presence: Record<string, Presence>; keep: { channels: string[]; memberships: string[]; drafts: string[]; saved: string[]; sections: string[]; scheduled: string[] } }) | { reset: true; rev: number };
 
 export async function sync(userId: string, workspaceId: string, since: unknown): Promise<SyncAnswer> {
   const role = await workspaceRole(userId, workspaceId);
@@ -117,7 +117,9 @@ export async function sync(userId: string, workspaceId: string, since: unknown):
   // People again too: names, pictures, members and agents may have changed while away.
   const people = await peopleFor(userId, workspaceId, role === "guest");
   const knows = role === "guest" ? new Set(people.map((p) => p.id)) : null;
-  return { rev, people, channels, memberships, messages, threads, drafts, saved, sections, statuses: knows ? statuses.filter((s) => knows.has(s.userId)) : statuses, scheduled, keep };
+  // And who is around: a client opening from its copy on the device has heard of no one yet.
+  const presence = presenceIn(workspaceId, knows);
+  return { rev, people, presence, channels, memberships, messages, threads, drafts, saved, sections, statuses: knows ? statuses.filter((s) => knows.has(s.userId)) : statuses, scheduled, keep };
 }
 
 async function stillThere(userId: string, workspaceId: string) {

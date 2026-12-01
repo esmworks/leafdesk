@@ -52,7 +52,7 @@ export function ChannelView({
   const channel = useMessages((s) => s.channels.get(channelId));
   const member = useMessages((s) => s.memberships.get(channelId));
   const viewers = useMessages((s) => s.viewers.get(channelId));
-  const ready = useMessages((s) => s.ready);
+  const fresh = useMessages((s) => s.fresh);
   const [editingId, setEditing] = useState<string | null>(null);
   const [details, setDetails] = useState<DetailsTab | null>(null);
   const composer = useRef<ComposerHandle>(null);
@@ -73,13 +73,13 @@ export function ChannelView({
     requestAnimationFrame(() => composer.current?.focus());
   }, [channelId]);
   useEffect(() => {
-    if (!ready || !member || !channel || unreadSince?.channelId === channelId) return;
+    if (!fresh || !member || !channel || unreadSince?.channelId === channelId) return;
     setUnreadSince({ channelId, seq: member.unread >= CATCH_UP_MIN_UNREAD && member.lastReadSeq < channel.lastSeq ? member.lastReadSeq : null });
-  }, [ready, member, channel, channelId, unreadSince]);
+  }, [fresh, member, channel, channelId, unreadSince]);
   const catchUpSince = unreadSince?.channelId === channelId ? unreadSince.seq : null;
   // A public channel the person isn't in, opened by its link: the server knows it.
   useEffect(() => {
-    if (!ready || channel) return;
+    if (!fresh || channel) return;
     void call("browse", { query: "" }).then(
       (list) => {
         const found = (list as { id: string }[]).find((c) => c.id === channelId);
@@ -87,7 +87,7 @@ export function ChannelView({
       },
       () => setMissing(true),
     );
-  }, [ready, channel, channelId]);
+  }, [fresh, channel, channelId]);
 
   const writes = !!member && !!channel && !channel.archivedAt && (channel.posting === "everyone" || member.role === "admin" || owner);
   // Polls take votes from everyone in the channel, even where only its admins post.

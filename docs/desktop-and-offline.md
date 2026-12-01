@@ -31,6 +31,16 @@ days, and the oldest once they take 100 MB together, are removed, as is everythi
 taken out of the workspace. The server still keeps no message: they are read from the mail server
 the first time (see [Email on rows](email-on-rows.md)).
 
+**Team messages and the calendar on this device.** Messages keeps the channel list, unread counts,
+drafts and the newest 50 messages of the 30 channels you were in most lately, one copy per
+workspace. Opening Messages shows that copy at once, and the app then asks only for what changed
+since, as it does after a lost connection (a copy too far behind loads everything afresh); without
+a connection the copy stays readable. Where unread messages begin, and a draft changed on another
+device, follow once the server has answered. The calendar keeps each range of days it showed (a
+week, the sidebar's days) and shows it at once the next time, offline too, while it asks the server
+again. Copies not opened for 60 days go, as does a workspace's messages when its connection is
+refused (you were removed, or a sign-in rule holds you back).
+
 **Downloaded pages.** *Available offline* in a page's ⋯ menu (under *More actions*), or in the menu beside it in the
 sidebar, downloads it to this device now: its content, a database's rows or a row's values, and
 the files and images it shows (up to 10 MB each, 50 MB per page); *Include sub-pages* (*Include
@@ -47,7 +57,7 @@ server turns down the collaboration connection of a tab from another build, and 
 load a page's offline copy before it knows it runs the server's build (offline: the build another
 tab of this browser last met). Each `next build` gets its own id; development has none.
 
-**Privacy.** Offline copies, mail included, are kept per user and removed when you sign out (after a warning if
+**Privacy.** Offline copies, mail, messages and the calendar included, are kept per user and removed when you sign out (after a warning if
 some edits haven't reached the server yet), when someone else signs in on the same browser, and,
 for a page, as soon as the server says it is gone or no longer shared with you. The collaboration
 token is never stored. A browser profile shared by several people without signing out still

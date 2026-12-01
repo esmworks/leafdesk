@@ -4,6 +4,7 @@ import { Hash, Loader2, MessagesSquare } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { useOffline } from "@/components/offline/offline-context";
 import { lazyPart } from "@/components/lazy-part";
 import { PlaceTopBar } from "@/components/place-top-bar";
 import { Button } from "@/components/ui";
@@ -67,7 +68,8 @@ export function MessagesApp({ workspaceId, owner, ai }: { workspaceId: string; o
   const [directing, setDirecting] = useState(false);
   const [switching, setSwitching] = useState(false);
 
-  useEffect(() => holdConnection(workspaceId), [workspaceId]);
+  const userId = useOffline()?.userId ?? null;
+  useEffect(() => holdConnection(workspaceId, userId), [workspaceId, userId]);
   // Messages' Markdown loads beside the socket, so it is there when they come.
   useEffect(() => void MessageBody.preload(), []);
 

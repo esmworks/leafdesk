@@ -700,7 +700,7 @@ export function Sidebar({
     let gone = false;
     const start = () =>
       void import("@/components/messages/store").then(({ watchUnread }) => {
-        if (!gone) stop = watchUnread(workspaceId, setMessagesUnread);
+        if (!gone) stop = watchUnread(workspaceId, user.id, setMessagesUnread);
       });
     // Not in the way of the page's own first work.
     const idle = typeof window.requestIdleCallback === "function" ? window.requestIdleCallback(start, { timeout: 3000 }) : window.setTimeout(start, 1500);
@@ -711,7 +711,7 @@ export function Sidebar({
       stop?.();
       setMessagesUnread({ count: 0, dot: false });
     };
-  }, [workspaceId]);
+  }, [workspaceId, user.id]);
   // A new channel or conversation, from the tab's head or the search box's commands, on the Messages page.
   const messagesCommand = (command: "newChannel" | "newDirect" | "switch") => {
     setTab("messages");

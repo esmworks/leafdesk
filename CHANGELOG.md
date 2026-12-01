@@ -51,6 +51,11 @@
   message read before shows it at once while the server is asked what changed, and it stays
   readable offline. Messages not opened for 60 days, and the oldest past 100 MB, go. The server
   still stores no message.
+- **Team messages and the calendar open from this device first.** Messages keeps the channel list,
+  unread counts, drafts and the newest messages of the channels you are in, per workspace, and on
+  opening shows them at once and asks the server only for what changed since; the calendar shows
+  the days it read last time while it reads them again. Both stay readable offline and are wiped
+  on sign-out with the other offline copies. A sync now also says who is around.
 
 ### Fixed
 
