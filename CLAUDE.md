@@ -1040,7 +1040,7 @@ plus the `scripts/*-e2e.ts` of the area you touched (`pnpm tsx scripts/<name>-e2
 - **Needs no server on the same database**, because a server's workers would take the queued work:
   agents, agent-api, agent-approvers, agent-chat, agent-copy, agent-handoff, agent-memory, agent-mention, desktop-files,
   agent-schedule, agent-sharing, agent-guardrails, agent-skills, agent-channel, automation, button, row-buttons, timed-automation, schedule, concurrent-writes,
-  row-activity, row-follow, row-mail, ai-reminders, work-blocks, booking, web-links, discussions, page-approvals, message-polls, follow-ups (starts its own GreenMail container
+  row-activity, row-follow, row-mail, ai-reminders, work-blocks, sign-in-alerts, booking, web-links, discussions, page-approvals, message-polls, follow-ups (starts its own GreenMail container
   unless given ports), page-watch, page-webhooks, quizzes, verify, wins-log, jira-sync, github-pulls-sync, sheets-sync, json-sync, sprints, agent-quality,
   agent-volume, agent-pipeline, required-values. `connector-e2e` starts its own `next dev` against
   `<database>_peer`, which must exist; no other dev server may run in the same checkout.
