@@ -154,3 +154,12 @@ export function droppedDate(placed: PlacedItem, drop: CalendarDrop, timeZone: st
   }
   return next === value || (parseDateValue(next) === null) ? null : next;
 }
+
+/**
+ * The items without the events that are the person's own planned time added to a calendar
+ * (`work_block.event_row_id`): the block already shows that time, and moves it.
+ */
+export function withoutBlockEvents(items: CalendarItem[], eventRowIds: ReadonlySet<string>): CalendarItem[] {
+  if (!eventRowIds.size) return items;
+  return items.filter((item) => !(item.kind === "event" && eventRowIds.has(item.id.slice("event:".length))));
+}

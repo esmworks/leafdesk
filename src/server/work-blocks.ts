@@ -169,6 +169,15 @@ export async function addWorkBlockToCalendar(userId: string, workspaceId: string
   });
 }
 
+/** The calendar rows the person's blocks were added to as events (see addWorkBlockToCalendar). */
+export async function blockEventRows(userId: string, workspaceId: string): Promise<Set<string>> {
+  const rows = await db
+    .select({ eventRowId: workBlock.eventRowId })
+    .from(workBlock)
+    .where(and(eq(workBlock.userId, userId), eq(workBlock.workspaceId, workspaceId), sql`${workBlock.eventRowId} is not null`));
+  return new Set(rows.flatMap((r) => (r.eventRowId ? [r.eventRowId] : [])));
+}
+
 /** Removes one of the person's blocks; the task stays as it is. */
 export async function deleteWorkBlock(userId: string, workspaceId: string, id: string): Promise<void> {
   const found = await ownBlock(userId, workspaceId, id);

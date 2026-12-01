@@ -545,7 +545,8 @@ BlockNote on Yjs; Tailwind v4; next-intl. Node 24, pnpm 11. A separate Electron 
   plan or move still ahead, claimed in one update; the push's `block`/`later` fields and the
   Later route `api/work-blocks/[id]/later`, never the inbox's `tag`/`snooze`). *Add to calendar*
   writes the block as an event (`calendar-events.ts` `createCalendarEvent`, row kept in
-  `work_block.event_row_id`), moved with the block by `moveCalendarEvent`; nothing deletes it.
+  `work_block.event_row_id`), moved with the block by `moveCalendarEvent`; nothing deletes it. Its person's Calendar leaves
+  that event out (`calendar-items.ts` `withoutBlockEvents`), so the time shows once, as the block.
 - **Booking links and calendar writes**: `server/calendar-events.ts` writes an event as a row of a gcal
   database synced both ways (`direction: "both"`; a read-only sync would drop it), the only writable
   calendars; `server/booking.ts` (pure slots in `lib/booking.ts`, table `booking_link`, left out of

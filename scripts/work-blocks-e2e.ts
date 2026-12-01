@@ -168,6 +168,8 @@ try {
   check(whenOf(event) === `${at(10, "14:00").toISOString()}/${at(10, "16:30").toISOString()}`, "…at the block's time");
   check(String((event.properties as Record<string, unknown>)[calendarProp("Description")]).endsWith(`/w/${workspaceId}/p/${offer}`), "…linking back to the task");
   check(byId(await blocksOf(alice), thursday)?.inCalendar === true, "…and the block shows it is in the calendar");
+  const eventShown = async (userId: string) => (await calendarItems(userId, workspaceId, range)).some((i) => i.id === `event:${event.id}`);
+  check(!(await eventShown(alice)) && (await eventShown(bob)), "…shown to her once, as the block, while others see the event");
   await rejects(() => addWorkBlockToCalendar(alice, workspaceId, thursday, calendar.id), blockError("inCalendar"), "…once");
   await rejects(() => addWorkBlockToCalendar(bob, workspaceId, thursday, calendar.id), blockError("notFound"), "nobody else adds her block");
   const plain = await createPage({ userId: owner }, { workspaceId, kind: "database", title: `${RUN} Plain` });

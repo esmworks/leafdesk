@@ -2,7 +2,7 @@ import { and, eq, inArray, isNull, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { databaseSync, meetingNote, page } from "@/db/schema";
 import { MAX_REMINDER_AHEAD_MS } from "@/lib/ai-reminders";
-import { CALENDAR_MAX_DAYS, reminderItem, type CalendarItem } from "@/lib/calendar-items";
+import { CALENDAR_MAX_DAYS, reminderItem, withoutBlockEvents, type CalendarItem } from "@/lib/calendar-items";
 import { dateDays, dateOverlaps, dateSortKey, isDay, parseDateValue, shiftDateValue } from "@/lib/date-value";
 import type { GcalQuery } from "@/lib/gcal-sync";
 import type { IcalMapping } from "@/lib/ical-sync";
@@ -18,7 +18,7 @@ import { isMeetingError, rescheduleMeeting } from "@/server/meetings";
 import { listNotifications, moveReminder } from "@/server/notifications";
 import { openPageTasks } from "@/server/page-tasks";
 import { propertyAccessFor } from "@/server/property-access";
-import { moveWorkBlock, WorkBlockError, workBlockItems } from "@/server/work-blocks";
+import { blockEventRows, moveWorkBlock, WorkBlockError, workBlockItems } from "@/server/work-blocks";
 
 const addDays = (day: string, n: number) => dayString(dayNumber(day) + n);
 /** What moves to any day or time: tasks, and events of calendars written back to. */
@@ -45,16 +45,18 @@ export async function calendarItems(userId: string, workspaceId: string, input: 
     throw new Error("A calendar reads whole days, at most CALENDAR_MAX_DAYS of them");
   }
   const inRange = (date: string | null): date is string => !!date && dateOverlaps(date, from, to, timeZone);
-  const [events, meetings, rows, tasks, reminders, blocks] = await Promise.all([
+  const [events, meetings, rows, tasks, reminders, blocks, blockEvents] = await Promise.all([
     syncedEvents(userId, workspaceId, from, to),
     meetingItems(userId, workspaceId, from, to),
     openAssignedRows(userId, workspaceId, timeZone),
     openPageTasks(userId, workspaceId, timeZone),
     listNotifications(userId, { workspaceId, kinds: ["ai_reminder"], pending: true, limit: REMINDERS_READ }),
     workBlockItems(userId, workspaceId, new Date(zonedInstant(dayNumber(from), 0, timeZone)), new Date(zonedInstant(dayNumber(to) + 1, 0, timeZone))),
+    blockEventRows(userId, workspaceId),
   ]);
   const items: CalendarItem[] = [
-    ...events,
+    // A block added to a calendar shows once, as the block.
+    ...withoutBlockEvents(events, blockEvents),
     ...meetings,
     ...rows.flatMap((row): CalendarItem[] =>
       inRange(row.dateValue)

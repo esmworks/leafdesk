@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { agendaDays, droppedDate, isoWeek, itemMinutes, placeItems, reminderItem, type CalendarItem } from "./calendar-items";
+import { agendaDays, droppedDate, isoWeek, itemMinutes, placeItems, reminderItem, withoutBlockEvents, type CalendarItem } from "./calendar-items";
 import { dayNumber } from "./time-zone";
 
 const item = (id: string, date: string, kind: CalendarItem["kind"] = "event"): CalendarItem => ({ id, kind, title: id, icon: null, date, href: `/p/${id}`, detail: null, moves: { allDay: true } });
@@ -75,5 +75,14 @@ describe("calendar items", () => {
     const [placed] = placeItems([fromAgent], "Europe/Istanbul");
     expect(placed.time).toBe(true);
     expect(droppedDate(placed, { day: dayNumber("2026-11-06"), minutes: 14 * 60 + 30 }, "Europe/Istanbul")).toBe("2026-11-06T11:30:00.000Z");
+  });
+});
+
+describe("withoutBlockEvents", () => {
+  const item = (id: string, kind: CalendarItem["kind"]) => ({ id, kind, title: id, icon: null, date: "2026-12-01T10:00:00.000Z", href: null, detail: null, moves: "never" }) as unknown as CalendarItem;
+  it("drops only the events that are the person's blocks", () => {
+    const items = [item("event:r1", "event"), item("event:r2", "event"), item("block:b1", "block"), item("task:r1", "task")];
+    expect(withoutBlockEvents(items, new Set(["r1"])).map((i) => i.id)).toEqual(["event:r2", "block:b1", "task:r1"]);
+    expect(withoutBlockEvents(items, new Set())).toBe(items);
   });
 });
