@@ -1,11 +1,12 @@
 import { createHash } from "node:crypto";
 import { and, eq, inArray, lte, sql } from "drizzle-orm";
 import { db } from "@/db";
-import { automationRun, automationVersion, databaseAutomation, databaseView, notification, page, user, type AutomationDefinition } from "@/db/schema";
+import { agentRun, automationRun, automationVersion, databaseAutomation, databaseView, notification, page, user, type AutomationDefinition } from "@/db/schema";
 import {
   APPROVAL_TEST_CODE,
   FINISHED_RUN_STATUSES,
   forEachOf,
+  inSample,
   hasRow,
   httpRetriable,
   isDynamicValue,
@@ -345,6 +346,12 @@ export async function processRun(run: Run) {
           const liveSet = await liveIds();
           result = await notify(ctx, row ?? null, { ...action, propertyIds: action.propertyIds.filter((id) => liveSet.has(id)) }, ctx.scope);
         } else if (action.type === "run_agent" && !action.forEach) {
+          // A run its volume holds back (a daily limit, a sample) is skipped, not failed.
+          const held = step.agentRunId ? null : await agentRampHold(automation.id, action, run.rowId!);
+          if (held) {
+            Object.assign(step, { status: "skipped", code: held });
+            continue;
+          }
           // Queued once (a retry of the run doesn't queue it again); it runs apart, as the agent.
           const prompt = resolveText(action.prompt, ctx.scope).value;
           step.agentRunId ??= (
@@ -784,6 +791,23 @@ async function moveToTrash(automation: Automation, runAs: string, rowId: string)
  * Tells the action's people, and whoever its person properties name in the row now, as long as
  * they can open the row (the database, for a run without a row). Returns how many were told.
  */
+/**
+ * The people a row names in these person properties. Created by and last edited by aren't kept in
+ * the row's values: they are the page's own `createdBy` and `updatedBy`.
+ */
+async function peopleOfRow(row: Pick<Row, "id" | "properties">, propertyIds: string[]): Promise<string[]> {
+  if (!propertyIds.length) return [];
+  const [found] = await db.select({ databaseId: page.parentId, createdBy: page.createdBy, updatedBy: page.updatedBy }).from(page).where(eq(page.id, row.id));
+  const types = new Map(found?.databaseId ? (await getProperties(found.databaseId)).map((p) => [p.id, p.type]) : []);
+  return propertyIds.flatMap((id) => {
+    const type = types.get(id);
+    if (type === "created_by") return found?.createdBy ? [found.createdBy] : [];
+    if (type === "last_edited_by") return found?.updatedBy ? [found.updatedBy] : [];
+    const value = row.properties[id];
+    return Array.isArray(value) ? value.filter((v): v is string => typeof v === "string") : [];
+  });
+}
+
 async function notify(
   ctx: StepContext,
   row: Pick<Row, "id" | "workspaceId" | "properties"> | null,
@@ -794,12 +818,7 @@ async function notify(
   const message = action.message ? resolveText(action.message, scope) : null;
   const text = message?.value.trim() ? message.value.trim().slice(0, 2000) : null;
   const input = missingNote({ message: text }, message?.missing ?? []);
-  const fromRow = row
-    ? action.propertyIds.flatMap((id) => {
-        const value = row.properties[id];
-        return Array.isArray(value) ? value.filter((v): v is string => typeof v === "string") : [];
-      })
-    : [];
+  const fromRow = row ? await peopleOfRow(row, action.propertyIds) : [];
   const candidates = [...new Set([...action.userIds, ...fromRow])];
   if (!candidates.length) return { input, output: { notified: 0 }, notified: 0 };
   const pageId = row?.id ?? automation.databaseId;
@@ -979,6 +998,27 @@ const followUpFailure = (error: unknown): EnrollOutcome[] => {
 const followUpCode = (code: SequenceErrorCode | undefined) => (code === "notFound" ? "sequenceGone" : (code ?? "error"));
 
 /** Does a row step once for each found row, each with `{{item.…}}` set to that row. */
+/**
+ * Why a "Run an agent" step starts no run on this row, if its volume holds it back: the row is out
+ * of its sample (`sampledOut`, the same row always), or the automation started its daily limit of
+ * the agent's runs today, UTC (`dailyLimit`; runs started at the same moment may pass it by one).
+ */
+async function agentRampHold(automationId: string, action: Extract<AutomationAction, { type: "run_agent" }>, rowId: string): Promise<"sampledOut" | "dailyLimit" | null> {
+  if (action.sample !== undefined && !inSample(`${automationId}:${rowId}`, action.sample)) return "sampledOut";
+  if (action.dailyLimit === undefined) return null;
+  const [{ started }] = await db
+    .select({ started: sql<number>`count(*)`.mapWith(Number) })
+    .from(agentRun)
+    .where(
+      and(
+        eq(agentRun.agentId, action.agentId),
+        sql`${agentRun.source}->>'automationId' = ${automationId}`,
+        sql`${agentRun.createdAt} >= date_trunc('day', now() at time zone 'utc') at time zone 'utc'`,
+      ),
+    );
+  return started >= action.dailyLimit ? "dailyLimit" : null;
+}
+
 async function forEach(ctx: StepContext, action: AutomationAction, step: AutomationStep): Promise<StepResult> {
   const over = forEachOf(action)!;
   const rows = foundRows(ctx, over);
@@ -999,6 +1039,12 @@ async function forEach(ctx: StepContext, action: AutomationAction, step: Automat
         notified += result.notified ?? 0;
         outputs.push(result.output);
       } else if (action.type === "run_agent") {
+        const held = agentRunIds[n] ? null : await agentRampHold(ctx.automation.id, action, item.id);
+        if (held) {
+          items.push({ rowId: item.id, title: item.title, status: "skipped", code: held });
+          outputs.push(null);
+          continue;
+        }
         // A run taken again finds the agent runs it already queued (startTriggered is idempotent per row).
         const prompt = resolveText(action.prompt, scope).value;
         const webhookRun = ctx.run.origin === "incoming_webhook";
@@ -1056,12 +1102,12 @@ async function createRow(ctx: StepContext, action: Extract<AutomationAction, { t
     const template = await rowTemplateInput(action.databaseId, action.template);
     if (!template) throw Object.assign(new StepFailure("templateGone", "The row template is gone"), { input });
     const made = await asAutomation(() =>
-      createRowFromTemplate({ userId: ctx.runAs }, action.databaseId, { title: title.value.trim(), properties: patch, ...template, timeZone: ctx.timeZone }),
+      createRowFromTemplate({ userId: ctx.runAs }, action.databaseId, { title: title.value.trim(), properties: patch, ...template, timeZone: ctx.timeZone, requireFilled: true }),
     );
     const [row] = await db.select({ title: page.title }).from(page).where(eq(page.id, made.id));
     return { input, output: { id: made.id, title: pageLabel(row?.title ?? ""), url: rowUrl(database.workspaceId, made.id), created: true } };
   }
-  const [created] = await asAutomation(() => createRows(ctx.runAs, action.databaseId, [{ title: title.value.trim(), properties: patch }]));
+  const [created] = await asAutomation(() => createRows(ctx.runAs, action.databaseId, [{ title: title.value.trim(), properties: patch }], { requireFilled: true }));
   const output = { id: created.id, title: pageLabel(created.title), url: rowUrl(database.workspaceId, created.id), created: true };
   return { input, output };
 }
@@ -1099,7 +1145,7 @@ async function upsertRow(ctx: StepContext, action: Extract<AutomationAction, { t
   const properties = { ...patch };
   if (matchProp && properties[matchProp.id] === undefined) properties[matchProp.id] = coerceValue(matchProp, needle);
   const newTitle = matchProp ? (title?.value.trim() ?? "") : needle;
-  const [created] = await asAutomation(() => createRows(ctx.runAs, action.databaseId, [{ title: newTitle, properties }]));
+  const [created] = await asAutomation(() => createRows(ctx.runAs, action.databaseId, [{ title: newTitle, properties }], { requireFilled: true }));
   return { input, output: { id: created.id, title: pageLabel(created.title), url: rowUrl(database.workspaceId, created.id), created: true } };
 }
 

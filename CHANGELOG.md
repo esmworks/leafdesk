@@ -8,6 +8,28 @@
   Calendar today: what is on now and the time left, what comes next and the rest of the day, with no
   text taking the bar's room; Windows and Linux get it in the system tray. On macOS it keeps going with no window open; it turns off under
   *Go → Show in Menu Bar*. The server answers it at `/api/desktop/today` (see docs/desktop-and-offline.md).
+- **Rate an agent's runs, test it and try a draft of its instructions.** A finished run in an
+  agent's *Runs* section takes *Good* or *Bad* and a note, and those who edit the agent see how its
+  runs were rated in the last 30 days with the notes on bad ones. Its new *Tests* section holds tasks
+  with what a good answer does; *Run tests* answers them with the instructions now, a draft or a
+  saved version, without tools, and a model judges each answer, the latest runs shown side by side.
+  A draft of the instructions is tested before *Publish* makes it the agent's instructions. A bad
+  run becomes a test in one click. Migration 0217.
+- **Start an agent's automation small.** A *Run an agent* step's new *Volume* starts at most so many
+  runs a day and runs on only a percent of rows, always the same ones; the rest are skipped with
+  `dailyLimit` or `sampledOut` in the run history. Over MCP: `daily_limit` and `sample_percent`.
+- **Required properties and AI checks.** A property's menu makes it *Required*: a value once given
+  can't be emptied, and rows MCP, the REST API, the AI chat, agents, automations and buttons add must
+  give it, while rows people add start empty and show what they still need. *+* → *AI check* adds
+  a select that AI fills in against rules you write, from each row's values and page, again as the
+  row changes. Over MCP: `update_database_property` `required`.
+- **Shared pipelines.** *New agent* → *Shared pipeline* sets up, in one step, a request database
+  in the team's space with a status board, an agent that does each request and the automation
+  that hands it new requests; whoever asked follows their row and hears when it is done.
+- **Sync any JSON feed.** Import's *JSON feed* tab keeps a database in step with any address that
+  answers a list of records as JSON, with a header such as an API key. It lists the records' fields
+  and the AI proposes the key, the title and the fields worth keeping, which you change before it is
+  set up.
 - **Leafdesk's context in Claude Code and Codex without asking for it.** A hook command served at
   `<APP_URL>/agent-hooks/leafdesk-hook.mjs` gives a coding agent what Leafdesk remembers about you
   when a session starts, and the notes and pages that match each prompt, so the agent no longer
@@ -23,6 +45,8 @@
 
 ### Fixed
 
+- **Automations notify the people a created-by or last-edited-by property names.** A *Notify* step
+  naming such a property found no one, since those people aren't kept in the row's values.
 - **A synced database no longer stops after one failed run.** A Google Sheets or Google Calendar
   sync that met a spent Google quota, a rate limit or a short outage was paused as if Google had
   refused it, and ran again only after *Sync now*; such answers now wait for the next run. Any

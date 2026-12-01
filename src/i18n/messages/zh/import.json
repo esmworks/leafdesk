@@ -22,7 +22,8 @@
     "googleDocs": "Google 文档",
     "web": "网页",
     "zendesk": "Zendesk",
-    "salesforce": "Salesforce"
+    "salesforce": "Salesforce",
+    "json": "JSON 数据源"
   },
   "destination": "放在",
   "topLevel": "工作区顶层",
@@ -623,6 +624,46 @@
       "invalidSite": "这不是 Leafdesk 能访问的地址。",
       "invalidInput": "请填写 My Domain 地址、使用者密钥和密文，并选择一个对象。",
       "alreadyRunning": "正在同步。请稍后再试。"
+    }
+  },
+  "json": {
+    "help": "让数据库与任何以 JSON 返回记录列表的地址保持同步:内部工具的 API、供应商的导出等。请先读取:会列出找到的字段,并建议值得保留的字段。",
+    "url": "地址",
+    "headerName": "请求头名称(可选)",
+    "headerValue": "请求头的值",
+    "headerHelp": "随每个请求发送的请求头,例如 API 密钥。它和地址都会加密保存,永不显示。",
+    "path": "记录所在位置(可选)",
+    "pathPlaceholder": "自动查找,或填写类似 data.items 的路径",
+    "read": "读取数据源",
+    "reading": "正在读取…",
+    "found": "{count, plural, other {# 条记录}},{fields, plural, other {# 个字段}}。",
+    "proposedByModel": "AI 已建议要保留的字段;可随意修改。",
+    "proposedByGuess": "已根据名称推测要保留的字段;可随意修改。",
+    "noFields": "在记录中没有找到可读取的字段。",
+    "keyField": "用于找到每条记录的字段",
+    "titleField": "用于命名每条记录的字段",
+    "fields": "已保留 {count} 个字段(最多 {max} 个)",
+    "propertyName": "{field} 的属性名称",
+    "kind": "{field} 的类型",
+    "kinds": {
+      "text": "文本",
+      "number": "数字",
+      "checkbox": "复选框",
+      "date": "日期",
+      "url": "链接"
+    },
+    "errors": {
+      "invalidSite": "这不是同步可以读取的地址:请提供公开的 https 地址。",
+      "invalidInput": "填写的内容有误:请检查请求头和所选字段。",
+      "unauthorized": "数据源拒绝了请求。请检查请求头。",
+      "forbidden": "数据源不允许此请求。",
+      "notFound": "此地址没有返回 JSON。",
+      "unreachable": "无法访问数据源,或它返回了错误。同步将在下次重试。",
+      "keyGone": "键属性已被删除或更改了类型,因此无法将记录与行对应。",
+      "runAsGone": "设置此同步的人已没有账户。",
+      "accessLost": "运行此同步的人已无法编辑此数据库。",
+      "alreadyRunning": "同步已在运行。",
+      "failed": "同步失败。将在下次重试。"
     }
   }
 }

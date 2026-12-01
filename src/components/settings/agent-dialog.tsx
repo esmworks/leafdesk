@@ -67,6 +67,9 @@ const AgentLimitRequest = lazyPart(() => import("./agent-limit-request").then((m
 /** The person's own mailboxes on the Access tab: agent chats in pages bring this module along. */
 const AgentMailboxes = lazyPart(() => import("./agent-mailboxes").then((m) => m.AgentMailboxes));
 const ComputerStepLine = lazyPart(() => import("./computer-step").then((m) => m.ComputerStepLine));
+const RunFeedback = lazyPart(() => import("./agent-run-feedback").then((m) => m.RunFeedback));
+const FeedbackSummary = lazyPart(() => import("./agent-run-feedback").then((m) => m.FeedbackSummary));
+const RatingMark = lazyPart(() => import("./agent-run-feedback").then((m) => m.RatingMark));
 
 /** An agent's emoji, or a robot when it has none. */
 export function AgentIcon({ icon, className }: { icon: string | null; className?: string }) {
@@ -531,12 +534,15 @@ export function RunsTab({
   isOwner,
   runId,
   onOpenRun,
+  onTests,
 }: {
   workspaceId: string;
   agent: AgentView;
   isOwner: boolean;
   runId?: string;
   onOpenRun?: OpenAgentRun;
+  /** Opens the agent's tests (after a run was made one). */
+  onTests?: () => void;
 }) {
   const t = useTranslations("settings.agents.runs");
   const tc = useTranslations("common");
@@ -587,6 +593,7 @@ export function RunsTab({
         </Button>
       </div>
       {usage && <UsageSummary usage={usage} limit={agent.monthlyTokenLimit} />}
+      {editsAgent(agent) && <FeedbackSummary workspaceId={workspaceId} agentId={agent.id} version={version} onOpenRun={(id) => onOpenRun?.(agent.id, id)} />}
       {/* Owners change the limit themselves (Settings tab); others with full access ask them. */}
       {!isOwner && agent.access === "full" && agent.monthlyTokenLimit !== null && !agent.archived && (
         <AgentLimitRequest workspaceId={workspaceId} agentId={agent.id} limit={agent.monthlyTokenLimit} />
@@ -601,8 +608,12 @@ export function RunsTab({
         <ul className="divide-y divide-border">
           {runs.map((run) => (
             <RunItem
-              key={run.id}
+              // Opened from elsewhere on the page (a note in the feedback summary): it mounts again open.
+              key={run.id === runId ? `${run.id}:open` : run.id}
               workspaceId={workspaceId}
+              agentId={agent.id}
+              edits={editsAgent(agent)}
+              onTests={onTests}
               run={run}
               answers={isOwner}
               initiallyOpen={run.id === runId}
@@ -666,6 +677,9 @@ function UsageSummary({ usage, limit }: { usage: AgentUsageMonth[]; limit: numbe
 
 function RunItem({
   workspaceId,
+  agentId,
+  edits,
+  onTests,
   run,
   answers,
   initiallyOpen,
@@ -673,6 +687,10 @@ function RunItem({
   onOpenRun,
 }: {
   workspaceId: string;
+  agentId: string;
+  /** The viewer edits the agent: they may make the run one of its tests. */
+  edits: boolean;
+  onTests?: () => void;
   run: AgentRunDetails;
   /** The viewer answers its calls to connections (an owner); anyone else sees that it waits. */
   answers: boolean;
@@ -770,6 +788,7 @@ function RunItem({
             ) : (
               <span className="min-w-0 flex-1 truncate text-sm text-fg-muted">{t("rowHidden")}</span>
             )}
+            {run.feedback.good + run.feedback.bad > 0 && <RatingMark feedback={run.feedback} />}
             <span className={cn("shrink-0 text-xs", failed ? "text-danger" : run.status === "awaiting_approval" ? "font-medium text-fg" : "text-fg-muted")}>
               {run.status === "awaiting_approval" && run.pending?.deferredUntil ? t("status.deferred") : run.quiet ? t("status.quiet") : t(`status.${run.status}`)}
             </span>
@@ -839,6 +858,7 @@ function RunItem({
             </div>
           )}
           {run.error && failed && <p className="text-xs break-words text-fg-faint">{run.error}</p>}
+          {(run.status === "done" || failed) && <RunFeedback workspaceId={workspaceId} agentId={agentId} run={run} edits={edits} onTests={onTests} />}
         </div>
       )}
     </li>

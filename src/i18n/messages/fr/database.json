@@ -657,7 +657,22 @@
     "oneRowHint": "Chaque ligne relie une page au plus. Les lignes qui en relient davantage les gardent jusqu’à ce qu’on les modifie.",
     "statusCheckbox": "Afficher comme case à cocher",
     "statusCheckboxHint": "Une case cochée tant que le statut est terminé. La cocher choisit le premier statut terminé, la décocher le premier statut à faire.",
-    "icon": "Icône"
+    "icon": "Icône",
+    "required": "Obligatoire",
+    "requiredHint": "Les lignes doivent avoir une valeur : une valeur ne peut pas être vidée, et les lignes ajoutées par l’IA, les agents, les automatisations et l’API doivent la fournir.",
+    "aiCheck": {
+      "entry": "Contrôle IA",
+      "hint": "Une propriété que l’IA remplit selon vos règles, pour montrer quelles lignes sont à reprendre",
+      "title": "Contrôle IA",
+      "help": "Écrivez les règles que chaque ligne doit respecter. L’IA lit les valeurs et la page de la ligne, choisit l’une des deux options et vérifie à nouveau chaque fois que la ligne change.",
+      "rules": "Règles",
+      "rulesPlaceholder": "Par exemple : nomme le problème. Dit à qui c’est destiné. Indique comment le succès est mesuré.",
+      "pass": "Conforme",
+      "fail": "À reprendre",
+      "passLabel": "Si toutes les règles sont respectées",
+      "failLabel": "Sinon",
+      "defaultName": "Contrôle"
+    }
   },
   "rowProperties": {
     "noProperties": "Aucune propriété",
@@ -670,7 +685,9 @@
     "pinned": "Propriétés épinglées",
     "showBeside": "Afficher à côté de la page",
     "showAbove": "Afficher au-dessus de la page",
-    "copyValue": "Copier {name}"
+    "copyValue": "Copier {name}",
+    "required": "Obligatoire",
+    "requiredMissing": "Obligatoire, encore vide"
   },
   "rowActivity": {
     "title": "Activité",
@@ -1186,7 +1203,9 @@
     "deleteForeverOwners": "Seuls les propriétaires de l’espace peuvent supprimer ceci définitivement. Il reste dans la corbeille, d’où il peut être restauré.",
     "invalidSlackUrl": "Ce n’est pas l’adresse d’un webhook entrant Slack (https://hooks.slack.com/services/…).",
     "oneRow": "« {property} » ne relie qu’une page. Choisissez-en une.",
-    "invalidRelationOptions": "Ces réglages de relation ne peuvent pas être enregistrés."
+    "invalidRelationOptions": "Ces réglages de relation ne peuvent pas être enregistrés.",
+    "requiredValue": "« {property} » est obligatoire : elle ne peut pas rester vide.",
+    "requiredMissing": "« {property} » est obligatoire : donnez-lui une valeur."
   },
   "formula": {
     "title": "Formule",
@@ -1586,7 +1605,8 @@
         "needThreshold": "Saisissez le nombre à comparer.",
         "needButton": "Choisissez le bouton qui la lance.",
         "needChannel": "Choisissez le canal où publier.",
-        "needChannelMessage": "Rédigez le message à publier."
+        "needChannelMessage": "Rédigez le message à publier.",
+        "badVolume": "La limite quotidienne est un nombre entier de 1 à 1000, et l’échantillon un pourcentage de 1 à 100."
       },
       "agent": "Agent",
       "chooseAgent": "Choisir un agent…",
@@ -1630,7 +1650,14 @@
       "message": "Message (facultatif)",
       "messagePlaceholder": "Par exemple : Une nouvelle commande est arrivée.",
       "relationPlaceholder": "Une variable contenant des lignes, comme {template}",
-      "clearVariable": "Utiliser une valeur au lieu d’une variable"
+      "clearVariable": "Utiliser une valeur au lieu d’une variable",
+      "agentVolume": "Volume",
+      "agentDailyLimitBefore": "Au plus",
+      "agentDailyLimitAfter": "exécutions par jour",
+      "agentNoLimit": "Aucune limite",
+      "agentSampleBefore": "Seulement sur",
+      "agentSampleAfter": "% des lignes",
+      "agentVolumeHelp": "Commencez petit pendant que l’agent gagne la confiance : les lignes au-delà de la limite ou hors de l’échantillon sont ignorées, et l’échantillon contient toujours les mêmes lignes."
     },
     "webhook": {
       "title": "Signature du webhook",
@@ -1721,7 +1748,9 @@
         "emailOff": "Les e-mails sur les lignes sont désactivés",
         "noPerson": "Ignoré : aucune modification d’une personne n’a lancé cette exécution",
         "tooLate": "Ignoré : trop longtemps après la modification pour la fêter",
-        "templateGone": "Le modèle de ligne n’existe plus"
+        "templateGone": "Le modèle de ligne n’existe plus",
+        "sampledOut": "Ignorée : la ligne est hors de l’échantillon de l’agent",
+        "dailyLimit": "Ignorée : l’agent a atteint sa limite quotidienne pour cette automatisation"
       },
       "waitingApproval": "En attente d’approbation",
       "approval": {
@@ -2525,5 +2554,11 @@
   },
   "crmSync": {
     "overwrite": "{source} est la source : les propriétés synchronisées et les titres des lignes sont réécrits à chaque synchronisation, modifiez-les donc là-bas. Les propriétés que vous ajoutez restent telles quelles, et les lignes dont l'enregistrement est supprimé à la source ne sont pas touchées."
+  },
+  "jsonSync": {
+    "button": "Synchronisé depuis un flux JSON",
+    "buttonPaused": "Synchronisation du flux JSON en pause",
+    "title": "Synchronisation du flux JSON",
+    "overwrite": "Chaque synchronisation écrit les valeurs du flux sur les propriétés synchronisées de chaque ligne ; les autres propriétés et les pages restent telles quelles. Pour lire une autre adresse ou envoyer un autre en-tête, arrêtez cette synchronisation et configurez-la à nouveau."
   }
 }

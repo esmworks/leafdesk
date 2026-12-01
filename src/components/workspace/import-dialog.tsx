@@ -9,6 +9,8 @@ import { importGoogleDocsAction } from "@/app/actions/google-docs-import";
 import { createGithubPullsSyncAction } from "@/app/actions/github-pulls-sync";
 import { createSalesforceSyncAction } from "@/app/actions/salesforce-sync";
 import { createZendeskSyncAction } from "@/app/actions/zendesk-sync";
+import { createJsonSyncAction } from "@/app/actions/json-sync";
+import { lazyPart } from "@/components/lazy-part";
 import { createIcalSyncAction } from "@/app/actions/ical-sync";
 import { createPostgresSyncAction } from "@/app/actions/postgres-sync";
 import { createGcalSyncAction } from "@/app/actions/gcal-sync";
@@ -42,12 +44,16 @@ import { GoogleDocsTab, type GoogleDocsSetup } from "./google-docs-import";
 import { GithubPullsTab, type GithubPullsSetup } from "./github-pulls-import";
 import { SalesforceTab, type SalesforceSetup } from "./salesforce-import";
 import { ZendeskTab, type ZendeskSetup } from "./zendesk-import";
+import type { JsonSetup } from "./json-import";
 import { GcalTab, type GcalSetup } from "./gcal-import";
 import { IcalTab, type IcalSetup } from "./ical-import";
 import { PostgresTab, type PostgresSetup } from "./postgres-import";
 import { SheetsTab, type SheetsSetup } from "./sheets-import";
 import { JiraTab, type JiraSetup } from "./jira-import";
 import { flattenTree, WebClipTab, type WebClipSetupChoice } from "./web-clip";
+
+/** The JSON feed tab, loaded when it first opens (lib/json-sync). */
+const JsonFeedTab = lazyPart(() => import("./json-import").then((m) => m.JsonFeedTab));
 
 const selectClass = "h-8 w-full rounded-md border border-border bg-bg px-2 text-sm outline-none focus:border-accent disabled:opacity-60";
 const labelClass = "mb-1 block text-xs font-medium text-fg-muted";
@@ -131,7 +137,7 @@ export function ImportDialog({
   const databases = flat.filter(({ node }) => node.kind === "database" && canEdit(node));
   const activeNode = tree.find((n) => n.id === activeId);
 
-  const [tab, setTab] = useState<"pages" | "docx" | "googleDocs" | "pdf" | "evernote" | "onenote" | "confluence" | "csv" | "trello" | BoardSource | "jira" | "github" | "ical" | "postgres" | "sheets" | "gcal" | "zendesk" | "salesforce" | "web">("pages");
+  const [tab, setTab] = useState<"pages" | "docx" | "googleDocs" | "pdf" | "evernote" | "onenote" | "confluence" | "csv" | "trello" | BoardSource | "jira" | "github" | "ical" | "postgres" | "sheets" | "gcal" | "zendesk" | "salesforce" | "json" | "web">("pages");
   const [destination, setDestination] = useState("");
   const [picked, setPicked] = useState<Picked[]>([]);
   // A folder that came with an Obsidian vault's settings folder (which isn't sent).
@@ -156,6 +162,7 @@ export function ImportDialog({
   const [github, setGithub] = useState<GithubPullsSetup | null>(null);
   const [zendesk, setZendesk] = useState<ZendeskSetup | null>(null);
   const [salesforce, setSalesforce] = useState<SalesforceSetup | null>(null);
+  const [jsonFeed, setJsonFeed] = useState<JsonSetup | null>(null);
   const [ical, setIcal] = useState<IcalSetup | null>(null);
   const [postgresSetup, setPostgresSetup] = useState<PostgresSetup | null>(null);
   const [sheets, setSheets] = useState<SheetsSetup | null>(null);
@@ -208,6 +215,7 @@ export function ImportDialog({
     setGithub(null);
     setZendesk(null);
     setSalesforce(null);
+    setJsonFeed(null);
     setIcal(null);
     setPostgresSetup(null);
     setSheets(null);
@@ -425,6 +433,7 @@ export function ImportDialog({
     if (tab === "github") return submitGithub();
     if (tab === "zendesk") return submitZendesk();
     if (tab === "salesforce") return submitSalesforce();
+    if (tab === "json") return submitJsonFeed();
     if (tab === "ical") return submitIcal();
     if (tab === "postgres") return submitPostgres();
     if (tab === "sheets") return submitSheets();
@@ -558,6 +567,26 @@ export function ImportDialog({
     try {
       const response = await createZendeskSyncAction({
         ...zendesk,
+        workspaceId,
+        parentId: destination || null,
+        teamspaceId: teamspaceId === undefined ? undefined : (teamspaceId ?? "private"),
+      });
+      if (!response.ok) setError(response.error);
+      else setResult(response.data);
+    } catch {
+      setError(tc("genericError"));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  /** Sets a JSON feed sync up: a server action, as nothing is uploaded. */
+  async function submitJsonFeed() {
+    if (!jsonFeed) return;
+    setBusy(true);
+    try {
+      const response = await createJsonSyncAction({
+        ...jsonFeed,
         workspaceId,
         parentId: destination || null,
         teamspaceId: teamspaceId === undefined ? undefined : (teamspaceId ?? "private"),
@@ -755,6 +784,8 @@ export function ImportDialog({
                 ? zendesk !== null && destinationValid
               : tab === "salesforce"
                 ? salesforce !== null && destinationValid
+              : tab === "json"
+                ? jsonFeed !== null && destinationValid
               : tab === "github"
                 ? github !== null && destinationValid
               : tab === "ical"
@@ -833,7 +864,7 @@ export function ImportDialog({
       ) : (
         <DialogBody className="max-h-[70vh] overflow-y-auto" aria-busy={busy}>
           <div role="tablist" aria-label={t("title")} className="inline-flex flex-wrap gap-0.5 rounded-lg bg-bg-hover p-0.5">
-            {(["pages", "docx", "googleDocs", "pdf", "evernote", "onenote", "confluence", "csv", "trello", "asana", "monday", "jira", "github", "ical", "postgres", "sheets", "gcal", "zendesk", "salesforce", "web"] as const).map((key) => (
+            {(["pages", "docx", "googleDocs", "pdf", "evernote", "onenote", "confluence", "csv", "trello", "asana", "monday", "jira", "github", "ical", "postgres", "sheets", "gcal", "zendesk", "salesforce", "json", "web"] as const).map((key) => (
               <button
                 key={key}
                 type="button"
@@ -1274,6 +1305,8 @@ export function ImportDialog({
             <ZendeskTab busy={busy} destinationPicker={destinationPicker} onSetup={setZendesk} />
           ) : tab === "salesforce" ? (
             <SalesforceTab busy={busy} destinationPicker={destinationPicker} onSetup={setSalesforce} />
+          ) : tab === "json" ? (
+            <JsonFeedTab workspaceId={workspaceId} busy={busy} destinationPicker={destinationPicker} onSetup={setJsonFeed} />
           ) : tab === "ical" ? (
             <IcalTab busy={busy} destinationPicker={destinationPicker} onSetup={setIcal} />
           ) : tab === "postgres" ? (
@@ -1494,7 +1527,7 @@ export function ImportDialog({
             {tc("cancel")}
           </Button>
           <Button variant="primary" disabled={!ready} onClick={() => void submit()}>
-            {tab === "jira" || tab === "github" || tab === "ical" || tab === "postgres" || tab === "sheets" || tab === "gcal" || tab === "zendesk" || tab === "salesforce"
+            {tab === "jira" || tab === "github" || tab === "ical" || tab === "postgres" || tab === "sheets" || tab === "gcal" || tab === "zendesk" || tab === "salesforce" || tab === "json"
               ? busy
                 ? t("jira.submitting")
                 : t("jira.submit")

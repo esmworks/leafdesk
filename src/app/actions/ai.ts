@@ -15,6 +15,7 @@ import { deleteSavedPrompt, listSavedPrompts, renameSavedPrompt, savePrompt, Sav
 import { MAX_PROMPT_NAME, MAX_PROMPT_TEXT, MAX_SAVED_PROMPTS } from "@/lib/ai-saved-prompts";
 import type { ChatDecision } from "@/server/ai-chat-approvals";
 import { isRunId, stopRun } from "@/server/ai-chat-runs";
+import { aiCheckSetup } from "@/lib/ai-checks";
 import { AutofillError, requestAutofill, setAutofill } from "@/server/ai-properties";
 import { snapshotBeforeAiEdit } from "@/server/ai-writing";
 import * as databases from "@/server/databases";
@@ -112,6 +113,27 @@ export async function addAutofillPropertyAction(databaseId: string, name: string
       await setAutofill(userId, created.id, config);
     } catch (error) {
       // Settings that don't fit: leave no half-made property behind.
+      await databases.discardProperty(userId, created.id).catch(() => {});
+      throw error;
+    }
+    const queued = rowIds.length ? await requestAutofill(userId, created.id, rowIds.slice(0, 500)) : { queued: 0, skipped: 0 };
+    return { id: created.id, ...queued };
+  });
+}
+
+/**
+ * Adds an AI check (lib/ai-checks.ts): a select with a passing and a failing option, which AI fills
+ * in from the row's values and page against `rules`, again whenever the row changes; checked for
+ * `rowIds` (the view's rows) at once.
+ */
+export async function addAiCheckPropertyAction(databaseId: string, name: string, rules: string, labels: { pass: string; fail: string }, rowIds: string[] = []) {
+  return run(async (userId) => {
+    const check = aiCheckSetup(String(name ?? ""), String(rules ?? ""), { pass: String(labels?.pass ?? ""), fail: String(labels?.fail ?? "") });
+    if (!check.ok) throw new AutofillError(check.code, "The check isn't valid");
+    const created = await databases.addProperty(userId, databaseId, { name: check.name, type: "select", options: [check.pass, check.fail] });
+    try {
+      await setAutofill(userId, created.id, check.config);
+    } catch (error) {
       await databases.discardProperty(userId, created.id).catch(() => {});
       throw error;
     }

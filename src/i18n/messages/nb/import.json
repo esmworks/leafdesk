@@ -22,7 +22,8 @@
     "googleDocs": "Google Dokumenter",
     "web": "Nettside",
     "zendesk": "Zendesk",
-    "salesforce": "Salesforce"
+    "salesforce": "Salesforce",
+    "json": "JSON-feed"
   },
   "destination": "Legg under",
   "topLevel": "Øverste nivå i arbeidsområdet",
@@ -623,6 +624,46 @@
       "invalidSite": "Det er ikke en adresse Leafdesk kan nå.",
       "invalidInput": "Fyll ut My Domain-adressen, consumer key og secret, og velg et objekt.",
       "alreadyRunning": "En synkronisering pågår. Prøv igjen om et øyeblikk."
+    }
+  },
+  "json": {
+    "help": "Hold en database i takt med hvilken som helst adresse som svarer med en liste med poster som JSON: API-et til et internt verktøy, en leverandørs eksport. Les den først: feltene som finnes, vises, og de som er verdt å beholde, foreslås.",
+    "url": "Adresse",
+    "headerName": "Headernavn (valgfritt)",
+    "headerValue": "Headerverdi",
+    "headerHelp": "En header som sendes med hver forespørsel, for eksempel en API-nøkkel. Den og adressen lagres forseglet og vises aldri.",
+    "path": "Hvor postene er (valgfritt)",
+    "pathPlaceholder": "Finnes av seg selv, eller en sti som data.items",
+    "read": "Les feeden",
+    "reading": "Leser…",
+    "found": "{count, plural, one {# post} other {# poster}} med {fields, plural, one {# felt} other {# felt}}.",
+    "proposedByModel": "KI foreslo feltene som skal beholdes; endre dem som du vil.",
+    "proposedByGuess": "Feltene som skal beholdes, er gjettet ut fra navnene; endre dem som du vil.",
+    "noFields": "Fant ingen felt å lese i postene.",
+    "keyField": "Felt som finner hver post",
+    "titleField": "Felt som navngir hver post",
+    "fields": "{count} av høyst {max} felt beholdt",
+    "propertyName": "Egenskapsnavn for {field}",
+    "kind": "Type for {field}",
+    "kinds": {
+      "text": "Tekst",
+      "number": "Tall",
+      "checkbox": "Avkrysningsboks",
+      "date": "Dato",
+      "url": "Lenke"
+    },
+    "errors": {
+      "invalidSite": "Ikke en adresse en synkronisering kan lese: oppgi en offentlig https-adresse.",
+      "invalidInput": "Noe som er oppgitt, er ugyldig: sjekk headeren og de valgte feltene.",
+      "unauthorized": "Feeden avviste forespørselen. Sjekk headeren.",
+      "forbidden": "Feeden tillater ikke denne forespørselen.",
+      "notFound": "Ingenting svarte med JSON på denne adressen.",
+      "unreachable": "Feeden kunne ikke nås eller svarte med en feil. Synkroniseringen prøver igjen neste gang.",
+      "keyGone": "Nøkkelegenskapen ble slettet eller endret type, så poster kan ikke kobles til rader.",
+      "runAsGone": "Personen som satte opp synkroniseringen, har ikke lenger en konto.",
+      "accessLost": "Personen synkroniseringen kjører som, kan ikke lenger redigere denne databasen.",
+      "alreadyRunning": "Synkroniseringen kjører allerede.",
+      "failed": "Synkroniseringen mislyktes. Den prøver igjen neste gang."
     }
   }
 }

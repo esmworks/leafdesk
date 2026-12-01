@@ -416,7 +416,9 @@
     "removeGroup": "Gruppe entfernen",
     "groupName": "Gruppenname",
     "emptyGroup": "Agenten hierher ziehen",
-    "other": "Weitere Agenten"
+    "other": "Weitere Agenten",
+    "newPipeline": "Gemeinsame Pipeline",
+    "newPipelineHint": "Eine Anfragen-Datenbank, ein Agent und die Automatisierungen dazwischen"
   },
   "agentChains": {
     "heading": "Ketten",

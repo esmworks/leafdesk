@@ -22,7 +22,8 @@
     "googleDocs": "Google Docs",
     "web": "Halaman web",
     "zendesk": "Zendesk",
-    "salesforce": "Salesforce"
+    "salesforce": "Salesforce",
+    "json": "Feed JSON"
   },
   "destination": "Letakkan di bawah",
   "topLevel": "Tingkat teratas ruang kerja",
@@ -623,6 +624,46 @@
       "invalidSite": "Itu bukan alamat yang dapat dijangkau Leafdesk.",
       "invalidInput": "Isi alamat My Domain, kunci dan rahasia konsumen, lalu pilih objek.",
       "alreadyRunning": "Sinkronisasi sedang berjalan. Coba lagi sebentar lagi."
+    }
+  },
+  "json": {
+    "help": "Jaga database tetap selaras dengan alamat mana pun yang mengembalikan daftar catatan dalam JSON: API alat internal, ekspor dari vendor. Baca dulu: kolom yang ditemukan akan dicantumkan, dan yang layak disimpan akan diusulkan.",
+    "url": "Alamat",
+    "headerName": "Nama header (opsional)",
+    "headerValue": "Nilai header",
+    "headerHelp": "Header yang dikirim bersama setiap permintaan, misalnya kunci API. Header dan alamat disimpan tersegel dan tidak pernah ditampilkan.",
+    "path": "Letak catatan (opsional)",
+    "pathPlaceholder": "Ditemukan otomatis, atau jalur seperti data.items",
+    "read": "Baca feed",
+    "reading": "Membaca…",
+    "found": "{count, plural, other {# catatan}} dengan {fields, plural, other {# kolom}}.",
+    "proposedByModel": "AI mengusulkan kolom yang disimpan; ubah sesuai keinginan.",
+    "proposedByGuess": "Kolom yang disimpan ditebak dari namanya; ubah sesuai keinginan.",
+    "noFields": "Tidak ditemukan kolom yang bisa dibaca dalam catatan.",
+    "keyField": "Kolom yang menemukan setiap catatan",
+    "titleField": "Kolom yang menamai setiap catatan",
+    "fields": "{count} dari paling banyak {max} kolom disimpan",
+    "propertyName": "Nama properti untuk {field}",
+    "kind": "Jenis {field}",
+    "kinds": {
+      "text": "Teks",
+      "number": "Angka",
+      "checkbox": "Kotak centang",
+      "date": "Tanggal",
+      "url": "Tautan"
+    },
+    "errors": {
+      "invalidSite": "Bukan alamat yang bisa dibaca sinkronisasi: berikan alamat https publik.",
+      "invalidInput": "Ada isian yang tidak valid: periksa header dan kolom yang dipilih.",
+      "unauthorized": "Feed menolak permintaan. Periksa header.",
+      "forbidden": "Feed tidak mengizinkan permintaan ini.",
+      "notFound": "Tidak ada yang menjawab dengan JSON di alamat ini.",
+      "unreachable": "Feed tidak dapat dijangkau atau menjawab dengan kesalahan. Sinkronisasi akan mencoba lagi lain kali.",
+      "keyGone": "Properti kunci dihapus atau berubah jenis, jadi catatan tidak dapat dicocokkan dengan baris.",
+      "runAsGone": "Orang yang menyiapkan sinkronisasi tidak lagi punya akun.",
+      "accessLost": "Orang yang menjalankan sinkronisasi tidak lagi dapat mengedit database ini.",
+      "alreadyRunning": "Sinkronisasi sudah berjalan.",
+      "failed": "Sinkronisasi gagal. Akan dicoba lagi lain kali."
     }
   }
 }

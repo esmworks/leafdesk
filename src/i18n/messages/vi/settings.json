@@ -413,7 +413,8 @@
       "history": "Lịch sử",
       "chat": "Trò chuyện",
       "general": "Chung",
-      "allTriggers": "Tất cả"
+      "allTriggers": "Tất cả",
+      "tests": "Kiểm thử"
     },
     "sections": {
       "instructions": "Hướng dẫn",
@@ -807,7 +808,9 @@
       "fromMail": "Email gửi {name}",
       "deferred": "Đang giữ đến khi hết giờ yên lặng ({time}); chủ sở hữu có thể phê duyệt ngay bây giờ.",
       "fromChain": "Bước {step}/{total} của chuỗi “{name}”",
-      "removedChain": "một chuỗi đã xóa"
+      "removedChain": "một chuỗi đã xóa",
+      "ratedBad": "Bị đánh giá kém",
+      "ratedGood": "Được đánh giá tốt"
     },
     "usage": {
       "thisMonth": "Tháng này: {usage}",
@@ -929,7 +932,22 @@
         "chainName": "Hãy đặt tên cho chuỗi.",
         "chainNameLength": "Tên chuỗi có tối đa 80 ký tự.",
         "chainSteps": "Một chuỗi có từ 2 đến 8 bước, mỗi bước có một tác nhân.",
-        "chainAgent": "Hãy chọn tác nhân trong không gian làm việc này mà bạn có thể sửa và chưa bị lưu trữ."
+        "chainAgent": "Hãy chọn tác nhân trong không gian làm việc này mà bạn có thể sửa và chưa bị lưu trữ.",
+        "runUnfinished": "Chỉ có thể đánh giá lần chạy đã kết thúc.",
+        "rating": "Chọn tốt hoặc kém.",
+        "feedbackNote": "Ghi chú quá dài.",
+        "draftLength": "Bản nháp quá dài.",
+        "noDraft": "Không có bản nháp.",
+        "evalInput": "Hãy viết nhiệm vụ.",
+        "evalInputLength": "Nhiệm vụ quá dài.",
+        "evalNameLength": "Tên quá dài.",
+        "evalCriteriaLength": "Tiêu chí quá dài.",
+        "tooManyEvals": "Tác tử đã có số bài kiểm thử tối đa.",
+        "evalTarget": "Chọn hướng dẫn cần kiểm thử.",
+        "noEvals": "Hãy thêm một bài kiểm thử trước.",
+        "evalRunning": "Kiểm thử đang chạy.",
+        "pipelineName": "Đặt tên cho quy trình (tối đa 80 ký tự).",
+        "pipelineJob": "Hãy viết tác tử làm gì với mỗi yêu cầu."
       },
       "noteEmpty": "Hãy viết điều tác tử nên ghi nhớ.",
       "noteTooLong": "Một ghi chú có tối đa {max} ký tự.",
@@ -1214,6 +1232,96 @@
       "setupRest": "REST API",
       "setupRestHelp": "Tác nhân có mã token đọc công việc bằng yêu cầu này. Đặt LEAFDESK_TOKEN thành mã token.",
       "setupLimits": "Chỉ ứng dụng hoặc mã token được gắn ở đây mới có thể hành động như tác nhân này. Ngắt kết nối, tạm dừng hoặc lưu trữ tác nhân sẽ chấm dứt quyền truy cập ngay."
+    },
+    "feedback": {
+      "question": "Kết quả thế nào?",
+      "good": "Tốt",
+      "bad": "Kém",
+      "note": "Ghi chú",
+      "notePlaceholderBad": "Điều gì đã sai? Những người phụ trách tác tử sẽ đọc ghi chú này.",
+      "notePlaceholderGood": "Điều gì làm tốt? (không bắt buộc)",
+      "saveNote": "Lưu ghi chú",
+      "addTest": "Biến thành bài kiểm thử",
+      "testAdded": "Đã thêm vào kiểm thử",
+      "openTests": "Mở kiểm thử",
+      "summary": "Đánh giá trong {days} ngày qua:",
+      "goodShare": "{share}% tốt",
+      "badNotes": "{count, plural, other {# ghi chú về các lần chạy kém}}"
+    },
+    "tests": {
+      "help": "Kiểm thử cho thấy tác tử có còn làm tốt công việc sau một thay đổi hay không. Mỗi bài kiểm thử là một nhiệm vụ và mô tả bằng lời về điều một câu trả lời tốt làm được; một mô hình chấm từng câu trả lời. Kiểm thử chạy không có công cụ: không đọc và không thay đổi gì.",
+      "cases": "{count, plural, =0 {Kiểm thử} other {# bài kiểm thử}}",
+      "add": "Thêm bài kiểm thử",
+      "empty": "Chưa có bài kiểm thử nào. Hãy thêm những nhiệm vụ nó phải làm đúng, hoặc biến một lần chạy bị đánh giá kém thành bài kiểm thử từ mục Lần chạy.",
+      "untitled": "Bài kiểm thử {number}",
+      "criteriaShort": "Câu trả lời tốt:",
+      "noCriteria": "Không có tiêu chí: bạn tự đọc câu trả lời.",
+      "edit": "Sửa bài kiểm thử",
+      "delete": "Xóa bài kiểm thử",
+      "confirmDelete": "Xóa bài kiểm thử này?",
+      "name": "Tên (không bắt buộc)",
+      "namePlaceholder": "Tóm tắt ngắn về tình huống",
+      "input": "Nhiệm vụ",
+      "inputPlaceholder": "Nhiệm vụ như ai đó sẽ giao cho tác tử",
+      "criteria": "Điều một câu trả lời tốt làm được",
+      "criteriaPlaceholder": "Ví dụ: nêu tên khách hàng, chỉ đề nghị hoàn tiền trong vòng 30 ngày, dưới 150 từ",
+      "runs": "Các lần chạy kiểm thử",
+      "target": "Hướng dẫn cần kiểm thử",
+      "run": "{count, plural, other {Chạy # bài kiểm thử}}",
+      "running": "Đang chạy…",
+      "runNote": "Mỗi bài kiểm thử hỏi mô hình hai lần (câu trả lời và chấm điểm), và được tính vào mức dùng hằng tháng của tác tử.",
+      "noRuns": "Chưa có lần chạy kiểm thử nào.",
+      "comparison": "Kết quả các lần chạy kiểm thử gần nhất, theo từng bài",
+      "test": "Bài kiểm thử",
+      "score": "Đạt {passed}/{total}",
+      "progress": "Xong {done}/{total}",
+      "failed": "Đã dừng",
+      "removedTest": "Bài kiểm thử đã xóa",
+      "judgeUnclear": "Không đọc được câu trả lời của người chấm.",
+      "noAnswer": "Không có câu trả lời.",
+      "answer": "Câu trả lời",
+      "targets": {
+        "current": "Hướng dẫn hiện tại",
+        "draft": "Bản nháp",
+        "version": "Phiên bản {number}"
+      },
+      "verdicts": {
+        "pass": "Đạt",
+        "fail": "Không đạt",
+        "unjudged": "Chưa chấm",
+        "error": "Lỗi"
+      },
+      "draft": {
+        "title": "Bản nháp hướng dẫn",
+        "help": "Sửa hướng dẫn ở đây và chạy kiểm thử với chúng trước khi mọi lần chạy nhận được. Xuất bản sẽ lưu chúng làm hướng dẫn của tác tử.",
+        "start": "Bắt đầu bản nháp",
+        "published": "Đã xuất bản: các lần chạy của tác tử giờ làm theo hướng dẫn này.",
+        "savedBy": "{name} đã lưu, {time}.",
+        "same": "Giống với hướng dẫn hiện tại.",
+        "save": "Lưu bản nháp",
+        "saveFirst": "Hãy lưu bản nháp trước",
+        "test": "Chạy kiểm thử với bản nháp",
+        "publish": "Xuất bản",
+        "confirmPublish": "Xuất bản bản nháp? Từ nay các lần chạy của tác tử sẽ làm theo nó.",
+        "discard": "Bỏ bản nháp",
+        "confirmDiscard": "Bỏ bản nháp?"
+      }
+    },
+    "pipeline": {
+      "title": "Thiết lập quy trình dùng chung",
+      "help": "Quy trình dùng chung gom về một nơi những việc nhóm bạn yêu cầu lặp đi lặp lại: ai cũng thêm yêu cầu dưới dạng một hàng, và một tác tử thực hiện. Bạn chăm lo cho tác tử (hướng dẫn, kiểm thử và đánh giá); mọi người khác chỉ cần thêm hàng.",
+      "name": "Tên",
+      "namePlaceholder": "Ví dụ: Bản trình bày, Ghi chú phát hành, Câu hỏi dữ liệu",
+      "job": "Tác tử làm gì với mỗi yêu cầu",
+      "jobPlaceholder": "Ví dụ: Làm bản trình bày theo phong cách của chúng tôi từ yêu cầu: một trang tiêu đề, tối đa mười trang nội dung và một trang kết. Dùng trang hướng dẫn thương hiệu.",
+      "makes": "Những gì được tạo",
+      "parts": {
+        "database": "Một cơ sở dữ liệu trong không gian của nhóm, có Trạng thái, Kết quả và Người yêu cầu, cùng một bảng theo trạng thái",
+        "agent": "Một tác tử với các hướng dẫn này, bạn có thể kiểm thử và thay đổi",
+        "automation": "Một tự động hóa chạy tác tử với mỗi yêu cầu mới và đánh dấu Đang làm",
+        "notify": "Một thông báo cho người yêu cầu khi yêu cầu Xong"
+      },
+      "create": "Thiết lập"
     }
   },
   "analytics": {

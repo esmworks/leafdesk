@@ -413,7 +413,8 @@
       "history": "Verlauf",
       "chat": "Chat",
       "general": "Allgemein",
-      "allTriggers": "Alle"
+      "allTriggers": "Alle",
+      "tests": "Tests"
     },
     "sections": {
       "instructions": "Anweisungen",
@@ -807,7 +808,9 @@
       "fromMail": "E-Mail an {name}",
       "deferred": "Wartet bis zum Ende seiner Ruhezeit ({time}); ein Inhaber kann ihn jetzt freigeben.",
       "fromChain": "Schritt {step} von {total} der Kette „{name}“",
-      "removedChain": "eine gelöschte Kette"
+      "removedChain": "eine gelöschte Kette",
+      "ratedBad": "Als schlecht bewertet",
+      "ratedGood": "Als gut bewertet"
     },
     "usage": {
       "thisMonth": "Diesen Monat: {usage}",
@@ -929,7 +932,22 @@
         "chainName": "Gib der Kette einen Namen.",
         "chainNameLength": "Der Name einer Kette darf höchstens 80 Zeichen haben.",
         "chainSteps": "Eine Kette hat 2 bis 8 Schritte, jeder mit einem Agenten.",
-        "chainAgent": "Wähl Agenten dieses Workspaces, die du bearbeiten kannst und die nicht archiviert sind."
+        "chainAgent": "Wähl Agenten dieses Workspaces, die du bearbeiten kannst und die nicht archiviert sind.",
+        "runUnfinished": "Nur ein abgeschlossener Durchlauf kann bewertet werden.",
+        "rating": "Wählen Sie gut oder schlecht.",
+        "feedbackNote": "Die Notiz ist zu lang.",
+        "draftLength": "Der Entwurf ist zu lang.",
+        "noDraft": "Es gibt keinen Entwurf.",
+        "evalInput": "Schreiben Sie die Aufgabe.",
+        "evalInputLength": "Die Aufgabe ist zu lang.",
+        "evalNameLength": "Der Name ist zu lang.",
+        "evalCriteriaLength": "Die Kriterien sind zu lang.",
+        "tooManyEvals": "Der Agent hat bereits so viele Tests wie möglich.",
+        "evalTarget": "Wählen Sie, welche Anweisungen getestet werden.",
+        "noEvals": "Fügen Sie zuerst einen Test hinzu.",
+        "evalRunning": "Die Tests laufen bereits.",
+        "pipelineName": "Geben Sie der Pipeline einen Namen (bis zu 80 Zeichen).",
+        "pipelineJob": "Beschreiben Sie, was der Agent mit jeder Anfrage tut."
       },
       "noteEmpty": "Schreiben Sie, was sich der Agent merken soll.",
       "noteTooLong": "Eine Notiz darf höchstens {max} Zeichen haben.",
@@ -1214,6 +1232,96 @@
       "setupRest": "REST-API",
       "setupRestHelp": "Ein Agent mit Token liest seine Arbeit mit dieser Anfrage. Setzen Sie LEAFDESK_TOKEN auf das Token.",
       "setupLimits": "Nur die hier gebundene App oder das Token kann als dieser Agent handeln. Trennen, Pausieren oder Archivieren des Agenten beendet den Zugriff sofort."
+    },
+    "feedback": {
+      "question": "Wie war das Ergebnis?",
+      "good": "Gut",
+      "bad": "Schlecht",
+      "note": "Notiz",
+      "notePlaceholderBad": "Was ist schiefgelaufen? Wer den Agenten betreut, liest das.",
+      "notePlaceholderGood": "Was war gut? (optional)",
+      "saveNote": "Notiz speichern",
+      "addTest": "Als Test übernehmen",
+      "testAdded": "Zu den Tests hinzugefügt",
+      "openTests": "Tests öffnen",
+      "summary": "Bewertet in den letzten {days} Tagen:",
+      "goodShare": "{share} % gut",
+      "badNotes": "{count, plural, one {# Notiz zu einem schlechten Durchlauf} other {# Notizen zu schlechten Durchläufen}}"
+    },
+    "tests": {
+      "help": "Tests zeigen, ob der Agent seine Arbeit nach einer Änderung noch gut macht. Jeder Test ist eine Aufgabe und, in Worten, was eine gute Antwort tut; ein Modell bewertet jede Antwort. Tests laufen ohne Werkzeuge: Sie lesen und ändern nichts.",
+      "cases": "{count, plural, =0 {Tests} one {# Test} other {# Tests}}",
+      "add": "Test hinzufügen",
+      "empty": "Noch keine Tests. Fügen Sie die Aufgaben hinzu, die er richtig machen muss, oder machen Sie unter „Durchläufe“ aus einem schlecht bewerteten Durchlauf einen.",
+      "untitled": "Test {number}",
+      "criteriaShort": "Eine gute Antwort:",
+      "noCriteria": "Keine Kriterien: Sie lesen die Antwort selbst.",
+      "edit": "Test bearbeiten",
+      "delete": "Test löschen",
+      "confirmDelete": "Diesen Test löschen?",
+      "name": "Name (optional)",
+      "namePlaceholder": "Eine kurze Beschreibung des Falls",
+      "input": "Aufgabe",
+      "inputPlaceholder": "Die Aufgabe, wie jemand sie dem Agenten geben würde",
+      "criteria": "Was eine gute Antwort tut",
+      "criteriaPlaceholder": "Zum Beispiel: nennt den Kunden, bietet eine Erstattung nur innerhalb von 30 Tagen an, bleibt unter 150 Wörtern",
+      "runs": "Testdurchläufe",
+      "target": "Zu testende Anweisungen",
+      "run": "{count, plural, one {# Test ausführen} other {# Tests ausführen}}",
+      "running": "Läuft…",
+      "runNote": "Jeder Test fragt das Modell zweimal (Antwort und Bewertung); das zählt zur monatlichen Nutzung des Agenten.",
+      "noRuns": "Noch keine Testdurchläufe.",
+      "comparison": "Ergebnisse der letzten Testdurchläufe, Test für Test",
+      "test": "Test",
+      "score": "{passed}/{total} bestanden",
+      "progress": "{done} von {total} erledigt",
+      "failed": "Abgebrochen",
+      "removedTest": "Gelöschter Test",
+      "judgeUnclear": "Die Antwort der Bewertung war nicht lesbar.",
+      "noAnswer": "Keine Antwort.",
+      "answer": "Antwort",
+      "targets": {
+        "current": "Aktuelle Anweisungen",
+        "draft": "Entwurf",
+        "version": "Version {number}"
+      },
+      "verdicts": {
+        "pass": "Bestanden",
+        "fail": "Nicht bestanden",
+        "unjudged": "Nicht bewertet",
+        "error": "Fehler"
+      },
+      "draft": {
+        "title": "Entwurf der Anweisungen",
+        "help": "Ändern Sie die Anweisungen hier und führen Sie die Tests damit aus, bevor alle Durchläufe sie erhalten. Veröffentlichen speichert sie als Anweisungen des Agenten.",
+        "start": "Entwurf beginnen",
+        "published": "Veröffentlicht: Die Durchläufe des Agenten folgen jetzt diesen Anweisungen.",
+        "savedBy": "Gespeichert von {name}, {time}.",
+        "same": "Gleich wie die aktuellen Anweisungen.",
+        "save": "Entwurf speichern",
+        "saveFirst": "Speichern Sie zuerst den Entwurf",
+        "test": "Tests mit dem Entwurf ausführen",
+        "publish": "Veröffentlichen",
+        "confirmPublish": "Entwurf veröffentlichen? Die Durchläufe des Agenten folgen ihm ab jetzt.",
+        "discard": "Entwurf verwerfen",
+        "confirmDiscard": "Entwurf verwerfen?"
+      }
+    },
+    "pipeline": {
+      "title": "Gemeinsame Pipeline einrichten",
+      "help": "Eine gemeinsame Pipeline bündelt Arbeit, die Ihr Team immer wieder anfragt, an einem Ort: Jeder trägt eine Anfrage als Zeile ein, und ein Agent erledigt sie. Sie kümmern sich um den Agenten (Anweisungen, Tests und Bewertungen); alle anderen tragen nur Zeilen ein.",
+      "name": "Name",
+      "namePlaceholder": "Zum Beispiel: Präsentationen, Versionshinweise, Datenfragen",
+      "job": "Was der Agent mit jeder Anfrage tut",
+      "jobPlaceholder": "Zum Beispiel: Erstelle aus der Anfrage eine Präsentation in unserem Stil: eine Titelfolie, höchstens zehn Inhaltsfolien und eine Schlussfolie. Nutze die Seite mit dem Markenleitfaden.",
+      "makes": "Was angelegt wird",
+      "parts": {
+        "database": "Eine Datenbank im Bereich des Teams mit Status, Ergebnis und Angefragt von, und ein Board nach Status",
+        "agent": "Ein Agent mit diesen Anweisungen, die Sie testen und ändern können",
+        "automation": "Eine Automatisierung, die den Agenten bei jeder neuen Anfrage ausführt und sie auf In Arbeit setzt",
+        "notify": "Eine Benachrichtigung an den Anfragenden, wenn die Anfrage erledigt ist"
+      },
+      "create": "Einrichten"
     }
   },
   "analytics": {

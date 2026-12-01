@@ -15,6 +15,7 @@ import {
   ArrowLeftToLine,
   ArrowRightToLine,
   ArrowUp,
+  Asterisk,
   Bell,
   Bot,
   BotOff,
@@ -44,6 +45,7 @@ import {
   RefreshCw,
   Rows3,
   Settings2,
+  ShieldCheck,
   Sigma,
   SquareCheck,
   Trash2,
@@ -58,7 +60,8 @@ import { Fragment, useEffect, useId, useRef, useState } from "react";
 import { useReorderDrag, type ReorderDragHandlers } from "@/components/use-reorder-drag";
 import { useDirection } from "@/components/direction";
 import { Button, cn, Input, MenuItem, MenuSeparator } from "@/components/ui";
-import { isComputed, isDerived, PROPERTY_TYPES, STATUS_GROUPS, type StatusGroup } from "@/lib/property-types";
+import { lazyPart } from "@/components/lazy-part";
+import { isComputed, isDerived, isRequirable, PROPERTY_TYPES, STATUS_GROUPS, type StatusGroup } from "@/lib/property-types";
 import type { RowButtonOptions } from "@/lib/row-buttons";
 import { pageLabel } from "@/lib/labels";
 import { canRestrict } from "@/lib/property-access";
@@ -94,6 +97,8 @@ import type { DerivedInput, Property, PropertyType, RelationInput, RollupInput, 
 const NumberFormatEditor = dynamic(() => import("./number-format-menu").then((m) => m.NumberFormatEditor));
 const NumberDisplayEditor = dynamic(() => import("./number-format-menu").then((m) => m.NumberDisplayEditor));
 const RowButtonEditor = dynamic(() => import("./row-button-menu").then((m) => m.RowButtonEditor));
+/** An AI check's form (lib/ai-checks.ts), loaded when it is picked. */
+const AiCheckForm = lazyPart(() => import("./ai-check-form").then((m) => m.AiCheckForm));
 
 /**
  * Name + type picker used by the table "+" header and the row page "Add property". The name also
@@ -104,18 +109,21 @@ const RowButtonEditor = dynamic(() => import("./row-button-menu").then((m) => m.
 export function AddPropertyPanel({
   onCreate,
   onCreateAutofill,
+  onCreateAiCheck,
   onDone,
 }: {
   onCreate: (name: string, type: PropertyType, relation?: RelationInput, derived?: DerivedInput) => void | Promise<unknown>;
   /** Adds a text property that AI fills in (see ai-autofill.tsx); omitted when AI isn't available. */
   onCreateAutofill?: (name: string, config: AiAutofillConfig) => void | Promise<unknown>;
+  /** Adds an AI check (lib/ai-checks.ts); omitted when AI isn't available. */
+  onCreateAiCheck?: (name: string, rules: string, labels: { pass: string; fail: string }) => void | Promise<unknown>;
   onDone: () => void;
 }) {
   const t = useTranslations("database.propertyMenu");
   const ta = useTranslations("ai.autofill");
   const typeLabel = useNewPropertyKindLabel();
   const [name, setName] = useState("");
-  const [step, setStep] = useState<"type" | "relation" | "formula" | "rollup" | "unique_id" | "autofill">("type");
+  const [step, setStep] = useState<"type" | "relation" | "formula" | "rollup" | "unique_id" | "autofill" | "check">("type");
   const input = useRef<HTMLInputElement>(null);
   const listId = useId();
   useEffect(() => input.current?.focus(), []);
@@ -151,6 +159,18 @@ export function AddPropertyPanel({
         onBack={() => setStep("type")}
         onSave={(config) => {
           void onCreateAutofill(name.trim() || ta(`defaultNames.${config.mode}`), config);
+          onDone();
+        }}
+      />
+    );
+  }
+  if (step === "check" && onCreateAiCheck) {
+    return (
+      <AiCheckForm
+        name={name.trim()}
+        onBack={() => setStep("type")}
+        onSave={(checkName, rules, labels) => {
+          void onCreateAiCheck(checkName, rules, labels);
           onDone();
         }}
       />
@@ -264,6 +284,11 @@ export function AddPropertyPanel({
           <MenuItem icon={<Bot className="h-3.5 w-3.5" />} onClick={() => setStep("autofill")}>
             {ta("addEntry")}
           </MenuItem>
+          {onCreateAiCheck && (
+            <MenuItem icon={<ShieldCheck className="h-3.5 w-3.5" />} title={t("aiCheck.hint")} onClick={() => setStep("check")}>
+              {t("aiCheck.entry")}
+            </MenuItem>
+          )}
         </>
       )}
     </div>
@@ -346,6 +371,7 @@ export type PropertyMenuActions = {
   setOnePerson?: (on: boolean) => void;
   /** Text, numbers, emails, URLs and phone numbers: whether no two rows may hold the same value (lib/unique-values). */
   setUnique?: (on: boolean) => void;
+  setRequired?: (on: boolean) => void;
   /** Statuses: whether they show as a checkbox ticked for done options. */
   setStatusCheckbox?: (on: boolean) => void;
   /** Relations: whether a row links one row at most. */
@@ -869,6 +895,18 @@ export function PropertyMenu({
           onClick={run(() => actions.setUnique?.(!prop.options.unique))}
         >
           {t("uniqueValues")}
+        </MenuItem>
+      ),
+      prop && isRequirable(prop.type) && actions.setRequired && (
+        <MenuItem
+          key="required"
+          icon={icon(Asterisk)}
+          pressed={Boolean(prop.options.required)}
+          trailing={prop.options.required ? icon(Check) : undefined}
+          title={t("requiredHint")}
+          onClick={run(() => actions.setRequired?.(!prop.options.required))}
+        >
+          {t("required")}
         </MenuItem>
       ),
       isAutofillType(prop?.type) && actions.setAutofill && (

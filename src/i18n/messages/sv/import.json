@@ -22,7 +22,8 @@
     "googleDocs": "Google Dokument",
     "web": "Webbsida",
     "zendesk": "Zendesk",
-    "salesforce": "Salesforce"
+    "salesforce": "Salesforce",
+    "json": "JSON-flöde"
   },
   "destination": "Placera under",
   "topLevel": "Arbetsytans översta nivå",
@@ -623,6 +624,46 @@
       "invalidSite": "Det är ingen adress som Leafdesk kan nå.",
       "invalidInput": "Fyll i My Domain-adressen, consumer key och secret och välj ett objekt.",
       "alreadyRunning": "En synk pågår. Försök igen om en stund."
+    }
+  },
+  "json": {
+    "help": "Håll en databas i takt med vilken adress som helst som svarar med en lista med poster som JSON: ett internt verktygs API, en leverantörs export. Läs den först: de fält som hittas listas, och de som är värda att behålla föreslås.",
+    "url": "Adress",
+    "headerName": "Rubriknamn (valfritt)",
+    "headerValue": "Rubrikvärde",
+    "headerHelp": "En rubrik som skickas med varje begäran, till exempel en API-nyckel. Den och adressen sparas förseglade och visas aldrig.",
+    "path": "Var posterna finns (valfritt)",
+    "pathPlaceholder": "Hittas av sig själv, eller en sökväg som data.items",
+    "read": "Läs flödet",
+    "reading": "Läser…",
+    "found": "{count, plural, one {# post} other {# poster}} med {fields, plural, one {# fält} other {# fält}}.",
+    "proposedByModel": "AI föreslog fälten att behålla; ändra dem som du vill.",
+    "proposedByGuess": "Fälten att behålla gissades utifrån namnen; ändra dem som du vill.",
+    "noFields": "Inga läsbara fält hittades i posterna.",
+    "keyField": "Fält som hittar varje post",
+    "titleField": "Fält som namnger varje post",
+    "fields": "{count} av högst {max} fält behålls",
+    "propertyName": "Egenskapsnamn för {field}",
+    "kind": "Typ av {field}",
+    "kinds": {
+      "text": "Text",
+      "number": "Tal",
+      "checkbox": "Kryssruta",
+      "date": "Datum",
+      "url": "Länk"
+    },
+    "errors": {
+      "invalidSite": "Inte en adress som en synkronisering kan läsa: ange en offentlig https-adress.",
+      "invalidInput": "Något som angetts är ogiltigt: kontrollera rubriken och de valda fälten.",
+      "unauthorized": "Flödet avvisade begäran. Kontrollera rubriken.",
+      "forbidden": "Flödet tillåter inte den här begäran.",
+      "notFound": "Inget svarade med JSON på den här adressen.",
+      "unreachable": "Flödet kunde inte nås eller svarade med ett fel. Synkroniseringen försöker igen nästa gång.",
+      "keyGone": "Nyckelegenskapen togs bort eller bytte typ, så poster kan inte matchas mot rader.",
+      "runAsGone": "Personen som satte upp synkroniseringen har inte längre något konto.",
+      "accessLost": "Personen som synkroniseringen körs som kan inte längre redigera den här databasen.",
+      "alreadyRunning": "Synkroniseringen körs redan.",
+      "failed": "Synkroniseringen misslyckades. Den försöker igen nästa gång."
     }
   }
 }

@@ -416,7 +416,9 @@
     "removeGroup": "Remover grupo",
     "groupName": "Nome do grupo",
     "emptyGroup": "Arraste agentes para cá",
-    "other": "Outros agentes"
+    "other": "Outros agentes",
+    "newPipeline": "Fluxo compartilhado",
+    "newPipelineHint": "Um banco de pedidos, um agente e as automações que os ligam"
   },
   "agentChains": {
     "heading": "Cadeias",

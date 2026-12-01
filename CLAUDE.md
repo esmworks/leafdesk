@@ -105,6 +105,10 @@ BlockNote on Yjs; Tailwind v4; next-intl. Node 24, pnpm 11. A separate Electron 
   code: an inserted row always gets the next number (the value it brings is dropped) and an
   update keeps the old one. Copies that must keep their numbers (a duplicated database, a restored
   backup) insert the rows before the property; `server/unique-ids.ts` checks prefixes.
+  Required values (`options.required`, rules in `lib/required-values.ts`, the types `lib/property-types.ts` `isRequirable`): `normalizeRowProperties`
+  refuses emptying one, and writes that give a row's values at once pass `createRows`'
+  `requireFilled` (or `templates.createRow`'s, or call `databases.requireFilled`); rows made in the
+  app start empty. An AI check (`lib/ai-checks.ts`) is AI autofill on a two-option select.
   Unique values (`options.unique`) are kept by Postgres too (`drizzle/0149_unique_values.sql`,
   table `unique_value`): a write repeating another live row's value fails with 23505 on
   `unique_value_key_idx` (on `md5(key)` since 0151; the triggers raise the readable detail first),
@@ -437,6 +441,13 @@ BlockNote on Yjs; Tailwind v4; next-intl. Node 24, pnpm 11. A separate Electron 
   edit is routed to its manager (`routeForPerson`: chat state `viaManager`, mentions in pages and
   channels). The team columns stay out of agent versions (`AGENT_SETTINGS_LEFT_OUT`), since a
   restore writes columns unchecked.
+  Shared pipelines (`agents/pipeline.ts`): a request database, its agent and two automations made
+  in one step through the ordinary functions, texts in agentTemplates.json `pipeline`.
+  Run ratings and tests: `agents/feedback.ts` (`agent_run_feedback`, read beside `listAgentRuns`
+  in the action, not in `viewRuns`) and `agents/evals.ts` (pure `lib/agent-quality.ts`): a test
+  answers through `agentSystemPrompt` with no tools, in this process after the request (a row left
+  `running` reads as failed after `STALE_MS`), judged by feature `agent.eval`; a draft of the
+  instructions is `agent_draft`, kept off the agent's row so versions and copies never carry it.
   External agents (`workspace_agent.kind = 'external'`, `agents/external.ts`, pure `lib/external-agents.ts`,
   MCP tools `mcp/external-agents.ts`, REST `GET`/`PATCH /assigned-work`): an outside MCP client or token
   works as the agent's user but nothing runs here, so every starter of runs filters `kind = internal`
@@ -558,7 +569,7 @@ BlockNote on Yjs; Tailwind v4; next-intl. Node 24, pnpm 11. A separate Electron 
   `say.ts` `translatorFor`; a comment's notification has *Reply* (`notify.ts` `replyToComment`, asked in `bot.ts` `notesAsked`); links in `channel_link` (`links.ts`), one per
   person and app; the notification preferences' `…_telegram` columns mean every chat app;
   `/agent` chats with an agent: `agent-chat.ts`, following its run as `chatTurn` and `followRun` show it, in the agent's latest conversation; a message queued behind a run no follow watches starts a waiter, `watched`, that follows only the queue's run), synced databases (own
-  `database_sync` table, `source` jira, github, ical, gcal, postgres, sheets, zendesk or salesforce; the runs and the one-minute sweep
+  `database_sync` table, `source` jira, github, ical, gcal, postgres, sheets, zendesk, salesforce or json; the runs and the one-minute sweep
   are `jira-sync/run.ts` for all, rows written by `synced-rows.ts`, errors are `JiraError` codes;
   Jira in `jira-sync/` and `src/lib/jira-sync.ts`, GitHub pull requests in `github-pulls/` and
   `src/lib/github-pulls-sync.ts`, people matched by their `account` with provider github;
@@ -576,6 +587,8 @@ BlockNote on Yjs; Tailwind v4; next-intl. Node 24, pnpm 11. A separate Electron 
   them before reading (sheets: `planWrites`; gcal: `writeBack`), leaving fields still waiting
   out of what it reads; a change asks `startDatabaseSyncs` through `globalThis.__leafdeskSyncsSoon`
   to run within seconds, and `server/sync-write-status.ts` is what the database's toolbar shows),
+  any JSON feed in `json-sync/` and `src/lib/json-sync.ts` (the fields found in the records; the
+  fast model proposes which to keep in `propose.ts`, `checkProposal` holds it to them),
   Zendesk tickets in `zendesk-sync/` and `src/lib/zendesk-sync.ts`, Salesforce objects in
   `salesforce-sync/` and `src/lib/salesforce-sync.ts` (client credentials, no OAuth callback; for both
   the `query` column is the run's state, the newest change seen and a count, written by the run
@@ -1001,7 +1014,8 @@ plus the `scripts/*-e2e.ts` of the area you touched (`pnpm tsx scripts/<name>-e2
   agents, agent-api, agent-approvers, agent-chat, agent-copy, agent-handoff, agent-memory, agent-mention, desktop-files,
   agent-schedule, agent-sharing, agent-guardrails, agent-skills, agent-channel, automation, button, row-buttons, timed-automation, schedule, concurrent-writes,
   row-activity, row-follow, row-mail, ai-reminders, work-blocks, booking, web-links, discussions, page-approvals, message-polls, follow-ups (starts its own GreenMail container
-  unless given ports), page-watch, page-webhooks, quizzes, verify, wins-log, jira-sync, github-pulls-sync, sheets-sync, sprints. `connector-e2e` starts its own `next dev` against
+  unless given ports), page-watch, page-webhooks, quizzes, verify, wins-log, jira-sync, github-pulls-sync, sheets-sync, json-sync, sprints, agent-quality,
+  agent-volume, agent-pipeline, required-values. `connector-e2e` starts its own `next dev` against
   `<database>_peer`, which must exist; no other dev server may run in the same checkout.
 - Each script's header says what it needs. `.github/workflows/ci.yml` shows the env each step gets;
   not every e2e script is in CI.

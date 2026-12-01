@@ -657,7 +657,22 @@
     "oneRowHint": "Mỗi hàng chỉ liên kết tối đa một trang. Các hàng đang liên kết nhiều trang sẽ giữ nguyên cho đến khi được thay đổi.",
     "statusCheckbox": "Hiển thị dạng ô đánh dấu",
     "statusCheckboxHint": "Ô được đánh dấu khi trạng thái đã xong. Đánh dấu sẽ chọn trạng thái xong đầu tiên, bỏ đánh dấu sẽ chọn trạng thái cần làm đầu tiên.",
-    "icon": "Biểu tượng"
+    "icon": "Biểu tượng",
+    "required": "Bắt buộc",
+    "requiredHint": "Hàng phải có giá trị: không thể xóa trống giá trị, và các hàng do AI, tác tử, tự động hóa và API thêm phải cung cấp giá trị đó.",
+    "aiCheck": {
+      "entry": "Kiểm tra bằng AI",
+      "hint": "Thuộc tính do AI điền theo quy tắc bạn viết, để cho thấy hàng nào cần chỉnh sửa",
+      "title": "Kiểm tra bằng AI",
+      "help": "Hãy viết các quy tắc mà mỗi hàng cần đáp ứng. AI đọc giá trị và trang của hàng, chọn một trong hai tùy chọn và kiểm tra lại mỗi khi hàng thay đổi.",
+      "rules": "Quy tắc",
+      "rulesPlaceholder": "Ví dụ: Nêu rõ vấn đề. Nói rõ dành cho ai. Nêu cách đo lường thành công.",
+      "pass": "Đạt",
+      "fail": "Cần chỉnh sửa",
+      "passLabel": "Khi đáp ứng mọi quy tắc",
+      "failLabel": "Nếu không",
+      "defaultName": "Kiểm tra"
+    }
   },
   "rowProperties": {
     "noProperties": "Không có thuộc tính",
@@ -670,7 +685,9 @@
     "pinned": "Thuộc tính đã ghim",
     "showBeside": "Hiển thị bên cạnh trang",
     "showAbove": "Hiển thị phía trên trang",
-    "copyValue": "Sao chép {name}"
+    "copyValue": "Sao chép {name}",
+    "required": "Bắt buộc",
+    "requiredMissing": "Bắt buộc, vẫn còn trống"
   },
   "rowActivity": {
     "title": "Hoạt động",
@@ -1186,7 +1203,9 @@
     "deleteForeverOwners": "Chỉ chủ sở hữu không gian làm việc mới xóa vĩnh viễn được mục này. Nó vẫn ở trong thùng rác và có thể khôi phục từ đó.",
     "invalidSlackUrl": "Không phải địa chỉ webhook đến của Slack (https://hooks.slack.com/services/…).",
     "oneRow": "“{property}” chỉ liên kết một trang. Hãy chọn một.",
-    "invalidRelationOptions": "Không thể lưu các cài đặt quan hệ này."
+    "invalidRelationOptions": "Không thể lưu các cài đặt quan hệ này.",
+    "requiredValue": "“{property}” là bắt buộc: không được để trống.",
+    "requiredMissing": "“{property}” là bắt buộc: hãy nhập giá trị."
   },
   "formula": {
     "title": "Công thức",
@@ -1586,7 +1605,8 @@
         "needThreshold": "Hãy nhập số để so sánh.",
         "needButton": "Chọn nút chạy nó.",
         "needChannel": "Hãy chọn kênh để đăng.",
-        "needChannelMessage": "Hãy viết tin nhắn cần đăng."
+        "needChannelMessage": "Hãy viết tin nhắn cần đăng.",
+        "badVolume": "Giới hạn hằng ngày là số nguyên từ 1 đến 1000, còn mẫu là phần trăm từ 1 đến 100."
       },
       "agent": "Tác tử",
       "chooseAgent": "Chọn một tác tử…",
@@ -1630,7 +1650,14 @@
       "message": "Thông điệp (không bắt buộc)",
       "messagePlaceholder": "Ví dụ: Có một đơn hàng mới.",
       "relationPlaceholder": "Một biến chứa các hàng, chẳng hạn {template}",
-      "clearVariable": "Dùng một giá trị thay cho biến"
+      "clearVariable": "Dùng một giá trị thay cho biến",
+      "agentVolume": "Khối lượng",
+      "agentDailyLimitBefore": "Tối đa",
+      "agentDailyLimitAfter": "lần chạy mỗi ngày",
+      "agentNoLimit": "Không giới hạn",
+      "agentSampleBefore": "Chỉ trên",
+      "agentSampleAfter": "% số hàng",
+      "agentVolumeHelp": "Hãy bắt đầu nhỏ trong khi tác tử tạo dựng lòng tin: các hàng vượt giới hạn hoặc nằm ngoài mẫu sẽ bị bỏ qua, và mẫu luôn gồm cùng các hàng."
     },
     "webhook": {
       "title": "Ký webhook",
@@ -1721,7 +1748,9 @@
         "emailOff": "Email trên hàng đã bị tắt",
         "noPerson": "Đã bỏ qua: không có thay đổi của ai đã bắt đầu lần chạy này",
         "tooLate": "Đã bỏ qua: quá lâu sau thay đổi để ăn mừng",
-        "templateGone": "Mẫu hàng không còn tồn tại"
+        "templateGone": "Mẫu hàng không còn tồn tại",
+        "sampledOut": "Đã bỏ qua: hàng nằm ngoài mẫu của tác tử",
+        "dailyLimit": "Đã bỏ qua: tác tử đã đạt giới hạn hằng ngày cho tự động hóa này"
       },
       "waitingApproval": "Đang chờ phê duyệt",
       "approval": {
@@ -2525,5 +2554,11 @@
   },
   "crmSync": {
     "overwrite": "{source} là nguồn: các thuộc tính được đồng bộ và tiêu đề dòng được ghi đè sau mỗi lần đồng bộ, vì vậy hãy thay đổi ở đó. Các thuộc tính bạn tự thêm vẫn giữ nguyên, và các dòng có bản ghi bị xóa ở nguồn sẽ không bị động đến."
+  },
+  "jsonSync": {
+    "button": "Được đồng bộ từ nguồn JSON",
+    "buttonPaused": "Đã tạm dừng đồng bộ nguồn JSON",
+    "title": "Đồng bộ nguồn JSON",
+    "overwrite": "Mỗi lần đồng bộ ghi giá trị của nguồn đè lên các thuộc tính được đồng bộ của mỗi hàng; các thuộc tính và trang khác giữ nguyên. Để đọc địa chỉ khác hoặc gửi tiêu đề khác, hãy dừng đồng bộ này và thiết lập lại."
   }
 }

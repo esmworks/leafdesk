@@ -22,7 +22,8 @@
     "googleDocs": "Google ドキュメント",
     "web": "ウェブページ",
     "zendesk": "Zendesk",
-    "salesforce": "Salesforce"
+    "salesforce": "Salesforce",
+    "json": "JSON フィード"
   },
   "destination": "配置先",
   "topLevel": "ワークスペースの最上位",
@@ -623,6 +624,46 @@
       "invalidSite": "Leafdeskが接続できるアドレスではありません。",
       "invalidInput": "My Domain のアドレス、コンシューマーキー、秘密を入力し、オブジェクトを選択してください。",
       "alreadyRunning": "同期中です。しばらくしてからもう一度お試しください。"
+    }
+  },
+  "json": {
+    "help": "レコードの一覧を JSON で返すあらゆるアドレス(社内ツールの API、ベンダーのエクスポートなど)とデータベースを同期させます。まず読み込んでください。見つかったフィールドが一覧表示され、残す価値のあるものが提案されます。",
+    "url": "アドレス",
+    "headerName": "ヘッダー名(任意)",
+    "headerValue": "ヘッダーの値",
+    "headerHelp": "API キーなど、各リクエストに付けて送るヘッダー。ヘッダーとアドレスは封印して保存され、表示されることはありません。",
+    "path": "レコードの場所(任意)",
+    "pathPlaceholder": "自動で見つけるか、data.items のようなパス",
+    "read": "フィードを読み込む",
+    "reading": "読み込み中…",
+    "found": "{count, plural, other {# 件のレコード}}、{fields, plural, other {# 個のフィールド}}。",
+    "proposedByModel": "残すフィールドを AI が提案しました。自由に変更してください。",
+    "proposedByGuess": "残すフィールドを名前から推測しました。自由に変更してください。",
+    "noFields": "レコードに読み取れるフィールドが見つかりませんでした。",
+    "keyField": "各レコードを見つけるフィールド",
+    "titleField": "各レコードに名前を付けるフィールド",
+    "fields": "最大 {max} 個中 {count} 個のフィールドを保持",
+    "propertyName": "{field} のプロパティ名",
+    "kind": "{field} の種類",
+    "kinds": {
+      "text": "テキスト",
+      "number": "数値",
+      "checkbox": "チェックボックス",
+      "date": "日付",
+      "url": "リンク"
+    },
+    "errors": {
+      "invalidSite": "同期で読み取れるアドレスではありません。公開されている https のアドレスを指定してください。",
+      "invalidInput": "入力内容に無効なものがあります。ヘッダーと選んだフィールドを確認してください。",
+      "unauthorized": "フィードがリクエストを拒否しました。ヘッダーを確認してください。",
+      "forbidden": "フィードはこのリクエストを許可していません。",
+      "notFound": "このアドレスからは JSON の応答がありませんでした。",
+      "unreachable": "フィードに接続できないか、エラーが返されました。次回の同期で再試行します。",
+      "keyGone": "キーのプロパティが削除されたか種類が変わったため、レコードを行に対応付けられません。",
+      "runAsGone": "同期を設定した人のアカウントがなくなりました。",
+      "accessLost": "同期を実行するユーザーがこのデータベースを編集できなくなりました。",
+      "alreadyRunning": "同期はすでに実行中です。",
+      "failed": "同期に失敗しました。次回再試行します。"
     }
   }
 }

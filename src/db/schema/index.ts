@@ -31,3 +31,4 @@ export * from "./syncs";
 export * from "./security";
 export * from "./messages";
 export * from "./quizzes";
+export * from "./agent-quality";

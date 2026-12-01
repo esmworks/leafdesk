@@ -22,7 +22,8 @@
     "googleDocs": "Google Docs",
     "web": "Trang web",
     "zendesk": "Zendesk",
-    "salesforce": "Salesforce"
+    "salesforce": "Salesforce",
+    "json": "Nguồn JSON"
   },
   "destination": "Đặt dưới",
   "topLevel": "Cấp cao nhất của không gian làm việc",
@@ -623,6 +624,46 @@
       "invalidSite": "Đó không phải địa chỉ Leafdesk có thể truy cập.",
       "invalidInput": "Nhập địa chỉ My Domain, khóa và bí mật người dùng, rồi chọn một đối tượng.",
       "alreadyRunning": "Đang có một lần đồng bộ. Hãy thử lại sau giây lát."
+    }
+  },
+  "json": {
+    "help": "Giữ một cơ sở dữ liệu khớp với bất kỳ địa chỉ nào trả về danh sách bản ghi dạng JSON: API của công cụ nội bộ, bản xuất của nhà cung cấp. Hãy đọc trước: các trường tìm thấy sẽ được liệt kê, kèm đề xuất những trường đáng giữ.",
+    "url": "Địa chỉ",
+    "headerName": "Tên tiêu đề (không bắt buộc)",
+    "headerValue": "Giá trị tiêu đề",
+    "headerHelp": "Một tiêu đề gửi kèm mỗi yêu cầu, như khóa API. Tiêu đề và địa chỉ được lưu niêm phong và không bao giờ hiển thị.",
+    "path": "Vị trí các bản ghi (không bắt buộc)",
+    "pathPlaceholder": "Tự tìm, hoặc đường dẫn như data.items",
+    "read": "Đọc nguồn",
+    "reading": "Đang đọc…",
+    "found": "{count, plural, other {# bản ghi}} với {fields, plural, other {# trường}}.",
+    "proposedByModel": "AI đã đề xuất các trường nên giữ; bạn có thể thay đổi tùy ý.",
+    "proposedByGuess": "Các trường nên giữ được đoán từ tên; bạn có thể thay đổi tùy ý.",
+    "noFields": "Không tìm thấy trường nào đọc được trong các bản ghi.",
+    "keyField": "Trường dùng để tìm mỗi bản ghi",
+    "titleField": "Trường dùng để đặt tên mỗi bản ghi",
+    "fields": "Giữ {count} trên tối đa {max} trường",
+    "propertyName": "Tên thuộc tính cho {field}",
+    "kind": "Kiểu của {field}",
+    "kinds": {
+      "text": "Văn bản",
+      "number": "Số",
+      "checkbox": "Hộp kiểm",
+      "date": "Ngày",
+      "url": "Liên kết"
+    },
+    "errors": {
+      "invalidSite": "Không phải địa chỉ mà đồng bộ có thể đọc: hãy nhập một địa chỉ https công khai.",
+      "invalidInput": "Có thông tin không hợp lệ: hãy kiểm tra tiêu đề và các trường đã chọn.",
+      "unauthorized": "Nguồn đã từ chối yêu cầu. Hãy kiểm tra tiêu đề.",
+      "forbidden": "Nguồn không cho phép yêu cầu này.",
+      "notFound": "Không có gì trả lời bằng JSON tại địa chỉ này.",
+      "unreachable": "Không kết nối được tới nguồn hoặc nguồn trả về lỗi. Đồng bộ sẽ thử lại lần sau.",
+      "keyGone": "Thuộc tính khóa đã bị xóa hoặc đổi kiểu, nên không thể ghép bản ghi với hàng.",
+      "runAsGone": "Người thiết lập đồng bộ không còn tài khoản.",
+      "accessLost": "Người mà đồng bộ chạy dưới danh nghĩa không còn sửa được cơ sở dữ liệu này.",
+      "alreadyRunning": "Đồng bộ đang chạy.",
+      "failed": "Đồng bộ thất bại. Sẽ thử lại lần sau."
     }
   }
 }

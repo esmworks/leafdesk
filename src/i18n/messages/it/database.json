@@ -657,7 +657,22 @@
     "oneRowHint": "Ogni riga collega al massimo una pagina. Le righe che ne collegano di più le mantengono finché non vengono modificate.",
     "statusCheckbox": "Mostra come casella",
     "statusCheckboxHint": "Una casella spuntata finché lo stato è completato. Spuntarla sceglie il primo stato completato, togliere la spunta il primo da fare.",
-    "icon": "Icona"
+    "icon": "Icona",
+    "required": "Obbligatorio",
+    "requiredHint": "Le righe devono avere un valore: un valore non si può svuotare, e le righe aggiunte da IA, agenti, automazioni e API devono indicarlo.",
+    "aiCheck": {
+      "entry": "Controllo IA",
+      "hint": "Una proprietà che l’IA compila secondo le tue regole, per mostrare quali righe vanno sistemate",
+      "title": "Controllo IA",
+      "help": "Scrivi le regole che ogni riga deve rispettare. L’IA legge i valori e la pagina della riga, sceglie una delle due opzioni e ricontrolla ogni volta che la riga cambia.",
+      "rules": "Regole",
+      "rulesPlaceholder": "Per esempio: nomina il problema. Dice a chi è rivolto. Indica come si misura il successo.",
+      "pass": "Conforme",
+      "fail": "Da sistemare",
+      "passLabel": "Quando rispetta tutte le regole",
+      "failLabel": "Altrimenti",
+      "defaultName": "Controllo"
+    }
   },
   "rowProperties": {
     "noProperties": "Nessuna proprietà",
@@ -670,7 +685,9 @@
     "pinned": "Proprietà fissate",
     "showBeside": "Mostra accanto alla pagina",
     "showAbove": "Mostra sopra la pagina",
-    "copyValue": "Copia {name}"
+    "copyValue": "Copia {name}",
+    "required": "Obbligatorio",
+    "requiredMissing": "Obbligatorio, ancora vuoto"
   },
   "rowActivity": {
     "title": "Attività",
@@ -1186,7 +1203,9 @@
     "deleteForeverOwners": "Solo i proprietari dello spazio possono eliminarlo definitivamente. Resta nel cestino, da dove può essere ripristinato.",
     "invalidSlackUrl": "Non è l’indirizzo di un webhook in entrata di Slack (https://hooks.slack.com/services/…).",
     "oneRow": "“{property}” collega una sola pagina. Scegline una.",
-    "invalidRelationOptions": "Queste impostazioni della relazione non possono essere salvate."
+    "invalidRelationOptions": "Queste impostazioni della relazione non possono essere salvate.",
+    "requiredValue": "“{property}” è obbligatorio: non può restare vuoto.",
+    "requiredMissing": "“{property}” è obbligatorio: indica un valore."
   },
   "formula": {
     "title": "Formula",
@@ -1586,7 +1605,8 @@
         "needThreshold": "Inserisci il numero con cui confrontare.",
         "needButton": "Scegli il pulsante che la avvia.",
         "needChannel": "Scegli il canale in cui pubblicare.",
-        "needChannelMessage": "Scrivi il messaggio da pubblicare."
+        "needChannelMessage": "Scrivi il messaggio da pubblicare.",
+        "badVolume": "Il limite giornaliero è un numero intero da 1 a 1000, il campione una percentuale da 1 a 100."
       },
       "agent": "Agente",
       "chooseAgent": "Scegli un agente…",
@@ -1630,7 +1650,14 @@
       "message": "Messaggio (facoltativo)",
       "messagePlaceholder": "Ad esempio: È arrivato un nuovo ordine.",
       "relationPlaceholder": "Una variabile con righe, come {template}",
-      "clearVariable": "Usa un valore invece di una variabile"
+      "clearVariable": "Usa un valore invece di una variabile",
+      "agentVolume": "Volume",
+      "agentDailyLimitBefore": "Al massimo",
+      "agentDailyLimitAfter": "esecuzioni al giorno",
+      "agentNoLimit": "Nessun limite",
+      "agentSampleBefore": "Solo sul",
+      "agentSampleAfter": "% delle righe",
+      "agentVolumeHelp": "Inizia in piccolo mentre l’agente si guadagna fiducia: le righe oltre il limite o fuori dal campione vengono saltate, e nel campione ci sono sempre le stesse righe."
     },
     "webhook": {
       "title": "Firma del webhook",
@@ -1721,7 +1748,9 @@
         "emailOff": "Le email sulle righe sono disattivate",
         "noPerson": "Saltato: nessuna modifica di una persona ha avviato questa esecuzione",
         "tooLate": "Saltato: è passato troppo tempo dalla modifica per festeggiarla",
-        "templateGone": "Il modello di riga non esiste più"
+        "templateGone": "Il modello di riga non esiste più",
+        "sampledOut": "Saltata: la riga è fuori dal campione dell’agente",
+        "dailyLimit": "Saltata: l’agente ha raggiunto il limite giornaliero per questa automazione"
       },
       "waitingApproval": "In attesa di approvazione",
       "approval": {
@@ -2525,5 +2554,11 @@
   },
   "crmSync": {
     "overwrite": "{source} è la fonte: le proprietà sincronizzate e i titoli delle righe vengono riscritti a ogni sincronizzazione, quindi modificali là. Le proprietà che aggiungi tu restano come sono e le righe i cui record sono eliminati alla fonte non vengono toccate."
+  },
+  "jsonSync": {
+    "button": "Sincronizzato da un feed JSON",
+    "buttonPaused": "Sincronizzazione del feed JSON in pausa",
+    "title": "Sincronizzazione del feed JSON",
+    "overwrite": "Ogni sincronizzazione scrive i valori del feed sulle proprietà sincronizzate di ogni riga; le altre proprietà e le pagine restano come sono. Per leggere un altro indirizzo o inviare un’altra intestazione, ferma questa sincronizzazione e configurala di nuovo."
   }
 }

@@ -416,7 +416,9 @@
     "removeGroup": "Ta bort grupp",
     "groupName": "Gruppnamn",
     "emptyGroup": "Dra agenter hit",
-    "other": "Övriga agenter"
+    "other": "Övriga agenter",
+    "newPipeline": "Delad pipeline",
+    "newPipelineHint": "En databas för förfrågningar, en agent och automatiseringarna emellan"
   },
   "agentChains": {
     "heading": "Kedjor",

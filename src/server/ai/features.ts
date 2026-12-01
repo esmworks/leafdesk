@@ -69,6 +69,9 @@ const PLANS: [feature: string, plan: AiFeaturePlan][] = [
   // An agent drafted from an owner's description: instructions it will follow alone, so the main
   // model, while the owner waits for one answer.
   ["agent.draft", { thinking: "medium" }],
+  // Which fields of a JSON feed a synced database keeps and their names, as a short JSON answer
+  // while the person setting it up waits: the fields are all there.
+  ["sync.map", { fast: true, thinking: "low" }],
   // Databases drafted from a description: a schema the person builds on, while they wait for it.
   ["build.plan", { thinking: "medium" }],
   // The home page's dashboard laid out from the workspace's databases, while an owner waits.
@@ -77,6 +80,9 @@ const PLANS: [feature: string, plan: AiFeaturePlan][] = [
   // One its owners set to the fast model does routine, well-defined work (summaries, sorting rows):
   // a little thinking keeps its steps on track without spending what the cheaper model saves.
   // Without a fast model it is an agent like any other.
+  // An agent's test answer judged against its owners' criteria (agents/evals.ts): a short JSON
+  // verdict over words that are all there.
+  ["agent.eval", { fast: true, thinking: "low" }],
   ["agent.fast", { fast: true, thinking: "low", orElse: "agent" }],
   ["agent", {}],
 ];

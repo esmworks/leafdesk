@@ -388,6 +388,13 @@
   - A person property can be limited to one person (*Limit to one person* in its menu): picking
     someone replaces whoever was there, and writes naming more are refused. Rows naming more when
     it is turned on keep them until they're changed.
+  - A property holding values (not a checkbox, formula, rollup or one filled in by the server) can
+    be *Required* (its menu, under *More settings* when it has several): its header and the row
+    page mark it with `*`, red on a row still missing it. A value once given can't be emptied by
+    anyone, and rows made with their values at once (MCP, the REST API, the AI chat, agents,
+    automations' *Add a row* and *Add or update a row*, buttons) must give it, the template's values
+    counting; rows people add in the app start empty and show what they still need. Over MCP:
+    `update_database_property` `required`.
   - A text, number, email, URL or phone property can keep its values unique (*Unique values* in
     its menu): no two rows may hold the same value, case and spaces aside, numbers by amount and
     phone numbers by their digits. Empty values don't count. It can't be turned on while two rows
@@ -1433,6 +1440,17 @@
   refused token or a deleted *Number* property pauses it after three failed runs in a row. In the database's sync dialog people with
   full access can change which pull requests it takes, how often, the token, sync now or stop.
   Tested against a stand-in GitHub (`scripts/github-pulls-sync-e2e.ts`), not yet the real API.
+- **Sync any JSON feed**: Import's *JSON feed* tab takes any address that answers a list of
+  records as JSON (an internal tool's API, a vendor's export), a header to send with it (an API
+  key) and, if the list isn't found by itself, where it is (`data.items`). *Read the feed* lists the
+  fields of its records with a few values each and has the AI propose which field finds each record
+  again, which names it, and which fields to keep under which names (from their names alone where
+  AI is off); you change any of it, then set it up. The database gets a text property for the key,
+  one for each field kept (text, number, checkbox, date or link) and a row per record, and keeps in
+  step as the other syncs do (records that went keep their rows). The address and header are kept
+  sealed; its dialog shows the address without its query and the header's name only. Its calls
+  reach public addresses, and the servers in `CONNECTOR_ALLOWED_HOSTS` only for a sync an owner
+  set up. To read another address or header, stop it and set it up again.
 - **Sync Zendesk tickets**: Import's Zendesk tab takes a Zendesk account (its subdomain, `acme`, or
   address), an email address and an API token of an agent with the admin role (which exporting
   tickets requires; the token is kept sealed and never shown again) and makes a database whose rows

@@ -21,14 +21,17 @@ const loading = <div aria-busy="true" className="h-24 animate-pulse rounded-md b
 const AgentShareTab = lazyPart(() => import("./agent-share-tab").then((m) => m.AgentShareTab), loading);
 const AgentTriggersTab = lazyPart(() => import("./agent-triggers-tab").then((m) => m.AgentTriggersTab), loading);
 const AgentMemoryTab = lazyPart(() => import("./agent-memory-tab").then((m) => m.AgentMemoryTab), loading);
+const AgentTestsTab = lazyPart(() => import("./agent-tests-tab").then((m) => m.AgentTestsTab), loading);
 
 /** The list down the page's side: its settings, then what it did. Sharing opens from the top bar. */
 const NAV: readonly (readonly AgentSection[])[] = [
   ["settings", "skills", "memory", "tools", "access", "connections", "triggers", "schedules", "advanced"],
-  ["runs", "history"],
+  ["runs", "tests", "history"],
 ];
 /** Sections whose content is a list or table that takes the page's width, not a form's. */
-const WIDE: readonly AgentSection[] = ["runs", "history", "connections"];
+const WIDE: readonly AgentSection[] = ["runs", "tests", "history", "connections"];
+/** Sections only those who edit the agent open: its tests and draft are its editors' workbench. */
+const EDITORS_ONLY: readonly AgentSection[] = ["tests"];
 
 /**
  * An agent's settings page: who it is at the top, its sections down the side and one of them
@@ -62,7 +65,7 @@ export function AgentEditor({
   const router = useRouter();
   const params = useSearchParams();
   const asked = params.get("section");
-  const section: AgentSection = isAgentSection(asked) ? asked : params.get("run") ? "runs" : "settings";
+  const section: AgentSection = isAgentSection(asked) && (editsAgent(agent) || !EDITORS_ONLY.includes(asked)) ? asked : params.get("run") ? "runs" : "settings";
   const [copy, setCopy] = useState<CopyNote | null>(null);
   useEffect(() => setCopy(takeCopy(agent.id)), [agent.id]);
 
@@ -132,7 +135,7 @@ export function AgentEditor({
             <div key={i} className="contents">
               {i > 0 && <div className="shrink-0 px-2 pt-4 pb-1 text-xs text-fg-faint max-md:hidden">{t("nav.activity")}</div>}
               {i > 0 && <span className="mx-1 my-1.5 w-px shrink-0 bg-border md:hidden" aria-hidden />}
-              {group.map((name) => (
+              {group.filter((name) => editsAgent(agent) || !EDITORS_ONLY.includes(name)).map((name) => (
                 <button
                   key={name}
                   type="button"
@@ -196,6 +199,8 @@ export function AgentEditor({
             <AgentSchedulesTab workspaceId={workspaceId} agent={agent} onRuns={() => go("runs")} />
           ) : section === "history" ? (
             <AgentHistoryTab workspaceId={workspaceId} agent={agent} />
+          ) : section === "tests" ? (
+            <AgentTestsTab workspaceId={workspaceId} agent={agent} />
           ) : (
             <RunsTab
               workspaceId={workspaceId}
@@ -203,6 +208,7 @@ export function AgentEditor({
               isOwner={isOwner}
               runId={params.get("run") ?? undefined}
               onOpenRun={(otherId, otherRun) => router.push(agentSettingsPath(workspaceId, otherId, "runs", otherRun))}
+              onTests={() => go("tests")}
             />
           )}
         </section>

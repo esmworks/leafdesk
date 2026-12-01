@@ -416,7 +416,9 @@
     "removeGroup": "Usuń grupę",
     "groupName": "Nazwa grupy",
     "emptyGroup": "Przeciągnij agentów tutaj",
-    "other": "Pozostali agenci"
+    "other": "Pozostali agenci",
+    "newPipeline": "Wspólny potok",
+    "newPipelineHint": "Baza próśb, agent i łączące je automatyzacje"
   },
   "agentChains": {
     "heading": "Łańcuchy",

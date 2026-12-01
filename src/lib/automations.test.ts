@@ -396,3 +396,32 @@ describe("meetings written up", () => {
     expect(runEvent({ created: false, basis: null, origin: "meeting" })).toBe("row.meeting_summarized");
   });
 });
+
+describe("an agent step's volume", () => {
+  it("reads daily limits and samples", async () => {
+    const { parseDailyLimit, parseSample, MAX_AGENT_DAILY_LIMIT } = await import("./automations");
+    expect(parseDailyLimit(undefined)).toBeUndefined();
+    expect(parseDailyLimit(null)).toBeUndefined();
+    expect(parseDailyLimit("")).toBeUndefined();
+    expect(parseDailyLimit("5")).toBe(5);
+    expect(parseDailyLimit(0)).toBeNull();
+    expect(parseDailyLimit(2.5)).toBeNull();
+    expect(parseDailyLimit(MAX_AGENT_DAILY_LIMIT + 1)).toBeNull();
+    expect(parseSample(100)).toBeUndefined();
+    expect(parseSample("25")).toBe(25);
+    expect(parseSample(0)).toBeNull();
+    expect(parseSample(101)).toBeNull();
+  });
+
+  it("keeps the same rows in a sample, about as many as asked", async () => {
+    const { inSample } = await import("./automations");
+    expect(inSample("a:row-1", 30)).toBe(inSample("a:row-1", 30));
+    const keys = Array.from({ length: 2000 }, (_, i) => `automation:row-${i}`);
+    const share = keys.filter((k) => inSample(k, 30)).length / keys.length;
+    expect(share).toBeGreaterThan(0.25);
+    expect(share).toBeLessThan(0.35);
+    // A larger sample keeps every row a smaller one has.
+    expect(keys.filter((k) => inSample(k, 10)).every((k) => inSample(k, 50))).toBe(true);
+    expect(keys.every((k) => !inSample(k, 0))).toBe(true);
+  });
+});

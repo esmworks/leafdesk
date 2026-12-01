@@ -22,7 +22,8 @@
     "googleDocs": "Google Docs",
     "web": "Web page",
     "zendesk": "Zendesk",
-    "salesforce": "Salesforce"
+    "salesforce": "Salesforce",
+    "json": "JSON feed"
   },
   "destination": "Put under",
   "topLevel": "Top level of the workspace",
@@ -623,6 +624,46 @@
       "invalidSite": "That isn't an address Leafdesk can reach.",
       "invalidInput": "Fill in the My Domain address, the consumer key and secret, and choose an object.",
       "alreadyRunning": "A sync is running. Try again in a moment."
+    }
+  },
+  "json": {
+    "help": "Keep a database in step with any address that answers a list of records as JSON: an internal tool's API, a vendor's export. Read it first: the fields found are listed, with the ones worth keeping proposed.",
+    "url": "Address",
+    "headerName": "Header name (optional)",
+    "headerValue": "Header value",
+    "headerHelp": "A header sent with each request, such as an API key. It and the address are kept sealed and never shown.",
+    "path": "Where the records are (optional)",
+    "pathPlaceholder": "Found by itself, or a path like data.items",
+    "read": "Read the feed",
+    "reading": "Reading…",
+    "found": "{count, plural, one {# record} other {# records}} with {fields, plural, one {# field} other {# fields}}.",
+    "proposedByModel": "AI proposed the fields to keep; change them as you like.",
+    "proposedByGuess": "The fields to keep are guessed from their names; change them as you like.",
+    "noFields": "No fields to read were found in the records.",
+    "keyField": "Field that finds each record",
+    "titleField": "Field that names each record",
+    "fields": "{count} of at most {max} fields kept",
+    "propertyName": "Property name for {field}",
+    "kind": "Kind of {field}",
+    "kinds": {
+      "text": "Text",
+      "number": "Number",
+      "checkbox": "Checkbox",
+      "date": "Date",
+      "url": "Link"
+    },
+    "errors": {
+      "invalidSite": "Not an address a sync can read: give a public https address.",
+      "invalidInput": "Something given isn't valid: check the header and the fields chosen.",
+      "unauthorized": "The feed refused the request. Check the header.",
+      "forbidden": "The feed doesn't allow this request.",
+      "notFound": "Nothing answered JSON at this address.",
+      "unreachable": "The feed couldn't be reached, or answered with an error. The sync tries again next time.",
+      "keyGone": "The key property was deleted or changed type, so records can't be matched to rows.",
+      "runAsGone": "The person who set the sync up no longer has an account.",
+      "accessLost": "The person the sync runs as can no longer edit this database.",
+      "alreadyRunning": "The sync is already running.",
+      "failed": "The sync failed. It tries again next time."
     }
   }
 }

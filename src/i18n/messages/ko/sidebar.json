@@ -416,7 +416,9 @@
     "removeGroup": "그룹 삭제",
     "groupName": "그룹 이름",
     "emptyGroup": "에이전트를 여기로 끌어 놓으세요",
-    "other": "기타 에이전트"
+    "other": "기타 에이전트",
+    "newPipeline": "공유 파이프라인",
+    "newPipelineHint": "요청 데이터베이스, 에이전트, 이를 잇는 자동화"
   },
   "agentChains": {
     "heading": "체인",

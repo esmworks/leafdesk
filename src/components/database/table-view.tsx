@@ -18,7 +18,7 @@ import { arrangeGroups, canAddToGroup, groupDefaults, groupRowsBy, type Group } 
 import { requestComments } from "@/lib/comments-request";
 import { isEmptyValue, lostValues, planConversion } from "@/lib/convert-property";
 import { isGroupableProperty, isSortable, moveProperty } from "@/lib/properties";
-import { isAction, isReadOnlyType } from "@/lib/property-types";
+import { isAction, isReadOnlyType, isRequirable } from "@/lib/property-types";
 import { rowButtonLabel } from "@/lib/row-buttons";
 import { opensNewTab } from "@/lib/row-panel";
 import { MAX_COLUMN_WIDTH, MIN_COLUMN_WIDTH } from "@/lib/views";
@@ -974,6 +974,7 @@ export function TableView({
                             setRelationOptions: fixed || p.type !== "relation" ? undefined : (input) => api.setRelationOptions(p, input),
                             setOnePerson: fixed || p.type !== "person" ? undefined : (on) => api.setOnePerson(p, on),
                             setUnique: fixed || !canBeUnique(p.type) ? undefined : (on) => api.setUnique(p, on),
+                            setRequired: fixed || !isRequirable(p.type) ? undefined : (on) => api.setRequired(p, on),
                             setOneRow: fixed || p.type !== "relation" ? undefined : (on) => api.setOneRow(p, on),
                             setStatusCheckbox: fixed || p.type !== "status" ? undefined : (on) => api.setStatusCheckbox(p, on),
                             makeTwoWay: fixed || p.type !== "relation" ? undefined : () => api.makeTwoWay(p),
@@ -1005,6 +1006,7 @@ export function TableView({
                             onCreateAutofill={
                               ai.enabled ? (name, config) => api.addAutofillProperty(name, config, inView.map((r) => r.id)) : undefined
                             }
+                            onCreateAiCheck={ai.enabled ? (name, rules, labels) => api.addAiCheck(name, rules, labels, inView.map((r) => r.id)) : undefined}
                           />
                         )}
                       </th>
@@ -1224,6 +1226,11 @@ function HeaderCell({
       >
         <PropertyTypeIcon type={icon} icon={prop?.options.icon} number={prop?.options.number} className="h-3.5 w-3.5 shrink-0" />
         <span className="truncate">{label}</span>
+        {prop?.options.required && isRequirable(prop.type) && (
+          <span aria-hidden className="shrink-0 text-fg-faint">
+            *
+          </span>
+        )}
         {prop && <PropertyLock propertyId={prop.id} />}
         {isAutofillType(prop?.type) && prop?.options.ai && <Bot className="h-3.5 w-3.5 shrink-0" aria-label={tAi("addEntry")} />}
         {sort === "asc" && <ArrowUp className="h-3 w-3 shrink-0 text-accent" aria-label={t("sortedAscending")} />}
@@ -1268,9 +1275,11 @@ function HeaderCell({
 function AddPropertyButton({
   onCreate,
   onCreateAutofill,
+  onCreateAiCheck,
 }: {
   onCreate: React.ComponentProps<typeof AddPropertyPanel>["onCreate"];
   onCreateAutofill?: React.ComponentProps<typeof AddPropertyPanel>["onCreateAutofill"];
+  onCreateAiCheck?: React.ComponentProps<typeof AddPropertyPanel>["onCreateAiCheck"];
 }) {
   const t = useTranslations("database.table");
   const menu = useFloating<HTMLButtonElement>();
@@ -1287,7 +1296,7 @@ function AddPropertyButton({
         <Plus className="h-4 w-4" />
       </button>
       <Floating open={menu.open} anchor={menu.el} onClose={menu.close} align="end">
-        <AddPropertyPanel onCreate={onCreate} onCreateAutofill={onCreateAutofill} onDone={menu.close} />
+        <AddPropertyPanel onCreate={onCreate} onCreateAutofill={onCreateAutofill} onCreateAiCheck={onCreateAiCheck} onDone={menu.close} />
       </Floating>
     </>
   );
