@@ -224,6 +224,12 @@ BlockNote on Yjs; Tailwind v4; next-intl. Node 24, pnpm 11. A separate Electron 
   `lib/message-quiet.ts` `withoutCalls`; the thread is outside words (`dispatch.ts` `readOutside`).
   Anything that stores messages without a person writing them now (an import) must not go through
   `sendMessage`, or its mentions of agents start runs (only `FRESH_MS` holds them back).
+  Decision cards (`<!-- leafdesk:ask|ship|close {json} -->` in a body; rules pure in
+  `lib/decision-cards.ts`, the marker scan import-free in `lib/card-markers.ts` for `message-text.ts`)
+  are read by `sendMessage` into `data.cards` and settled inside the same write by `cards.ts`
+  `settleMessageCards` (the author's later messages close or replace, anyone else's answer); an
+  answered card's author hears it as a mention (`startChannelMentionRuns`' `answered`). Ship cards
+  follow their pull request through the `ship-cards.ts` sweep (`GITHUB_TOKEN`, `SHIP_CARD_CHECKS`).
   Webhooks (`webhooks.ts`, table `channel_webhook`, route `api/messages/webhooks/[id]/[secret]`)
   insert an authorless message straight inside `write` (`data.webhook`, no mentions, no previews);
   their payloads are read by the pure `lib/slack-payload.ts`, which reuses the importer's mrkdwn
@@ -335,7 +341,9 @@ BlockNote on Yjs; Tailwind v4; next-intl. Node 24, pnpm 11. A separate Electron 
   `WriteActor.model`, and `writeBlocks` turns its media that would load another site into links
   (`lib/model-media.ts`); a new place a model writes a page sets it. Outside text goes to the model
   through `ai/frame.ts` `externalData`/`frameData` (a frame with a new id each time);
-  `ai/index.ts` strips invisible characters from all of it (`lib/invisible-text.ts`).
+  `ai/index.ts` strips invisible characters from all of it (`lib/invisible-text.ts`). Tool calls a
+  model writes as text instead of calling (`lib/text-tool-calls.ts`) are turned into real calls in
+  `ai/index.ts` `stream` when tools were offered, and the markup is filtered out of the text deltas.
 - **Search.** `src/server/pages.ts` `searchPages` merges `fullTextSearch` with semantic search;
   `semantic-search.ts` `searchScope` is the one place a search's scope and filters become SQL, used
   by full-text, document and ID hits and by search by meaning alike, so a new filter goes there (and
@@ -1032,7 +1040,9 @@ plus the `scripts/*-e2e.ts` of the area you touched (`pnpm tsx scripts/<name>-e2
 - On macOS, `HOSTNAME=localhost` binds only `::1`, while the server fetches its own JWKS from
   `127.0.0.1` (`internalUrl()` in `src/lib/env.ts`): MCP then answers 401 "no token payload". Leave
   `HOSTNAME` unset or use `127.0.0.1`.
-- `desktop/` is its own pnpm project with its own lockfile: `cd desktop && pnpm install`. A tab leaves the server
+- `desktop/` is its own pnpm project with its own lockfile: `cd desktop && pnpm install`. Its two
+  global shortcuts (`desktop/src/global-shortcut.ts`) open `/ai` in a tab and `/quick-task` (the New
+  task form alone) in a small window of its own that hands any other address to a tab. A tab leaves the server
   only on a sign-in trip started from one of its sign-in pages (`desktop/src/navigation.ts`); local
   mode signs in only after the server's `{ ready: port }` over IPC; desktop texts go in every
   locale of `desktop/src/strings.ts`.
