@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { readAgentFilesByServer, readAgentFilesSettings, type AgentFilesByServer, type AgentFilesSettings } from "./agent-files.ts";
-import { readShortcut } from "./global-shortcut.ts";
+import { readQuickAdd, readShortcut } from "./global-shortcut.ts";
 import { readLastPage, type LastPage } from "./last-page.ts";
 import { readSavedTabs, type SavedTabs } from "./tabs.ts";
 import { readTraySetting } from "./tray.ts";
@@ -29,6 +29,8 @@ export type Settings = {
   backupFolder?: string;
   /** The global shortcut to AI chat: one of global-shortcut.ts's choices, or "off"; unset is the default. */
   globalShortcut?: string;
+  /** The global shortcut to the quick add window: one of global-shortcut.ts's quick add choices, or "off"; unset is the default. */
+  quickAddShortcut?: string;
   /** The menu bar item with today's Calendar (tray.ts): "off" when turned off; unset is on. */
   tray?: "off";
   /** The page shown last, opened again at the next start when there are no tabs kept (last-page.ts). */
@@ -58,6 +60,7 @@ export function loadSettings(file: string): Settings {
       window: value.window,
       backupFolder: typeof value.backupFolder === "string" && value.backupFolder ? value.backupFolder : undefined,
       globalShortcut: readShortcut(value.globalShortcut, process.platform),
+      quickAddShortcut: readQuickAdd(value.quickAddShortcut, process.platform),
       tray: readTraySetting(value.tray),
       lastPage: readLastPage(value.lastPage),
       tabs: readSavedTabs(value.tabs),

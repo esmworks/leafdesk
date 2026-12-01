@@ -109,5 +109,11 @@
       "unusable": "AI tidak dapat menyiapkan dasbor. Coba lagi.",
       "noAccess": "Hanya pemilik yang dapat mengubah dasbor."
     }
+  },
+  "quickTask": {
+    "documentTitle": "Tambah tugas cepat",
+    "heading": "Tugas baru di {workspace}",
+    "added": "“{title}” ditambahkan",
+    "guests": "Tamu tidak punya daftar tugas sendiri di sini. Minta anggota menambahkan tugas untuk Anda."
   }
 }

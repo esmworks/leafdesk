@@ -1,7 +1,8 @@
 /**
- * The global shortcut: from any app, it brings Leafdesk forward on its AI chat (the server's `/ai`
- * sends a workspace without AI to a quick note instead). The person picks one of a few shortcuts in
- * the menu, or none; main.ts registers it with the system.
+ * The global shortcuts: from any app, one brings Leafdesk forward on its AI chat (the server's `/ai`
+ * sends a workspace without AI to a quick note instead), the other opens a small window to add a task
+ * to the person's own list (the server's `/quick-task`). For each the person picks one of a few
+ * shortcuts in the menu, or none; main.ts registers them with the system.
  */
 
 /** "off": no shortcut. */
@@ -28,6 +29,32 @@ export function readShortcut(value: unknown, platform: NodeJS.Platform): string 
 export function activeShortcut(setting: string | undefined, platform: NodeJS.Platform): string | null {
   if (setting === SHORTCUT_OFF) return null;
   return readShortcut(setting, platform) ?? defaultShortcut(platform);
+}
+
+/**
+ * The quick add shortcuts, none of them one of AI chat's. Control and Alt together type letters
+ * on some keyboards outside macOS (AltGr), so those take Shift too; macOS's Control+Option+Space
+ * switches the input source, so it isn't offered.
+ */
+export function quickAddChoices(platform: NodeJS.Platform): string[] {
+  if (platform === "darwin") return ["Control+Option+N", "Command+Option+Shift+N", "Command+Option+Shift+T"];
+  return ["Control+Shift+Alt+N", "Control+Shift+Alt+T", "Control+Shift+Alt+Space"];
+}
+
+export function defaultQuickAdd(platform: NodeJS.Platform) {
+  return quickAddChoices(platform)[0];
+}
+
+/** A stored quick add setting, kept only if it is one of the choices or "off"; anything else is the default (unset). */
+export function readQuickAdd(value: unknown, platform: NodeJS.Platform): string | undefined {
+  if (value === SHORTCUT_OFF) return SHORTCUT_OFF;
+  return typeof value === "string" && quickAddChoices(platform).includes(value) ? value : undefined;
+}
+
+/** The quick add accelerator to register for a setting, or null when it is off. */
+export function activeQuickAdd(setting: string | undefined, platform: NodeJS.Platform): string | null {
+  if (setting === SHORTCUT_OFF) return null;
+  return readQuickAdd(setting, platform) ?? defaultQuickAdd(platform);
 }
 
 const MAC_SYMBOLS: Record<string, string> = { Control: "⌃", Option: "⌥", Alt: "⌥", Shift: "⇧", Command: "⌘" };
@@ -66,4 +93,19 @@ export function workspaceIn(url: string, origin: string): string | undefined {
 /** The server's address for AI chat (or the quick note), in the given workspace or the person's first. */
 export function aiChatPath(workspace?: string) {
   return workspace ? `/ai?${new URLSearchParams({ workspace })}` : "/ai";
+}
+
+/** The quick add window's page on the server, for the given workspace or the person's first. */
+export function quickTaskPath(workspace?: string) {
+  return workspace ? `/quick-task?${new URLSearchParams({ workspace })}` : "/quick-task";
+}
+
+/** Whether an address is the quick add window's own page on the server: anything else leaves the window. */
+export function isQuickTaskPage(url: string, origin: string) {
+  try {
+    const parsed = new URL(url);
+    return parsed.origin === origin && parsed.pathname === "/quick-task";
+  } catch {
+    return false;
+  }
 }

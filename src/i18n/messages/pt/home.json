@@ -109,5 +109,11 @@
       "unusable": "A IA não conseguiu configurar um painel. Tente novamente.",
       "noAccess": "Só os proprietários podem alterar o painel."
     }
+  },
+  "quickTask": {
+    "documentTitle": "Adicionar tarefa rápida",
+    "heading": "Nova tarefa em {workspace}",
+    "added": "“{title}” adicionada",
+    "guests": "Convidados não têm uma lista de tarefas própria aqui. Peça a um membro para adicionar a tarefa por você."
   }
 }

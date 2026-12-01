@@ -109,5 +109,11 @@
       "unusable": "L'IA n'a pas pu configurer de tableau de bord. Réessayez.",
       "noAccess": "Seuls les propriétaires peuvent modifier le tableau de bord."
     }
+  },
+  "quickTask": {
+    "documentTitle": "Ajout rapide de tâche",
+    "heading": "Nouvelle tâche dans {workspace}",
+    "added": "« {title} » ajoutée",
+    "guests": "Les invités n’ont pas de liste de tâches à eux ici. Demandez à un membre d’ajouter la tâche pour vous."
   }
 }

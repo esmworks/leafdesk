@@ -109,5 +109,11 @@
       "unusable": "The AI couldn't set up a dashboard. Try again.",
       "noAccess": "Only owners can change the dashboard."
     }
+  },
+  "quickTask": {
+    "documentTitle": "Quick add task",
+    "heading": "New task in {workspace}",
+    "added": "Added “{title}”",
+    "guests": "Guests have no task list of their own here. Ask a member to add the task for you."
   }
 }

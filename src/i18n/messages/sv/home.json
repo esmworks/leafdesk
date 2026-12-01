@@ -109,5 +109,11 @@
       "unusable": "AI:n kunde inte konfigurera en instrumentpanel. Försök igen.",
       "noAccess": "Endast ägare kan ändra instrumentpanelen."
     }
+  },
+  "quickTask": {
+    "documentTitle": "Lägg till uppgift snabbt",
+    "heading": "Ny uppgift i {workspace}",
+    "added": "”{title}” har lagts till",
+    "guests": "Gäster har ingen egen uppgiftslista här. Be en medlem lägga till uppgiften åt dig."
   }
 }

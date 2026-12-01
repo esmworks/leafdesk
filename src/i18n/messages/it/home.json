@@ -109,5 +109,11 @@
       "unusable": "L'IA non è riuscita a configurare una dashboard. Riprova.",
       "noAccess": "Solo i proprietari possono modificare la dashboard."
     }
+  },
+  "quickTask": {
+    "documentTitle": "Aggiunta rapida attività",
+    "heading": "Nuova attività in {workspace}",
+    "added": "Aggiunta «{title}»",
+    "guests": "Gli ospiti non hanno qui un elenco di attività proprio. Chiedi a un membro di aggiungere l’attività per te."
   }
 }

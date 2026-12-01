@@ -109,5 +109,11 @@
       "unusable": "KI-en kunne ikke sette opp et dashbord. Prøv igjen.",
       "noAccess": "Bare eiere kan endre dashbordet."
     }
+  },
+  "quickTask": {
+    "documentTitle": "Legg til oppgave raskt",
+    "heading": "Ny oppgave i {workspace}",
+    "added": "«{title}» lagt til",
+    "guests": "Gjester har ingen egen oppgaveliste her. Be et medlem legge til oppgaven for deg."
   }
 }

@@ -109,5 +109,11 @@
       "unusable": "AI không thể thiết lập bảng điều khiển. Hãy thử lại.",
       "noAccess": "Chỉ chủ sở hữu mới có thể thay đổi bảng điều khiển."
     }
+  },
+  "quickTask": {
+    "documentTitle": "Thêm nhanh công việc",
+    "heading": "Công việc mới trong {workspace}",
+    "added": "Đã thêm “{title}”",
+    "guests": "Khách không có danh sách công việc riêng ở đây. Hãy nhờ một thành viên thêm công việc giúp bạn."
   }
 }

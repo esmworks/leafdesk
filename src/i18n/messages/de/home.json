@@ -109,5 +109,11 @@
       "unusable": "Die KI konnte kein Dashboard einrichten. Versuchen Sie es erneut.",
       "noAccess": "Nur Inhaber können das Dashboard ändern."
     }
+  },
+  "quickTask": {
+    "documentTitle": "Aufgabe schnell hinzufügen",
+    "heading": "Neue Aufgabe in {workspace}",
+    "added": "„{title}“ hinzugefügt",
+    "guests": "Gäste haben hier keine eigene Aufgabenliste. Bitte ein Mitglied, die Aufgabe für dich hinzuzufügen."
   }
 }

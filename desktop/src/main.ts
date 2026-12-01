@@ -52,7 +52,19 @@ import {
 } from "./agent-files.ts";
 import { CertificateTrust, isCertificateError, type CertificateProblem } from "./certificates.ts";
 import { showContextMenu } from "./context-menu.ts";
-import { activeShortcut, aiChatPath, defaultShortcut, SHORTCUT_OFF, shortcutChoices, workspaceIn } from "./global-shortcut.ts";
+import {
+  activeQuickAdd,
+  activeShortcut,
+  aiChatPath,
+  defaultQuickAdd,
+  defaultShortcut,
+  isQuickTaskPage,
+  quickAddChoices,
+  quickTaskPath,
+  SHORTCUT_OFF,
+  shortcutChoices,
+  workspaceIn,
+} from "./global-shortcut.ts";
 import { pageToRemember, startPath } from "./last-page.ts";
 import { hasSession, signIn, startLocalServer, type BackupResult, type LocalServer } from "./local-server.ts";
 import { buildMenu, WEBSITE } from "./menu.ts";
@@ -299,9 +311,19 @@ function refreshMenu() {
       shortcut: {
         choices: shortcutChoices(process.platform),
         current: activeShortcut(settings.globalShortcut, process.platform),
-        inUse: shortcutInUse,
+        inUse: shortcutsInUse.has("ai"),
         pick: (accelerator) => {
           settings.globalShortcut = accelerator === null ? SHORTCUT_OFF : accelerator === defaultShortcut(process.platform) ? undefined : accelerator;
+          save();
+          applyShortcut();
+        },
+      },
+      quickAdd: {
+        choices: quickAddChoices(process.platform),
+        current: activeQuickAdd(settings.quickAddShortcut, process.platform),
+        inUse: shortcutsInUse.has("quickAdd"),
+        pick: (accelerator) => {
+          settings.quickAddShortcut = accelerator === null ? SHORTCUT_OFF : accelerator === defaultQuickAdd(process.platform) ? undefined : accelerator;
           save();
           applyShortcut();
         },
@@ -336,29 +358,34 @@ function switchTab(window: TabbedWindow | undefined, step: number) {
   if (window && target != null) window.showTab(target);
 }
 
-/** The global shortcut registered with the system now, and whether the one picked is another app's. */
-let registeredShortcut: string | null = null;
-let shortcutInUse = false;
+type ShortcutKind = "ai" | "quickAdd";
+/** The global shortcuts registered with the system now, and those picked that another app holds. */
+const registeredShortcuts = new Map<ShortcutKind, string>();
+const shortcutsInUse = new Set<ShortcutKind>();
 
 /**
- * Registers the global shortcut picked in the menu in place of the one before, once there is a
+ * Registers the global shortcuts picked in the menu in place of the ones before, once there is a
  * server or Leafdesk on this computer to open. Keys another app holds are told in the menu.
  */
 function applyShortcut() {
-  if (registeredShortcut) globalShortcut.unregister(registeredShortcut);
-  registeredShortcut = null;
-  shortcutInUse = false;
-  const accelerator = activeShortcut(settings.globalShortcut, process.platform);
-  if (accelerator && (isLocal() || settings.server)) {
+  for (const accelerator of registeredShortcuts.values()) globalShortcut.unregister(accelerator);
+  registeredShortcuts.clear();
+  shortcutsInUse.clear();
+  const wanted: [ShortcutKind, string | null, () => void][] = [
+    ["ai", activeShortcut(settings.globalShortcut, process.platform), openAiChat],
+    ["quickAdd", activeQuickAdd(settings.quickAddShortcut, process.platform), openQuickAdd],
+  ];
+  for (const [kind, accelerator, open] of wanted) {
+    if (!accelerator || !(isLocal() || settings.server)) continue;
     let registered = false;
     try {
-      registered = globalShortcut.register(accelerator, openAiChat);
+      registered = globalShortcut.register(accelerator, open);
     } catch (error) {
       console.warn(`The global shortcut ${accelerator} couldn't be registered:`, error);
     }
-    if (registered) registeredShortcut = accelerator;
+    if (registered) registeredShortcuts.set(kind, accelerator);
     else {
-      shortcutInUse = true;
+      shortcutsInUse.add(kind);
       console.warn(`The global shortcut ${accelerator} is in use by another app.`);
     }
   }
@@ -395,6 +422,86 @@ function openAiChat() {
   const url = contents?.getURL();
   if (!origin || !contents || views.has(contents) || !isServerPage(url, origin)) return;
   contents.loadURL(`${origin}${aiChatPath(workspaceIn(url!, origin))}`).catch(() => undefined);
+}
+
+/** The quick add window, while it is open. */
+let quickAddWindow: BrowserWindow | null = null;
+
+/**
+ * The quick add shortcut: a small window over whatever app is in front with the server's
+ * `/quick-task` (the New task form, in the workspace the shown tab is in), which closes once a
+ * task is added (the page closes it), on Escape and when another window takes the focus. Anything
+ * else it would open (a sign-in, a link) goes to a tab in front instead, and the window closes.
+ */
+function openQuickAdd() {
+  const origin = currentOrigin();
+  if (!origin) {
+    // No server yet: the app's own screen comes forward to pick one.
+    const window = liveWindow();
+    if (window) bringForward(window);
+    else openWindow();
+    return;
+  }
+  if (process.platform === "darwin") app.focus({ steal: true });
+  if (quickAddWindow && !quickAddWindow.isDestroyed()) {
+    quickAddWindow.show();
+    quickAddWindow.focus();
+    return;
+  }
+  const url = liveWindow()?.activeContents()?.getURL();
+  const workspace = url ? workspaceIn(url, origin) : undefined;
+  const quick = new BrowserWindow({
+    width: 560,
+    height: 380,
+    show: false,
+    resizable: false,
+    minimizable: false,
+    maximizable: false,
+    fullscreenable: false,
+    alwaysOnTop: true,
+    skipTaskbar: true,
+    // A panel shows over an app in full screen too, without bringing Leafdesk's other windows forward.
+    ...(process.platform === "darwin" ? { type: "panel" as const } : {}),
+    backgroundColor: dark() ? BACKGROUND.dark : BACKGROUND.light,
+    webPreferences: webPreferences("file"),
+  });
+  quickAddWindow = quick;
+  quick.setMenuBarVisibility(false);
+  const contents = quick.webContents;
+  // Leaving the page: what it went to opens in a tab in front.
+  const elsewhere = (target: string) => {
+    if (!quick.isDestroyed()) quick.close();
+    if (!isServerPage(target, currentOrigin())) {
+      if (/^https?:/i.test(target)) void shell.openExternal(target);
+      return;
+    }
+    const window = liveWindow();
+    if (window) {
+      window.addTab({ url: target });
+      bringForward(window);
+    } else openWindow().addTab({ url: target }, { index: 0 });
+  };
+  const leave = (event: { preventDefault: () => void }, target: string) => {
+    if (isQuickTaskPage(target, origin)) return;
+    event.preventDefault();
+    elsewhere(target);
+  };
+  contents.on("will-navigate", (event) => leave(event, event.url));
+  contents.on("will-redirect", (event) => {
+    if (event.isMainFrame) leave(event, event.url);
+  });
+  contents.setWindowOpenHandler(({ url: target }) => {
+    elsewhere(target);
+    return { action: "deny" };
+  });
+  quick.once("ready-to-show", () => quick.show());
+  quick.on("blur", () => {
+    if (!quick.isDestroyed()) quick.close();
+  });
+  quick.on("closed", () => {
+    if (quickAddWindow === quick) quickAddWindow = null;
+  });
+  quick.loadURL(`${origin}${quickTaskPath(workspace)}`).catch(() => undefined);
 }
 
 /** Where a new tab opens: the home of the workspace the window's shown tab is in, else the server's. */

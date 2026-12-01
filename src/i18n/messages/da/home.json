@@ -109,5 +109,11 @@
       "unusable": "AI'en kunne ikke opsætte et dashboard. Prøv igen.",
       "noAccess": "Kun ejere kan ændre dashboardet."
     }
+  },
+  "quickTask": {
+    "documentTitle": "Tilføj opgave hurtigt",
+    "heading": "Ny opgave i {workspace}",
+    "added": "“{title}” tilføjet",
+    "guests": "Gæster har ingen egen opgaveliste her. Bed et medlem om at tilføje opgaven for dig."
   }
 }

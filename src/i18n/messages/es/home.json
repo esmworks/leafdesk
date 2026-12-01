@@ -109,5 +109,11 @@
       "unusable": "La IA no pudo configurar un panel. Inténtalo de nuevo.",
       "noAccess": "Solo los propietarios pueden cambiar el panel."
     }
+  },
+  "quickTask": {
+    "documentTitle": "Añadir tarea rápida",
+    "heading": "Nueva tarea en {workspace}",
+    "added": "Se añadió «{title}»",
+    "guests": "Los invitados no tienen una lista de tareas propia aquí. Pide a un miembro que añada la tarea por ti."
   }
 }

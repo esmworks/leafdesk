@@ -109,5 +109,11 @@
       "unusable": "De AI kon geen dashboard instellen. Probeer het opnieuw.",
       "noAccess": "Alleen eigenaren kunnen het dashboard wijzigen."
     }
+  },
+  "quickTask": {
+    "documentTitle": "Snel taak toevoegen",
+    "heading": "Nieuwe taak in {workspace}",
+    "added": "‘{title}’ toegevoegd",
+    "guests": "Gasten hebben hier geen eigen takenlijst. Vraag een lid de taak voor je toe te voegen."
   }
 }

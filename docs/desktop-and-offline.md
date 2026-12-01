@@ -171,7 +171,11 @@ window remembers its size and place, and opens on the page it last showed (only 
 server, or of Leafdesk on this computer; otherwise the home page). Cmd+Shift+J on macOS (Ctrl+Shift+J on Windows and Linux), pressed in
 any app, brings Leafdesk forward and opens AI chat in the workspace its window shows, or a quick
 note where AI is off there; *Go → Ask AI Shortcut* picks other keys or turns it off, and says
-when another app already has the keys. Offline editing works as in the installed web app, which needs HTTPS
+when another app already has the keys. Ctrl+Option+N on macOS (Ctrl+Shift+Alt+N on Windows and
+Linux) opens a small window over whatever you are doing with My tasks' New task form, in the
+workspace Leafdesk's window shows: type the task (a day, `#priority` and `@person` work as in My
+tasks), press Enter and the window closes; Escape or clicking elsewhere closes it too. *Go → Quick
+Add Task Shortcut* picks other keys or turns it off. Offline editing works as in the installed web app, which needs HTTPS
 (or `localhost`) for the service worker.
 
 **Today in the menu bar.** Leafdesk's icon in the macOS menu bar (with no text beside it, which

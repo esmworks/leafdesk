@@ -9,6 +9,9 @@ export const ISSUES = "https://github.com/esmworks/leafdesk/issues";
 /** What a menu item does to the window in front; undefined when no window is (macOS keeps running without one). */
 type WindowAction = (window: BrowserWindow | undefined) => void;
 
+/** A global shortcut's setting: the choices, the one picked (null: off), and whether another app has it. */
+type ShortcutSetting = { choices: string[]; current: string | null; inUse: boolean; pick: (accelerator: string | null) => void };
+
 type Actions = {
   changeServer: () => void;
   /** Forgets the certificates trusted on the trust screen; undefined while there are none. */
@@ -19,8 +22,10 @@ type Actions = {
   tabs: Record<"newTab" | "newWindow" | "closeTab" | "reopenClosedTab" | "nextTab" | "previousTab", WindowAction>;
   /** Leafdesk on this computer's backups, while it runs. */
   backups?: { now: () => void; show: () => void; chooseFolder: () => void };
-  /** The global shortcut to AI chat: the choices, the one picked (null: off), and whether another app has it. */
-  shortcut: { choices: string[]; current: string | null; inUse: boolean; pick: (accelerator: string | null) => void };
+  /** The global shortcut to AI chat. */
+  shortcut: ShortcutSetting;
+  /** The global shortcut to the quick add window, the same way. */
+  quickAdd: ShortcutSetting;
   /** The menu bar item with today's Calendar (tray.ts): whether it shows, and turning it on or off. */
   tray: { shown: boolean; toggle: () => void };
   /** Agents' access to files on this computer (agent-files.ts): on or off, the folders, whether the server is connected and why not. */
@@ -82,9 +87,8 @@ export function buildMenu(t: Strings, actions: Actions) {
         { type: "separator" },
       ]
     : [];
-  const { shortcut } = actions;
   // The shortcuts are labels, not the items' accelerators: those would take the keys inside the app too.
-  const shortcutItems: MenuItemConstructorOptions[] = [
+  const shortcutItems = (shortcut: ShortcutSetting): MenuItemConstructorOptions[] => [
     ...shortcut.choices.map(
       (accelerator): MenuItemConstructorOptions => ({
         label: shortcutLabel(accelerator, process.platform),
@@ -197,7 +201,8 @@ export function buildMenu(t: Strings, actions: Actions) {
         { type: "separator" },
         { label: t.goHome, accelerator: "CmdOrCtrl+Shift+H", click: focused(actions.goHome) },
         { type: "separator" },
-        { label: t.menuAiShortcut, submenu: shortcutItems },
+        { label: t.menuAiShortcut, submenu: shortcutItems(actions.shortcut) },
+        { label: t.menuQuickAddShortcut, submenu: shortcutItems(actions.quickAdd) },
         { label: mac ? t.menuTray : t.menuTrayOther, type: "checkbox", checked: actions.tray.shown, click: actions.tray.toggle },
       ],
     },

@@ -24,6 +24,8 @@ export type NewTaskFormProps = {
   /** The workspace's people besides the person adding (none for a guest). */
   people: TaskPerson[];
   onClose: () => void;
+  /** After a task is added (the desktop app's quick add window closes then). */
+  onAdded?: (title: string) => void;
 };
 
 /** The flag's color of each priority: the list's options' colors (server/own-tasks.ts). */
@@ -40,7 +42,7 @@ const nextWeekday = (from: number, weekday: number) => from + ((weekday - weekda
  * the same three; what a button set wins over what the text says. Enter adds the task and leaves
  * the form open for the next one.
  */
-export function NewTaskForm({ workspaceId, today, people, onClose }: NewTaskFormProps) {
+export function NewTaskForm({ workspaceId, today, people, onClose, onAdded }: NewTaskFormProps) {
   const t = useTranslations("home.myTasks");
   const tc = useTranslations("common");
   const locale = useLocale();
@@ -91,7 +93,8 @@ export function NewTaskForm({ workspaceId, today, people, onClose }: NewTaskForm
       setHelpers([]);
       setDropped([]);
       window.dispatchEvent(new Event(TASKS_EVENT));
-      router.refresh();
+      if (onAdded) onAdded(title);
+      else router.refresh();
     } catch {
       setError(t("addFailed"));
     } finally {

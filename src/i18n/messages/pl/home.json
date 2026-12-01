@@ -109,5 +109,11 @@
       "unusable": "AI nie mogła skonfigurować pulpitu. Spróbuj ponownie.",
       "noAccess": "Tylko właściciele mogą zmieniać pulpit."
     }
+  },
+  "quickTask": {
+    "documentTitle": "Szybkie dodawanie zadania",
+    "heading": "Nowe zadanie w {workspace}",
+    "added": "Dodano „{title}”",
+    "guests": "Goście nie mają tu własnej listy zadań. Poproś członka, aby dodał zadanie za Ciebie."
   }
 }

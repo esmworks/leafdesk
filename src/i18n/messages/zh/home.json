@@ -109,5 +109,11 @@
       "unusable": "AI 无法设置仪表盘，请重试。",
       "noAccess": "只有所有者可以更改仪表盘。"
     }
+  },
+  "quickTask": {
+    "documentTitle": "快速添加任务",
+    "heading": "{workspace} 中的新任务",
+    "added": "已添加“{title}”",
+    "guests": "访客在这里没有自己的任务列表。请让成员替你添加任务。"
   }
 }

@@ -4,6 +4,10 @@
 
 ### Added
 
+- **Add a task from any app with the desktop app.** A second global shortcut (Ctrl+Option+N on
+  macOS, Ctrl+Shift+Alt+N elsewhere) opens a small window with My tasks' New task form for the
+  workspace the app shows, closing once the task is added; *Go → Quick Add Task Shortcut* picks
+  other keys or turns it off.
 - **Decision cards in team messages.** An agent or an app writing to a channel can ask for a
   decision with a marker in its message (`<!-- leafdesk:ask {...} -->`, `<!-- leafdesk:ship {...} -->`
   for a pull request): readers see a card whose buttons reply in its thread for them, and the card

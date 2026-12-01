@@ -109,5 +109,11 @@
       "unusable": "AI bir pano kuramadı. Yeniden deneyin.",
       "noAccess": "Panoyu yalnızca sahipler değiştirebilir."
     }
+  },
+  "quickTask": {
+    "documentTitle": "Hızlı görev ekle",
+    "heading": "{workspace} içinde yeni görev",
+    "added": "“{title}” eklendi",
+    "guests": "Konukların burada kendi görev listesi yok. Görevi sizin için bir üyenin eklemesini isteyin."
   }
 }

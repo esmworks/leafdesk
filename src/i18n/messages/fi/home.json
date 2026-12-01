@@ -109,5 +109,11 @@
       "unusable": "Tekoäly ei voinut määrittää koontinäyttöä. Yritä uudelleen.",
       "noAccess": "Vain omistajat voivat muuttaa koontinäyttöä."
     }
+  },
+  "quickTask": {
+    "documentTitle": "Lisää tehtävä nopeasti",
+    "heading": "Uusi tehtävä: {workspace}",
+    "added": "”{title}” lisätty",
+    "guests": "Vierailla ei ole täällä omaa tehtävälistaa. Pyydä jäsentä lisäämään tehtävä puolestasi."
   }
 }
