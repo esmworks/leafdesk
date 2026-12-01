@@ -73,7 +73,19 @@ import { addressCandidates, followsRedirect, hostOf, isLeafdeskManifest, needsHt
 import { loadSettings, saveSettings, type Settings } from "./settings.ts";
 import { direction, fill, isLocale, pickLocale, STRINGS, type Locale } from "./strings.ts";
 import { ClosedTabs, readIcon, readShade, readStripRoom, tabPath, windowsToRestore, type SavedWindow } from "./tabs.ts";
-import { itemLine, readToday, todayUrl, TODAY_READ_MS, TRAY_TICK_MS, trayView, type Today, type TodayItem } from "./tray.ts";
+import {
+  BLOCK_LATER_MS,
+  duration,
+  itemLine,
+  readToday,
+  startingBlocks,
+  todayUrl,
+  TODAY_READ_MS,
+  TRAY_TICK_MS,
+  trayView,
+  type Today,
+  type TodayItem,
+} from "./tray.ts";
 import { startUpdates } from "./updates.ts";
 import { STRIP_HEIGHT, TabbedWindow } from "./windows.ts";
 
@@ -723,6 +735,7 @@ function drawTray() {
   if (!tray) return;
   const t = strings();
   const now = Date.now();
+  noticeBlocks(now);
   const view = trayView(today?.items ?? [], now, t, locale);
   tray.setToolTip(view.tooltip);
   const line = (item: TodayItem): MenuItemConstructorOptions => ({ label: itemLine(item, now, locale), click: () => openFromTray(item.href ?? calendarPath()) });
@@ -742,6 +755,52 @@ function drawTray() {
   if (key === trayMenuKey) return;
   trayMenuKey = key;
   tray.setContextMenu(Menu.buildFromTemplate(template));
+}
+
+/** Planned blocks already told of, by id, and when the day was last looked through for them. */
+const toldBlocks = new Set<string>();
+let blocksCheckedAt = Date.now();
+/** Notifications showing: held so their clicks still reach the app. */
+const shownNotices = new Set<Notification>();
+
+/**
+ * Time the person planned for a task starting: a notification, since Web Push never reaches the
+ * app's pages (the server's push does reach phones and browsers). Runs with the menu bar item's
+ * clock, so it needs the item on; a block is told once, within ten minutes of its start.
+ */
+function noticeBlocks(now: number) {
+  if (!today) return;
+  const starting = startingBlocks(today.items, blocksCheckedAt, now, toldBlocks);
+  blocksCheckedAt = now;
+  if (!Notification.isSupported()) return;
+  for (const item of starting) {
+    toldBlocks.add(item.id!);
+    showBlockNotice(item);
+  }
+}
+
+/** Opens the task on a click; "In 10 min" (macOS's notifications have buttons) tells again then. */
+function showBlockNotice(item: TodayItem) {
+  const t = strings();
+  const notice = new Notification({
+    title: item.title,
+    body: item.end !== null ? fill(t.blockStarts, { length: duration(item.end - item.start, locale) }) : "",
+    actions: process.platform === "darwin" ? [{ type: "button", text: t.blockLater }] : [],
+  });
+  shownNotices.add(notice);
+  const forget = () => shownNotices.delete(notice);
+  notice.on("click", () => {
+    forget();
+    openFromTray(item.href ?? calendarPath());
+  });
+  notice.on("action", () => {
+    forget();
+    setTimeout(() => {
+      if (item.end === null || item.end > Date.now()) showBlockNotice(item);
+    }, BLOCK_LATER_MS);
+  });
+  notice.on("close", forget);
+  notice.show();
 }
 
 /** The Calendar of the workspace read, else the server's home. */

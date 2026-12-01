@@ -21,8 +21,8 @@ describe("today's items for the menu bar", () => {
       item("early", "2026-12-01T08:30:00.000Z"),
     ]);
     expect(items).toEqual([
-      { title: "early", startsAt: "2026-12-01T08:30:00.000Z", endsAt: null, href: "/w/ws/p/early", kind: "event" },
-      { title: "late", startsAt: "2026-12-01T14:00:00.000Z", endsAt: "2026-12-01T15:00:00.000Z", href: "/w/ws/p/late", kind: "event" },
+      { id: "early", title: "early", startsAt: "2026-12-01T08:30:00.000Z", endsAt: null, href: "/w/ws/p/early", kind: "event" },
+      { id: "late", title: "late", startsAt: "2026-12-01T14:00:00.000Z", endsAt: "2026-12-01T15:00:00.000Z", href: "/w/ws/p/late", kind: "event" },
     ]);
   });
 

@@ -7,6 +7,8 @@ import type { CalendarItem, CalendarItemKind } from "./calendar-items";
 import { parseDateValue } from "./date-value";
 
 export type TodayItem = {
+  /** The Calendar item's id (`block:<id>` for planned time): the app tells of a block's start once by it. */
+  id: string;
   title: string;
   /** ISO instants; `endsAt` is null for an item at a time with no end (a reminder, a task's due time). */
   startsAt: string;
@@ -28,6 +30,7 @@ export function todayItems(items: CalendarItem[]): TodayItem[] {
     if (!parts?.time || item.done) return [];
     return [
       {
+        id: item.id,
         title: item.title.trim().slice(0, TITLE_CHARS),
         startsAt: parts.start,
         endsAt: parts.end,

@@ -1,11 +1,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { STRINGS } from "./strings.ts";
-import { duration, itemLine, readToday, readTraySetting, todayUrl, trayView, type TodayItem } from "./tray.ts";
+import { duration, itemLine, readToday, readTraySetting, startingBlocks, todayUrl, trayView, type TodayItem } from "./tray.ts";
 
 const ZONE = "Europe/Istanbul";
 const at = (iso: string) => Date.parse(iso);
 const item = (title: string, start: string, end: string | null, href: string | null = `/w/ws/p/${title}`): TodayItem => ({
+  id: null,
+  kind: null,
   title,
   start: at(start),
   end: end === null ? null : at(end),
@@ -50,6 +52,26 @@ test("the server's answer is read strictly", () => {
   );
   assert.equal(today?.workspaceId, "ws");
   assert.equal(readToday({ items: [] })?.workspaceId, null);
+  // An item's id and kind when sent; null from a server that sends neither.
+  const block = readToday({ items: [{ id: "block:b1", kind: "block", title: "Focus", startsAt: "2026-12-01T08:00:00.000Z", endsAt: null, href: null }] });
+  assert.deepEqual([block?.items[0].id, block?.items[0].kind], ["block:b1", "block"]);
+  assert.deepEqual([today?.items[0].id, today?.items[0].kind], [null, null]);
+});
+
+test("planned blocks starting, each once, not too late and not over", () => {
+  const block = (id: string, start: string, end: string): TodayItem => ({ ...item(id, start, end), id, kind: "block" });
+  const items = [
+    block("b1", "2026-12-01T09:00:00Z", "2026-12-01T10:00:00Z"),
+    block("b2", "2026-12-01T09:20:00Z", "2026-12-01T09:40:00Z"),
+    { ...item("meeting", "2026-12-01T09:00:00Z", "2026-12-01T09:30:00Z"), id: "event:m", kind: "event" },
+  ];
+  const ids = (since: string, now: string, told: string[] = []) => startingBlocks(items, at(since), at(now), new Set(told)).map((i) => i.id);
+  assert.deepEqual(ids("2026-12-01T08:59:30Z", "2026-12-01T09:00:00Z"), ["b1"]);
+  assert.deepEqual(ids("2026-12-01T08:59:30Z", "2026-12-01T09:00:00Z", ["b1"]), []);
+  // Seen late (asleep, a slow read): still told within ten minutes, not after.
+  assert.deepEqual(ids("2026-12-01T08:00:00Z", "2026-12-01T09:09:00Z"), ["b1"]);
+  assert.deepEqual(ids("2026-12-01T08:00:00Z", "2026-12-01T09:10:00Z"), []);
+  assert.deepEqual(ids("2026-12-01T09:00:00Z", "2026-12-01T09:25:00Z"), ["b2"]);
 });
 
 // How units are abbreviated is the system's own (ICU): the numbers and their order are what counts.

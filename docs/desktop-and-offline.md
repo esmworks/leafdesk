@@ -187,6 +187,8 @@ viewed last) every five minutes; on macOS, where the app stays open without a wi
 counting down with none open. Only items with a time
 show: events, meetings, planned time for a task still open, timed tasks and reminders. *Go → Show in
 Menu Bar* (*Show in System Tray*) turns it off. A server older than the app shows an empty day.
+While it is on, time you planned for a task gives a notification as it starts, which opens the
+task (on macOS its *In 10 min* button tells you again later): the app's pages get no web push.
 
 **Agents and your files.** *Agent File Access* in the Leafdesk menu (File on Windows and Linux),
 off by default, lets agents in your own chats list, read, write and move to the trash text files in

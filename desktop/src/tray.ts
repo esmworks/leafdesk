@@ -20,7 +20,8 @@ const TITLE_CHARS = 24;
 /** The most items under Later Today. */
 const LATER_MAX = 8;
 
-export type TodayItem = { title: string; start: number; end: number | null; href: string | null };
+/** `id` and `kind` are the Calendar item's (null from a server before they were sent): a planned block's start is told by them. */
+export type TodayItem = { id: string | null; kind: string | null; title: string; start: number; end: number | null; href: string | null };
 export type Today = { workspaceId: string | null; items: TodayItem[] };
 
 /** The setting: unset is on; "off" when the person turned the item off. */
@@ -44,13 +45,14 @@ export function readToday(body: unknown): Today | null {
   if (!Array.isArray(items)) return null;
   const read = items.flatMap((item): TodayItem[] => {
     if (!item || typeof item !== "object") return [];
-    const { title, startsAt, endsAt, href } = item as Record<string, unknown>;
+    const { id, kind, title, startsAt, endsAt, href } = item as Record<string, unknown>;
     const start = typeof startsAt === "string" ? Date.parse(startsAt) : NaN;
     const end = typeof endsAt === "string" ? Date.parse(endsAt) : null;
     if (typeof title !== "string" || Number.isNaN(start) || (end !== null && (Number.isNaN(end) || end < start))) return [];
     // Only a path on the server: the app opens it there, never an address elsewhere.
     const path = typeof href === "string" && href.startsWith("/") && !href.startsWith("//") ? href : null;
-    return [{ title: title.trim() || "…", start, end, href: path }];
+    const text = (value: unknown) => (typeof value === "string" && value ? value : null);
+    return [{ id: text(id), kind: text(kind), title: title.trim() || "…", start, end, href: path }];
   });
   read.sort((a, b) => a.start - b.start);
   return { workspaceId: typeof workspaceId === "string" && workspaceId ? workspaceId : null, items: read };
@@ -120,4 +122,26 @@ function shorten(title: string) {
 /** The calendar day of an instant on the computer's clock (or `timeZone`'s), as YYYY-MM-DD. */
 function dayOf(at: number, timeZone?: string) {
   return new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "2-digit", day: "2-digit", timeZone }).format(at);
+}
+
+/** How late a planned block's start is still told: a computer asleep longer says nothing. */
+export const BLOCK_NOTICE_LATE_MS = 10 * 60_000;
+/** How long "In 10 min" puts the notice off. */
+export const BLOCK_LATER_MS = 10 * 60_000;
+
+/**
+ * The planned blocks (time a person set aside for a task on their Calendar) that started after
+ * `since` and by `now`, not too long ago and not over, skipping those already told (`told`, by id).
+ */
+export function startingBlocks(items: TodayItem[], since: number, now: number, told: ReadonlySet<string>): TodayItem[] {
+  return items.filter(
+    (item) =>
+      item.kind === "block" &&
+      item.id !== null &&
+      !told.has(item.id) &&
+      item.start > since &&
+      item.start <= now &&
+      now - item.start < BLOCK_NOTICE_LATE_MS &&
+      (item.end === null || item.end > now),
+  );
 }
