@@ -72,7 +72,8 @@
     "notTask": "Ini bukan salah satu tugas Anda",
     "tooMany": "Tugas ini sudah memiliki waktu terencana sebanyak yang bisa ditampungnya",
     "failed": "Tidak dapat mengubah waktu terencana. Coba lagi.",
-    "noCalendar": "Kalender itu tidak lagi menerima acara"
+    "noCalendar": "Kalender itu tidak lagi menerima acara",
+    "inCalendar": "Blok ini sudah ada di kalender"
   },
   "booking": {
     "linksTitle": "Tautan pemesanan",

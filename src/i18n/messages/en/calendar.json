@@ -72,7 +72,8 @@
     "notTask": "This isn't one of your tasks",
     "tooMany": "This task has as much planned time as it can hold",
     "failed": "Couldn't change the planned time. Try again.",
-    "noCalendar": "That calendar can't take events anymore"
+    "noCalendar": "That calendar can't take events anymore",
+    "inCalendar": "This block is already in a calendar"
   },
   "booking": {
     "linksTitle": "Booking links",

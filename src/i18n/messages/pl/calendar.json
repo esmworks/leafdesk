@@ -72,7 +72,8 @@
     "notTask": "To nie jest jedno z twoich zadań",
     "tooMany": "To zadanie ma już tyle zaplanowanego czasu, ile może",
     "failed": "Nie udało się zmienić zaplanowanego czasu. Spróbuj ponownie.",
-    "noCalendar": "Ten kalendarz nie przyjmuje już wydarzeń"
+    "noCalendar": "Ten kalendarz nie przyjmuje już wydarzeń",
+    "inCalendar": "Ten blok jest już w kalendarzu"
   },
   "booking": {
     "linksTitle": "Linki do rezerwacji",

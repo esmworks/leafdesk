@@ -72,7 +72,8 @@
     "notTask": "Det er ikke en af dine opgaver",
     "tooMany": "Denne opgave har allerede så meget planlagt tid, som den kan have",
     "failed": "Den planlagte tid kunne ikke ændres. Prøv igen.",
-    "noCalendar": "Den kalender tager ikke længere imod begivenheder"
+    "noCalendar": "Den kalender tager ikke længere imod begivenheder",
+    "inCalendar": "Denne blok er allerede i en kalender"
   },
   "booking": {
     "linksTitle": "Bookinglinks",

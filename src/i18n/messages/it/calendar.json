@@ -72,7 +72,8 @@
     "notTask": "Questa non è una delle tue attività",
     "tooMany": "Questa attività ha già tutto il tempo pianificato possibile",
     "failed": "Impossibile modificare il tempo pianificato. Riprova.",
-    "noCalendar": "Quel calendario non accetta più eventi"
+    "noCalendar": "Quel calendario non accetta più eventi",
+    "inCalendar": "Questo blocco è già in un calendario"
   },
   "booking": {
     "linksTitle": "Link di prenotazione",

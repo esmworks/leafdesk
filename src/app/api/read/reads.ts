@@ -14,6 +14,7 @@ import { sidebarMeetingsAction } from "@/app/actions/meetings";
 import { backlinksAction, unlinkedMentionsAction } from "@/app/actions/mentions";
 import { arrivalsAction, dueRemindersAction, inboxDigestAction, listInboxAction, unreadCountAction } from "@/app/actions/notifications";
 import { approvalCandidatesAction, approvalHistoryAction } from "@/app/actions/page-approvals";
+import { pagePreviewAction } from "@/app/actions/page-preview";
 import { recordPageViewAction } from "@/app/actions/page-views";
 import { quizAction, quizPeopleAction, quizResultsAction } from "@/app/actions/quizzes";
 import { placeAtAction } from "@/app/actions/places";
@@ -39,6 +40,7 @@ export const READS = {
   backlinks: backlinksAction,
   unlinkedMentions: unlinkedMentionsAction,
   relatedPages: relatedPagesAction,
+  pagePreview: pagePreviewAction,
   approvalCandidates: approvalCandidatesAction,
   approvalHistory: approvalHistoryAction,
   pageReview: getPageReviewAction,

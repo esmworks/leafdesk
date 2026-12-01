@@ -72,7 +72,8 @@
     "notTask": "Das ist keine deiner Aufgaben",
     "tooMany": "Für diese Aufgabe ist schon so viel Zeit geplant wie möglich",
     "failed": "Die geplante Zeit konnte nicht geändert werden. Versuche es erneut.",
-    "noCalendar": "Dieser Kalender nimmt keine Termine mehr an"
+    "noCalendar": "Dieser Kalender nimmt keine Termine mehr an",
+    "inCalendar": "Dieser Block ist schon in einem Kalender"
   },
   "booking": {
     "linksTitle": "Buchungslinks",

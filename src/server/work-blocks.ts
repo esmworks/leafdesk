@@ -39,7 +39,7 @@ export const TO_PLAN_LIMIT = 500;
  * task has as many blocks as it may.
  */
 export class WorkBlockError extends Error {
-  constructor(readonly code: "notFound" | "noAccess" | "tooShort" | "tooLong" | "invalid" | "notTask" | "tooMany" | "noCalendar") {
+  constructor(readonly code: "notFound" | "noAccess" | "tooShort" | "tooLong" | "invalid" | "notTask" | "tooMany" | "noCalendar" | "inCalendar") {
     super(`The planned time can't be changed (${code})`);
     this.name = "WorkBlockError";
   }
@@ -142,22 +142,31 @@ export async function moveWorkBlock(userId: string, workspaceId: string, id: str
  */
 export async function addWorkBlockToCalendar(userId: string, workspaceId: string, id: string, databaseId: string): Promise<{ calendar: string }> {
   const found = await ownBlock(userId, workspaceId, id);
+  if (found.eventRowId !== null) throw new WorkBlockError("inCalendar");
   const task = await taskPage(userId, workspaceId, found.pageId);
   const title = (found.blockId !== null ? found.title : task.title) || task.title;
   const href = found.blockId !== null ? blockPath(workspaceId, found.pageId, found.blockId) : `/w/${workspaceId}/p/${found.pageId}`;
-  try {
-    const event = await createCalendarEvent(
-      userId,
-      workspaceId,
-      { title, start: found.startsAt.toISOString(), end: found.endsAt.toISOString(), description: `${env.appUrl}${href}` },
-      databaseId,
-    );
-    await db.update(workBlock).set({ eventRowId: event.rowId }).where(eq(workBlock.id, found.id));
-    return { calendar: event.calendar };
-  } catch (error) {
-    if (error instanceof CalendarEventError) throw new WorkBlockError(error.code === "invalidTime" ? "invalid" : "noCalendar");
-    throw error;
-  }
+  // One add at a time per block (a second menu, another tab): the event is made under a lock on the
+  // block, and only while the block has none, since nothing would ever take a second one out.
+  return db.transaction(async (tx) => {
+    await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${`work_block_event:${found.id}`}))`);
+    const [now] = await tx.select({ eventRowId: workBlock.eventRowId }).from(workBlock).where(eq(workBlock.id, found.id));
+    if (!now) throw new WorkBlockError("notFound");
+    if (now.eventRowId !== null) throw new WorkBlockError("inCalendar");
+    try {
+      const event = await createCalendarEvent(
+        userId,
+        workspaceId,
+        { title, start: found.startsAt.toISOString(), end: found.endsAt.toISOString(), description: `${env.appUrl}${href}` },
+        databaseId,
+      );
+      await tx.update(workBlock).set({ eventRowId: event.rowId }).where(eq(workBlock.id, found.id));
+      return { calendar: event.calendar };
+    } catch (error) {
+      if (error instanceof CalendarEventError) throw new WorkBlockError(error.code === "invalidTime" ? "invalid" : "noCalendar");
+      throw error;
+    }
+  });
 }
 
 /** Removes one of the person's blocks; the task stays as it is. */

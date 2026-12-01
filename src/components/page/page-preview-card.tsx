@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { mentionedGroupAction } from "@/app/actions/mentions";
-import { pagePreviewAction } from "@/app/actions/page-preview";
+import { read } from "@/components/read";
 import { PageIcon, pageLabel } from "@/components/ui";
 import { UserAvatar } from "@/components/user-avatar";
 import { usePlacement } from "@/components/use-placement";
@@ -36,7 +36,7 @@ function load(target: PreviewTarget): Promise<Loaded> {
   if (hit && Date.now() - hit.at < CACHE_MS) return hit.answer;
   const answer: Promise<Loaded> = (
     target.kind === "page"
-      ? pagePreviewAction(target.id).then((page) => (page ? { kind: "page" as const, page } : null))
+      ? read("pagePreview", target.id).then((page) => (page ? { kind: "page" as const, page } : null))
       : mentionedGroupAction(target.id).then((group) => (group ? { kind: "group" as const, group } : null))
   ).catch(() => {
     cache.delete(key);

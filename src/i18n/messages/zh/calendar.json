@@ -72,7 +72,8 @@
     "notTask": "这不是你的任务",
     "tooMany": "此任务的计划时间已达上限",
     "failed": "无法更改计划时间，请重试。",
-    "noCalendar": "该日历已无法添加日程"
+    "noCalendar": "该日历已无法添加日程",
+    "inCalendar": "此时间块已在日历中"
   },
   "booking": {
     "linksTitle": "预约链接",

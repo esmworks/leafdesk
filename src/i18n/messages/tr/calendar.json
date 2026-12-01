@@ -72,7 +72,8 @@
     "notTask": "Bu senin görevlerinden biri değil",
     "tooMany": "Bu görev alabileceği kadar planlanmış zamana sahip",
     "failed": "Planlanan zaman değiştirilemedi. Yeniden dene.",
-    "noCalendar": "Bu takvime artık etkinlik eklenemiyor"
+    "noCalendar": "Bu takvime artık etkinlik eklenemiyor",
+    "inCalendar": "Bu blok zaten bir takvimde"
   },
   "booking": {
     "linksTitle": "Rezervasyon bağlantıları",

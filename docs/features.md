@@ -530,8 +530,8 @@
     The handle at the bottom-right of the selection fills the cells it is dragged over (up or down)
     with the selection's values, and Cmd/Ctrl+D fills a range down from its top cell in each column
     (on a single row it duplicates the row); both write the same way a paste does.
-  - Space on a selected cell, or on a focused line or card of a list, gallery, board, calendar or
-    timeline, shows the row's card (its first values, or its first lines) without opening it: hold
+  - Space on a selected cell, or on a focused line or card of a list, gallery, calendar, timeline
+    or agenda (or a feed's title), shows the row's card (its first values, or its first lines) without opening it: hold
     Space to look and let go to close it, or tap it to keep the card open while the arrow keys (or
     Tab) move from row to row; Space again, Esc or a click closes it.
     From 120 rows on, a table renders only the rows near the visible part of the page. Selected

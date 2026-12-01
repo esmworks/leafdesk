@@ -72,7 +72,8 @@
     "notTask": "Esta não é uma das suas tarefas",
     "tooMany": "Esta tarefa já tem todo o tempo planejado que comporta",
     "failed": "Não foi possível alterar o tempo planejado. Tente de novo.",
-    "noCalendar": "Essa agenda não aceita mais eventos"
+    "noCalendar": "Essa agenda não aceita mais eventos",
+    "inCalendar": "Este bloco já está em uma agenda"
   },
   "booking": {
     "linksTitle": "Links de agendamento",

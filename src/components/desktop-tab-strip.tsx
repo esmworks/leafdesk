@@ -43,7 +43,9 @@ export function DesktopTabStrip() {
   }, []);
   useEffect(() => {
     const root = document.documentElement;
-    if (!root.hasAttribute("data-tab-strip")) return;
+    // `data-tab-strip` comes and goes: a tab shown side by side with another (split view) has the
+    // strip above it and loses it, so a page loaded then measures once it comes back.
+    if (!root.hasAttribute("data-desktop-app") || !/Mac/.test(navigator.userAgent)) return;
     const wide = window.matchMedia("(min-width: 768px)");
     let frame = 0;
     let observed: Element | null = null;
@@ -53,6 +55,7 @@ export function DesktopTabStrip() {
     const resize = new ResizeObserver(schedule);
     const measure = () => {
       frame = 0;
+      if (!root.hasAttribute("data-tab-strip")) return;
       const sidebar = document.querySelector("[data-sidebar]");
       if (sidebar !== observed) {
         if (observed) resize.unobserve(observed);
@@ -84,7 +87,7 @@ export function DesktopTabStrip() {
     // The sidebar comes and goes with the route, and its panel is hidden or shown.
     const mutations = new MutationObserver(schedule);
     mutations.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-sidebar-open"] });
-    mutations.observe(root, { attributes: true, attributeFilter: ["data-full-screen"] });
+    mutations.observe(root, { attributes: true, attributeFilter: ["data-full-screen", "data-tab-strip"] });
     window.addEventListener("resize", schedule);
     measure();
     return () => {

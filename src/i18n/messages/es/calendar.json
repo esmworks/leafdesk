@@ -72,7 +72,8 @@
     "notTask": "Esta no es una de tus tareas",
     "tooMany": "Esta tarea ya tiene todo el tiempo planificado que admite",
     "failed": "No se pudo cambiar el tiempo planificado. Inténtalo de nuevo.",
-    "noCalendar": "Ese calendario ya no admite eventos"
+    "noCalendar": "Ese calendario ya no admite eventos",
+    "inCalendar": "Este bloque ya está en un calendario"
   },
   "booking": {
     "linksTitle": "Enlaces de reserva",

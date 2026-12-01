@@ -5,8 +5,9 @@ import { lazyPart } from "@/components/lazy-part";
 import { focusMoved, spaceDown, spaceUp, type Peek } from "@/lib/row-peek";
 
 /**
- * Space on a focused row of a view (a table's cell, a list's line, a card: anything inside an
- * element carrying `openRowProps`' `data-open-row`) shows the row's card, the one a page mention
+ * Space on a focused row of a view (a table's selected cell, or a row's opener that takes focus:
+ * a list's line, a gallery's card, a calendar's, timeline's or agenda's row, a feed's title; any
+ * element carrying `openRowProps`' `data-open-row` that isn't a button) shows the row's card, the one a page mention
  * shows (page-preview-card.tsx: its first values or lines), under the focused element. Held, it
  * goes when Space is let go; tapped, it stays and follows focus from row to row (arrows in a table,
  * Tab in a list) until Space again, Escape, a click or focus leaving the rows (rules in
@@ -17,8 +18,6 @@ const PreviewCard = lazyPart(() => import("@/components/page/page-preview-card")
 
 /** The card, found by its attribute. */
 const CARD = "[data-page-preview]";
-/** Elements whose own Space does something. */
-const OWN_SPACE = "input, textarea, select, button, [role=button], [role=checkbox], [role=switch], [role=menuitem], [role=option], [role=tab]";
 
 type Shown = { peek: NonNullable<Peek>; anchor: HTMLElement };
 
@@ -36,10 +35,16 @@ function set(peek: Peek, anchor: HTMLElement | null) {
   show(peek && anchor ? { peek, anchor } : null);
 }
 
-/** The row a focused element belongs to, when Space there may peek at it. */
+/**
+ * The row a focused element stands for, when Space there may peek at it: only a table's cell itself
+ * (its row carries the mark) or a row's opener itself, never a control inside them, whose own Space
+ * (a checkbox, a button, a field) stays its own.
+ */
 function rowOf(target: EventTarget | null): string | null {
-  if (!(target instanceof HTMLElement) || target.isContentEditable || target.closest(OWN_SPACE) || target.closest(CARD)) return null;
-  return target.closest<HTMLElement>("[data-open-row]")?.dataset.openRow || null;
+  if (!(target instanceof HTMLElement) || target.isContentEditable) return null;
+  if (target.hasAttribute("data-cell")) return target.closest<HTMLElement>("[data-open-row]")?.dataset.openRow || null;
+  if (target.matches("[data-open-row]:not(button, input, select, textarea)")) return target.dataset.openRow || null;
+  return null;
 }
 
 function listen(): () => void {

@@ -72,7 +72,8 @@
     "notTask": "Ce n’est pas une de tes tâches",
     "tooMany": "Cette tâche a déjà autant de temps planifié que possible",
     "failed": "Impossible de modifier le temps planifié. Réessaie.",
-    "noCalendar": "Cet agenda n’accepte plus d’événements"
+    "noCalendar": "Cet agenda n’accepte plus d’événements",
+    "inCalendar": "Ce bloc est déjà dans un agenda"
   },
   "booking": {
     "linksTitle": "Liens de réservation",

@@ -72,7 +72,8 @@
     "notTask": "Đây không phải công việc của bạn",
     "tooMany": "Công việc này đã có tối đa thời gian lên kế hoạch",
     "failed": "Không thể thay đổi thời gian đã lên kế hoạch. Hãy thử lại.",
-    "noCalendar": "Lịch đó không còn nhận sự kiện"
+    "noCalendar": "Lịch đó không còn nhận sự kiện",
+    "inCalendar": "Khối này đã có trong lịch"
   },
   "booking": {
     "linksTitle": "Liên kết đặt lịch",

@@ -72,7 +72,8 @@
     "notTask": "Tämä ei ole yksi tehtävistäsi",
     "tooMany": "Tälle tehtävälle on jo suunniteltu niin paljon aikaa kuin mahdollista",
     "failed": "Suunniteltua aikaa ei voitu muuttaa. Yritä uudelleen.",
-    "noCalendar": "Kalenteriin ei voi enää lisätä tapahtumia"
+    "noCalendar": "Kalenteriin ei voi enää lisätä tapahtumia",
+    "inCalendar": "Tämä lohko on jo kalenterissa"
   },
   "booking": {
     "linksTitle": "Varauslinkit",
