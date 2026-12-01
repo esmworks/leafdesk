@@ -425,5 +425,15 @@
     "heading": "Agendado",
     "body": "Olá, {name}! Sua reunião de {minutes} minutos “{title}” com {owner} está marcada para {when}.",
     "hint": "Se esse horário não servir mais, avise {owner}."
+  },
+  "newSignIn": {
+    "subject": "Novo acesso à sua conta Leafdesk",
+    "heading": "Um novo acesso",
+    "body": "Olá {name}, sua conta Leafdesk acabou de ser acessada em {device}, um dispositivo em que nenhuma das suas outras sessões está.",
+    "address": "Veio do endereço {ip}.",
+    "warning": "Se foi você, não há nada a fazer. Se não foi, encerre essa sessão em Conta > Segurança e altere sua senha.",
+    "action": "Revisar suas sessões",
+    "device": "{browser} no {os}",
+    "unknownDevice": "um dispositivo desconhecido"
   }
 }

@@ -26,6 +26,9 @@ any workspace and isn't held back by a workspace's two-step policy. The old addr
   who only sign in with GitHub or Google can set one instead. Both send a notice by email.
 - **Sessions:** every signed-in device with its browser, system, IP address and last activity
   (refreshed about once a day), with "Sign out" per device and "Sign out all other devices".
+  A sign-in from a browser and system none of your other sessions of the last 90 days used sends
+  you an email naming them and the IP address, with a link here (when the server sends email; the
+  first session, or one after signing out everywhere, sends none).
   Every session that ends (signed out here or on the device, or ended by turning two-step
   verification on or by a password reset) also closes its live collaboration connections. A session ends after
   `SESSION_MAX_AGE_DAYS` without use (see below).

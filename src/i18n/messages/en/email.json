@@ -425,5 +425,15 @@
     "heading": "You’re booked",
     "body": "Hi {name}, your {minutes}-minute meeting “{title}” with {owner} is set for {when}.",
     "hint": "If this time no longer works, let {owner} know."
+  },
+  "newSignIn": {
+    "subject": "New sign-in to your Leafdesk account",
+    "heading": "A new sign-in",
+    "body": "Hi {name}, your Leafdesk account was just signed in on {device}, a device none of your other sessions is on.",
+    "address": "It came from the address {ip}.",
+    "warning": "If this was you, there is nothing to do. If it wasn’t, sign that session out under Account > Security and change your password.",
+    "action": "Review your sessions",
+    "device": "{browser} on {os}",
+    "unknownDevice": "an unknown device"
   }
 }

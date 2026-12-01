@@ -425,5 +425,15 @@
     "heading": "Varauksesi on tehty",
     "body": "Hei {name}, {minutes} minuutin tapaamisesi ”{title}” henkilön {owner} kanssa on ajalle {when}.",
     "hint": "Jos tämä aika ei enää sovi, kerro siitä henkilölle {owner}."
+  },
+  "newSignIn": {
+    "subject": "Uusi kirjautuminen Leafdesk-tilillesi",
+    "heading": "Uusi kirjautuminen",
+    "body": "Hei {name}, Leafdesk-tilillesi kirjauduttiin juuri laitteella {device}, jolla ei ole yhtään muuta istuntoasi.",
+    "address": "Kirjautuminen tuli osoitteesta {ip}.",
+    "warning": "Jos se olit sinä, mitään ei tarvitse tehdä. Jos ei, kirjaa istunto ulos kohdassa Tili > Turvallisuus ja vaihda salasanasi.",
+    "action": "Tarkista istuntosi",
+    "device": "{browser} – {os}",
+    "unknownDevice": "tuntematon laite"
   }
 }

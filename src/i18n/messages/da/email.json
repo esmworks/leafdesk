@@ -425,5 +425,15 @@
     "heading": "Du er booket",
     "body": "Hej {name}, dit møde “{title}” på {minutes} minutter med {owner} er sat til {when}.",
     "hint": "Hvis tiden ikke længere passer, så giv {owner} besked."
+  },
+  "newSignIn": {
+    "subject": "Ny login på din Leafdesk-konto",
+    "heading": "Et nyt login",
+    "body": "Hej {name}, der er lige logget ind på din Leafdesk-konto på {device}, en enhed som ingen af dine andre sessioner er på.",
+    "address": "Det kom fra adressen {ip}.",
+    "warning": "Hvis det var dig, skal du ikke gøre noget. Hvis ikke, så log den session ud under Konto > Sikkerhed og skift din adgangskode.",
+    "action": "Gennemgå dine sessioner",
+    "device": "{browser} på {os}",
+    "unknownDevice": "en ukendt enhed"
   }
 }

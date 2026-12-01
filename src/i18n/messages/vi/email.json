@@ -425,5 +425,15 @@
     "heading": "Bạn đã đặt lịch",
     "body": "Xin chào {name}, cuộc họp “{title}” dài {minutes} phút với {owner} đã được hẹn vào {when}.",
     "hint": "Nếu giờ này không còn phù hợp, hãy báo cho {owner}."
+  },
+  "newSignIn": {
+    "subject": "Đăng nhập mới vào tài khoản Leafdesk của bạn",
+    "heading": "Một lần đăng nhập mới",
+    "body": "Chào {name}, tài khoản Leafdesk của bạn vừa được đăng nhập trên {device}, thiết bị mà không phiên nào khác của bạn đang dùng.",
+    "address": "Lần đăng nhập đến từ địa chỉ {ip}.",
+    "warning": "Nếu là bạn thì không cần làm gì. Nếu không, hãy đăng xuất phiên đó trong Tài khoản > Bảo mật và đổi mật khẩu.",
+    "action": "Xem các phiên của bạn",
+    "device": "{browser} trên {os}",
+    "unknownDevice": "một thiết bị không xác định"
   }
 }

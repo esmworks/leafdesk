@@ -425,5 +425,15 @@
     "heading": "预约成功",
     "body": "{name}，你与 {owner} 的 {minutes} 分钟会议“{title}”已安排在 {when}。",
     "hint": "如果这个时间不再合适，请告知 {owner}。"
+  },
+  "newSignIn": {
+    "subject": "你的 Leafdesk 账户有新的登录",
+    "heading": "新的登录",
+    "body": "{name}，你的 Leafdesk 账户刚刚在 {device} 上登录，你的其他会话都不在这台设备上。",
+    "address": "登录来自地址 {ip}。",
+    "warning": "如果是你本人，无需任何操作。如果不是，请在“账户 > 安全”中退出该会话并修改密码。",
+    "action": "查看你的会话",
+    "device": "{os} 上的 {browser}",
+    "unknownDevice": "未知设备"
   }
 }

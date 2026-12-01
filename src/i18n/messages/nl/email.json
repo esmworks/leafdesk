@@ -425,5 +425,15 @@
     "heading": "Je staat ingepland",
     "body": "Hallo {name}, je afspraak van {minutes} minuten “{title}” met {owner} staat gepland op {when}.",
     "hint": "Past deze tijd niet meer, laat het {owner} dan weten."
+  },
+  "newSignIn": {
+    "subject": "Nieuwe aanmelding bij je Leafdesk-account",
+    "heading": "Een nieuwe aanmelding",
+    "body": "Hoi {name}, er is zojuist aangemeld bij je Leafdesk-account op {device}, een apparaat waarop geen van je andere sessies staat.",
+    "address": "De aanmelding kwam van het adres {ip}.",
+    "warning": "Was jij dit, dan hoef je niets te doen. Zo niet, meld die sessie af onder Account > Beveiliging en wijzig je wachtwoord.",
+    "action": "Je sessies bekijken",
+    "device": "{browser} op {os}",
+    "unknownDevice": "een onbekend apparaat"
   }
 }

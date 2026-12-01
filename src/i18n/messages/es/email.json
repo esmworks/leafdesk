@@ -425,5 +425,15 @@
     "heading": "Reserva hecha",
     "body": "Hola {name}, tu reunión «{title}» de {minutes} minutos con {owner} es el {when}.",
     "hint": "Si esta hora ya no te viene bien, avisa a {owner}."
+  },
+  "newSignIn": {
+    "subject": "Nuevo inicio de sesión en tu cuenta de Leafdesk",
+    "heading": "Un nuevo inicio de sesión",
+    "body": "Hola {name}, se acaba de iniciar sesión en tu cuenta de Leafdesk en {device}, un dispositivo en el que no está ninguna de tus otras sesiones.",
+    "address": "Vino de la dirección {ip}.",
+    "warning": "Si fuiste tú, no hay nada que hacer. Si no, cierra esa sesión en Cuenta > Seguridad y cambia tu contraseña.",
+    "action": "Revisar tus sesiones",
+    "device": "{browser} en {os}",
+    "unknownDevice": "un dispositivo desconocido"
   }
 }

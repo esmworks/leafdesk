@@ -425,5 +425,15 @@
     "heading": "Rezerwacja gotowa",
     "body": "Cześć {name}, Twoje spotkanie „{title}” z {owner} ({minutes} min) odbędzie się {when}.",
     "hint": "Jeśli ten termin już Ci nie odpowiada, daj znać: {owner}."
+  },
+  "newSignIn": {
+    "subject": "Nowe logowanie na Twoje konto Leafdesk",
+    "heading": "Nowe logowanie",
+    "body": "Cześć {name}, na Twoje konto Leafdesk właśnie zalogowano się na {device}, urządzeniu, na którym nie ma żadnej z Twoich innych sesji.",
+    "address": "Logowanie pochodziło z adresu {ip}.",
+    "warning": "Jeśli to Ty, nic nie musisz robić. Jeśli nie, wyloguj tę sesję w Konto > Bezpieczeństwo i zmień hasło.",
+    "action": "Sprawdź swoje sesje",
+    "device": "{browser} w systemie {os}",
+    "unknownDevice": "nieznanym urządzeniu"
   }
 }

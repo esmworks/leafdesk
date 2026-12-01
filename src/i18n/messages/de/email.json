@@ -425,5 +425,15 @@
     "heading": "Du bist eingetragen",
     "body": "Hallo {name}, dein Termin „{title}“ mit {owner} ({minutes} Minuten) findet am {when} statt.",
     "hint": "Falls dieser Termin nicht mehr passt, gib {owner} Bescheid."
+  },
+  "newSignIn": {
+    "subject": "Neue Anmeldung bei deinem Leafdesk-Konto",
+    "heading": "Eine neue Anmeldung",
+    "body": "Hallo {name}, dein Leafdesk-Konto wurde gerade auf {device} angemeldet, einem Gerät, auf dem keine deiner anderen Sitzungen läuft.",
+    "address": "Sie kam von der Adresse {ip}.",
+    "warning": "Wenn du das warst, ist nichts zu tun. Wenn nicht, melde diese Sitzung unter Konto > Sicherheit ab und ändere dein Passwort.",
+    "action": "Sitzungen prüfen",
+    "device": "{browser} unter {os}",
+    "unknownDevice": "einem unbekannten Gerät"
   }
 }

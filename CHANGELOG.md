@@ -4,6 +4,8 @@
 
 ### Added
 
+- **An email when your account is signed in on a new device.** A sign-in from a browser and system
+  none of your other sessions use tells you by email, with the IP address and a link to your sessions.
 - **A notification when planned time starts.** A block planned for a task on the Calendar pushes a
   notification to your devices as it starts, naming the task and its length; it opens the task, and
   *In 10 min* tells you again later. The desktop app shows the same from its menu bar item.

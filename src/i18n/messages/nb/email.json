@@ -425,5 +425,15 @@
     "heading": "Du er booket",
     "body": "Hei {name}, møtet ditt «{title}» på {minutes} minutter med {owner} er satt til {when}.",
     "hint": "Hvis tiden ikke passer lenger, gi {owner} beskjed."
+  },
+  "newSignIn": {
+    "subject": "Ny pålogging på Leafdesk-kontoen din",
+    "heading": "En ny pålogging",
+    "body": "Hei {name}, det ble nettopp logget på Leafdesk-kontoen din på {device}, en enhet ingen av de andre øktene dine er på.",
+    "address": "Den kom fra adressen {ip}.",
+    "warning": "Hvis det var deg, trenger du ikke gjøre noe. Hvis ikke, logg ut den økten under Konto > Sikkerhet og bytt passord.",
+    "action": "Se gjennom øktene dine",
+    "device": "{browser} på {os}",
+    "unknownDevice": "en ukjent enhet"
   }
 }

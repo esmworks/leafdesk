@@ -425,5 +425,15 @@
     "heading": "예약되었습니다",
     "body": "{name} 님, {owner} 님과의 {minutes}분 미팅 “{title}”이(가) {when}에 잡혔습니다.",
     "hint": "이 시간이 더 이상 맞지 않으면 {owner} 님에게 알려 주세요."
+  },
+  "newSignIn": {
+    "subject": "Leafdesk 계정에 새 로그인",
+    "heading": "새 로그인",
+    "body": "{name}님, 방금 {device}에서 Leafdesk 계정에 로그인했습니다. 다른 세션은 이 기기에서 사용되지 않았습니다.",
+    "address": "{ip} 주소에서 로그인했습니다.",
+    "warning": "본인이라면 아무것도 하지 않아도 됩니다. 본인이 아니라면 계정 > 보안에서 해당 세션을 로그아웃하고 비밀번호를 변경하세요.",
+    "action": "세션 확인",
+    "device": "{os}의 {browser}",
+    "unknownDevice": "알 수 없는 기기"
   }
 }

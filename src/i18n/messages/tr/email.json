@@ -425,5 +425,15 @@
     "heading": "Rezervasyonunuz yapıldı",
     "body": "Merhaba {name}, {owner} ile “{title}” adlı {minutes} dakikalık görüşmeniz {when} için ayarlandı.",
     "hint": "Bu zaman artık uygun değilse {owner} kişisine haber verin."
+  },
+  "newSignIn": {
+    "subject": "Leafdesk hesabınıza yeni giriş",
+    "heading": "Yeni bir giriş",
+    "body": "Merhaba {name}, Leafdesk hesabınıza az önce {device} üzerinden giriş yapıldı; diğer oturumlarınızın hiçbiri bu cihazda değil.",
+    "address": "Giriş {ip} adresinden geldi.",
+    "warning": "Bu sizseniz yapacak bir şey yok. Değilseniz Hesap > Güvenlik bölümünden o oturumu kapatın ve parolanızı değiştirin.",
+    "action": "Oturumlarınızı inceleyin",
+    "device": "{os} üzerinde {browser}",
+    "unknownDevice": "bilinmeyen bir cihaz"
   }
 }

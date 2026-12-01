@@ -692,6 +692,21 @@ export function passwordChangedEmail(locale: Locale, change: { name: string }): 
   });
 }
 
+/** Sent when the account was signed in on a device none of its other sessions is on (server/sign-in-alerts.ts). */
+export function newSignInEmail(locale: Locale, signIn: { name: string; device: string; ip: string | null; url: string }): RenderedEmail {
+  const t = emailTranslator(locale);
+  return renderEmail(locale, {
+    subject: t("newSignIn.subject"),
+    heading: t("newSignIn.heading"),
+    paragraphs: [
+      t("newSignIn.body", { name: signIn.name, device: signIn.device }),
+      ...(signIn.ip ? [t("newSignIn.address", { ip: signIn.ip })] : []),
+      t("newSignIn.warning"),
+    ],
+    action: { label: t("newSignIn.action"), url: signIn.url },
+  });
+}
+
 /**
  * One widget of a dashboard email, its words already in the recipient's language (see
  * server/dashboard-emails): a number with its change from the period before, a table (a chart's

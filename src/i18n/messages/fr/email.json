@@ -425,5 +425,15 @@
     "heading": "C’est réservé",
     "body": "Bonjour {name}, votre rendez-vous de {minutes} minutes « {title} » avec {owner} a lieu le {when}.",
     "hint": "Si ce créneau ne convient plus, prévenez {owner}."
+  },
+  "newSignIn": {
+    "subject": "Nouvelle connexion à votre compte Leafdesk",
+    "heading": "Une nouvelle connexion",
+    "body": "Bonjour {name}, votre compte Leafdesk vient d’être connecté sur {device}, un appareil où aucune de vos autres sessions n’est ouverte.",
+    "address": "Elle provient de l’adresse {ip}.",
+    "warning": "Si c’était vous, il n’y a rien à faire. Sinon, déconnectez cette session dans Compte > Sécurité et changez votre mot de passe.",
+    "action": "Vérifier vos sessions",
+    "device": "{browser} sur {os}",
+    "unknownDevice": "un appareil inconnu"
   }
 }

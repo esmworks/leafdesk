@@ -425,5 +425,15 @@
     "heading": "Du är bokad",
     "body": "Hej {name}, ditt möte ”{title}” på {minutes} minuter med {owner} är bokat till {when}.",
     "hint": "Om tiden inte längre passar, hör av dig till {owner}."
+  },
+  "newSignIn": {
+    "subject": "Ny inloggning på ditt Leafdesk-konto",
+    "heading": "En ny inloggning",
+    "body": "Hej {name}, ditt Leafdesk-konto loggades just in på {device}, en enhet som ingen av dina andra sessioner finns på.",
+    "address": "Den kom från adressen {ip}.",
+    "warning": "Om det var du behöver du inte göra något. Om inte, logga ut den sessionen under Konto > Säkerhet och byt lösenord.",
+    "action": "Granska dina sessioner",
+    "device": "{browser} på {os}",
+    "unknownDevice": "en okänd enhet"
   }
 }

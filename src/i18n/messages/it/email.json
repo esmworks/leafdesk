@@ -425,5 +425,15 @@
     "heading": "Prenotazione fatta",
     "body": "Ciao {name}, il tuo incontro di {minutes} minuti «{title}» con {owner} è fissato per {when}.",
     "hint": "Se questo orario non va più bene, avvisa {owner}."
+  },
+  "newSignIn": {
+    "subject": "Nuovo accesso al tuo account Leafdesk",
+    "heading": "Un nuovo accesso",
+    "body": "Ciao {name}, è stato appena effettuato l’accesso al tuo account Leafdesk da {device}, un dispositivo su cui non c’è nessuna delle tue altre sessioni.",
+    "address": "Proviene dall’indirizzo {ip}.",
+    "warning": "Se sei stato tu, non devi fare nulla. Altrimenti, disconnetti quella sessione in Account > Sicurezza e cambia la password.",
+    "action": "Controlla le sessioni",
+    "device": "{browser} su {os}",
+    "unknownDevice": "un dispositivo sconosciuto"
   }
 }

@@ -11,6 +11,7 @@ import {
   automationEmail,
   dateReminderEmail,
   invitationEmail,
+  newSignInEmail,
   PASSWORD_RESET_MINUTES,
   passwordResetEmail,
   renderEmail,
@@ -313,5 +314,17 @@ describe("access request emails", () => {
     expect(declined.text).toContain("Your request to edit “Bütçe” was declined. You can still open it as before:");
     expect(declined.text).toContain(link);
     expect(declined.text).not.toContain("Erhan");
+  });
+});
+
+describe("newSignInEmail", () => {
+  it("names the device and address and links to the sessions, in every language", () => {
+    for (const locale of LOCALES) {
+      const mail = newSignInEmail(locale, { name: "Ayşe", device: "Firefox · Windows", ip: "203.0.113.7", url: "https://leafdesk.example.com/account?tab=security" });
+      expect(mail.text).toContain("Firefox · Windows");
+      expect(mail.text).toContain("203.0.113.7");
+      expect(mail.html).toContain("https://leafdesk.example.com/account?tab=security");
+    }
+    expect(newSignInEmail("en", { name: "A", device: "x", ip: null, url: "https://l.example/a" }).text).not.toContain("address");
   });
 });

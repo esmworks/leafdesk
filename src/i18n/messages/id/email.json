@@ -425,5 +425,15 @@
     "heading": "Pemesanan Anda berhasil",
     "body": "Halo {name}, pertemuan “{title}” selama {minutes} menit dengan {owner} dijadwalkan pada {when}.",
     "hint": "Jika waktu ini tidak lagi cocok, beri tahu {owner}."
+  },
+  "newSignIn": {
+    "subject": "Masuk baru ke akun Leafdesk Anda",
+    "heading": "Masuk baru",
+    "body": "Halo {name}, akun Leafdesk Anda baru saja dimasuki di {device}, perangkat yang tidak dipakai sesi Anda yang lain.",
+    "address": "Asalnya dari alamat {ip}.",
+    "warning": "Jika itu Anda, tidak perlu melakukan apa pun. Jika bukan, keluarkan sesi itu di Akun > Keamanan dan ubah kata sandi Anda.",
+    "action": "Tinjau sesi Anda",
+    "device": "{browser} di {os}",
+    "unknownDevice": "perangkat tak dikenal"
   }
 }

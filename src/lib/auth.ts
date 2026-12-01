@@ -22,6 +22,7 @@ import {
 import { isReservedAccount } from "@/server/agents/users";
 import { disconnectEndedSessions, forgetUnprovenHolder } from "@/server/account-security";
 import { claimFirstAdmin } from "@/server/first-admin";
+import { alertNewSignIn } from "@/server/sign-in-alerts";
 import { CLIENT_IP_HEADER } from "@/lib/client-ip";
 import { connectedAppAuditPlugin, connectingHeldBack, type PolicySession } from "@/server/mcp/grants";
 import { offlineAccessPlugin } from "@/server/mcp/offline-access";
@@ -268,6 +269,8 @@ function createAuth() {
           after: async (session, ctx) => {
             await rememberSignInLocale(session.userId, ctx);
             await domainPolicies(session.userId);
+            // A device none of their other sessions is on: the owner hears of it by email (not awaited).
+            void alertNewSignIn(session).catch((error) => console.error("could not send the new sign-in email", error));
           },
         },
         // Every session Better Auth ends (signing out, revoking sessions, turning two-step
