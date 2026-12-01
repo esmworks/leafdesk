@@ -312,6 +312,30 @@ try {
   check(!caught.reset && typeof caught.presence === "object" && caught.presence !== null, "and who is around (a tab opening from its copy on the device knows no one yet)");
   check((await sync(ids.bob, workspaceId, before + 10_000)).reset, "a cursor from the future answers reset");
 
+  // ------------------------------------------------------------------ decision cards
+  const marker = (kind: string, value: object) => `<!-- leafdesk:${kind} ${JSON.stringify(value)} -->`;
+  const cardsOf = async (id: string) => (await db.select({ data: channelMessage.data }).from(channelMessage).where(eq(channelMessage.id, id)))[0]?.data?.cards ?? [];
+  const reply = (author: string, threadId: string, body: string) => posts.sendMessage(author, { channelId: design, threadId, body, id: crypto.randomUUID() });
+  const askBody = `Ready to publish?\n${marker("ask", { id: "launch-post", title: "Publish the launch post", options: [{ label: "Publish", reply: "go on launch-post" }, { label: "Hold", reply: "no on launch-post" }] })}`;
+  const asked = (await posts.sendMessage(ids.ann, { channelId: design, body: askBody, id: crypto.randomUUID() })).message;
+  const [askCard] = await cardsOf(asked.id);
+  check(askCard?.kind === "ask" && askCard.ref === "launch-post" && askCard.state.status === "open", "a message asking a decision carries an open card", askCard);
+  await reply(ids.ann, asked.id, "go on launch-post");
+  check((await cardsOf(asked.id))[0]?.state.status === "open", "its author's own words answer nothing");
+  await reply(ids.bob, asked.id, "go on launch-post");
+  const chosen = (await cardsOf(asked.id))[0]?.state;
+  check(chosen?.status === "chosen" && chosen.choice === "Publish" && chosen.by === ids.bob && !chosen.declined, "another member's reply picks the option it names", chosen);
+  await posts.editMessage(ids.ann, asked.id, { body: askBody.replace("Publish the launch post", "Publish the launch post today") });
+  const edited = (await cardsOf(asked.id))[0];
+  check(edited?.title === "Publish the launch post today" && edited.state.status === "chosen", "an edit keeps what became of the card", edited);
+  const shipped = (await posts.sendMessage(ids.ann, { channelId: design, body: marker("ship", { repo: "acme/app", number: 7, title: "Seek bar" }), id: crypto.randomUUID() })).message;
+  await reply(ids.bob, shipped.id, "ship it");
+  const approval = (await cardsOf(shipped.id))[0];
+  check(approval?.kind === "ship" && approval.ref === "acme/app#7" && approval.state.status === "approved", "\"ship it\" approves the one open pull request card", approval);
+  const pending = (await posts.sendMessage(ids.ann, { channelId: design, body: marker("ask", { id: "old-question" }), id: crypto.randomUUID() })).message;
+  await reply(ids.ann, pending.id, marker("close", { id: "old-question" }));
+  check((await cardsOf(pending.id))[0]?.state.status === "closed", "its author closes a card");
+
   // ------------------------------------------------------------------ settings
   await channels.setPreferences(ids.bob, design, { muted: true, starred: true });
   const prefs = await membership(ids.bob, design);
