@@ -155,10 +155,11 @@ note where AI is off there; *Go → Ask AI Shortcut* picks other keys or turns i
 when another app already has the keys. Offline editing works as in the installed web app, which needs HTTPS
 (or `localhost`) for the service worker.
 
-**Today in the menu bar.** On macOS the menu bar shows what your Calendar has on now and the time
-left (*Focus · 25 min left*), or what comes next and when; its menu lists the rest of today, and
-opens an item, the Calendar or Leafdesk. On Windows and Linux the same menu is in the system tray,
-with the title as its tooltip. It reads the workspace of the window's shown tab (else the one you
+**Today in the menu bar.** Leafdesk's icon in the macOS menu bar (with no text beside it, which
+would take the bar's room) opens a menu of your Calendar today: what is on now and the time left
+(*Now · 25 min left*), what comes next and the rest of the day; an item opens its page, and the menu
+opens the Calendar or Leafdesk. Its tooltip sums it up (*Focus · 25 min left*). On Windows and Linux
+the same icon and menu are in the system tray. It reads the workspace of the window's shown tab (else the one you
 viewed last) every five minutes; on macOS, where the app stays open without a window, it keeps
 counting down with none open. Only items with a time
 show: events, meetings, planned time for a task still open, timed tasks and reminders. *Go → Show in

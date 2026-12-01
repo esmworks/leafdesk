@@ -608,18 +608,20 @@ async function readTodayNow() {
   if (trayOrigin && trayOrigin !== origin) void readTodayNow();
 }
 
-/** The title (macOS), the tooltip and the menu for now; the menu is built again only when it changed, so an open one stays. */
+/**
+ * The tooltip and the menu for now: the icon carries no text, which would take the menu bar's room.
+ * The menu is built again only when it changed (the time left, once a minute), so an open one mostly stays.
+ */
 function drawTray() {
   if (!tray) return;
   const t = strings();
   const now = Date.now();
   const view = trayView(today?.items ?? [], now, t, locale);
-  if (process.platform === "darwin") tray.setTitle(view.title);
   tray.setToolTip(view.tooltip);
   const line = (item: TodayItem): MenuItemConstructorOptions => ({ label: itemLine(item, now, locale), click: () => openFromTray(item.href ?? calendarPath()) });
   const head = (label: string): MenuItemConstructorOptions => ({ label, enabled: false });
   const template: MenuItemConstructorOptions[] = [
-    ...(view.now ? [head(t.trayNow), line(view.now)] : []),
+    ...(view.now ? [head(view.left ? fill(t.trayTitleNow, { title: t.trayNow, left: view.left }) : t.trayNow), line(view.now)] : []),
     ...(view.next ? [head(t.trayNext), line(view.next)] : []),
     ...(view.later.length ? [head(t.trayLater), ...view.later.map(line)] : []),
     ...(!view.now && !view.later.length ? [head(t.trayNothing)] : []),

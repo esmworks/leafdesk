@@ -4,9 +4,9 @@
 
 ### Added
 
-- **Today in the desktop app's menu bar.** The Mac app shows what your Calendar has on now and the
-  time left, or what comes next, in the menu bar, with the rest of the day in its menu; Windows and
-  Linux get it in the system tray. On macOS it keeps going with no window open; it turns off under
+- **Today in the desktop app's menu bar.** Leafdesk's icon in the Mac menu bar opens a menu of your
+  Calendar today: what is on now and the time left, what comes next and the rest of the day, with no
+  text taking the bar's room; Windows and Linux get it in the system tray. On macOS it keeps going with no window open; it turns off under
   *Go → Show in Menu Bar*. The server answers it at `/api/desktop/today` (see docs/desktop-and-offline.md).
 - **Leafdesk's context in Claude Code and Codex without asking for it.** A hook command served at
   `<APP_URL>/agent-hooks/leafdesk-hook.mjs` gives a coding agent what Leafdesk remembers about you

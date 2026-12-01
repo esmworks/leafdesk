@@ -69,14 +69,15 @@ test("what is on now, with the time left", () => {
   const items = [item("Block", "2026-12-01T07:30:00.000Z", "2026-12-01T09:00:00.000Z"), item("Lunch", "2026-12-01T10:00:00.000Z", "2026-12-01T11:00:00.000Z")];
   const view = trayView(items, NOW, t, "en", ZONE);
   assert.equal(view.now?.title, "Block");
-  assert.match(view.title, /^Block · 1 hr? left$/);
+  assert.match(view.summary, /^Block · 1 hr? left$/);
+  assert.match(view.left ?? "", /^1 hr?$/);
   assert.equal(view.next?.title, "Lunch");
   assert.deepEqual(view.later, []);
 });
 
 test("of two at once, the one that started last", () => {
   const items = [item("Block", "2026-12-01T07:00:00.000Z", "2026-12-01T10:00:00.000Z"), item("Standup", "2026-12-01T07:55:00.000Z", "2026-12-01T08:10:00.000Z")];
-  assert.match(trayView(items, NOW, t, "en", ZONE).title, /^Standup · 10 min\.? left$/);
+  assert.match(trayView(items, NOW, t, "en", ZONE).summary, /^Standup · 10 min\.? left$/);
 });
 
 test("with nothing on, what comes next and when", () => {
@@ -89,28 +90,28 @@ test("with nothing on, what comes next and when", () => {
   ];
   const view = trayView(items, NOW, t, "en", ZONE);
   assert.equal(view.now, null);
-  assert.equal(trayView(items, NOW, t, "en-GB", ZONE).title, "Review at 14:30");
+  assert.equal(trayView(items, NOW, t, "en-GB", ZONE).summary, "Review at 14:30");
   assert.deepEqual(
     view.later.map((i) => i.title),
     ["Call"],
   );
 });
 
-test("something far off names no title, but stays in the menu", () => {
+test("something far off is left out of the summary, but stays in the menu", () => {
   const view = trayView([item("Tomorrow", "2026-12-02T09:00:00.000Z", null)], NOW, t, "en", ZONE);
-  assert.equal(view.title, "");
+  assert.equal(view.summary, "");
   assert.equal(view.tooltip, "Leafdesk");
   assert.equal(view.next?.title, "Tomorrow");
 });
 
-test("a long title is cut short in the menu bar", () => {
+test("a long title is cut short in the summary", () => {
   const view = trayView([item("A very long title for a planned block of focused work", "2026-12-01T07:00:00.000Z", "2026-12-01T09:00:00.000Z")], NOW, t, "en", ZONE);
-  assert.match(view.title, /^A very long title for a… · 1 hr? left$/);
+  assert.match(view.summary, /^A very long title for a… · 1 hr? left$/);
 });
 
 test("in another language", () => {
   const view = trayView([item("Toplantı", "2026-12-01T07:30:00.000Z", "2026-12-01T08:25:00.000Z")], NOW, STRINGS.tr, "tr", ZONE);
-  assert.match(view.title, /^Toplantı · 25 dk\.? kaldı$/);
+  assert.match(view.summary, /^Toplantı · 25 dk\.? kaldı$/);
 });
 
 test("a line of the menu", () => {
