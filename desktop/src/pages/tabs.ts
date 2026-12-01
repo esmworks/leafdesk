@@ -13,6 +13,7 @@ type StripState = {
   dir: "ltr" | "rtl";
   clearOfControls: boolean;
   shade: string | null;
+  split: number[];
 };
 
 interface Window {
@@ -59,7 +60,7 @@ interface Window {
   /** A page of another site: a globe. */
   const globeGlyph = () => icon(["M8 1.75a6.25 6.25 0 1 0 0 12.5 6.25 6.25 0 1 0 0-12.5z", "M1.75 8h12.5", "M8 1.75c-3.3 3.5-3.3 9 0 12.5c3.3-3.5 3.3-9 0-12.5z"]);
 
-  const tabElement = (tab: StripTab, shown: boolean, t: StripState["strings"]) => {
+  const tabElement = (tab: StripTab, shown: boolean, t: StripState["strings"], beside: boolean) => {
     const element = document.createElement("div");
     element.className = "tab";
     element.dataset.id = String(tab.id);
@@ -71,6 +72,8 @@ interface Window {
     element.classList.toggle("away", !!tab.away);
     // A pinned tab is its icon alone, with no close button (the menu, a middle click and the keys still close it).
     element.classList.toggle("pinned", tab.pinned);
+    // Shown side by side with the selected tab (split view): marked as on screen too.
+    element.classList.toggle("beside", beside);
 
     const mark = document.createElement("span");
     mark.className = tab.loading ? "icon loading" : "icon";
@@ -116,7 +119,7 @@ interface Window {
     list.setAttribute("aria-label", next.strings.tabs);
     newTab.setAttribute("aria-label", next.strings.newTab);
     newTab.title = next.strings.newTab;
-    list.replaceChildren(...next.tabs.map((tab) => tabElement(tab, tab.id === next.active, next.strings)));
+    list.replaceChildren(...next.tabs.map((tab) => tabElement(tab, tab.id === next.active, next.strings, tab.id !== next.active && next.split.includes(tab.id))));
     markNarrow();
   };
 

@@ -11,7 +11,7 @@
  */
 import path from "node:path";
 import { BrowserWindow, WebContentsView, type BrowserWindowConstructorOptions, type Rectangle, type WebContents, type WebPreferences } from "electron";
-import { placeStrip, TabList, tabKey, tabTitle, type SavedTab, type SavedWindow, type StripRoom } from "./tabs.ts";
+import { placeStrip, splitPage, TabList, tabKey, tabTitle, type SavedTab, type SavedWindow, type StripRoom } from "./tabs.ts";
 
 /**
  * The strip's height: room for the tabs, and for macOS's window buttons centered beside them; the
@@ -37,6 +37,8 @@ export type StripState = {
   clearOfControls: boolean;
   /** The shown tab's page has a dialog open: the strip lays this color over itself, as the page does. */
   shade: string | null;
+  /** The two tabs shown side by side (split view), in the window's order; empty when one tab fills it. */
+  split: number[];
 };
 
 export type TabHooks = {
@@ -86,6 +88,11 @@ export class TabbedWindow {
   private readonly stripView: WebContentsView | null;
   private stripReady = false;
   private clearOfControls = false;
+  /**
+   * Split view: two tabs side by side, the first at the window's start; the shown one (`list.active`)
+   * is whichever has the keyboard. Not kept for the next start.
+   */
+  private split: [number, number] | null = null;
 
   /** Every window with tabs, in the order they opened. */
   static all() {
@@ -216,11 +223,9 @@ export class TabbedWindow {
   showTab(id: number, focus = true) {
     const tab = this.tabs.get(id);
     if (!tab || !this.list.show(id)) return;
-    if (tab.pending !== undefined) {
-      const page = tab.pending;
-      tab.pending = undefined;
-      this.hooks.open(tab.view.webContents, page);
-    }
+    // Another tab picked: it fills the window, and the two tabs side by side go back to being two tabs.
+    if (this.split && !this.split.includes(id)) this.setSplit(null);
+    this.load(tab);
     this.layout();
     if (focus) tab.view.webContents.focus();
     this.sendStrip();
@@ -235,6 +240,7 @@ export class TabbedWindow {
       this.window.close();
       return;
     }
+    if (this.split?.includes(id)) this.setSplit(null);
     const index = this.list.ids.indexOf(id);
     const url = tab.pending ?? tab.view.webContents.getURL();
     const next = this.list.close(id);
@@ -262,6 +268,39 @@ export class TabbedWindow {
     this.list.move(id, index);
     this.sendStrip();
     this.hooks.changed();
+  }
+
+  /**
+   * Shows tab `id` beside the shown one (split view), at the window's end; a tab already beside it
+   * is swapped for it.
+   */
+  splitWith(id: number) {
+    const active = this.list.active;
+    const tab = this.tabs.get(id);
+    if (active === null || active === id || !tab) return;
+    this.setSplit([active, id]);
+    this.load(tab);
+    this.layout();
+    this.sendStrip();
+  }
+
+  /** Back to one tab filling the window: the one with the keyboard. */
+  unsplit() {
+    if (!this.split) return;
+    this.setSplit(null);
+    this.layout();
+    this.sendStrip();
+  }
+
+  /** The two tabs side by side, or an empty list. */
+  splitTabs(): number[] {
+    return this.split ? [...this.split] : [];
+  }
+
+  /** Whether a tab's page is one of the two side by side (its page then has the strip above it, not over it). */
+  isSplit(contents: WebContents) {
+    const id = this.idOf(contents);
+    return id !== undefined && !!this.split?.includes(id);
   }
 
   /** The page of the shown tab. */
@@ -379,6 +418,31 @@ export class TabbedWindow {
     contents.on("before-input-event", (event, input) => {
       if (this.handleKey(input)) event.preventDefault();
     });
+    // Side by side, the tab whose page takes the keyboard (a click in it) becomes the shown one.
+    contents.on("focus", () => {
+      if (!this.split?.includes(tab.id) || this.list.active === tab.id) return;
+      this.list.show(tab.id);
+      this.sendStrip();
+      this.hooks.changed();
+    });
+  }
+
+  /** Loads a restored tab's page the first time it is shown. */
+  private load(tab: Tab) {
+    if (tab.pending === undefined) return;
+    const page = tab.pending;
+    tab.pending = undefined;
+    this.hooks.open(tab.view.webContents, page);
+  }
+
+  /** Sets the tabs side by side and tells the pages that join or leave them (preload.cts: the strip goes above them). */
+  private setSplit(next: [number, number] | null) {
+    const before = this.split ?? [];
+    this.split = next;
+    for (const id of new Set([...before, ...(next ?? [])])) {
+      const contents = this.tabs.get(id)?.view.webContents;
+      if (contents && !contents.isDestroyed()) contents.send("leafdesk:split", !!next?.includes(id));
+    }
   }
 
   private destroy(tab: Tab) {
@@ -395,6 +459,23 @@ export class TabbedWindow {
   private layout() {
     if (this.window.isDestroyed()) return;
     const [width, height] = this.window.getContentSize();
+    const pair = this.split?.map((id) => this.tabs.get(id));
+    if (pair?.[0] && pair[1]) {
+      // Side by side: the strip across the top, the two pages below it.
+      const place = placeStrip(null, width, height, STRIP_HEIGHT, 1);
+      const sides = splitPage(place.page, this.hooks.strings().dir === "rtl");
+      this.stripView?.setBounds(place.strip);
+      for (const tab of this.tabs.values()) {
+        const side = tab === pair[0] ? sides[0] : tab === pair[1] ? sides[1] : null;
+        if (side) tab.view.setBounds(side);
+        tab.view.setVisible(side !== null);
+      }
+      if (this.clearOfControls) {
+        this.clearOfControls = false;
+        this.sendStrip();
+      }
+      return;
+    }
     const shown = this.list.active === null ? undefined : this.tabs.get(this.list.active);
     const place = placeStrip(this.stripView && shown ? this.roomOf(shown) : null, width, height, STRIP_HEIGHT, shown?.view.webContents.getZoomFactor() ?? 1);
     this.stripView?.setBounds(place.strip);
@@ -430,6 +511,7 @@ export class TabbedWindow {
       ...this.hooks.strings(),
       clearOfControls: this.clearOfControls,
       shade: (this.list.active === null ? null : this.tabs.get(this.list.active)?.shade) ?? null,
+      split: this.splitTabs(),
     };
     this.strip.send("leafdesk:tabs", state);
   }

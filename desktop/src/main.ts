@@ -1039,6 +1039,10 @@ function showTabMenu(window: TabbedWindow, id: number) {
       },
     },
     { label: pinned ? t.unpinTab : t.pinTab, click: () => window.pinTab(id, !pinned) },
+    // Split view: this tab beside the shown one, or back to one tab.
+    window.splitTabs().includes(id)
+      ? { label: t.closeSplitView, click: () => window.unsplit() }
+      : { label: t.showBesideTab, enabled: window.list.active !== null && window.list.active !== id, click: () => window.splitWith(id) },
     { type: "separator" },
     { label: t.closeTab, click: () => window.closeTab(id) },
     { label: t.closeOtherTabs, enabled: window.list.others(id).length > 0, click: () => window.closeOthers(id) },
@@ -1532,6 +1536,9 @@ function registerPageBridge() {
   ipcMain.on("leafdesk:full-screen", (event) => {
     const window = TabbedWindow.of(event.sender)?.window ?? BrowserWindow.fromWebContents(event.sender);
     event.returnValue = window?.isFullScreen() ?? false;
+  });
+  ipcMain.on("leafdesk:split", (event) => {
+    event.returnValue = TabbedWindow.of(event.sender)?.isSplit(event.sender) ?? false;
   });
 
   handle("leafdesk:state", (event) => ({

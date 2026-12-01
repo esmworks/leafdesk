@@ -147,6 +147,10 @@ Closed Tab*. Pinned tabs stay at the start of the strip as their icon alone, wit
 (Cmd+W, a middle click and the menu still close them); new tabs open after them and *Close Other
 Tabs* leaves them. The app reopens every window with its tabs at the next start (a tab loads when
 first shown, pinned tabs pinned again), on the same server only; all tabs share one sign-in.
+*Show Beside Current Tab* in another tab's menu shows the two side by side, each taking half the
+window under the strip; the one you click in is the selected tab, and the other is marked in the
+strip too. Picking a third tab, closing one of the two or *Close Split View* in either's menu goes
+back to one tab. Split view isn't kept for the next start.
 
 **Opening links in the app.** *My account → Preferences → Desktop app → Open links in the desktop
 app* decides what a browser does with Leafdesk pages: *Off* (the default), *Offer to open them* (a

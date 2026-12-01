@@ -82,10 +82,13 @@ const controls = process.argv.find((arg) => arg.startsWith("--leafdesk-window-co
 const marked = location.protocol !== "file:" ? "data-tab-strip" : location.pathname.endsWith("/tabs.html") ? "data-window-controls" : null;
 if (controls && marked) {
   let fullScreen = ipcRenderer.sendSync("leafdesk:full-screen") === true;
+  // A page shown side by side with another (split view, windows.ts) has the strip above it, not over it.
+  let split = marked === "data-tab-strip" && ipcRenderer.sendSync("leafdesk:split") === true;
   const mark = () => {
     const root = document.documentElement;
     if (!root) return;
-    if (root.getAttribute(marked) !== controls) root.setAttribute(marked, controls);
+    if (split) root.removeAttribute(marked);
+    else if (root.getAttribute(marked) !== controls) root.setAttribute(marked, controls);
     if (root.hasAttribute("data-full-screen") !== fullScreen) root.toggleAttribute("data-full-screen", fullScreen);
   };
   new MutationObserver(mark).observe(document, { childList: true });
@@ -93,6 +96,10 @@ if (controls && marked) {
   mark();
   ipcRenderer.on("leafdesk:full-screen", (_event, value: unknown) => {
     fullScreen = value === true;
+    mark();
+  });
+  ipcRenderer.on("leafdesk:split", (_event, value: unknown) => {
+    split = marked === "data-tab-strip" && value === true;
     mark();
   });
 }

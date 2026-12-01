@@ -949,6 +949,8 @@ because they are separate module graphs.
   (`desktop-tab-strip.tsx` reports no room beside a rail, except in full screen with the panel
   shown), so the workspace strip starts below it.
   The desktop tab strip's colors are `desktop/pages/tabs.css`, kept to the frame's by hand.
+  Two tabs side by side (split view, `windows.ts` `split`, halves by `tabs.ts` `splitPage`) have the
+  strip above them, never over them: their pages drop `data-tab-strip` (`leafdesk:split`, preload.cts).
   g then a letter opens a rail place (`lib/shortcuts.ts` `RAIL_GO_KEYS`, `railGoPlace`): g is taken
   as it bubbles, the letter in the capture phase, so a page's own single keys never see it; the
   Mail tab's folder letters (its `mailGo*` shortcuts) stay its own there.

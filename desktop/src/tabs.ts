@@ -280,6 +280,21 @@ export const CONTROLS_WIDTH = 78;
 
 type Box = { x: number; y: number; width: number; height: number };
 
+/** The line between two tabs side by side, in the window's background. */
+export const SPLIT_GAP = 1;
+
+/**
+ * Two tabs side by side in `page` (below the strip): halves with a line between them, the first
+ * tab at the window's start (its right edge right to left).
+ */
+export function splitPage(page: Box, rtl: boolean): [Box, Box] {
+  const first = Math.max(0, Math.floor((page.width - SPLIT_GAP) / 2));
+  const secondX = page.x + first + SPLIT_GAP;
+  const start: Box = { x: page.x, y: page.y, width: first, height: page.height };
+  const end: Box = { x: secondX, y: page.y, width: Math.max(0, page.x + page.width - secondX), height: page.height };
+  return rtl ? [end, start] : [start, end];
+}
+
 /**
  * Where the tab strip and the shown tab go in a window of `width` × `height`: the strip over the
  * page beside its sidebar (`room`, at the page's `zoom`), the page filling the window; without

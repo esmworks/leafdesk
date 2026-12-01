@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { ClosedTabs, placeStrip, readIcon, readSavedTabs, readShade, readStripRoom, TabList, tabKey, tabPath, tabShortcuts, tabTitle, windowsToRestore, type KeyInput } from "./tabs.ts";
+import { ClosedTabs, placeStrip, readIcon, splitPage, readSavedTabs, readShade, readStripRoom, TabList, tabKey, tabPath, tabShortcuts, tabTitle, windowsToRestore, type KeyInput } from "./tabs.ts";
 
 const SERVER = "https://leafdesk.example.com";
 
@@ -261,4 +261,15 @@ test("the strip lies over the page beside its sidebar, else above the page", () 
   assert.deepEqual(placeStrip({ left: 205, right: 0 }, 1200, 800, 44, 1.25).strip, { x: 256, y: 0, width: 944, height: 55 });
   // A window narrower than the sidebar leaves the strip no width rather than less than none.
   assert.equal(placeStrip({ left: 256, right: 0 }, 200, 800, 44, 1).strip.width, 0);
+});
+
+test("splitPage puts two tabs side by side with a line between them", () => {
+  const page = { x: 0, y: 44, width: 1201, height: 756 };
+  const [start, end] = splitPage(page, false);
+  assert.deepEqual(start, { x: 0, y: 44, width: 600, height: 756 });
+  assert.deepEqual(end, { x: 601, y: 44, width: 600, height: 756 });
+  // Right to left the first tab is at the right.
+  assert.deepEqual(splitPage(page, true), [end, start]);
+  // An odd width leaves the extra pixel to the second.
+  assert.deepEqual(splitPage({ x: 0, y: 0, width: 1200, height: 10 }, false)[1], { x: 600, y: 0, width: 600, height: 10 });
 });

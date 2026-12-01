@@ -4,6 +4,8 @@
 
 ### Added
 
+- **Two tabs side by side in the desktop app.** *Show Beside Current Tab* in a tab's menu splits
+  the window between the two; *Close Split View*, or picking another tab, goes back to one.
 - **Look at a row without opening it.** Space on a selected table cell or a focused line or card of
   a view shows the row's card; hold it to look, or tap it to keep the card open while you move
   from row to row.

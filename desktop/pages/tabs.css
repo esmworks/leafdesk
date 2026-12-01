@@ -135,6 +135,16 @@ body {
   color: var(--fg);
 }
 
+/* The other tab on screen in split view: half way to selected. */
+.tab.beside {
+  background: var(--bg-hover);
+  color: var(--fg);
+}
+.tab.beside::before,
+.tab.beside + .tab::before {
+  display: none;
+}
+
 .tab.dragging {
   z-index: 2;
   background: var(--bg-selected);
