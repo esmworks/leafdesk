@@ -18,7 +18,7 @@ import { MessageList } from "./message-list";
 import type { ItemContext } from "./message-item";
 import { stayInMessages } from "./messages-sidebar";
 import { PersonFace } from "./person";
-import { call, channelTitle, messagesState, MessagesError, putMessages, setViewing, useMessages, useView } from "./store";
+import { call, channelTitle, messagesState, MessagesError, putMessages, setViewing, unreadOf, useMessages, useView } from "./store";
 import { TypingLine } from "./typing-line";
 
 const ChannelDetails = lazyPart(() => import("./channel-dialogs").then((m) => m.ChannelDetails));
@@ -74,7 +74,8 @@ export function ChannelView({
   }, [channelId]);
   useEffect(() => {
     if (!fresh || !member || !channel || unreadSince?.channelId === channelId) return;
-    setUnreadSince({ channelId, seq: member.unread >= CATCH_UP_MIN_UNREAD && member.lastReadSeq < channel.lastSeq ? member.lastReadSeq : null });
+    // The server's count and what came since it counted (a sync from the copy on the device brings those).
+    setUnreadSince({ channelId, seq: unreadOf(messagesState(), channelId) >= CATCH_UP_MIN_UNREAD && member.lastReadSeq < channel.lastSeq ? member.lastReadSeq : null });
   }, [fresh, member, channel, channelId, unreadSince]);
   const catchUpSince = unreadSince?.channelId === channelId ? unreadSince.seq : null;
   // A public channel the person isn't in, opened by its link: the server knows it.

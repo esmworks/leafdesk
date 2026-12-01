@@ -10,7 +10,7 @@ import { CatchUpButton } from "./catch-up-button";
 import { Composer, type ComposerHandle } from "./composer";
 import { continues, topIn } from "./message-list";
 import { MessageItem, pendingView, type ItemContext } from "./message-item";
-import { call, channelTitle, loadThread, markThreadRead, messagesState, useMessages, useView } from "./store";
+import { call, channelTitle, loadThread, markThreadRead, messagesState, readsNow, useMessages, useView } from "./store";
 import { TypingLine } from "./typing-line";
 
 /**
@@ -54,14 +54,16 @@ export function ThreadPanel({ threadId, ctx, close, highlightId, ai }: { threadI
   }, [replyIds, messages, threadId, pending, view.me]);
 
   const lastSeq = replies.reduce((n, r) => (r.p ? n : Math.max(n, r.m.seq)), 0);
+  const reads = useMessages(readsNow);
   useEffect(() => {
+    if (!reads) return;
     const read = () => {
       if (document.visibilityState === "visible" && document.hasFocus() && lastSeq) markThreadRead(threadId, lastSeq);
     };
     read();
     window.addEventListener("focus", read);
     return () => window.removeEventListener("focus", read);
-  }, [threadId, lastSeq]);
+  }, [threadId, lastSeq, reads]);
 
   useLayoutEffect(() => {
     const el = box.current;

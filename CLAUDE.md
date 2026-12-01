@@ -203,7 +203,7 @@ BlockNote on Yjs; Tailwind v4; next-intl. Node 24, pnpm 11. A separate Electron 
   on the device too (`messages-local.ts`, pure part `lib/messages-local.ts`) and shown at once with
   `ready`, the socket then going on from its `rev` by `sync`; `fresh` turns true only once the
   server answered, so a choice made once as something opens (where unread begins, a draft) waits
-  for it or is made again then. A new part of the state the copy should hold goes into `KEPT` and
+  for it or is made again then, and marking read waits for it and an open socket (`readsNow`). A new part of the state the copy should hold goes into `KEPT` and
   `messagesCopy`. Pages
   change the query with `history.pushState` (`lib/messages.ts` `messagesPath`), never the router.
   The AI's catch-up is the `catchUp` operation (`catch-up.ts`, prompt and answer pure in

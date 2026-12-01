@@ -845,8 +845,16 @@ export function patchMessage(id: string, patch: Partial<MessageView>) {
   set({ messages: new Map(state.messages).set(id, { ...m, ...patch }) });
 }
 
+/**
+ * Whether reading marks messages read now: not while only the copy on the device shows (where
+ * unread begins isn't known yet) nor while the connection is down (the call would be dropped, and
+ * a sync never sends an unchanged membership back). Lists read again when it turns true.
+ */
+export const readsNow = (s: Pick<MessagesState, "fresh" | "status">) => s.fresh && s.status === "open";
+
 /** Marks a channel read up to `seq`, at once here and then on the server. */
 export function markRead(channelId: string, seq: number) {
+  if (!readsNow(state)) return;
   const m = state.memberships.get(channelId);
   if (!m || (m.lastReadSeq >= seq && !m.unread && !m.mentions && !state.liveUnread.get(channelId)?.size)) return;
   const live = new Map(state.liveUnread);
@@ -856,6 +864,7 @@ export function markRead(channelId: string, seq: number) {
 }
 
 export function markThreadRead(threadId: string, seq: number) {
+  if (!readsNow(state)) return;
   const t = state.threads.get(threadId);
   if (t && t.lastReadSeq >= seq && !t.mentions) return;
   if (t) set({ threads: new Map(state.threads).set(threadId, { ...t, lastReadSeq: Math.max(seq, t.lastReadSeq), mentions: 0 }) });

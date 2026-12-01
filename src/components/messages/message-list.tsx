@@ -7,7 +7,7 @@ import type { MessageView } from "@/lib/message-wire";
 import { cn } from "@/components/ui";
 import { MessageItem, pendingView, type ItemContext } from "./message-item";
 import { PersonFace } from "./person";
-import { inMainList, loadHistory, markRead, messagesState, useMessages, useView, type Pending } from "./store";
+import { inMainList, loadHistory, markRead, messagesState, readsNow, useMessages, useView, type Pending } from "./store";
 
 /** Messages of one person this close together show as one group, under one name. */
 const GROUP_MS = 5 * 60_000;
@@ -268,8 +268,9 @@ export function MessageList({
   // Read while seen: at the end, in a focused, shown tab.
   const lastSeq = channel?.lastSeq ?? 0;
   const lastLoadedSeq = timeline?.ids.length ? (messages.get(timeline.ids.at(-1)!)?.seq ?? 0) : 0;
+  const readsHere = useMessages(readsNow);
   useEffect(() => {
-    if (!member) return;
+    if (!member || !readsHere) return;
     const read = () => {
       if (document.visibilityState !== "visible" || !document.hasFocus()) return;
       const line = messagesState().timelines.get(channelId);
@@ -302,7 +303,7 @@ export function MessageList({
       document.removeEventListener("visibilitychange", read);
       el?.removeEventListener("scroll", onScroll);
     };
-  }, [channelId, member, lastSeq, lastLoadedSeq]);
+  }, [channelId, member, lastSeq, lastLoadedSeq, readsHere]);
 
   const onScroll = () => {
     const el = box.current;
