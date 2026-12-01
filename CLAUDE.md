@@ -132,6 +132,8 @@ BlockNote on Yjs; Tailwind v4; next-intl. Node 24, pnpm 11. A separate Electron 
   `property-cell.tsx`) unless the cell was already the only one selected or the click came from the
   keyboard (`detail` 0); a finger's tap selects, a double tap edits and a tap on the selected cell
   opens `cell-menu.tsx`, as a right click does at its point (`Floating`'s `at`); typing reaches a text opener as `CELL_TYPE_EVENT` (`lib/cell-typing.ts`).
+  Space on a focused cell, or on a row's opener that takes focus and carries `openRowProps`
+  (boards' cards take none), shows the row's preview card (`database/row-peek.tsx`, mounted by `DatabasePage`).
   A database's month calendar on its own page (`CalendarView` `fillPage`) is as tall as `<main>`
   leaves under it, and marks itself `data-fills-page`, which drops `page-view.tsx`'s bottom room;
   its weeks are `overflow-clip` (a focused row never scrolls one) and lanes past the fit stay laid
