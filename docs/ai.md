@@ -64,6 +64,12 @@ In Docker, a model running on the host is at `AI_BASE_URL=http://host.docker.int
 (Ollama) or `http://host.docker.internal:1234/v1` (LM Studio). The server log says which provider
 and model it uses at startup (never the key), and Settings → General → AI shows them.
 
+**Tool calls written as text.** Local and OpenAI-compatible models sometimes write a tool call in
+the markup they were trained on (a `tool_call` tag holding JSON, or `invoke` and `parameter`
+tags) instead of through the server's tool calling. Leafdesk reads those calls and runs them like
+any other, and the chat, agents and saved answers never show the markup, even from a reply that
+stopped partway through a tag. Markup inside a code block is left as written.
+
 **A fast model for simple jobs.** `AI_FAST_MODEL` names a second, cheaper model at the same
 provider, with the same key and endpoint. It takes the short jobs that run often and need no
 careful reasoning; everything else stays on `AI_MODEL`. Unset (or the same as `AI_MODEL`),

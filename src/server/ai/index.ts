@@ -24,6 +24,7 @@ import { isContextOverflow, Type, type Api, type AssistantMessage, type Context,
 import { sharedLimiter, takeAll, type SlidingWindowLimiter } from "@/lib/rate-limit";
 import { env } from "@/lib/env";
 import { stripInvisible } from "@/lib/invisible-text";
+import { readTextToolCalls, textToolFilter } from "@/lib/text-tool-calls";
 import { redactText } from "@/lib/redact";
 import { dropSpeechArtifacts } from "@/lib/speech-artifacts";
 import { createBackend, streamTurn, type AiBackend, type AiThinking } from "./backend";
@@ -547,6 +548,27 @@ function toContext(request: AiRequest, model: Model<Api>): Context {
   return { systemPrompt: request.system === undefined ? undefined : stripInvisible(request.system), messages, ...(tools?.length ? { tools } : {}) };
 }
 
+/**
+ * A reply offered tools that wrote its calls as markup in its text instead (lib/text-tool-calls.ts):
+ * the calls become real ones, in the message the next turn sends back too, and the text loses the
+ * markup. Native calls are kept as they are; only their text is cleaned.
+ */
+function withTextToolCalls(message: AssistantMessage): AssistantMessage {
+  const text = message.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("");
+  const read = readTextToolCalls(text);
+  if (read.text === text && !read.calls.length) return message;
+  const native = message.content.some((b) => b.type === "toolCall");
+  const calls = native ? [] : read.calls.map((c) => ({ type: "toolCall" as const, id: `call_${randomUUID().replaceAll("-", "").slice(0, 24)}`, name: c.name, arguments: c.arguments as never }));
+  // The cleaned text takes the first text block's place; thinking and native calls keep theirs.
+  const first = message.content.findIndex((b) => b.type === "text");
+  const content = message.content.flatMap((b, i): AssistantMessage["content"] => (b.type !== "text" ? [b] : i === first && read.text ? [{ ...b, text: read.text }] : []));
+  return {
+    ...message,
+    content: [...content, ...calls],
+    ...(calls.length && message.stopReason !== "length" ? { stopReason: "toolUse" as const } : {}),
+  };
+}
+
 function toResult(message: AssistantMessage, model: string): AiResult {
   const text = message.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("");
   const toolCalls = message.content.flatMap((b) =>
@@ -711,11 +733,16 @@ export function stream(request: AiRequest): AiStream {
         },
         request.thinking === "model" ? undefined : (request.thinking ?? plan.thinking),
       );
+      // Offered tools, a model may write its calls as markup in its text: none of it shows.
+      const filter = request.tools?.length ? textToolFilter() : null;
       for await (const event of events) {
         prepared.heard();
         if (event.type === "text_delta" && event.delta) {
-          queue.push({ type: "text", delta: event.delta });
-          wake?.();
+          const delta = filter ? filter.push(event.delta) : event.delta;
+          if (delta) {
+            queue.push({ type: "text", delta });
+            wake?.();
+          }
         } else if (event.type === "thinking_delta" && event.delta && request.thinkingEvents) {
           queue.push({ type: "thinking", delta: event.delta });
           wake?.();
@@ -725,6 +752,11 @@ export function stream(request: AiRequest): AiStream {
         }
       }
       final = await events.result();
+      if (filter && final.stopReason !== "error" && final.stopReason !== "aborted") {
+        final = withTextToolCalls(final);
+        const rest = filter.end();
+        if (rest.trim()) queue.push({ type: "text", delta: rest });
+      }
       // The provider found the prompt longer than the model takes: the caller can make room and ask again.
       if (final.stopReason === "error" && isContextOverflow(final, m.contextWindow)) {
         throw new AiError("tooLarge", `The request is larger than the model takes: ${final.errorMessage ?? ""}`);

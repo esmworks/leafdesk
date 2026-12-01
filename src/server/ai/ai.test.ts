@@ -404,6 +404,25 @@ describe("AI interface (faux provider)", () => {
     expect((await s.result()).text).toBe(text);
   });
 
+  it("runs tool calls a model wrote as markup, and never shows the markup", async () => {
+    const call = `<tool_call>{"name": "search_pages", "arguments": {"query": "budget"}}</tool_call>`;
+    installFauxAi(() => `Let me look.\n${call}`, { tokensPerSecond: 4000 });
+    const tools = [{ name: "search_pages", description: "Search", parameters: { type: "object", properties: { query: { type: "string" } } } }];
+    const s = stream({ feature: "test", workspaceId: "w1", tools, messages: [{ role: "user", content: "find it" }] });
+    let text = "";
+    for await (const event of s) if (event.type === "text") text += event.delta;
+    const result = await s.result();
+    expect(text.trim()).toBe("Let me look.");
+    expect(result.text).toBe("Let me look.");
+    expect(result.stopReason).toBe("tool_use");
+    expect(result.toolCalls).toEqual([{ id: expect.stringMatching(/^call_[0-9a-f]{24}$/), name: "search_pages", arguments: { query: "budget" } }]);
+    // The next turn sends the call back as a real one.
+    expect(result.message.toolCalls).toEqual(result.toolCalls);
+
+    // Without tools offered, a reply is shown as written.
+    expect((await complete({ feature: "test", workspaceId: "w1", messages: [{ role: "user", content: "x" }] })).text).toBe(`Let me look.\n${call}`);
+  });
+
   it("reports provider failures as AiErrors", async () => {
     installFauxAi(() => {
       throw new Error("invalid x-api-key");

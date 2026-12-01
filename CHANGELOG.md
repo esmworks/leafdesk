@@ -59,6 +59,10 @@
 
 ### Fixed
 
+- **Local models' tool calls run even when written as text.** A model that writes a tool call as
+  markup in its answer (a `tool_call` tag or `invoke` tags, common with Ollama, LM Studio and other
+  OpenAI-compatible servers) now has the call run in the AI chat and agents' runs, and the markup
+  never shows, while the answer streams or after.
 - **Automations notify the people a created-by or last-edited-by property names.** A *Notify* step
   naming such a property found no one, since those people aren't kept in the row's values.
 - **A synced database no longer stops after one failed run.** A Google Sheets or Google Calendar
