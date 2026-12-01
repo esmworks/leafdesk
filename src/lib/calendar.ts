@@ -241,3 +241,38 @@ export function firstDayOfWeek(locale: string) {
   }
   return FIRST_DAY[locale.split("-")[0]] ?? 1;
 }
+
+/** The times other timed events start and end at on `day`, in minutes past midnight, leaving out `except` (the one moving). */
+export function edgesOn(events: CalendarEvent[], day: number, except?: string): number[] {
+  const edges = new Set<number>();
+  for (const e of events) {
+    if (!e.time || e.id === except) continue;
+    if (e.start === day) edges.add(e.startMinutes);
+    if (e.end === day && e.endMinutes !== null) edges.add(e.endMinutes);
+  }
+  return [...edges].sort((a, b) => a - b);
+}
+
+/** The edge nearest `minutes` within `reach`, or null for none that close. */
+export function nearestEdge(minutes: number, edges: number[], reach: number): number | null {
+  let best: number | null = null;
+  for (const edge of edges) {
+    const off = Math.abs(edge - minutes);
+    if (off <= reach && (best === null || off < Math.abs(best - minutes))) best = edge;
+  }
+  return best;
+}
+
+/**
+ * Where an event `length` minutes long dragged to start at `minutes` lands: flush against another
+ * event's start or end when its top or bottom comes within `reach` of one (so it sits right after a
+ * meeting that ends at :50), else on the grid of `step`. Always within the day.
+ */
+export function snapStart(minutes: number, length: number, edges: number[], reach: number, step: number): number {
+  const byTop = nearestEdge(minutes, edges, reach);
+  const bottom = nearestEdge(minutes + length, edges, reach);
+  const byBottom = bottom === null ? null : bottom - length;
+  // Of the two, the one that moves it less; neither, the grid.
+  const chosen = byTop !== null && (byBottom === null || Math.abs(byTop - minutes) <= Math.abs(byBottom - minutes)) ? byTop : (byBottom ?? Math.round(minutes / step) * step);
+  return Math.min(MINUTES_PER_DAY - step, Math.max(0, chosen));
+}

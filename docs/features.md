@@ -131,7 +131,8 @@
   blocks, from 15 minutes to 12 hours each; its own date stays as it is. Blocks are drawn in an
   outlined green, are yours alone (nobody else sees them) and show in the sidebar's panel like
   other items. Drag a block to move it, pull its bottom edge to change its length in 15-minute
-  steps, and right-click it (or use its ⋯) to open the task, mark it done (a row's status, a to-do
+  steps (both sit flush with another item's start or end when they come near one, so a block
+  starts right as a meeting ending at :50 does), and right-click it (or use its ⋯) to open the task, mark it done (a row's status, a to-do
   ticked) or remove the block. A block of a done task stays, struck through; one whose task went
   to the trash, or that you can no longer open, stops showing (a restore brings it back).
   When a block starts, devices you turned push notifications on for get a notification naming the

@@ -16,11 +16,11 @@ import { CalendarIcon } from "@/components/sidebar/rail-icons";
 import { useViewerTimeZone } from "@/components/database/use-today";
 import { Button, cn } from "@/components/ui";
 import { PHONE_QUERY, useMediaQuery } from "@/components/use-media-query";
-import { dayBlocks, firstDayOfWeek, isAllDay, MINUTES_PER_DAY, weekBars, weekDays } from "@/lib/calendar";
+import { dayBlocks, edgesOn, firstDayOfWeek, isAllDay, MINUTES_PER_DAY, nearestEdge, snapStart, weekBars, weekDays } from "@/lib/calendar";
 import { droppedDate, isoWeek, itemMinutes, placeItems, type CalendarDrop, type CalendarItem, type CalendarItemKind, type PlacedItem } from "@/lib/calendar-items";
 import { isDay, parseDateValue } from "@/lib/date-value";
 import { dayNumber, dayString, localDay, wallClock, zonedInstant } from "@/lib/time-zone";
-import { resizedEnd, WORK_BLOCK_DEFAULT_MINUTES, WORK_BLOCK_STEP_MINUTES, type TaskToPlan } from "@/lib/work-blocks";
+import { resizedEnd, WORK_BLOCK_DEFAULT_MINUTES, WORK_BLOCK_MAX_MINUTES, WORK_BLOCK_MIN_MINUTES, WORK_BLOCK_STEP_MINUTES, type TaskToPlan } from "@/lib/work-blocks";
 
 /** Height of an hour in the week's hours, in pixels. */
 const HOUR_HEIGHT = 48;
@@ -28,6 +28,8 @@ const HOUR_HEIGHT = 48;
 const MORNING = 7 * 60;
 /** Minutes a drop on the hours snaps to. */
 const SNAP = 15;
+/** How near (in minutes, about 8px) a dragged or pulled edge must come to another item's start or end to sit flush with it. */
+const EDGE_REACH = 10;
 /**
  * How long a moved item is drawn where it was dropped while reads still have it where it was: a
  * to-do's date reaches the index only with its page's save.
@@ -354,7 +356,8 @@ function WeekGrid({
   const [drag, setDrag] = useState<Drag | null>(null);
   const [target, setTarget] = useState<CalendarDrop | null>(null);
   // A block whose bottom edge is being pulled: where the pointer started and the end it has now.
-  const [resizing, setResizing] = useState<{ id: string; startY: number; startMinutes: number; fromEnd: number; endMinutes: number } | null>(null);
+  // `edges`: the other items' starts and ends on its day, which the end sits flush with when near one.
+  const [resizing, setResizing] = useState<{ id: string; startY: number; startMinutes: number; fromEnd: number; endMinutes: number; edges: number[] } | null>(null);
   const clock = (minutes: number) => format.dateTime(new Date(minutes * 60_000), { hour: "numeric", minute: "2-digit", timeZone: "UTC" });
   const first = days[0];
   const allDay = placed.filter(isAllDay);
@@ -394,11 +397,11 @@ function WeekGrid({
     else if (taskDrag && target) onPlan(taskDrag, target);
     endDrag();
   };
-  /** The time on `day`'s column the dragged block's top is over, snapped. */
+  /** The time on `day`'s column the dragged block's top is over: flush with another item's edge near it, else snapped. */
   const slotAt = (e: DragEvent<HTMLElement>, day: number): CalendarDrop | null => {
     if (!drag && !taskDrag) return null;
     const raw = ((e.clientY - e.currentTarget.getBoundingClientRect().top) / HOUR_HEIGHT) * 60 - (drag?.grabMinutes ?? 0);
-    return { day, minutes: Math.min(MINUTES_PER_DAY - SNAP, Math.max(0, Math.round(raw / SNAP) * SNAP)) };
+    return { day, minutes: snapStart(raw, ghostMinutes, edgesOn(timed, day, drag?.placed.item.id), EDGE_REACH, SNAP) };
   };
   /** The day of the all-day strip the pointer is over, when the dragged item may become whole days. */
   const stripDayAt = (e: DragEvent<HTMLElement>): CalendarDrop | null =>
@@ -420,11 +423,20 @@ function WeekGrid({
     e.preventDefault();
     e.stopPropagation();
     e.currentTarget.setPointerCapture(e.pointerId);
-    setResizing({ id: p.item.id, startY: e.clientY, startMinutes: p.startMinutes, fromEnd: p.endMinutes, endMinutes: p.endMinutes });
+    const edges = edgesOn(timed, p.start, p.item.id);
+    setResizing({ id: p.item.id, startY: e.clientY, startMinutes: p.startMinutes, fromEnd: p.endMinutes, endMinutes: p.endMinutes, edges });
   };
   const pullResize = (e: ReactPointerEvent<HTMLElement>) => {
     if (!resizing) return;
-    const endMinutes = resizedEnd(resizing.startMinutes, resizing.fromEnd + ((e.clientY - resizing.startY) / HOUR_HEIGHT) * 60);
+    const raw = resizing.fromEnd + ((e.clientY - resizing.startY) / HOUR_HEIGHT) * 60;
+    const { startMinutes } = resizing;
+    // Flush with another item's start or end near the pointer, when the block may end there.
+    const edge = nearestEdge(
+      raw,
+      resizing.edges.filter((m) => m >= startMinutes + WORK_BLOCK_MIN_MINUTES && m <= startMinutes + WORK_BLOCK_MAX_MINUTES),
+      EDGE_REACH,
+    );
+    const endMinutes = edge ?? resizedEnd(startMinutes, raw);
     if (endMinutes !== resizing.endMinutes) setResizing({ ...resizing, endMinutes });
   };
   const endResize = (p: PlacedItem, day: number) => {

@@ -61,6 +61,9 @@
 
 ### Changed
 
+- **Items dragged on the Calendar's week sit flush with their neighbours.** A block or event moved,
+  or a block's end pulled, near another item's start or end lands exactly on it instead of the
+  nearest quarter hour.
 - **Mail opens from this device first.** The Mail tab keeps its mailboxes and folders, each list's
   first threads and the threads and messages you opened in the browser or desktop app (IndexedDB,
   per user, wiped on sign-out with the offline copies of pages), so opening Mail, a folder or a

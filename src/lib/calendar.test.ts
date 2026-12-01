@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
+  edgesOn,
+  nearestEdge,
+  snapStart,
   calendarEvent,
   dayBlocks,
   eventsOffGrid,
@@ -192,5 +195,36 @@ describe("moveDateStart", () => {
     );
     expect(moveDateStart("2026-10-12T09:00:00.000Z", at)).toBe("2026-10-13T14:00:00.000Z");
     expect(moveDateStart("2026-10-12", at)).toBeNull();
+  });
+});
+
+describe("snapping to other events' edges", () => {
+  const timed = (id: string, start: number, startMinutes: number, end: number, endMinutes: number | null) => ({ id, start, end, time: true, startMinutes, endMinutes, sort: 0 });
+  const events = [
+    timed("meeting", 10, 9 * 60, 10, 9 * 60 + 50),
+    timed("lunch", 10, 12 * 60 + 30, 10, 13 * 60 + 10),
+    timed("overnight", 9, 22 * 60, 10, 7 * 60 + 5),
+    { id: "day", start: 10, end: 10, time: false, startMinutes: 0, endMinutes: null, sort: 0 },
+    timed("moving", 10, 15 * 60, 10, 16 * 60),
+  ];
+  it("lists the day's starts and ends, without the one moving", () => {
+    expect(edgesOn(events, 10, "moving")).toEqual([425, 540, 590, 750, 790]);
+    expect(edgesOn(events, 9)).toEqual([1320]);
+  });
+  it("finds the nearest edge within reach", () => {
+    expect(nearestEdge(595, [540, 590], 10)).toBe(590);
+    expect(nearestEdge(570, [540, 590], 10)).toBeNull();
+  });
+  it("puts a block right after a meeting, or right before lunch, else on the grid", () => {
+    const edges = edgesOn(events, 10, "moving");
+    // Its top near the meeting's end (9:50).
+    expect(snapStart(596, 60, edges, 10, 15)).toBe(590);
+    // Its bottom near lunch's start (12:30): starts 11:30.
+    expect(snapStart(686, 60, edges, 10, 15)).toBe(690);
+    // Nothing near: the 15-minute grid.
+    expect(snapStart(14 * 60 + 8, 60, edges, 10, 15)).toBe(14 * 60 + 15);
+    // Never past the day.
+    expect(snapStart(-20, 30, [], 10, 15)).toBe(0);
+    expect(snapStart(1500, 30, [], 10, 15)).toBe(1425);
   });
 });
