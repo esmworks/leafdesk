@@ -19,7 +19,7 @@ import { attachmentForViewer, attachmentUrl } from "@/lib/mail-attachments";
 import { type ComposeMode, replyAllAdds } from "./compose-start";
 import { discardDraftAction, forgetImageSenderAction, trustImageSenderAction, unsubscribeAction } from "@/app/actions/mail";
 import { showToast } from "@/components/toast";
-import { cachedBody, cachedThread, findBody, findThread, forgetBodies, keepBody, keepThread } from "./mail-cache";
+import { cachedBody, cachedThread, findBody, findThread, forgetBodies, keepBody, keepSeen, keepThread } from "./mail-cache";
 import { MailFrame } from "./mail-frame";
 import { SenderMark } from "./sender-mark";
 import { useWhen } from "./mail-store";
@@ -615,9 +615,13 @@ export function ThreadView({
     (id: string, seen: boolean, images = false) => {
       asked.current.add(id);
       // Shown from what was read before (this tab's memory or the device); asked again only to mark it read.
+      const wasRead = () => {
+        keepSeen(box.id, folder.id, threadId, id);
+        onRead();
+      };
       const show = (held: MailBody) => {
         setBodies((b) => ({ ...b, [id]: { body: held, error: null, loading: false } }));
-        if (!seen) void read("mailBody", { id, images }).then((result) => result.ok && onRead()).catch(() => {});
+        if (!seen) void read("mailBody", { id, images }).then((result) => result.ok && wasRead()).catch(() => {});
       };
       const held = cachedBody(id, images);
       if (held) return show(held);
@@ -628,12 +632,12 @@ export function ThreadView({
           .then((result) => {
             if (result.ok) keepBody(id, box.id, result.data);
             setBodies((b) => ({ ...b, [id]: result.ok ? { body: result.data, error: null, loading: false } : { body: null, error: result.error, loading: false } }));
-            if (result.ok && !seen) onRead();
+            if (result.ok && !seen) wasRead();
           })
           .catch(() => setBodies((b) => ({ ...b, [id]: { body: null, error: t("loadFailed"), loading: false } })));
       });
     },
-    [box.id, onRead, t],
+    [box.id, folder.id, threadId, onRead, t],
   );
 
   /** Always shows images from a sender, or stops, and reads again the sender's messages on screen. */

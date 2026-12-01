@@ -16,6 +16,9 @@ const ENTRIES = "entries";
 
 let owner: { userId: string; workspaceId: string } | null = null;
 let opened: { userId: string; db: Promise<IDBDatabase> } | null = null;
+// The person whose copy was wiped (sign-out) while this page was open: what is still on its way
+// (a body read, a refresh, the trim) must not make it again, so nothing is kept for them until the page loads anew.
+let wipedFor: string | null = null;
 
 /** Who reads the Mail tab now, and in which workspace; null keeps nothing (outside the signed-in app). */
 export function setMailOwner(userId: string | null, workspaceId: string) {
@@ -23,6 +26,7 @@ export function setMailOwner(userId: string | null, workspaceId: string) {
 }
 
 function open(userId: string): Promise<IDBDatabase> {
+  if (userId === wipedFor) return Promise.reject(new Error("wiped"));
   if (opened?.userId === userId) return opened.db;
   const pending: Promise<IDBDatabase> = new Promise<IDBDatabase>((resolve, reject) => {
     const request = indexedDB.open(mailStoreName(userId), 1);
@@ -39,6 +43,7 @@ function open(userId: string): Promise<IDBDatabase> {
       db.onversionchange = () => {
         db.close();
         forget();
+        wipedFor = userId;
       };
       db.onclose = forget;
       resolve(db);

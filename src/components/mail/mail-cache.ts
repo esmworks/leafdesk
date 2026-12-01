@@ -34,6 +34,12 @@ export function keepThread(mailboxId: string, folderId: string, thread: MailThre
   keep(threads, threadKey(mailboxId, folderId, thread.threadId), thread);
   void storeMail(mailLocalKey.thread(mailboxId, folderId, thread.threadId), "thread", [mailboxId], thread, JSON.stringify(thread).length * 2);
 }
+/** A message of a kept thread was read: its copy says so too, or opening it again would ask to mark it read again. */
+export function keepSeen(mailboxId: string, folderId: string, threadId: string, messageId: string) {
+  const thread = cachedThread(mailboxId, folderId, threadId);
+  if (!thread?.messages.some((m) => m.id === messageId && !m.seen)) return;
+  keepThread(mailboxId, folderId, { ...thread, messages: thread.messages.map((m) => (m.id === messageId ? { ...m, seen: true } : m)) });
+}
 /** A thread read before, from memory or from the device. */
 export async function findThread(mailboxId: string, folderId: string, threadId: string) {
   const held = cachedThread(mailboxId, folderId, threadId);
