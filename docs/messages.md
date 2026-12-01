@@ -142,7 +142,8 @@ A button sends its fixed reply as your message in the card's thread (*Other…* 
 as `<id>: …`), and the writer reads it like any other reply. An agent in the channel whose card you
 answered hears it as if you had named it. A card stays open until its own reply comes, a message of
 someone else's names it (its id, its title written out, or its pull request; a bare "ship it" when
-it is the only open pull request), its writer asks it again (the old card folds to *Asked again
+it is the only open pull request; an id or title of one plain word, such as `deploy`, only through its
+replies or `deploy: …`), its writer asks it again (the old card folds to *Asked again
 below*) or closes it with `<!-- leafdesk:close {"id":"launch-post"} -->`, and then folds to one line
 saying what became of it, for everyone. A ship card also follows its pull request on GitHub: once it
 merges (or its squash commit is on the base branch) the card shows *Shipped*, and one closed without

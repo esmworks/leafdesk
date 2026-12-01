@@ -311,11 +311,13 @@ export async function editMessage(userId: string, messageId: unknown, input: { b
   const dropped = [...before].filter((uid) => !mentionedUserIds(body).includes(uid));
   await write(row.workspaceId, async (tx, changed) => {
     await tx.insert(messageVersion).values({ messageId: message.id, body: message.body });
-    // Its cards follow the words, each keeping what became of it.
-    const cards = message.data?.cards?.length || readCards(body).cards.length ? editedCards(message.data?.cards, body) : null;
+    // Its cards follow the words, each keeping what became of it: read again under a lock, since a
+    // message answering one may have settled it since the row was read above.
+    const [{ data } = { data: null }] = await tx.select({ data: channelMessage.data }).from(channelMessage).where(eq(channelMessage.id, message.id)).for("update");
+    const cards = data?.cards?.length || readCards(body).cards.length ? editedCards(data?.cards, body) : null;
     await tx
       .update(channelMessage)
-      .set({ body, plain: plainText(body), editedAt: new Date(), rev: changed.rev, ...(cards ? { data: { ...message.data, cards } } : {}) })
+      .set({ body, plain: plainText(body), editedAt: new Date(), rev: changed.rev, ...(cards ? { data: { ...data, cards } } : {}) })
       .where(eq(channelMessage.id, message.id));
     changed.message(message.id);
     const unnamed = dropped.length

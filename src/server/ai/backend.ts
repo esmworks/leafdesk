@@ -35,6 +35,11 @@ export type AiBackend = {
   sessions?: boolean;
   /** Requests go through this fetch (a person's own server, see fetch.ts). */
   fetch?: typeof fetch;
+  /**
+   * Its models may write tool calls as markup in their text (OpenAI-compatible servers, local
+   * models: lib/text-tool-calls.ts), which index.ts then reads as calls; never for the others.
+   */
+  textToolCalls?: boolean;
 };
 
 /** How much a model that thinks should think (see AiRequest.thinking). */
@@ -232,5 +237,5 @@ export async function createBackend(config: AiConfig): Promise<AiBackend | null>
   });
   const models = createModels();
   models.setProvider(provider);
-  return { models, model, ...(fast ? { fast } : {}), choices, sessions: kind.sessions, ...(chat.fetch ? { fetch: chat.fetch } : {}) };
+  return { models, model, ...(fast ? { fast } : {}), choices, sessions: kind.sessions, textToolCalls: kind.api === "openai-completions", ...(chat.fetch ? { fetch: chat.fetch } : {}) };
 }

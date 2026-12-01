@@ -63,6 +63,8 @@ export function normalReply(text: string): string {
 }
 
 const REPO = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
+/** A name of dots alone ("..") would step out of GitHub's `/repos/` path. */
+const DOTS = /^\.+$/;
 
 /** `owner/name` from `owner/name` or a GitHub link to the repository. */
 function repoOf(value: unknown): string | null {
@@ -70,7 +72,7 @@ function repoOf(value: unknown): string | null {
   const text = value.trim().replace(/\.git$/, "");
   const link = /^https:\/\/github\.com\/([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)\/?$/.exec(text);
   const repo = link ? link[1] : text;
-  return REPO.test(repo) ? repo : null;
+  return REPO.test(repo) && !repo.split("/").some((part) => DOTS.test(part)) ? repo : null;
 }
 
 /** The pull request a ship marker names, or null when it names none or two different ones. */
@@ -82,12 +84,12 @@ function pullOf(v: Record<string, unknown>): { repo: string; number: number } | 
   if (typeof v.pr === "number" && Number.isInteger(v.pr) && v.pr > 0) found.push({ repo, number: v.pr });
   if (typeof v.pr === "string") {
     const m = /^(?:([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+))?#(\d+)$/.exec(v.pr.trim());
-    if (!m) return null;
+    if (!m || (m[1] && !repoOf(m[1]))) return null;
     found.push({ repo: m[1] ?? repo, number: Number(m[2]) });
   }
   if (typeof v.url === "string") {
     const m = /^https:\/\/github\.com\/([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)\/pull\/(\d+)/.exec(v.url.trim());
-    if (!m) return null;
+    if (!m || !repoOf(m[1])) return null;
     found.push({ repo: m[1], number: Number(m[2]) });
   }
   if (!found.length) return null;
@@ -234,8 +236,9 @@ export function answerCard(card: DecisionCard, text: string, by: string, at: str
     if (said === reply) return { status: "chosen", choice: o.label, declined: reply.startsWith("no on "), by, at };
   }
   if (said.startsWith(`${ref}:`)) return { status: "answered", note: noteOf(text.slice(text.indexOf(":") + 1)), by, at };
-  // An id with no spaces is named as a word; a title (no id) only written out in full.
-  if (namesWord(said, ref)) return { status: "answered", note: noteOf(text), by, at };
+  // An id with no spaces is named as a word; a title (no id) only written out in full. A ref of one
+  // plain word ("deploy") isn't told apart from talk: only its replies and `<ref>: …` answer it.
+  if (/[^\p{L}]/u.test(ref) && namesWord(said, ref)) return { status: "answered", note: noteOf(text), by, at };
   return null;
 }
 

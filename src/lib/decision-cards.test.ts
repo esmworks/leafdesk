@@ -39,6 +39,10 @@ describe("readCards", () => {
     expect(readCards(ship({ url: "https://github.com/acme/app/pull/244", sha: "ABC1234", title: "Seek bar" })).cards).toEqual([{ ...expected, title: "Seek bar", sha: "abc1234" }]);
     // Two different pull requests, no repository, or a bad sha.
     expect(readCards(ship({ repo: "acme/app", number: 244, pr: "#245" })).cards).toEqual([]);
+    // A name of dots alone would step out of GitHub's /repos/ path.
+    for (const bad of [{ repo: "../orgs", number: 7 }, { pr: "acme/../#7" }, { pr: "../x#7" }, { url: "https://github.com/../x/pull/7" }]) {
+      expect(readCards(ship(bad)).cards).toEqual([]);
+    }
     expect(readCards(ship({ number: 244 })).cards).toEqual([]);
     expect(readCards(ship({ repo: "acme/app", number: 1, sha: "zz" })).cards[0]).not.toHaveProperty("sha");
   });
@@ -78,6 +82,10 @@ describe("answers", () => {
     expect(answerCard(launch, "no on launch-post", "u1", AT)).toMatchObject({ status: "chosen", choice: "Hold", declined: true });
     expect(answerCard(launch, otherReply(launch, "after lunch"), "u1", AT)).toEqual({ status: "answered", note: "after lunch", by: "u1", at: AT });
     expect(answerCard(launch, "what about launch-post later?", "u1", AT)).toMatchObject({ status: "answered" });
+    // A ref of one plain word is answered only by its replies or under its name, never by talk.
+    const deploy = readCards('<!-- leafdesk:ask {"id":"deploy","title":"Deploy now?"} -->').cards[0];
+    expect(answerCard(deploy, "I'll deploy the docs later", "u1", AT)).toBeNull();
+    expect(answerCard(deploy, "deploy: after lunch", "u1", AT)).toMatchObject({ status: "answered", note: "after lunch" });
     expect(answerCard(launch, "looks good", "u1", AT)).toBeNull();
     // A word that only contains the id names nothing.
     expect(answerCard(launch, "relaunch-posts", "u1", AT)).toBeNull();

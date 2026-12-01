@@ -419,8 +419,10 @@ describe("AI interface (faux provider)", () => {
     // The next turn sends the call back as a real one.
     expect(result.message.toolCalls).toEqual(result.toolCalls);
 
-    // Without tools offered, a reply is shown as written.
+    // Without tools offered, a reply is shown as written; so is a call of a tool not offered.
     expect((await complete({ feature: "test", workspaceId: "w1", messages: [{ role: "user", content: "x" }] })).text).toBe(`Let me look.\n${call}`);
+    const other = [{ ...tools[0], name: "get_page" }];
+    expect((await complete({ feature: "test", workspaceId: "w1", tools: other, messages: [{ role: "user", content: "x" }] })).toolCalls).toEqual([]);
   });
 
   it("reports provider failures as AiErrors", async () => {

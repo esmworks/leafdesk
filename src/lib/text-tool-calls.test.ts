@@ -52,9 +52,10 @@ describe("readTextToolCalls", () => {
     expect(readTextToolCalls(inline)).toEqual({ calls: [], text: inline });
   });
 
-  it("drops stray parameters and closers, and a call cut off before it closed", () => {
-    expect(withoutTextToolCalls(`Answer.${close("invoke")}${close(`${NS}function_calls`)}`)).toBe("Answer.");
-    expect(withoutTextToolCalls(`Answer. ${open("parameter", ' name="note"')}x${close("parameter")}`)).toBe("Answer.");
+  it("drops stray parameters and closers beside a call, and a call cut off before it closed", () => {
+    const call = invoke("a", { x: "1" });
+    expect(withoutTextToolCalls(`Answer.${call}${close("invoke")}${close(`${NS}function_calls`)}`)).toBe("Answer.");
+    expect(withoutTextToolCalls(`Answer. ${open("parameter", ' name="note"')}x${close("parameter")}${call}`)).toBe("Answer.");
     expect(readTextToolCalls(`Looking.\n${open("invoke", ' name="web_search"')}\n${open("parameter", ' name="query"')}half`)).toEqual({ calls: [], text: "Looking." });
   });
 
@@ -67,8 +68,22 @@ describe("readTextToolCalls", () => {
     expect(withoutTextToolCalls("x < y")).toBe("x < y");
   });
 
-  it("ignores a tool_call whose body isn't a call, but still hides it", () => {
-    expect(readTextToolCalls(`Hi ${open("tool_call")}not json${close("tool_call")}`)).toEqual({ calls: [], text: "Hi" });
+  it("leaves a reply with no call as written: tags named in prose, quoted or stray", () => {
+    for (const text of [
+      `Wrap each value in a ${open("parameter")} element, then close the list.`,
+      `Use ${open("invoke", ' name="x"')} to call a tool, and ${open("tool_call")} in Qwen's format.`,
+      `Hi ${open("tool_call")}not json${close("tool_call")} there`,
+      `Answer.${close("invoke")}${close(`${NS}function_calls`)}`,
+    ]) {
+      expect(readTextToolCalls(text)).toEqual({ calls: [], text });
+    }
+  });
+
+  it("takes only the tools offered as calls", () => {
+    const text = `Hm.\n${invoke("delete_everything", { x: "1" })}`;
+    const offered = (name: string) => name === "search_pages";
+    expect(readTextToolCalls(text, offered)).toEqual({ calls: [], text });
+    expect(readTextToolCalls(`${invoke("search_pages", { query: "q" })}`, offered).calls).toEqual([{ name: "search_pages", arguments: { query: "q" } }]);
   });
 });
 
@@ -96,6 +111,14 @@ describe("textToolFilter", () => {
   it("shows held text once it turns out not to be markup", () => {
     const { joined, end } = streamed(["a <", "b>bold</b> and x <", " y"]);
     expect(joined + end).toBe("a <b>bold</b> and x < y");
+  });
+
+  it("shows a tag named in prose once the reply ends", () => {
+    const text = `Wrap each value in a ${open("parameter")} element, then close the list.`;
+    for (const size of [1, 4, 11]) {
+      const { joined, end } = streamed(text.match(new RegExp(`[\\s\\S]{1,${size}}`, "g"))!);
+      expect(joined + end).toBe(text);
+    }
   });
 
   it("adds up to the finished reply", () => {

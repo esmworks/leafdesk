@@ -1,0 +1,2 @@
+CREATE INDEX "channel_message_cards_idx" ON "channel_message" USING btree ("channel_id","seq") WHERE ("channel_message"."data" -> 'cards') is not null;--> statement-breakpoint
+CREATE INDEX "channel_message_cards_at_idx" ON "channel_message" USING btree ("created_at") WHERE ("channel_message"."data" -> 'cards') is not null;

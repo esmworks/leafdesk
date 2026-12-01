@@ -70,7 +70,7 @@ export function installFauxAi(
     limits: { ...base.limits, ...options.config },
     problems: [],
   };
-  setAiOverride({ config, backend: { models, model: faux.getModel(), embed: options.embed, transcribe: options.transcribe }, usage: options.usage });
+  setAiOverride({ config, backend: { models, model: faux.getModel(), embed: options.embed, transcribe: options.transcribe, textToolCalls: true }, usage: options.usage });
   return {
     faux,
     setScript(next: FauxScript) {

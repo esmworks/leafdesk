@@ -7,11 +7,17 @@
  * reply is shown and saved without the markup, even when it stopped partway through a tag.
  * `textToolFilter` does the same to a reply while it streams, holding back what may turn out to be
  * markup. Markup inside fenced code or inline code is left alone, so an answer about the syntax
- * still reads. Pure, and scanned without regular expressions that retry runs, since the text comes
- * from a model.
+ * still reads; so is a reply with no call in it, whose tags (named in prose, quoted) stay as written,
+ * unless it stopped in the middle of writing a call. `accept` names the tools offered: a call of
+ * another is no call. Pure, and scanned without regular expressions that retry runs, since the text
+ * comes from a model.
  */
 
 export type TextToolCall = { name: string; arguments: Record<string, unknown> };
+
+/** Which tool names count as calls: those offered. */
+export type AcceptCall = (name: string) => boolean;
+const ANY: AcceptCall = () => true;
 
 /** The tags this reads, without a namespace prefix. */
 const TAGS = ["tool_call", "function_calls", "invoke", "parameter"] as const;
@@ -178,8 +184,50 @@ function cutTagStart(text: string, streaming: boolean): number {
 
 type Read = { calls: TextToolCall[]; text: string; cut?: boolean };
 
-/** Reads one stretch of text outside code: its calls, and the text without any of our markup. */
-function readStretch(text: string, streaming: boolean): Read {
+/** An invoke element's call: its name and parameters, or null without a name. */
+function invokeCall(tag: Tag, body: string): TextToolCall | null {
+  const name = nameAttr(tag.attrs)?.trim();
+  return name ? { name, arguments: invokeArguments(body) } : null;
+}
+
+/**
+ * Whether an element that never closes is a call the reply stopped in the middle of (true, or the
+ * call itself when a tool_call's JSON is whole and only its closer is missing), rather than a tag
+ * named in prose (null): a tool_call followed by nothing or by JSON, an invoke with a name followed
+ * by nothing or by its parameters.
+ */
+function cutOffCall(tag: Tag, rest: string, accept: AcceptCall): TextToolCall | true | null {
+  const after = rest.trim();
+  if (tag.name === "tool_call") {
+    if (!after) return true;
+    const call = jsonCall(after);
+    if (call) return accept(call.name) ? call : true;
+    return after.startsWith("{") ? true : null;
+  }
+  if (tag.name === "invoke" && nameAttr(tag.attrs)?.trim()) {
+    if (!after) return true;
+    for (let at = rest.indexOf("<"); at >= 0; at = rest.indexOf("<", at + 1)) {
+      if (tagAt(rest, at)?.name === "parameter" || startsParameter(rest, at)) return true;
+    }
+  }
+  return null;
+}
+
+/** Whether the "<" at `at` is the text's last tag, unfinished, and may still become a parameter tag. */
+function startsParameter(text: string, at: number): boolean {
+  if (text.indexOf(">", at) >= 0) return false;
+  let word = "";
+  for (let i = at + 1; i < text.length && (isWordChar(text[i]) || text[i] === ":"); i++) word += text[i];
+  const name = word.slice(word.lastIndexOf(":") + 1).toLowerCase();
+  return name.length > 0 && (name.startsWith("parameter") ? name === "parameter" : "parameter".startsWith(name));
+}
+
+/**
+ * Reads one stretch of text outside code: its calls, and the text without our markup. While
+ * streaming, anything of ours not yet a whole call (a wrapper, a closer, an element still open or
+ * not a call) holds back the rest (`cut`), since what it turns out to be is known only later.
+ */
+function readStretch(text: string, streaming: boolean, accept: AcceptCall): Read {
   const calls: TextToolCall[] = [];
   let kept = "";
   let i = 0;
@@ -197,24 +245,30 @@ function readStretch(text: string, streaming: boolean): Read {
     }
     kept += text.slice(i, lt);
     if (tag.closing || tag.name === "function_calls") {
-      // A wrapper, or a stray closer: the tag alone goes.
+      // A wrapper, or a stray closer: the tag alone goes (when the reply turns out to hold a call).
+      if (streaming) return { calls, text: kept, cut: true };
       i = tag.end;
       continue;
     }
     // An element: tool_call, invoke or a parameter on its own, up to its own closer.
     const closer = findCloser(text, tag);
     if (closer < 0) {
-      // Cut off before it closed: nothing after it shows.
-      return { calls, text: kept, cut: true };
+      if (streaming) return { calls, text: kept, cut: true };
+      const call = cutOffCall(tag, text.slice(tag.end), accept);
+      if (call) {
+        // Cut off before it closed: nothing after it shows.
+        if (call !== true) calls.push(call);
+        return { calls, text: kept, cut: true };
+      }
+      // A tag named in prose: it stays as written.
+      kept += text.slice(lt, tag.end);
+      i = tag.end;
+      continue;
     }
     const body = text.slice(tag.end, closer);
-    if (tag.name === "tool_call") {
-      const call = jsonCall(body);
-      if (call) calls.push(call);
-    } else if (tag.name === "invoke") {
-      const name = nameAttr(tag.attrs)?.trim();
-      if (name) calls.push({ name, arguments: invokeArguments(body) });
-    }
+    const call = tag.name === "tool_call" ? jsonCall(body) : tag.name === "invoke" ? invokeCall(tag, body) : null;
+    if (call && accept(call.name)) calls.push(call);
+    else if (streaming) return { calls, text: kept, cut: true };
     i = text.indexOf(">", closer) + 1;
   }
   const cut = cutTagStart(kept, streaming);
@@ -266,24 +320,35 @@ function mayHoldMarkup(text: string) {
   return text.includes("<");
 }
 
-function read(text: string, streaming: boolean): Read {
+function read(text: string, streaming: boolean, accept: AcceptCall): Read {
   if (!mayHoldMarkup(text)) return { calls: [], text };
   const calls: TextToolCall[] = [];
   let out = "";
   let last = 0;
+  let cut = false;
   const stretches = outsideCode(text);
   for (let s = 0; s < stretches.length; s++) {
     const [a, b] = stretches[s];
     out += text.slice(last, a);
-    const r = readStretch(text.slice(a, b), streaming);
+    const r = readStretch(text.slice(a, b), streaming, accept);
     calls.push(...r.calls);
     out += r.text;
     last = b;
     // A call cut off before it closed hides the rest of the reply, code and all.
-    if (r.cut) return { calls, text: out };
+    if (r.cut) {
+      cut = true;
+      break;
+    }
   }
-  out += text.slice(last);
-  return { calls, text: out };
+  if (!cut) out += text.slice(last);
+  if (streaming || calls.length || cut) return { calls, text: out };
+  // No call at all: the reply stays as written, but for a tag it stopped in the middle of.
+  const end = stretches[stretches.length - 1];
+  if (end && end[1] === text.length) {
+    const at = cutTagStart(text, false);
+    if (at >= end[0]) return { calls, text: text.slice(0, at) };
+  }
+  return { calls, text };
 }
 
 /**
@@ -292,14 +357,14 @@ function read(text: string, streaming: boolean): Read {
  * (with everything after it) and a tag it stopped partway through. Empty text when the markup was
  * all it had.
  */
-export function readTextToolCalls(text: string): Read {
-  const r = read(text, false);
+export function readTextToolCalls(text: string, accept: AcceptCall = ANY): Read {
+  const r = read(text, false, accept);
   return { calls: r.calls, text: r.calls.length || r.text !== text ? r.text.replace(/\n{3,}/g, "\n\n").trim() : text };
 }
 
 /** The reply without tool-call markup, as `readTextToolCalls` would show it. */
-export function withoutTextToolCalls(text: string): string {
-  return readTextToolCalls(text).text;
+export function withoutTextToolCalls(text: string, accept: AcceptCall = ANY): string {
+  return readTextToolCalls(text, accept).text;
 }
 
 /**
@@ -308,13 +373,13 @@ export function withoutTextToolCalls(text: string): string {
  * to once the reply is complete. What it returned is never taken back, so the pieces it gives add up
  * to a prefix of the finished reply's text (before `readTextToolCalls`' final trim).
  */
-export function textToolFilter() {
+export function textToolFilter(accept: AcceptCall = ANY) {
   let all = "";
   let shown = "";
   let stuck = false;
   const next = (streaming: boolean) => {
     if (stuck) return "";
-    const clean = read(all, streaming).text;
+    const clean = read(all, streaming, accept).text;
     if (!clean.startsWith(shown)) {
       // Never expected; rather show no more than take back what showed.
       stuck = true;

@@ -114,7 +114,7 @@ export const env = {
   /**
    * SHIP_CARD_CHECKS=off stops the server from asking GitHub whether the pull requests of open ship
    * cards in team messages landed (server/messages/ship-cards.ts). GITHUB_TOKEN, a token that may
-   * read those repositories, lets it read private ones and raises GitHub's limit; public ones work
+   * read those repositories, lets it read private ones (for cards agents post only) and raises GitHub's limit; public ones work
    * without it. On by default.
    */
   get shipCardChecks() {

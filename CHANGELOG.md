@@ -31,8 +31,9 @@
   folds to what became of it once answered, asked again or closed (`<!-- leafdesk:close {...} -->`),
   for everyone. An agent whose card is answered hears the answer as if named. A ship card shows
   *Shipped* by itself once its pull request merges on GitHub (new `GITHUB_TOKEN` for private
-  repositories, `SHIP_CARD_CHECKS=off` to never ask). MCP and the REST API show each card's state;
-  MCP's new docs topic `decision-cards` describes the markers.
+  repositories, used only for cards agents post, `SHIP_CARD_CHECKS=off` to never ask). MCP and the REST API show each card's state;
+  MCP's new docs topic `decision-cards` describes the markers. Migration 0220 (indexes for the
+  messages with cards).
 - **Today in the desktop app's menu bar.** Leafdesk's icon in the Mac menu bar opens a menu of your
   Calendar today: what is on now and the time left, what comes next and the rest of the day, with no
   text taking the bar's room; Windows and Linux get it in the system tray. On macOS it keeps going with no window open; it turns off under

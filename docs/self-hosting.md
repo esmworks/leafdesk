@@ -340,7 +340,8 @@ pull request lands. Every two minutes, while there are open ship cards from the 
 server asks GitHub's API about a few of their pull requests (each at most every two minutes, never
 again once landed): `GET /repos/<owner>/<name>/pulls/<number>`, and the base branch's recent commits
 for one closed or approved but not marked merged. Public repositories need nothing; for private
-ones give it a token that may read them. To never ask, set `SHIP_CARD_CHECKS=off`.
+ones give it a token that may read them. The token is used only for cards an agent posted: a card a
+person types is asked about without it, so no member learns how a private pull request went. To never ask, set `SHIP_CARD_CHECKS=off`.
 
 ```bash
 GITHUB_TOKEN=github_pat_…

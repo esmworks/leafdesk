@@ -24,7 +24,7 @@ import { isContextOverflow, Type, type Api, type AssistantMessage, type Context,
 import { sharedLimiter, takeAll, type SlidingWindowLimiter } from "@/lib/rate-limit";
 import { env } from "@/lib/env";
 import { stripInvisible } from "@/lib/invisible-text";
-import { readTextToolCalls, textToolFilter } from "@/lib/text-tool-calls";
+import { readTextToolCalls, textToolFilter, type AcceptCall } from "@/lib/text-tool-calls";
 import { redactText } from "@/lib/redact";
 import { dropSpeechArtifacts } from "@/lib/speech-artifacts";
 import { createBackend, streamTurn, type AiBackend, type AiThinking } from "./backend";
@@ -550,12 +550,14 @@ function toContext(request: AiRequest, model: Model<Api>): Context {
 
 /**
  * A reply offered tools that wrote its calls as markup in its text instead (lib/text-tool-calls.ts):
- * the calls become real ones, in the message the next turn sends back too, and the text loses the
- * markup. Native calls are kept as they are; only their text is cleaned.
+ * the calls of offered tools become real ones, in the message the next turn sends back too, and the
+ * text loses the markup. Native calls are kept as they are; only their text is cleaned. Read only for
+ * OpenAI-compatible servers (local models, `AiBackend.textToolCalls`), the ones that fall back to
+ * markup: elsewhere a reply quoting markup it read (a page, an email) would turn it into a call.
  */
-function withTextToolCalls(message: AssistantMessage): AssistantMessage {
+function withTextToolCalls(message: AssistantMessage, accept: AcceptCall): AssistantMessage {
   const text = message.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("");
-  const read = readTextToolCalls(text);
+  const read = readTextToolCalls(text, accept);
   if (read.text === text && !read.calls.length) return message;
   const native = message.content.some((b) => b.type === "toolCall");
   const calls = native ? [] : read.calls.map((c) => ({ type: "toolCall" as const, id: `call_${randomUUID().replaceAll("-", "").slice(0, 24)}`, name: c.name, arguments: c.arguments as never }));
@@ -733,8 +735,10 @@ export function stream(request: AiRequest): AiStream {
         },
         request.thinking === "model" ? undefined : (request.thinking ?? plan.thinking),
       );
-      // Offered tools, a model may write its calls as markup in its text: none of it shows.
-      const filter = request.tools?.length ? textToolFilter() : null;
+      // Offered tools, a local model may write its calls as markup in its text: none of it shows.
+      const offered = request.tools?.length && backend.textToolCalls ? new Set(request.tools.map((t) => t.name)) : null;
+      const accept: AcceptCall = (name) => !!offered?.has(name);
+      const filter = offered ? textToolFilter(accept) : null;
       for await (const event of events) {
         prepared.heard();
         if (event.type === "text_delta" && event.delta) {
@@ -752,10 +756,14 @@ export function stream(request: AiRequest): AiStream {
         }
       }
       final = await events.result();
-      if (filter && final.stopReason !== "error" && final.stopReason !== "aborted") {
-        final = withTextToolCalls(final);
+      if (filter) {
+        if (final.stopReason !== "error" && final.stopReason !== "aborted") final = withTextToolCalls(final, accept);
+        // What was held back shows, stopped or not.
         const rest = filter.end();
-        if (rest.trim()) queue.push({ type: "text", delta: rest });
+        if (rest.trim()) {
+          queue.push({ type: "text", delta: rest });
+          wake?.();
+        }
       }
       // The provider found the prompt longer than the model takes: the caller can make room and ask again.
       if (final.stopReason === "error" && isContextOverflow(final, m.contextWindow)) {

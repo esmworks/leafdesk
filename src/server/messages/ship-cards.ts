@@ -5,12 +5,17 @@
  * which a merge through the API can land before it marks the pull request merged) folds to
  * Shipped; one closed without landing folds to Closed. A pull request GitHub doesn't show (private
  * without GITHUB_TOKEN, gone) leaves its card as it is. Off with SHIP_CARD_CHECKS=off.
+ *
+ * GITHUB_TOKEN reads only for cards an agent posted, which the workspace set up: a card anyone
+ * types is asked about without it, so no member learns what happens in a repository they can't
+ * see. The two are asked about, remembered and settled apart.
  */
 import { and, desc, eq, gt, isNull, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { channelMessage } from "@/db/schema";
 import { isSquashOf, pullOutcome, SHIP_WATCHED, type PullFacts, type ShipCard } from "@/lib/decision-cards";
 import { env } from "@/lib/env";
+import { agentUserIds } from "@/server/agents/users";
 import { startSweep } from "@/server/sweep";
 import { applyChanges } from "./cards";
 import { write } from "./core";
@@ -32,8 +37,8 @@ const checked: Map<string, number> = ((globalThis as { __leafdeskShipChecks?: Ma
 
 type Fetcher = typeof fetch;
 
-async function github(fetcher: Fetcher, path: string): Promise<unknown> {
-  const token = env.githubToken;
+async function github(fetcher: Fetcher, path: string, authed: boolean): Promise<unknown> {
+  const token = authed ? env.githubToken : null;
   const response = await fetcher(`https://api.github.com${path}`, {
     headers: { accept: "application/vnd.github+json", "user-agent": "Leafdesk", ...(token ? { authorization: `Bearer ${token}` } : {}) },
     signal: AbortSignal.timeout(TIMEOUT_MS),
@@ -42,17 +47,17 @@ async function github(fetcher: Fetcher, path: string): Promise<unknown> {
   return response.json();
 }
 
-/** What GitHub says of a pull request, or null when it can't be read. */
-export async function pullFacts(card: Pick<ShipCard, "repo" | "number" | "state">, fetcher: Fetcher = fetch): Promise<PullFacts | null> {
+/** What GitHub says of a pull request, or null when it can't be read. `authed`: with GITHUB_TOKEN (an agent's card). */
+export async function pullFacts(card: Pick<ShipCard, "repo" | "number" | "state">, fetcher: Fetcher = fetch, authed = false): Promise<PullFacts | null> {
   try {
-    const pull = (await github(fetcher, `/repos/${card.repo}/pulls/${card.number}`)) as { merged?: boolean; state?: string; base?: { ref?: string } };
+    const pull = (await github(fetcher, `/repos/${card.repo}/pulls/${card.number}`, authed)) as { merged?: boolean; state?: string; base?: { ref?: string } };
     const state = pull.state === "closed" ? "closed" : "open";
     if (pull.merged) return { merged: true, state, squashed: false };
     // Only where a merge may have half happened: closed, or approved and still open.
     const look = state === "closed" || card.state.status === "approved";
     let squashed = false;
     if (look && pull.base?.ref) {
-      const commits = (await github(fetcher, `/repos/${card.repo}/commits?sha=${encodeURIComponent(pull.base.ref)}&per_page=${BASE_COMMITS}`)) as { commit?: { message?: string } }[];
+      const commits = (await github(fetcher, `/repos/${card.repo}/commits?sha=${encodeURIComponent(pull.base.ref)}&per_page=${BASE_COMMITS}`, authed)) as { commit?: { message?: string } }[];
       squashed = Array.isArray(commits) && commits.some((c) => typeof c.commit?.message === "string" && isSquashOf(c.commit.message, card.number));
     }
     return { merged: false, state, squashed };
@@ -65,36 +70,42 @@ export async function pullFacts(card: Pick<ShipCard, "repo" | "number" | "state"
 export async function runShipCardChecks(now = Date.now(), fetcher: Fetcher = fetch): Promise<number> {
   const since = new Date(now - WATCHED_DAYS * 86_400_000);
   const rows = await db
-    .select({ id: channelMessage.id, workspaceId: channelMessage.workspaceId, data: channelMessage.data })
+    .select({ id: channelMessage.id, workspaceId: channelMessage.workspaceId, authorId: channelMessage.authorId, data: channelMessage.data })
     .from(channelMessage)
     .where(
       and(
         gt(channelMessage.createdAt, since),
         isNull(channelMessage.deletedAt),
+        // The partial index channel_message_cards_at_idx holds just these.
+        sql`(${channelMessage.data} -> 'cards') is not null`,
         sql`exists (select 1 from jsonb_array_elements(coalesce(${channelMessage.data} -> 'cards', '[]'::jsonb)) c
           where c ->> 'kind' = 'ship' and c -> 'state' ->> 'status' in (${sql.join(SHIP_WATCHED.map((s) => sql`${s}`), sql`, `)}))`,
       ),
     )
     .orderBy(desc(channelMessage.createdAt))
     .limit(200);
-  // Each pull request once a round, the least recently asked first.
-  const due = new Map<string, ShipCard>();
+  // Each pull request once a round (an agent's cards apart from people's), the least recently asked first.
+  const agents = await agentUserIds(rows.map((r) => r.authorId));
+  const authedRow = (r: (typeof rows)[number]) => r.authorId !== null && agents.has(r.authorId);
+  const due = new Map<string, { card: ShipCard; authed: boolean }>();
   for (const r of rows) {
+    const authed = authedRow(r);
     for (const card of r.data?.cards ?? []) {
-      if (card.kind !== "ship" || !SHIP_WATCHED.includes(card.state.status) || due.has(card.ref)) continue;
-      if (now - (checked.get(card.ref) ?? 0) < RECHECK_MS) continue;
-      due.set(card.ref, card);
+      const key = `${authed ? "a" : "p"}:${card.ref}`;
+      if (card.kind !== "ship" || !SHIP_WATCHED.includes(card.state.status) || due.has(key)) continue;
+      if (now - (checked.get(key) ?? 0) < RECHECK_MS) continue;
+      due.set(key, { card, authed });
     }
   }
-  const picked = [...due.values()].sort((a, b) => (checked.get(a.ref) ?? 0) - (checked.get(b.ref) ?? 0)).slice(0, PULLS_PER_ROUND);
+  const picked = [...due.entries()].sort(([a], [b]) => (checked.get(a) ?? 0) - (checked.get(b) ?? 0)).slice(0, PULLS_PER_ROUND);
   let changedCards = 0;
-  for (const card of picked) {
-    checked.set(card.ref, now);
-    const facts = await pullFacts(card, fetcher);
+  for (const [key, { card, authed }] of picked) {
+    checked.set(key, now);
+    const facts = await pullFacts(card, fetcher, authed);
     if (!facts) continue;
-    // Every open card of that pull request, on any message, follows it.
+    // Every open card of that pull request on messages of the same kind of author follows it.
     for (const r of rows) {
-      if (!r.data?.cards?.some((c) => c.kind === "ship" && c.ref === card.ref)) continue;
+      if (authedRow(r) !== authed || !r.data?.cards?.some((c) => c.kind === "ship" && c.ref === card.ref)) continue;
       changedCards += await settleOne(r.workspaceId, r.id, card.ref, facts, new Date(now).toISOString());
     }
   }

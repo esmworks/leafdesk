@@ -181,6 +181,9 @@ export const channelMessage = pgTable(
     index("channel_message_author_idx").on(t.authorId),
     index("channel_message_pinned_idx").on(t.channelId).where(sql`${t.pinnedAt} is not null`),
     index("channel_message_search_idx").using("gin", t.searchVector),
+    // Decision cards (server/messages/cards.ts): a conversation's latest messages with cards, and the ship sweep's recent ones.
+    index("channel_message_cards_idx").on(t.channelId, t.seq).where(sql`(${t.data} -> 'cards') is not null`),
+    index("channel_message_cards_at_idx").on(t.createdAt).where(sql`(${t.data} -> 'cards') is not null`),
     check("channel_message_kind_check", sql`${t.kind} in ('message', 'system')`),
   ],
 );

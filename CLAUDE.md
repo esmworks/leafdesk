@@ -231,7 +231,10 @@ BlockNote on Yjs; Tailwind v4; next-intl. Node 24, pnpm 11. A separate Electron 
   are read by `sendMessage` into `data.cards` and settled inside the same write by `cards.ts`
   `settleMessageCards` (the author's later messages close or replace, anyone else's answer); an
   answered card's author hears it as a mention (`startChannelMentionRuns`' `answered`). Ship cards
-  follow their pull request through the `ship-cards.ts` sweep (`GITHUB_TOKEN`, `SHIP_CARD_CHECKS`).
+  follow their pull request through the `ship-cards.ts` sweep (`SHIP_CARD_CHECKS`); `GITHUB_TOKEN` reads
+  only for cards agents posted, or any member could learn how a private repository's pull requests
+  went. Both reads keep to the partial indexes on `(data -> 'cards') is not null`, which their
+  queries must repeat as written.
   Webhooks (`webhooks.ts`, table `channel_webhook`, route `api/messages/webhooks/[id]/[secret]`)
   insert an authorless message straight inside `write` (`data.webhook`, no mentions, no previews);
   their payloads are read by the pure `lib/slack-payload.ts`, which reuses the importer's mrkdwn

@@ -44,4 +44,20 @@ describe("pullFacts", () => {
     const { fetcher } = fakeGithub({});
     expect(await pullFacts({ repo: "acme/private", number: 1, state: open }, fetcher)).toBeNull();
   });
+
+  it("sends GITHUB_TOKEN only for an agent's card", async () => {
+    process.env.GITHUB_TOKEN = "secret-token";
+    try {
+      const sent: (string | null)[] = [];
+      const fetcher = (async (_input: string | URL | Request, init?: RequestInit) => {
+        sent.push(new Headers(init?.headers).get("authorization"));
+        return new Response(JSON.stringify({ merged: true, state: "closed" }), { status: 200 });
+      }) as typeof fetch;
+      await pullFacts({ repo: "acme/app", number: 7, state: open }, fetcher);
+      await pullFacts({ repo: "acme/app", number: 7, state: open }, fetcher, true);
+      expect(sent).toEqual([null, "Bearer secret-token"]);
+    } finally {
+      delete process.env.GITHUB_TOKEN;
+    }
+  });
 });
