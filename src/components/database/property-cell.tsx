@@ -764,7 +764,9 @@ export function PropertyCell({
         data-cell-open={readOnly ? undefined : TYPED_INTO.has(prop.type) ? "text" : ""}
         onClick={() => !readOnly && setEditing(true)}
         onKeyDown={(e) => {
-          if (!readOnly && ((e.key === "Enter" && !e.shiftKey) || e.key === " ") && e.target === e.currentTarget) {
+          // In a table's cell Space peeks at the row (row-peek.tsx) and Enter edits; elsewhere both edit.
+          const space = e.key === " " && !e.currentTarget.closest("[data-cell]");
+          if (!readOnly && ((e.key === "Enter" && !e.shiftKey) || space) && e.target === e.currentTarget) {
             e.preventDefault();
             setEditing(true);
           }

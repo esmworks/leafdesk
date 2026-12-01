@@ -8,7 +8,7 @@
   the window between the two; *Close Split View*, or picking another tab, goes back to one.
 - **Look at a row without opening it.** Space on a selected table cell or a focused line or card of
   a view shows the row's card; hold it to look, or tap it to keep the card open while you move
-  from row to row.
+  from row to row. In a table, Enter now edits a cell and Space no longer does.
 - **Put planned time on your Google Calendar.** A block's menu on the Calendar adds it to a Google
   Calendar synced both ways as an event that links back to the task and moves with the block, so
   others see the time as busy; removing the block leaves the event. Migration 0219.

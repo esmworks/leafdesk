@@ -533,7 +533,8 @@
   - Space on a selected cell, or on a focused line or card of a list, gallery, calendar, timeline
     or agenda (or a feed's title), shows the row's card (its first values, or its first lines) without opening it: hold
     Space to look and let go to close it, or tap it to keep the card open while the arrow keys (or
-    Tab) move from row to row; Space again, Esc or a click closes it.
+    Tab) move from row to row; Space again, Esc or a click closes it. In a table Enter edits the
+    cell (Space no longer does); a checkbox cell's Space still ticks it.
     From 120 rows on, a table renders only the rows near the visible part of the page. Selected
     rows can be edited, given or cleared of an icon, duplicated, merged, exported or trashed
     together (rows the viewer may not edit, and locked rows, are skipped and counted).

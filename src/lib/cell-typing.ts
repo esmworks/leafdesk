@@ -1,7 +1,7 @@
 /**
  * The character a key press types into a table's active cell, which opens the cell's editor
- * starting with it; null for keys that don't type (arrows, shortcuts, Space, which opens the
- * editor as it is, and keys an input method is still composing).
+ * starting with it; null for keys that don't type (arrows, shortcuts, Space, which peeks at the
+ * row (row-peek.tsx), and keys an input method is still composing).
  */
 export function typedCharacter(e: { key: string; ctrlKey: boolean; metaKey: boolean; altKey: boolean; isComposing?: boolean }): string | null {
   if (e.isComposing || e.metaKey || e.key === " " || [...e.key].length !== 1) return null;

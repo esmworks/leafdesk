@@ -37,12 +37,15 @@ function set(peek: Peek, anchor: HTMLElement | null) {
 
 /**
  * The row a focused element stands for, when Space there may peek at it: only a table's cell itself
- * (its row carries the mark) or a row's opener itself, never a control inside them, whose own Space
+ * or its editor opener (its row carries the mark) or a row's opener itself, never a control inside them, whose own Space
  * (a checkbox, a button, a field) stays its own.
  */
 function rowOf(target: EventTarget | null): string | null {
   if (!(target instanceof HTMLElement) || target.isContentEditable) return null;
-  if (target.hasAttribute("data-cell")) return target.closest<HTMLElement>("[data-open-row]")?.dataset.openRow || null;
+  // A clicked cell's focus sits on its editor opener (property-cell.tsx), which leaves Space to this in a table.
+  if (target.hasAttribute("data-cell") || (target.hasAttribute("data-cell-open") && target.closest("[data-cell]"))) {
+    return target.closest<HTMLElement>("[data-open-row]")?.dataset.openRow || null;
+  }
   if (target.matches("[data-open-row]:not(button, input, select, textarea)")) return target.dataset.openRow || null;
   return null;
 }
