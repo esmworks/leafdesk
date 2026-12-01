@@ -4,6 +4,7 @@ import { readAgentFilesByServer, readAgentFilesSettings, type AgentFilesByServer
 import { readShortcut } from "./global-shortcut.ts";
 import { readLastPage, type LastPage } from "./last-page.ts";
 import { readSavedTabs, type SavedTabs } from "./tabs.ts";
+import { readTraySetting } from "./tray.ts";
 
 export type WindowState = { x?: number; y?: number; width: number; height: number; maximized: boolean };
 
@@ -28,6 +29,8 @@ export type Settings = {
   backupFolder?: string;
   /** The global shortcut to AI chat: one of global-shortcut.ts's choices, or "off"; unset is the default. */
   globalShortcut?: string;
+  /** The menu bar item with today's Calendar (tray.ts): "off" when turned off; unset is on. */
+  tray?: "off";
   /** The page shown last, opened again at the next start when there are no tabs kept (last-page.ts). */
   lastPage?: LastPage;
   /** The windows' tabs, opened again at the next start on the same server (tabs.ts). */
@@ -55,6 +58,7 @@ export function loadSettings(file: string): Settings {
       window: value.window,
       backupFolder: typeof value.backupFolder === "string" && value.backupFolder ? value.backupFolder : undefined,
       globalShortcut: readShortcut(value.globalShortcut, process.platform),
+      tray: readTraySetting(value.tray),
       lastPage: readLastPage(value.lastPage),
       tabs: readSavedTabs(value.tabs),
       agentFilesByServer: readAgentFilesByServer(value.agentFilesByServer),

@@ -131,6 +131,17 @@ const en = {
   agentFilesProblemCertificate: "the system doesn’t trust the server’s certificate",
   agentFilesProblemUnreachable: "the server can’t be reached",
   agentAskMoreLines: "… {count} more lines …",
+  menuTray: "Show in Menu Bar",
+  menuTrayOther: "Show in System Tray",
+  trayTitleNow: "{title} · {left} left",
+  trayTitleNext: "{title} at {time}",
+  trayNow: "Now",
+  trayNext: "Next",
+  trayLater: "Later Today",
+  trayNothing: "Nothing else today",
+  trayOpenCalendar: "Open Calendar",
+  trayOpenApp: "Open Leafdesk",
+  trayQuit: "Quit Leafdesk",
 };
 
 export type Strings = typeof en;
@@ -261,6 +272,17 @@ const tr: Strings = {
   agentFilesProblemCertificate: "sistem sunucunun sertifikasına güvenmiyor",
   agentFilesProblemUnreachable: "sunucuya ulaşılamıyor",
   agentAskMoreLines: "… {count} satır daha …",
+  menuTray: "Menü Çubuğunda Göster",
+  menuTrayOther: "Sistem Tepsisinde Göster",
+  trayTitleNow: "{title} · {left} kaldı",
+  trayTitleNext: "{title} · {time}",
+  trayNow: "Şimdi",
+  trayNext: "Sıradaki",
+  trayLater: "Bugün Daha Sonra",
+  trayNothing: "Bugün başka bir şey yok",
+  trayOpenCalendar: "Takvimi Aç",
+  trayOpenApp: "Leafdesk’i Aç",
+  trayQuit: "Leafdesk’ten Çık",
 };
 
 const de: Strings = {
@@ -389,6 +411,17 @@ const de: Strings = {
   agentFilesProblemCertificate: "das System vertraut dem Zertifikat des Servers nicht",
   agentFilesProblemUnreachable: "der Server ist nicht erreichbar",
   agentAskMoreLines: "… {count} weitere Zeilen …",
+  menuTray: "In der Menüleiste anzeigen",
+  menuTrayOther: "Im Infobereich anzeigen",
+  trayTitleNow: "{title} · noch {left}",
+  trayTitleNext: "{title} um {time}",
+  trayNow: "Jetzt",
+  trayNext: "Als Nächstes",
+  trayLater: "Später heute",
+  trayNothing: "Heute nichts mehr",
+  trayOpenCalendar: "Kalender öffnen",
+  trayOpenApp: "Leafdesk öffnen",
+  trayQuit: "Leafdesk beenden",
 };
 
 const es: Strings = {
@@ -517,6 +550,17 @@ const es: Strings = {
   agentFilesProblemCertificate: "el sistema no confía en el certificado del servidor",
   agentFilesProblemUnreachable: "no se puede acceder al servidor",
   agentAskMoreLines: "… {count} líneas más …",
+  menuTray: "Mostrar en la barra de menús",
+  menuTrayOther: "Mostrar en la bandeja del sistema",
+  trayTitleNow: "{title} · quedan {left}",
+  trayTitleNext: "{title} a las {time}",
+  trayNow: "Ahora",
+  trayNext: "Siguiente",
+  trayLater: "Más tarde hoy",
+  trayNothing: "Nada más hoy",
+  trayOpenCalendar: "Abrir calendario",
+  trayOpenApp: "Abrir Leafdesk",
+  trayQuit: "Salir de Leafdesk",
 };
 
 const fr: Strings = {
@@ -645,6 +689,17 @@ const fr: Strings = {
   agentFilesProblemCertificate: "le système ne fait pas confiance au certificat du serveur",
   agentFilesProblemUnreachable: "le serveur est injoignable",
   agentAskMoreLines: "… {count} lignes de plus …",
+  menuTray: "Afficher dans la barre des menus",
+  menuTrayOther: "Afficher dans la zone de notification",
+  trayTitleNow: "{title} · encore {left}",
+  trayTitleNext: "{title} à {time}",
+  trayNow: "Maintenant",
+  trayNext: "Ensuite",
+  trayLater: "Plus tard aujourd’hui",
+  trayNothing: "Plus rien aujourd’hui",
+  trayOpenCalendar: "Ouvrir le calendrier",
+  trayOpenApp: "Ouvrir Leafdesk",
+  trayQuit: "Quitter Leafdesk",
 };
 
 const it: Strings = {
@@ -773,6 +828,17 @@ const it: Strings = {
   agentFilesProblemCertificate: "il sistema non si fida del certificato del server",
   agentFilesProblemUnreachable: "il server non è raggiungibile",
   agentAskMoreLines: "… altre {count} righe …",
+  menuTray: "Mostra nella barra dei menu",
+  menuTrayOther: "Mostra nell’area di notifica",
+  trayTitleNow: "{title} · mancano {left}",
+  trayTitleNext: "{title} alle {time}",
+  trayNow: "Ora",
+  trayNext: "Prossimo",
+  trayLater: "Più tardi oggi",
+  trayNothing: "Nient’altro oggi",
+  trayOpenCalendar: "Apri calendario",
+  trayOpenApp: "Apri Leafdesk",
+  trayQuit: "Esci da Leafdesk",
 };
 
 const pt: Strings = {
@@ -901,6 +967,17 @@ const pt: Strings = {
   agentFilesProblemCertificate: "o sistema não confia no certificado do servidor",
   agentFilesProblemUnreachable: "não é possível acessar o servidor",
   agentAskMoreLines: "… mais {count} linhas …",
+  menuTray: "Mostrar na barra de menus",
+  menuTrayOther: "Mostrar na bandeja do sistema",
+  trayTitleNow: "{title} · faltam {left}",
+  trayTitleNext: "{title} às {time}",
+  trayNow: "Agora",
+  trayNext: "A seguir",
+  trayLater: "Mais tarde hoje",
+  trayNothing: "Nada mais hoje",
+  trayOpenCalendar: "Abrir calendário",
+  trayOpenApp: "Abrir o Leafdesk",
+  trayQuit: "Sair do Leafdesk",
 };
 
 const pl: Strings = {
@@ -1029,6 +1106,17 @@ const pl: Strings = {
   agentFilesProblemCertificate: "system nie ufa certyfikatowi serwera",
   agentFilesProblemUnreachable: "serwer jest nieosiągalny",
   agentAskMoreLines: "… jeszcze wiersze: {count} …",
+  menuTray: "Pokaż na pasku menu",
+  menuTrayOther: "Pokaż w zasobniku systemowym",
+  trayTitleNow: "{title} · zostało {left}",
+  trayTitleNext: "{title} o {time}",
+  trayNow: "Teraz",
+  trayNext: "Następne",
+  trayLater: "Później dzisiaj",
+  trayNothing: "Nic więcej dzisiaj",
+  trayOpenCalendar: "Otwórz kalendarz",
+  trayOpenApp: "Otwórz Leafdesk",
+  trayQuit: "Zakończ Leafdesk",
 };
 
 const ru: Strings = {
@@ -1157,6 +1245,17 @@ const ru: Strings = {
   agentFilesProblemCertificate: "система не доверяет сертификату сервера",
   agentFilesProblemUnreachable: "сервер недоступен",
   agentAskMoreLines: "… ещё строк: {count} …",
+  menuTray: "Показывать в строке меню",
+  menuTrayOther: "Показывать в области уведомлений",
+  trayTitleNow: "{title} · осталось {left}",
+  trayTitleNext: "{title} в {time}",
+  trayNow: "Сейчас",
+  trayNext: "Далее",
+  trayLater: "Позже сегодня",
+  trayNothing: "На сегодня больше ничего",
+  trayOpenCalendar: "Открыть календарь",
+  trayOpenApp: "Открыть Leafdesk",
+  trayQuit: "Выйти из Leafdesk",
 };
 
 const uk: Strings = {
@@ -1285,6 +1384,17 @@ const uk: Strings = {
   agentFilesProblemCertificate: "система не довіряє сертифікату сервера",
   agentFilesProblemUnreachable: "сервер недоступний",
   agentAskMoreLines: "… ще рядків: {count} …",
+  menuTray: "Показувати в рядку меню",
+  menuTrayOther: "Показувати в області сповіщень",
+  trayTitleNow: "{title} · залишилось {left}",
+  trayTitleNext: "{title} о {time}",
+  trayNow: "Зараз",
+  trayNext: "Далі",
+  trayLater: "Пізніше сьогодні",
+  trayNothing: "На сьогодні більше нічого",
+  trayOpenCalendar: "Відкрити календар",
+  trayOpenApp: "Відкрити Leafdesk",
+  trayQuit: "Вийти з Leafdesk",
 };
 
 const ar: Strings = {
@@ -1413,6 +1523,17 @@ const ar: Strings = {
   agentFilesProblemCertificate: "النظام لا يثق بشهادة الخادم",
   agentFilesProblemUnreachable: "تعذّر الوصول إلى الخادم",
   agentAskMoreLines: "… أسطر أخرى: {count} …",
+  menuTray: "إظهار في شريط القوائم",
+  menuTrayOther: "إظهار في علبة النظام",
+  trayTitleNow: "{title} · متبقٍ {left}",
+  trayTitleNext: "{title} الساعة {time}",
+  trayNow: "الآن",
+  trayNext: "التالي",
+  trayLater: "لاحقًا اليوم",
+  trayNothing: "لا شيء آخر اليوم",
+  trayOpenCalendar: "فتح التقويم",
+  trayOpenApp: "فتح Leafdesk",
+  trayQuit: "إنهاء Leafdesk",
 };
 
 const he: Strings = {
@@ -1541,6 +1662,17 @@ const he: Strings = {
   agentFilesProblemCertificate: "המערכת לא סומכת על האישור של השרת",
   agentFilesProblemUnreachable: "אין גישה לשרת",
   agentAskMoreLines: "… עוד שורות: {count} …",
+  menuTray: "הצג בשורת התפריטים",
+  menuTrayOther: "הצג במגש המערכת",
+  trayTitleNow: "{title} · נותרו {left}",
+  trayTitleNext: "{title} ב־{time}",
+  trayNow: "עכשיו",
+  trayNext: "הבא",
+  trayLater: "מאוחר יותר היום",
+  trayNothing: "אין עוד משהו היום",
+  trayOpenCalendar: "פתח את לוח השנה",
+  trayOpenApp: "פתח את Leafdesk",
+  trayQuit: "צא מ־Leafdesk",
 };
 
 const fa: Strings = {
@@ -1669,6 +1801,17 @@ const fa: Strings = {
   agentFilesProblemCertificate: "سیستم به گواهی سرور اعتماد ندارد",
   agentFilesProblemUnreachable: "سرور در دسترس نیست",
   agentAskMoreLines: "… خطوط دیگر: {count} …",
+  menuTray: "نمایش در نوار منو",
+  menuTrayOther: "نمایش در سینی سیستم",
+  trayTitleNow: "{title} · {left} مانده",
+  trayTitleNext: "{title} ساعت {time}",
+  trayNow: "اکنون",
+  trayNext: "بعدی",
+  trayLater: "بعداً امروز",
+  trayNothing: "امروز چیز دیگری نیست",
+  trayOpenCalendar: "باز کردن تقویم",
+  trayOpenApp: "باز کردن Leafdesk",
+  trayQuit: "خروج از Leafdesk",
 };
 
 const ja: Strings = {
@@ -1797,6 +1940,17 @@ const ja: Strings = {
   agentFilesProblemCertificate: "システムがサーバーの証明書を信頼していません",
   agentFilesProblemUnreachable: "サーバーに接続できません",
   agentAskMoreLines: "… ほか {count} 行 …",
+  menuTray: "メニューバーに表示",
+  menuTrayOther: "システムトレイに表示",
+  trayTitleNow: "{title} · 残り{left}",
+  trayTitleNext: "{time} {title}",
+  trayNow: "現在",
+  trayNext: "次",
+  trayLater: "今日のこの後",
+  trayNothing: "今日はこれ以上ありません",
+  trayOpenCalendar: "カレンダーを開く",
+  trayOpenApp: "Leafdeskを開く",
+  trayQuit: "Leafdeskを終了",
 };
 
 const ko: Strings = {
@@ -1925,6 +2079,17 @@ const ko: Strings = {
   agentFilesProblemCertificate: "시스템이 서버의 인증서를 신뢰하지 않습니다",
   agentFilesProblemUnreachable: "서버에 연결할 수 없습니다",
   agentAskMoreLines: "… {count}줄 더 …",
+  menuTray: "메뉴 막대에 표시",
+  menuTrayOther: "시스템 트레이에 표시",
+  trayTitleNow: "{title} · {left} 남음",
+  trayTitleNext: "{time} {title}",
+  trayNow: "지금",
+  trayNext: "다음",
+  trayLater: "오늘 나중에",
+  trayNothing: "오늘은 더 없음",
+  trayOpenCalendar: "캘린더 열기",
+  trayOpenApp: "Leafdesk 열기",
+  trayQuit: "Leafdesk 종료",
 };
 
 const zh: Strings = {
@@ -2052,6 +2217,17 @@ const zh: Strings = {
   agentFilesProblemCertificate: "系统不信任服务器的证书",
   agentFilesProblemUnreachable: "无法访问服务器",
   agentAskMoreLines: "… 还有 {count} 行 …",
+  menuTray: "在菜单栏中显示",
+  menuTrayOther: "在系统托盘中显示",
+  trayTitleNow: "{title} · 剩余 {left}",
+  trayTitleNext: "{time} {title}",
+  trayNow: "现在",
+  trayNext: "接下来",
+  trayLater: "今天稍后",
+  trayNothing: "今天没有其他安排",
+  trayOpenCalendar: "打开日历",
+  trayOpenApp: "打开 Leafdesk",
+  trayQuit: "退出 Leafdesk",
 };
 
 const id: Strings = {
@@ -2180,6 +2356,17 @@ const id: Strings = {
   agentFilesProblemCertificate: "sistem tidak memercayai sertifikat server",
   agentFilesProblemUnreachable: "server tidak dapat dijangkau",
   agentAskMoreLines: "… {count} baris lagi …",
+  menuTray: "Tampilkan di Bilah Menu",
+  menuTrayOther: "Tampilkan di Baki Sistem",
+  trayTitleNow: "{title} · sisa {left}",
+  trayTitleNext: "{title} pukul {time}",
+  trayNow: "Sekarang",
+  trayNext: "Berikutnya",
+  trayLater: "Nanti Hari Ini",
+  trayNothing: "Tidak ada lagi hari ini",
+  trayOpenCalendar: "Buka Kalender",
+  trayOpenApp: "Buka Leafdesk",
+  trayQuit: "Keluar dari Leafdesk",
 };
 
 const th: Strings = {
@@ -2308,6 +2495,17 @@ const th: Strings = {
   agentFilesProblemCertificate: "ระบบไม่เชื่อถือใบรับรองของเซิร์ฟเวอร์",
   agentFilesProblemUnreachable: "เข้าถึงเซิร์ฟเวอร์ไม่ได้",
   agentAskMoreLines: "… อีก {count} บรรทัด …",
+  menuTray: "แสดงในแถบเมนู",
+  menuTrayOther: "แสดงในถาดระบบ",
+  trayTitleNow: "{title} · เหลือ {left}",
+  trayTitleNext: "{title} เวลา {time}",
+  trayNow: "ตอนนี้",
+  trayNext: "ถัดไป",
+  trayLater: "ภายหลังวันนี้",
+  trayNothing: "วันนี้ไม่มีอะไรอีก",
+  trayOpenCalendar: "เปิดปฏิทิน",
+  trayOpenApp: "เปิด Leafdesk",
+  trayQuit: "ออกจาก Leafdesk",
 };
 
 const vi: Strings = {
@@ -2436,6 +2634,17 @@ const vi: Strings = {
   agentFilesProblemCertificate: "hệ thống không tin cậy chứng chỉ của máy chủ",
   agentFilesProblemUnreachable: "không thể truy cập máy chủ",
   agentAskMoreLines: "… còn {count} dòng …",
+  menuTray: "Hiển thị trên thanh menu",
+  menuTrayOther: "Hiển thị trong khay hệ thống",
+  trayTitleNow: "{title} · còn {left}",
+  trayTitleNext: "{title} lúc {time}",
+  trayNow: "Bây giờ",
+  trayNext: "Tiếp theo",
+  trayLater: "Cuối ngày hôm nay",
+  trayNothing: "Hôm nay không còn gì",
+  trayOpenCalendar: "Mở lịch",
+  trayOpenApp: "Mở Leafdesk",
+  trayQuit: "Thoát Leafdesk",
 };
 
 /** Same languages as the web app (src/i18n/config.ts), English first. */
@@ -2568,6 +2777,17 @@ const da: Strings = {
   agentFilesProblemCertificate: "systemet stoler ikke på serverens certifikat",
   agentFilesProblemUnreachable: "serveren kan ikke nås",
   agentAskMoreLines: "… {count} linjer mere …",
+  menuTray: "Vis i menulinjen",
+  menuTrayOther: "Vis i meddelelsesområdet",
+  trayTitleNow: "{title} · {left} tilbage",
+  trayTitleNext: "{title} kl. {time}",
+  trayNow: "Nu",
+  trayNext: "Næste",
+  trayLater: "Senere i dag",
+  trayNothing: "Ikke mere i dag",
+  trayOpenCalendar: "Åbn kalender",
+  trayOpenApp: "Åbn Leafdesk",
+  trayQuit: "Afslut Leafdesk",
 };
 
 const nl: Strings = {
@@ -2696,6 +2916,17 @@ const nl: Strings = {
   agentFilesProblemCertificate: "het systeem vertrouwt het certificaat van de server niet",
   agentFilesProblemUnreachable: "de server is niet bereikbaar",
   agentAskMoreLines: "… nog {count} regels …",
+  menuTray: "Toon in menubalk",
+  menuTrayOther: "Toon in systeemvak",
+  trayTitleNow: "{title} · nog {left}",
+  trayTitleNext: "{title} om {time}",
+  trayNow: "Nu",
+  trayNext: "Hierna",
+  trayLater: "Later vandaag",
+  trayNothing: "Verder niets vandaag",
+  trayOpenCalendar: "Open agenda",
+  trayOpenApp: "Open Leafdesk",
+  trayQuit: "Stop Leafdesk",
 };
 
 const nb: Strings = {
@@ -2824,6 +3055,17 @@ const nb: Strings = {
   agentFilesProblemCertificate: "systemet stoler ikke på serverens sertifikat",
   agentFilesProblemUnreachable: "serveren kan ikke nås",
   agentAskMoreLines: "… {count} linjer til …",
+  menuTray: "Vis i menylinjen",
+  menuTrayOther: "Vis i systemstatusfeltet",
+  trayTitleNow: "{title} · {left} igjen",
+  trayTitleNext: "{title} kl. {time}",
+  trayNow: "Nå",
+  trayNext: "Neste",
+  trayLater: "Senere i dag",
+  trayNothing: "Ikke mer i dag",
+  trayOpenCalendar: "Åpne kalender",
+  trayOpenApp: "Åpne Leafdesk",
+  trayQuit: "Avslutt Leafdesk",
 };
 
 const fi: Strings = {
@@ -2952,6 +3194,17 @@ const fi: Strings = {
   agentFilesProblemCertificate: "järjestelmä ei luota palvelimen varmenteeseen",
   agentFilesProblemUnreachable: "palvelimeen ei saada yhteyttä",
   agentAskMoreLines: "… vielä {count} riviä …",
+  menuTray: "Näytä valikkorivillä",
+  menuTrayOther: "Näytä ilmaisinalueella",
+  trayTitleNow: "{title} · {left} jäljellä",
+  trayTitleNext: "{title} klo {time}",
+  trayNow: "Nyt",
+  trayNext: "Seuraavaksi",
+  trayLater: "Myöhemmin tänään",
+  trayNothing: "Ei muuta tänään",
+  trayOpenCalendar: "Avaa kalenteri",
+  trayOpenApp: "Avaa Leafdesk",
+  trayQuit: "Lopeta Leafdesk",
 };
 
 const sv: Strings = {
@@ -3080,6 +3333,17 @@ const sv: Strings = {
   agentFilesProblemCertificate: "systemet litar inte på serverns certifikat",
   agentFilesProblemUnreachable: "servern kan inte nås",
   agentAskMoreLines: "… {count} rader till …",
+  menuTray: "Visa i menyraden",
+  menuTrayOther: "Visa i aktivitetsfältet",
+  trayTitleNow: "{title} · {left} kvar",
+  trayTitleNext: "{title} kl. {time}",
+  trayNow: "Nu",
+  trayNext: "Nästa",
+  trayLater: "Senare i dag",
+  trayNothing: "Inget mer i dag",
+  trayOpenCalendar: "Öppna kalender",
+  trayOpenApp: "Öppna Leafdesk",
+  trayQuit: "Avsluta Leafdesk",
 };
 
 export const STRINGS = { en, tr, de, es, fr, it, pt, pl, ru, uk, ar, he, fa, ja, ko, zh, id, th, vi, da, nl, nb, fi, sv } satisfies Record<string, Strings>;

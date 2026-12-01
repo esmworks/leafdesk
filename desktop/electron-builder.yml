@@ -11,6 +11,8 @@ files:
   - dist/**
   - pages/**
   - build/icon.png
+  - build/trayTemplate.png
+  - build/trayTemplate@2x.png
   - package.json
 # Local mode's PostgreSQL (src/local-db.ts) runs from outside the archive: executables can't run
 # from inside it.
