@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { markReadAction } from "@/app/actions/notifications";
+import { takeDownNotifications } from "@/components/shown-notifications";
 import { cn, dialogShadow, PageIcon, pageLabel } from "@/components/ui";
 import { UserAvatar } from "@/components/user-avatar";
 import { ARRIVAL_SHOWN_MS } from "@/lib/inbox-arrivals";
@@ -64,6 +65,7 @@ export function ArrivalCards({
             : t("accessRequest");
   const open = () => {
     onDismiss(item.id);
+    void takeDownNotifications([item.id]);
     void markReadAction(workspaceId, [item.id])
       .catch(() => {})
       .finally(onRead);

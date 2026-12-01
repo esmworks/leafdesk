@@ -305,15 +305,25 @@ async function trim(cache) {
 }
 
 // ---------------------------------------------------------------------------------------------
-// Push notifications. The server sends { title, body, url, tag, read, snooze } for a new inbox notification;
+// Push notifications. The server sends { title, body, url, tag, read, snooze, gone } for a new inbox notification;
 // every message shows a notification (browsers require it), a generic one if the data is unusable.
 
 self.addEventListener("push", (event) => {
   const message = readPush(event.data);
   // The installed app's icon shows the workspace's unread count the message carries, as the open
   // app does (sidebar.tsx); without one, a mark.
-  event.waitUntil(Promise.all([showPush(message), setBadge(message ? message.unread : null)]));
+  event.waitUntil(Promise.all([takeDown(message ? message.gone : []).then(() => showPush(message)), setBadge(message ? message.unread : null)]));
 });
+
+/** Takes down the notifications of inbox items read since they were shown (on this device or another), by their tags. */
+async function takeDown(ids) {
+  if (!ids.length) return;
+  try {
+    const gone = new Set(ids);
+    const shown = await self.registration.getNotifications();
+    for (const notification of shown) if (notification.tag && gone.has(notification.tag)) notification.close();
+  } catch {}
+}
 
 /** Puts `count` on the installed app's icon (a mark when null), or clears it at 0. */
 function setBadge(count) {
@@ -348,6 +358,7 @@ function readPush(data) {
     snooze: text(message.snooze),
     block: text(message.block),
     later: text(message.later),
+    gone: Array.isArray(message.gone) ? message.gone.filter((id) => typeof id === "string" && id).slice(0, 50) : [],
     unread: Number.isSafeInteger(message.unread) && message.unread >= 0 ? message.unread : null,
   };
 }

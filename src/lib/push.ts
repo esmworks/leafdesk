@@ -84,10 +84,24 @@ export function isAllowedPushHost(url: URL, allowedHosts: readonly string[]) {
  */
 /**
  * `read` and `snooze` label an inbox item's buttons (the tag is its id); `block` names a planned
- * block whose notice `later` (its button's label) puts off (server/work-block-notices.ts). A
- * service worker from before a field ignores it.
+ * block whose notice `later` (its button's label) puts off (server/work-block-notices.ts); `gone`
+ * names inbox items read since (on any device), whose notifications the service worker takes down
+ * before showing this one. A service worker from before a field ignores it.
  */
-export type PushPayload = { title: string; body: string; url: string; tag: string; read: string; snooze: string; block?: string; later?: string };
+export type PushPayload = {
+  title: string;
+  body: string;
+  url: string;
+  tag: string;
+  read: string;
+  snooze: string;
+  block?: string;
+  later?: string;
+  gone?: string[];
+};
+
+/** The most read items one push message names to take down: about 800 bytes of its MAX_PUSH_PAYLOAD. */
+export const MAX_GONE = 20;
 
 /**
  * Most bytes of a payload. Push services take about 4 KB after encryption; staying well under

@@ -22,6 +22,7 @@ import { Value } from "@/components/database/row-activity";
 import { DatePhraseInput } from "@/components/date-phrase-input";
 import { Button, cn, Dialog, IconButton, PageIcon, pageLabel } from "@/components/ui";
 import { UserAvatar } from "@/components/user-avatar";
+import { takeDownNotifications } from "@/components/shown-notifications";
 import { InboxSwipe } from "./inbox-swipe";
 import type { InboxTab } from "@/lib/inbox-event";
 import { groupCounts, groupInbox, type InboxEntry } from "@/lib/inbox-groups";
@@ -129,6 +130,7 @@ export function InboxDialog({
   const markRead = async (ids?: string[]) => {
     // Unread only: what is read leaves the list.
     setItems((list) => list?.flatMap((item) => (!ids || ids.includes(item.id) ? (onlyUnread ? [] : [{ ...item, read: true }]) : [item])) ?? list);
+    void takeDownNotifications(ids ?? items?.map((item) => item.id) ?? []);
     try {
       await markReadAction(workspaceId, ids);
     } catch {
@@ -150,6 +152,7 @@ export function InboxDialog({
   // Archiving (or moving back to the inbox) takes them off the list shown.
   const archive = async (ids: string[], back = false) => {
     setItems((list) => list?.filter((item) => !ids.includes(item.id)) ?? list);
+    if (!back) void takeDownNotifications(ids);
     try {
       await (back ? unarchiveAction(workspaceId, ids) : archiveAction(workspaceId, ids));
     } catch {

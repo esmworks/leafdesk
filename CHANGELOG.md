@@ -61,6 +61,8 @@
 
 ### Changed
 
+- **Read notifications leave your other devices.** A notification read or archived in the inbox is
+  taken down on that device at once, and on the others as their next push notification comes.
 - **Items dragged on the Calendar's week sit flush with their neighbours.** A block or event moved,
   or a block's end pulled, near another item's start or end lands exactly on it instead of the
   nearest quarter hour.

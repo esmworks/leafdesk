@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { markReadAction, snoozeAction } from "@/app/actions/notifications";
+import { takeDownNotifications } from "@/components/shown-notifications";
 import { Button, Dialog, DialogBody, DialogFooter, DialogTitle, PageIcon, pageLabel } from "@/components/ui";
 import { pushLink } from "@/lib/push-link";
 import { relativeTime } from "@/lib/relative-time";
@@ -39,10 +40,14 @@ export function ReminderPrompt({ workspaceId, reminders, onSeen }: { workspaceId
       onSeen(item);
     }
   };
-  const done = () => settle(() => markReadAction(workspaceId, [item.id]));
+  const read = () => {
+    void takeDownNotifications([item.id]);
+    return markReadAction(workspaceId, [item.id]);
+  };
+  const done = () => settle(read);
   const later = () => settle(() => snoozeAction(item.id, snoozeUntil("hour", new Date()).toISOString()));
   const open = () => {
-    void settle(() => markReadAction(workspaceId, [item.id]));
+    void settle(read);
     router.push(pushLink({ ...item, workspaceId }));
   };
   const agent = item.aiReminder?.agentName || item.actorName || tc("agent");

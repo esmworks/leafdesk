@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { formatIsoDate } from "./mentions";
-import { encodePushPayload, isAllowedPushHost, MAX_PUSH_PAYLOAD, parsePushSubscription, pushLink, pushPayload, vapidFrom, type PushItem } from "./push";
+import { encodePushPayload, isAllowedPushHost, MAX_GONE, MAX_PUSH_PAYLOAD, parsePushSubscription, pushLink, pushPayload, vapidFrom, type PushItem } from "./push";
 
 const b64 = (bytes: number) => Buffer.alloc(bytes, 7).toString("base64url");
 
@@ -337,5 +337,14 @@ describe("encodePushPayload", () => {
     expect(decoded.tag).toBe("n1");
     expect(decoded.title.endsWith("…")).toBe(true);
     expect(decoded.body.endsWith("…")).toBe(true);
+  });
+
+  it("names the most read items to take down and still fits, with long texts", () => {
+    const gone = Array.from({ length: MAX_GONE }, () => crypto.randomUUID());
+    const json = encodePushPayload({ ...payload, title: "ğ".repeat(5_000), body: "ş".repeat(5_000), gone, unread: 120 });
+    expect(Buffer.byteLength(json)).toBeLessThanOrEqual(MAX_PUSH_PAYLOAD);
+    const decoded = JSON.parse(json);
+    expect(decoded.gone).toEqual(gone);
+    expect(decoded.title.length).toBeGreaterThan(50);
   });
 });

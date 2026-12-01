@@ -958,7 +958,9 @@
   nothing until you click, and counts toward the workspace's AI limits ([AI features](ai.md)). In
   the AI chat, ask what needs your attention: the chat reads your unread notifications too. Choose per kind
   whether it shows in the inbox, whether it comes by email and, on the devices where you turn them
-  on, as a [push notification](self-hosting.md#push-notifications).
+  on, as a [push notification](self-hosting.md#push-notifications). A notification read or
+  archived in the inbox leaves that device's notifications at once, and the other devices' as
+  their next push notification comes.
 - **Verified pages**: someone with full access marks a page, database or row as checked and right
   from the page's `⋯` menu, for a week, a month, three months or a year, until a day they choose,
   or with no end. Under the title a badge says who verified it and until when, and once that day

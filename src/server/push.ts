@@ -8,7 +8,7 @@ import { db } from "@/db";
 import { notification, pushSubscription, session } from "@/db/schema";
 import { env } from "@/lib/env";
 import { formatIsoDate } from "@/lib/mentions";
-import { encodePushPayload, isAllowedPushHost, parsePushSubscription, pushPayload, type PushPayload, type PushSubscriptionInput, type PushTranslator, type VapidConfig } from "@/lib/push";
+import { encodePushPayload, isAllowedPushHost, MAX_GONE, parsePushSubscription, pushPayload, type PushPayload, type PushSubscriptionInput, type PushTranslator, type VapidConfig } from "@/lib/push";
 import { checkTarget } from "@/server/link-preview";
 import { recipientLocale } from "@/server/mail/locale";
 import { emailTranslator } from "@/server/mail/templates";
@@ -111,9 +111,24 @@ async function deliverToPerson(userId: string, workspaceId: string, message: (t:
   const t = emailTranslator(await recipientLocale(userId, undefined));
   const payload = message((key, values) => t(`push.${key}` as Parameters<typeof t>[0], values));
   if (!payload) return;
-  const unread = await unreadCount(userId, workspaceId).catch(() => undefined);
-  const json = encodePushPayload({ ...payload, url: `${env.appUrl}${payload.url}`, unread });
+  const [unread, gone] = await Promise.all([unreadCount(userId, workspaceId).catch(() => undefined), readLately(userId)]);
+  const json = encodePushPayload({ ...payload, url: `${env.appUrl}${payload.url}`, unread, gone });
   await Promise.all(targets.map((target) => sendTo(target, json, vapid)));
+}
+
+/**
+ * The person's inbox items read in the last day, newest first: each push message names them, so a
+ * device that still shows one (read on another) takes it down as the next message comes.
+ */
+async function readLately(userId: string): Promise<string[]> {
+  const rows = await db
+    .select({ id: notification.id })
+    .from(notification)
+    .where(and(eq(notification.userId, userId), gt(notification.readAt, sql`now() - interval '1 day'`)))
+    .orderBy(sql`${notification.readAt} desc`)
+    .limit(MAX_GONE)
+    .catch(() => []);
+  return rows.map((r) => r.id);
 }
 
 async function deliver(ids: string[]) {
@@ -130,7 +145,7 @@ async function deliver(ids: string[]) {
       const preferences = await getNotificationPreferences(userId);
       const theirs = rows.filter((r) => r.userId === userId && pushWanted(preferences, r.kind));
       if (!theirs.length) return;
-      const items = await listNotifications(userId, { ids: theirs.map((r) => r.id), unreadOnly: true });
+      const [items, gone] = await Promise.all([listNotifications(userId, { ids: theirs.map((r) => r.id), unreadOnly: true }), readLately(userId)]);
       if (!items.length) return;
       const locale = await recipientLocale(userId, theirs.find((r) => r.locale)?.locale);
       const t = emailTranslator(locale);
@@ -144,7 +159,7 @@ async function deliver(ids: string[]) {
       for (const item of items) {
         const payload = pushPayload(item, texts, (date, timeZone) => formatIsoDate(date, locale, "medium", timeZone));
         if (!payload) continue;
-        const json = encodePushPayload({ ...payload, url: `${env.appUrl}${payload.url}`, unread: await unread(item.workspaceId) });
+        const json = encodePushPayload({ ...payload, url: `${env.appUrl}${payload.url}`, unread: await unread(item.workspaceId), gone });
         await Promise.all(targets.map((target) => sendTo(target, json, vapid)));
       }
     }),
