@@ -390,5 +390,23 @@
       "duplicateOptions": "มีสองตัวเลือกที่เหมือนกัน",
       "closesAt": "เลือกเวลาปิดภายในหนึ่งปีข้างหน้า"
     }
+  },
+  "cards": {
+    "approve": "อนุมัติ",
+    "deny": "ปฏิเสธ",
+    "other": "อื่นๆ…",
+    "otherPlaceholder": "คำตอบของคุณ",
+    "send": "ส่ง",
+    "sendFailed": "ส่งคำตอบไม่สำเร็จ",
+    "chosen": "{choice} โดย {person}",
+    "approved": "อนุมัติโดย {person}",
+    "declined": "ปฏิเสธโดย {person}",
+    "answered": "{person} ตอบว่า: {note}",
+    "changesRequested": "{person} ขอให้แก้ไข: {note}",
+    "replaced": "ถามใหม่ด้านล่าง",
+    "superseded": "เวอร์ชันใหม่ {sha} ด้านล่าง",
+    "closedBy": "ปิดโดย {person}",
+    "shipped": "รวมแล้ว",
+    "prClosed": "ปิดโดยไม่รวม"
   }
 }

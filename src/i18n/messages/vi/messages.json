@@ -390,5 +390,23 @@
       "duplicateOptions": "Hai lựa chọn giống nhau.",
       "closesAt": "Hãy chọn thời điểm đóng trong vòng một năm tới."
     }
+  },
+  "cards": {
+    "approve": "Phê duyệt",
+    "deny": "Từ chối",
+    "other": "Khác…",
+    "otherPlaceholder": "Câu trả lời của bạn",
+    "send": "Gửi",
+    "sendFailed": "Không gửi được câu trả lời.",
+    "chosen": "{choice}, do {person} chọn",
+    "approved": "{person} đã phê duyệt",
+    "declined": "{person} đã từ chối",
+    "answered": "{person} đã trả lời: {note}",
+    "changesRequested": "{person} yêu cầu thay đổi: {note}",
+    "replaced": "Đã hỏi lại bên dưới",
+    "superseded": "Phiên bản mới {sha} bên dưới",
+    "closedBy": "{person} đã đóng",
+    "shipped": "Đã hợp nhất",
+    "prClosed": "Đã đóng mà không hợp nhất"
   }
 }

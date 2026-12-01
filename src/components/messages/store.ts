@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useSyncExternalStore } from "react";
+import { onlyCloses } from "@/lib/card-markers";
 import { snippet } from "@/lib/message-text";
 import { MESSAGES_PATH, PING_EVERY_MS, type Bootstrap, type Changes, type ChannelView, type DraftView, type MembershipView, type MessageView, type PersonView, type Presence, type SavedView, type ScheduledView, type SectionView, type ServerFrame, type StatusView, type ThreadView } from "@/lib/message-wire";
 import { TYPING_EVERY_MS, TYPING_SHOWN_MS } from "@/lib/messages";
@@ -146,6 +147,8 @@ const typingKey = draftKey;
 
 /** Whether a message shows in its channel's main list. */
 export const inMainList = (m: Pick<MessageView, "threadId" | "alsoInChannel">) => !m.threadId || m.alsoInChannel;
+/** A message whose words are only close markers for earlier decision cards, without files: lists leave it out. */
+export const closesOnly = (m: Pick<MessageView, "kind" | "body" | "files">) => m.kind === "message" && !m.files.length && onlyCloses(m.body);
 
 // ----------------------------------------------------------------------------------- applying
 

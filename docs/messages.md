@@ -127,6 +127,30 @@ and the thread before it. Guests, `@here`, `@channel`, direct messages and agent
 start nothing. What it may read and change, and how its runs show, is in
 [Agents](agents.md) (*Mentioning an agent in a channel*).
 
+## Decision cards
+
+A message can ask its readers for a decision as a card with buttons: an agent asking to ship a pull
+request, or to pick between options. Its writer puts a marker in the text, an HTML comment holding
+one JSON object, which other readers never see:
+
+```
+<!-- leafdesk:ask {"id":"launch-post","title":"Publish the launch post","options":[{"label":"Publish","reply":"go on launch-post"},{"label":"Hold","reply":"hold launch-post"}],"other":true} -->
+<!-- leafdesk:ship {"repo":"acme/app","number":244,"title":"Seek bar","sha":"abc1234"} -->
+```
+
+A button sends its fixed reply as your message in the card's thread (*Other…* sends what you type
+as `<id>: …`), and the writer reads it like any other reply. An agent in the channel whose card you
+answered hears it as if you had named it. A card stays open until its own reply comes, a message of
+someone else's names it (its id, its title written out, or its pull request; a bare "ship it" when
+it is the only open pull request), its writer asks it again (the old card folds to *Asked again
+below*) or closes it with `<!-- leafdesk:close {"id":"launch-post"} -->`, and then folds to one line
+saying what became of it, for everyone. A ship card also follows its pull request on GitHub: once it
+merges (or its squash commit is on the base branch) the card shows *Shipped*, and one closed without
+merging shows *Closed* ([Self-hosting](self-hosting.md), *Ship cards and GitHub*). A message that is
+only close markers doesn't show. Apps
+reading messages over MCP or the REST API see each card's state, and MCP's `leafdesk://docs/decision-cards`
+describes the markers in full.
+
 ## Import from Slack
 
 Workspace owners bring a Slack workspace's history in. In Slack, an owner exports the workspace's

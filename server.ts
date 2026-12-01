@@ -93,6 +93,7 @@ const { DESKTOP_BRIDGE_PATH } = await import("./src/lib/desktop-bridge");
 const { messagesHooks, MAX_MESSAGE_FRAME_BYTES } = await import("./src/server/messages/socket");
 const { MESSAGES_PATH } = await import("./src/lib/message-wire");
 const { startMessageTimers } = await import("./src/server/messages/scheduled");
+const { startShipCardChecks } = await import("./src/server/messages/ship-cards");
 
 const { hocuspocus, service } = createCollab();
 registerCollab(service);
@@ -277,6 +278,7 @@ server.listen(port, hostname, () => {
   startSenderLogos();
   startSequences();
   startMessageTimers();
+  startShipCardChecks();
   // Keeps databases synced from Jira and GitHub in step, each as often as it was set to.
   startDatabaseSyncs();
   // Answers people's questions to the AI chat from Telegram, when the server has a bot.

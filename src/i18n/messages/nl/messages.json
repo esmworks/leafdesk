@@ -390,5 +390,23 @@
       "duplicateOptions": "Twee opties zeggen hetzelfde.",
       "closesAt": "Kies een sluitingstijd binnen het komende jaar."
     }
+  },
+  "cards": {
+    "approve": "Goedkeuren",
+    "deny": "Afwijzen",
+    "other": "Anders…",
+    "otherPlaceholder": "Je antwoord",
+    "send": "Versturen",
+    "sendFailed": "Je antwoord kon niet worden verstuurd.",
+    "chosen": "{choice}, door {person}",
+    "approved": "Goedgekeurd door {person}",
+    "declined": "Afgewezen door {person}",
+    "answered": "{person} antwoordde: {note}",
+    "changesRequested": "Wijzigingen gevraagd door {person}: {note}",
+    "replaced": "Hieronder opnieuw gevraagd",
+    "superseded": "Nieuwe versie {sha} hieronder",
+    "closedBy": "Gesloten door {person}",
+    "shipped": "Samengevoegd",
+    "prClosed": "Gesloten zonder samenvoegen"
   }
 }

@@ -10,6 +10,7 @@
  *
  * The words inside the brackets are what the writer saw; readers see the current name.
  */
+import { withoutCardMarkers } from "./card-markers";
 
 export const MENTION_SCHEME = "leafdesk:";
 
@@ -86,7 +87,7 @@ export function broadcastOf(body: string): "everyone" | "here" | null {
  * text, and their address when the text is not it.
  */
 export function plainText(body: string): string {
-  return body
+  return withoutCardMarkers(body)
     .replace(/```[^\n]*\n?([\s\S]*?)```/g, "$1")
     .replace(LINK, (_, text: string, href: string) => (messageRef(href) || text === href || !text ? text || href : `${text} (${href})`))
     .replace(/`([^`\n]*)`/g, "$1")

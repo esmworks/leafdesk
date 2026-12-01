@@ -390,5 +390,23 @@
       "duplicateOptions": "Two options say the same thing.",
       "closesAt": "Pick a closing time within the coming year."
     }
+  },
+  "cards": {
+    "approve": "Approve",
+    "deny": "Deny",
+    "other": "Other…",
+    "otherPlaceholder": "Your answer",
+    "send": "Send",
+    "sendFailed": "Your answer couldn't be sent.",
+    "chosen": "{choice}, by {person}",
+    "approved": "Approved by {person}",
+    "declined": "Denied by {person}",
+    "answered": "{person} answered: {note}",
+    "changesRequested": "Changes requested by {person}: {note}",
+    "replaced": "Asked again below",
+    "superseded": "New head {sha} below",
+    "closedBy": "Closed by {person}",
+    "shipped": "Shipped",
+    "prClosed": "Closed without merging"
   }
 }

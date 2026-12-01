@@ -390,5 +390,23 @@
       "duplicateOptions": "Zwei Antworten sagen dasselbe.",
       "closesAt": "Wähle ein Ende innerhalb des nächsten Jahres."
     }
+  },
+  "cards": {
+    "approve": "Genehmigen",
+    "deny": "Ablehnen",
+    "other": "Andere…",
+    "otherPlaceholder": "Ihre Antwort",
+    "send": "Senden",
+    "sendFailed": "Ihre Antwort konnte nicht gesendet werden.",
+    "chosen": "{choice}, von {person}",
+    "approved": "Genehmigt von {person}",
+    "declined": "Abgelehnt von {person}",
+    "answered": "{person} antwortete: {note}",
+    "changesRequested": "Änderungen angefragt von {person}: {note}",
+    "replaced": "Unten erneut gefragt",
+    "superseded": "Neuer Stand {sha} unten",
+    "closedBy": "Geschlossen von {person}",
+    "shipped": "Zusammengeführt",
+    "prClosed": "Ohne Zusammenführen geschlossen"
   }
 }

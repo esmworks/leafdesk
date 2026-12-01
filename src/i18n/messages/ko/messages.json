@@ -390,5 +390,23 @@
       "duplicateOptions": "같은 선택지가 두 개 있습니다.",
       "closesAt": "앞으로 1년 이내의 마감 시각을 고르세요."
     }
+  },
+  "cards": {
+    "approve": "승인",
+    "deny": "거절",
+    "other": "기타…",
+    "otherPlaceholder": "답변",
+    "send": "보내기",
+    "sendFailed": "답변을 보내지 못했습니다.",
+    "chosen": "{choice}, {person} 선택",
+    "approved": "{person} 승인",
+    "declined": "{person} 거절",
+    "answered": "{person} 답변: {note}",
+    "changesRequested": "{person} 변경 요청: {note}",
+    "replaced": "아래에서 다시 물음",
+    "superseded": "새 버전 {sha}는 아래에",
+    "closedBy": "{person}이(가) 닫음",
+    "shipped": "병합됨",
+    "prClosed": "병합 없이 닫힘"
   }
 }

@@ -390,5 +390,23 @@
       "duplicateOptions": "İki seçenek aynı şeyi söylüyor.",
       "closesAt": "Önümüzdeki bir yıl içinde bir kapanış zamanı seçin."
     }
+  },
+  "cards": {
+    "approve": "Onayla",
+    "deny": "Reddet",
+    "other": "Diğer…",
+    "otherPlaceholder": "Cevabınız",
+    "send": "Gönder",
+    "sendFailed": "Cevabınız gönderilemedi.",
+    "chosen": "{choice}, {person} seçti",
+    "approved": "{person} onayladı",
+    "declined": "{person} reddetti",
+    "answered": "{person} cevapladı: {note}",
+    "changesRequested": "{person} değişiklik istedi: {note}",
+    "replaced": "Aşağıda yeniden soruldu",
+    "superseded": "Yeni sürüm {sha} aşağıda",
+    "closedBy": "{person} kapattı",
+    "shipped": "Birleştirildi",
+    "prClosed": "Birleştirilmeden kapatıldı"
   }
 }

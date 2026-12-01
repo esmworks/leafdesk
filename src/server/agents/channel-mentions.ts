@@ -54,8 +54,8 @@ export async function agentsToBringIn(authorId: string, workspaceId: string, rol
   return [...new Set([...shared.map((a) => a.userId), ...managerUsers])];
 }
 
-/** Queues a run of each agent the message names that may answer there. Returns the queued runs' ids. */
-export async function startChannelMentionRuns(messageId: string): Promise<string[]> {
+/** Queues a run of each agent the message names (or `answered`, whose cards it answered) that may answer there. Returns the queued runs' ids. */
+export async function startChannelMentionRuns(messageId: string, answered: string[] = []): Promise<string[]> {
   const [row] = await db
     .select({ message: channelMessage, kind: channel.kind, archivedAt: channel.archivedAt })
     .from(channelMessage)
@@ -67,10 +67,12 @@ export async function startChannelMentionRuns(messageId: string): Promise<string
   if (message.kind !== "message" || message.deletedAt || !message.authorId || row.kind === "direct" || row.archivedAt) return [];
   if (Date.now() - message.createdAt.getTime() > FRESH_MS) return [];
   // Named by name, and in the channel: @here and @channel are kept as `broadcast` mentions.
-  const named = await db
+  const mentioned = await db
     .select({ userId: messageMention.userId })
     .from(messageMention)
     .where(and(eq(messageMention.messageId, message.id), eq(messageMention.broadcast, false)));
+  // An agent whose decision card the message answered (messages/cards.ts) hears it as if named.
+  const named = [...new Set([...mentioned.map((n) => n.userId), ...answered])].map((userId) => ({ userId }));
   if (!named.length) return [];
   const authorId = message.authorId;
   if (await isAgentUser(authorId)) return [];

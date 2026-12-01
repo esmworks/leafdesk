@@ -390,5 +390,23 @@
       "duplicateOptions": "Två alternativ säger samma sak.",
       "closesAt": "Välj en stängningstid inom det kommande året."
     }
+  },
+  "cards": {
+    "approve": "Godkänn",
+    "deny": "Avslå",
+    "other": "Annat…",
+    "otherPlaceholder": "Ditt svar",
+    "send": "Skicka",
+    "sendFailed": "Ditt svar kunde inte skickas.",
+    "chosen": "{choice}, av {person}",
+    "approved": "Godkänt av {person}",
+    "declined": "Avslaget av {person}",
+    "answered": "{person} svarade: {note}",
+    "changesRequested": "Ändringar begärda av {person}: {note}",
+    "replaced": "Frågat igen nedan",
+    "superseded": "Ny version {sha} nedan",
+    "closedBy": "Stängt av {person}",
+    "shipped": "Sammanfogat",
+    "prClosed": "Stängt utan sammanfogning"
   }
 }

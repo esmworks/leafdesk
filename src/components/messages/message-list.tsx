@@ -7,7 +7,7 @@ import type { MessageView } from "@/lib/message-wire";
 import { cn } from "@/components/ui";
 import { MessageItem, pendingView, type ItemContext } from "./message-item";
 import { PersonFace } from "./person";
-import { inMainList, loadHistory, markRead, messagesState, readsNow, useMessages, useView, type Pending } from "./store";
+import { closesOnly, inMainList, loadHistory, markRead, messagesState, readsNow, useMessages, useView, type Pending } from "./store";
 
 /** Messages of one person this close together show as one group, under one name. */
 const GROUP_MS = 5 * 60_000;
@@ -136,7 +136,8 @@ export function MessageList({
     const shown: MessageView[] = [];
     for (const id of timeline?.ids ?? []) {
       const m = messages.get(id);
-      if (m && inMainList(m)) shown.push(m);
+      // A message that only closes cards (lib/card-markers.ts) has nothing to show.
+      if (m && inMainList(m) && !closesOnly(m)) shown.push(m);
     }
     // Sent messages the server already has are in the list; the others come after it.
     const known = new Set(shown.map((m) => m.id));

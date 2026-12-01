@@ -18,6 +18,8 @@ import { call, channelTitle, dropPending, patchMessage, personName, retrySend, u
 
 /** Link cards load with the first message that has them: their bookmark card brings the embed rules along. */
 const LinkCards = lazyPart(() => import("./link-cards").then((m) => m.LinkCards));
+/** Decision cards load with the first message that asks one; until then the words show alone. */
+const DecisionCards = lazyPart(() => import("./decision-cards").then((m) => m.DecisionCards));
 /** A poll loads with the first message that is one; until then its question shows. */
 const PollCard = lazyPart(
   () => import("./poll-card").then((m) => m.PollCard),
@@ -651,6 +653,7 @@ export const MessageItem = memo(function MessageItem({
             )}
             <Forwarded m={m} s={s} workspaceId={ctx.workspaceId} />
             {m.files.length > 0 && <Files files={m.files} />}
+            {m.data?.cards?.length ? <DecisionCards m={m} cards={m.data.cards} answers={ctx.writes && !pending && m.authorId !== s.me} /> : null}
             {m.data?.previews?.length ? <LinkCards messageId={m.id} previews={m.data.previews} own={m.authorId === s.me} /> : null}
           </>
         )}

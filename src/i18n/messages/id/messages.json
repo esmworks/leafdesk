@@ -390,5 +390,23 @@
       "duplicateOptions": "Dua pilihan sama.",
       "closesAt": "Pilih waktu penutupan dalam setahun ke depan."
     }
+  },
+  "cards": {
+    "approve": "Setujui",
+    "deny": "Tolak",
+    "other": "Lainnya…",
+    "otherPlaceholder": "Jawaban Anda",
+    "send": "Kirim",
+    "sendFailed": "Jawaban Anda tidak dapat dikirim.",
+    "chosen": "{choice}, oleh {person}",
+    "approved": "Disetujui oleh {person}",
+    "declined": "Ditolak oleh {person}",
+    "answered": "{person} menjawab: {note}",
+    "changesRequested": "Perubahan diminta oleh {person}: {note}",
+    "replaced": "Ditanyakan lagi di bawah",
+    "superseded": "Versi baru {sha} di bawah",
+    "closedBy": "Ditutup oleh {person}",
+    "shipped": "Digabungkan",
+    "prClosed": "Ditutup tanpa digabungkan"
   }
 }

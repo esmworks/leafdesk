@@ -390,5 +390,23 @@
       "duplicateOptions": "Два варіанти однакові.",
       "closesAt": "Виберіть час закриття в межах року."
     }
+  },
+  "cards": {
+    "approve": "Схвалити",
+    "deny": "Відхилити",
+    "other": "Інше…",
+    "otherPlaceholder": "Ваша відповідь",
+    "send": "Надіслати",
+    "sendFailed": "Не вдалося надіслати відповідь.",
+    "chosen": "{choice} — вибір: {person}",
+    "approved": "Схвалено: {person}",
+    "declined": "Відхилено: {person}",
+    "answered": "{person} відповів(ла): {note}",
+    "changesRequested": "{person} просить змін: {note}",
+    "replaced": "Запитано знову нижче",
+    "superseded": "Нова версія {sha} нижче",
+    "closedBy": "Закрито: {person}",
+    "shipped": "Злито",
+    "prClosed": "Закрито без злиття"
   }
 }

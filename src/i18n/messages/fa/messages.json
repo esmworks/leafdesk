@@ -390,5 +390,23 @@
       "duplicateOptions": "دو گزینه یکسان‌اند.",
       "closesAt": "زمان بسته شدن را در یک سال آینده انتخاب کنید."
     }
+  },
+  "cards": {
+    "approve": "تأیید",
+    "deny": "رد",
+    "other": "دیگر…",
+    "otherPlaceholder": "پاسخ شما",
+    "send": "ارسال",
+    "sendFailed": "پاسخ شما ارسال نشد.",
+    "chosen": "{choice}، انتخاب {person}",
+    "approved": "تأیید شده توسط {person}",
+    "declined": "رد شده توسط {person}",
+    "answered": "{person} پاسخ داد: {note}",
+    "changesRequested": "{person} تغییرات خواست: {note}",
+    "replaced": "پایین‌تر دوباره پرسیده شد",
+    "superseded": "نسخهٔ جدید {sha} پایین‌تر",
+    "closedBy": "بسته شده توسط {person}",
+    "shipped": "ادغام شد",
+    "prClosed": "بدون ادغام بسته شد"
   }
 }

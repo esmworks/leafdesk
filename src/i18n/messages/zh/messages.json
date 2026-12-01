@@ -390,5 +390,23 @@
       "duplicateOptions": "有两个选项内容相同。",
       "closesAt": "请选择一年以内的结束时间。"
     }
+  },
+  "cards": {
+    "approve": "批准",
+    "deny": "拒绝",
+    "other": "其他…",
+    "otherPlaceholder": "你的回答",
+    "send": "发送",
+    "sendFailed": "无法发送你的回答。",
+    "chosen": "{choice}，由 {person} 选择",
+    "approved": "{person} 已批准",
+    "declined": "{person} 已拒绝",
+    "answered": "{person} 回答：{note}",
+    "changesRequested": "{person} 要求修改：{note}",
+    "replaced": "已在下方重新询问",
+    "superseded": "新版本 {sha} 在下方",
+    "closedBy": "{person} 已关闭",
+    "shipped": "已合并",
+    "prClosed": "未合并即关闭"
   }
 }

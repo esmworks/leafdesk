@@ -390,5 +390,23 @@
       "duplicateOptions": "Kaksi vaihtoehtoa on samat.",
       "closesAt": "Valitse sulkeutumisaika seuraavan vuoden sisältä."
     }
+  },
+  "cards": {
+    "approve": "Hyväksy",
+    "deny": "Hylkää",
+    "other": "Muu…",
+    "otherPlaceholder": "Vastauksesi",
+    "send": "Lähetä",
+    "sendFailed": "Vastaustasi ei voitu lähettää.",
+    "chosen": "{choice}, valitsi {person}",
+    "approved": "Hyväksyi {person}",
+    "declined": "Hylkäsi {person}",
+    "answered": "{person} vastasi: {note}",
+    "changesRequested": "{person} pyysi muutoksia: {note}",
+    "replaced": "Kysytty uudelleen alempana",
+    "superseded": "Uusi versio {sha} alempana",
+    "closedBy": "Sulki {person}",
+    "shipped": "Yhdistetty",
+    "prClosed": "Suljettu yhdistämättä"
   }
 }

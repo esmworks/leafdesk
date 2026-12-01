@@ -10,7 +10,7 @@ import { CatchUpButton } from "./catch-up-button";
 import { Composer, type ComposerHandle } from "./composer";
 import { continues, topIn } from "./message-list";
 import { MessageItem, pendingView, type ItemContext } from "./message-item";
-import { call, channelTitle, loadThread, markThreadRead, messagesState, readsNow, useMessages, useView } from "./store";
+import { call, channelTitle, closesOnly, loadThread, markThreadRead, messagesState, readsNow, useMessages, useView } from "./store";
 import { TypingLine } from "./typing-line";
 
 /**
@@ -48,7 +48,7 @@ export function ThreadPanel({ threadId, ctx, close, highlightId, ai }: { threadI
     // Replies that came live are in `messages` before the list is loaded again: take both.
     const ids = new Set(replyIds ?? []);
     for (const m of messages.values()) if (m.threadId === threadId) ids.add(m.id);
-    const list = [...ids].flatMap((id) => (messages.get(id) ? [messages.get(id)!] : [])).sort((a, b) => a.seq - b.seq);
+    const list = [...ids].flatMap((id) => (messages.get(id) && !closesOnly(messages.get(id)!) ? [messages.get(id)!] : [])).sort((a, b) => a.seq - b.seq);
     const known = new Set(list.map((m) => m.id));
     return [...list.map((m) => ({ m, p: undefined })), ...pending.filter((p) => !known.has(p.id)).map((p) => ({ m: pendingView(p, view.me), p }))];
   }, [replyIds, messages, threadId, pending, view.me]);

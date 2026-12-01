@@ -2,6 +2,7 @@
  * Messages' shared rules (server/messages/, components/messages/): kinds, limits and names, with
  * no imports, so the browser's first load can take what it needs of it.
  */
+import type { DecisionCard } from "./decision-cards";
 
 export type ChannelKind = "public" | "private" | "direct";
 /** Which messages notify a member: `default` follows the kind (all of a direct conversation, mentions of a channel). */
@@ -39,6 +40,8 @@ export type MessageData = {
   previews?: MessagePreview[];
   /** Its author took the previews away: none are fetched for it again. */
   previewsHidden?: boolean;
+  /** Decision cards its words ask (lib/decision-cards.ts), with what became of each (server/messages/cards.ts). */
+  cards?: DecisionCard[];
 };
 
 /** A web link's card under a message (lib/message-links). */

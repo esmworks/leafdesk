@@ -390,5 +390,23 @@
       "duplicateOptions": "To svarmuligheder siger det samme.",
       "closesAt": "Vælg et lukketidspunkt inden for det næste år."
     }
+  },
+  "cards": {
+    "approve": "Godkend",
+    "deny": "Afvis",
+    "other": "Andet…",
+    "otherPlaceholder": "Dit svar",
+    "send": "Send",
+    "sendFailed": "Dit svar kunne ikke sendes.",
+    "chosen": "{choice}, af {person}",
+    "approved": "Godkendt af {person}",
+    "declined": "Afvist af {person}",
+    "answered": "{person} svarede: {note}",
+    "changesRequested": "Ændringer ønsket af {person}: {note}",
+    "replaced": "Spurgt igen nedenfor",
+    "superseded": "Ny version {sha} nedenfor",
+    "closedBy": "Lukket af {person}",
+    "shipped": "Flettet",
+    "prClosed": "Lukket uden fletning"
   }
 }

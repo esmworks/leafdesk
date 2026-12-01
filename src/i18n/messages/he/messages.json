@@ -390,5 +390,23 @@
       "duplicateOptions": "שתי אפשרויות זהות.",
       "closesAt": "נא לבחור מועד סגירה בתוך השנה הקרובה."
     }
+  },
+  "cards": {
+    "approve": "אישור",
+    "deny": "דחייה",
+    "other": "אחר…",
+    "otherPlaceholder": "התשובה שלך",
+    "send": "שליחה",
+    "sendFailed": "לא ניתן היה לשלוח את התשובה.",
+    "chosen": "{choice}, נבחר על ידי {person}",
+    "approved": "אושר על ידי {person}",
+    "declined": "נדחה על ידי {person}",
+    "answered": "{person} ענה: {note}",
+    "changesRequested": "{person} ביקש שינויים: {note}",
+    "replaced": "נשאל שוב למטה",
+    "superseded": "גרסה חדשה {sha} למטה",
+    "closedBy": "נסגר על ידי {person}",
+    "shipped": "מוזג",
+    "prClosed": "נסגר בלי מיזוג"
   }
 }

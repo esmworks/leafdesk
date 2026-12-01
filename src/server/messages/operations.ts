@@ -13,6 +13,7 @@ import { and, eq, inArray, isNull } from "drizzle-orm";
 import * as z from "zod";
 import { db } from "@/db";
 import { channel, channelMember, user } from "@/db/schema";
+import type { DecisionCard } from "@/lib/decision-cards";
 import { env } from "@/lib/env";
 import { pollClosed } from "@/lib/message-polls";
 import { MESSAGE_LIMITS, messagesPath } from "@/lib/messages";
@@ -53,7 +54,9 @@ export const messageInputs = {
       .string()
       .min(1)
       .max(MESSAGE_LIMITS.body)
-      .describe("Markdown. Mention a person as [@Name](leafdesk:user/<user id>), a page as [Title](leafdesk:page/<page id>); mentioned people are notified."),
+      .describe(
+        "Markdown. Mention a person as [@Name](leafdesk:user/<user id>), a page as [Title](leafdesk:page/<page id>); mentioned people are notified. Ask for a decision with a card: see leafdesk://docs/decision-cards.",
+      ),
     thread_id: z.string().min(1).optional().describe("Reply in this thread (its first message's id)."),
     also_in_channel: z.boolean().optional().describe("With thread_id: show the reply in the channel's list too."),
   }),
@@ -119,6 +122,21 @@ async function namesOf(ids: Iterable<string>): Promise<Map<string, string>> {
   return new Map(rows.map((r) => [r.id, r.name?.trim() || r.email]));
 }
 
+/** A decision card as the tools show it (lib/decision-cards.ts): what it asks and what became of it. */
+function cardState(card: DecisionCard) {
+  const state = card.state;
+  return {
+    kind: card.kind,
+    ref: card.ref,
+    title: card.title,
+    state: state.status,
+    ...("choice" in state ? { choice: state.choice } : {}),
+    ...("note" in state ? { note: state.note } : {}),
+    ...("by" in state && state.by ? { by_id: state.by } : {}),
+    ...("sha" in state && state.sha ? { new_sha: state.sha } : {}),
+  };
+}
+
 /** A message as the tools show it. */
 function describe(m: MessageView, workspaceId: string, names: Map<string, string>) {
   const webhook = m.data?.webhook;
@@ -140,6 +158,7 @@ function describe(m: MessageView, workspaceId: string, names: Map<string, string
     ...(m.files.length ? { files: m.files.map((f) => ({ id: f.id, name: f.name, type: f.contentType, size: f.size, url: f.url.startsWith("/") ? `${env.appUrl}${f.url}` : f.url })) } : {}),
     ...(m.reactions.length ? { reactions: m.reactions.map((r) => ({ emoji: r.emoji, count: r.userIds.length })) } : {}),
     ...(m.poll ? { poll: { options: m.poll.options.map((o) => ({ text: o.text, votes: o.count })), multiple: m.poll.multiple, closed: pollClosed(m.poll) } } : {}),
+    ...(m.data?.cards?.length ? { cards: m.data.cards.map(cardState) } : {}),
     url: link(workspaceId, { channelId: m.channelId, threadId: m.threadId ?? undefined, messageId: m.id }),
   };
 }

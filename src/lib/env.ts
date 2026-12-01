@@ -112,6 +112,18 @@ export const env = {
     return !/^(off|false|0|no)$/i.test(process.env.SENDER_LOGOS?.trim() ?? "");
   },
   /**
+   * SHIP_CARD_CHECKS=off stops the server from asking GitHub whether the pull requests of open ship
+   * cards in team messages landed (server/messages/ship-cards.ts). GITHUB_TOKEN, a token that may
+   * read those repositories, lets it read private ones and raises GitHub's limit; public ones work
+   * without it. On by default.
+   */
+  get shipCardChecks() {
+    return !/^(off|false|0|no)$/i.test(process.env.SHIP_CARD_CHECKS?.trim() ?? "");
+  },
+  get githubToken() {
+    return process.env.GITHUB_TOKEN?.trim() || null;
+  },
+  /**
    * UPDATE_CHECK=off stops the server from asking GitHub twice a day which Leafdesk release is the
    * latest (server/update-check.ts), for the instance admin page to say when a newer one is out.
    * On by default; never on one computer (the desktop app updates itself).

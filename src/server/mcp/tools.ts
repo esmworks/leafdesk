@@ -127,6 +127,7 @@ import { sameLetterheadName } from "@/lib/letterheads";
 import { pdfThemeSchema } from "@/lib/pdf-themes";
 import { checkedTheme, createLetterhead, listLetterheads, setDefaultLetterhead, setLetterheadTheme } from "@/server/letterheads";
 import { pdfThemeDoc } from "@/server/pdf-theme-docs";
+import { DECISION_CARDS_DOC } from "./decision-cards-doc";
 import { briefly, checked, DOC_TOPICS, docTopicOf, docUri, schemaText, see, type Doc, type DocTopic } from "./docs";
 import { externalAgentInputs, listWorkTool, updateWorkTool } from "./external-agents";
 import { idsFromLinks, jsonResult, MAX_MARKDOWN_CHARS, pageUrl, runAppTool, runTool, sliceText, ToolInputError, toolErrorFor } from "./format";
@@ -1432,6 +1433,11 @@ function allDocs(): Record<DocTopic, Doc> {
       title: "PDF themes",
       description: "How a PDF template's theme is written: colors, margins, tables, and the logo, texts, fields, boxes and columns laid out around the page's text.",
       text: pdfThemeDoc(),
+    },
+    "decision-cards": {
+      title: "Decision cards",
+      description: "How a team message asks people to approve a pull request or pick an option, with buttons that reply for them.",
+      text: DECISION_CARDS_DOC,
     },
   };
   return docs;

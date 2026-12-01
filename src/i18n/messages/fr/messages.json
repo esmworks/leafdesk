@@ -390,5 +390,23 @@
       "duplicateOptions": "Deux choix disent la même chose.",
       "closesAt": "Choisissez une clôture dans l’année qui vient."
     }
+  },
+  "cards": {
+    "approve": "Approuver",
+    "deny": "Refuser",
+    "other": "Autre…",
+    "otherPlaceholder": "Votre réponse",
+    "send": "Envoyer",
+    "sendFailed": "Votre réponse n'a pas pu être envoyée.",
+    "chosen": "{choice}, par {person}",
+    "approved": "Approuvé par {person}",
+    "declined": "Refusé par {person}",
+    "answered": "{person} a répondu : {note}",
+    "changesRequested": "Modifications demandées par {person} : {note}",
+    "replaced": "Redemandé plus bas",
+    "superseded": "Nouvelle version {sha} plus bas",
+    "closedBy": "Fermé par {person}",
+    "shipped": "Fusionné",
+    "prClosed": "Fermé sans fusion"
   }
 }

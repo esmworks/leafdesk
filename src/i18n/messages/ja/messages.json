@@ -390,5 +390,23 @@
       "duplicateOptions": "同じ内容の選択肢が 2 つあります。",
       "closesAt": "締め切りは今後 1 年以内で選んでください。"
     }
+  },
+  "cards": {
+    "approve": "承認",
+    "deny": "却下",
+    "other": "その他…",
+    "otherPlaceholder": "回答",
+    "send": "送信",
+    "sendFailed": "回答を送信できませんでした。",
+    "chosen": "{choice}（{person}）",
+    "approved": "{person}が承認",
+    "declined": "{person}が却下",
+    "answered": "{person}の回答: {note}",
+    "changesRequested": "{person}が変更を依頼: {note}",
+    "replaced": "下で再度質問されました",
+    "superseded": "新しい版 {sha} は下にあります",
+    "closedBy": "{person}がクローズ",
+    "shipped": "マージ済み",
+    "prClosed": "マージせずにクローズ"
   }
 }

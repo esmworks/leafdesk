@@ -390,5 +390,23 @@
       "duplicateOptions": "To alternativer sier det samme.",
       "closesAt": "Velg et lukketidspunkt innen det neste året."
     }
+  },
+  "cards": {
+    "approve": "Godkjenn",
+    "deny": "Avvis",
+    "other": "Annet…",
+    "otherPlaceholder": "Ditt svar",
+    "send": "Send",
+    "sendFailed": "Svaret ditt kunne ikke sendes.",
+    "chosen": "{choice}, av {person}",
+    "approved": "Godkjent av {person}",
+    "declined": "Avvist av {person}",
+    "answered": "{person} svarte: {note}",
+    "changesRequested": "Endringer ønsket av {person}: {note}",
+    "replaced": "Spurt igjen nedenfor",
+    "superseded": "Ny versjon {sha} nedenfor",
+    "closedBy": "Lukket av {person}",
+    "shipped": "Flettet",
+    "prClosed": "Lukket uten fletting"
   }
 }

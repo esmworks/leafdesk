@@ -390,5 +390,23 @@
       "duplicateOptions": "خياران يقولان الشيء نفسه.",
       "closesAt": "اختر موعد إغلاق خلال العام القادم."
     }
+  },
+  "cards": {
+    "approve": "موافقة",
+    "deny": "رفض",
+    "other": "أخرى…",
+    "otherPlaceholder": "إجابتك",
+    "send": "إرسال",
+    "sendFailed": "تعذّر إرسال إجابتك.",
+    "chosen": "{choice}، اختيار {person}",
+    "approved": "وافق {person}",
+    "declined": "رفض {person}",
+    "answered": "أجاب {person}: {note}",
+    "changesRequested": "طلب {person} تغييرات: {note}",
+    "replaced": "سُئل مجددًا أدناه",
+    "superseded": "إصدار جديد {sha} أدناه",
+    "closedBy": "أغلقه {person}",
+    "shipped": "تم الدمج",
+    "prClosed": "أُغلق دون دمج"
   }
 }

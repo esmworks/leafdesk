@@ -8,11 +8,13 @@ import { and, asc, desc, eq, gt, inArray, isNull, lt, or, sql, type SQL } from "
 import { db } from "@/db";
 import { channelMember, channelMessage, file, messageDraft, messageFile, messageMention, messagePoll, messagePollVote, messageReaction, messageThread, messageVersion, savedMessage } from "@/db/schema";
 import type { PollSettings } from "@/lib/message-polls";
+import { editedCards, readCards, type CardClose } from "@/lib/decision-cards";
 import { broadcastOf, hasWords, mentionedUserIds, plainText } from "@/lib/message-text";
 import { isEmoji, isMessageId, MESSAGE_LIMITS, type MessageData } from "@/lib/messages";
 import type { MessageView } from "@/lib/message-wire";
 import { heldUserIds } from "@/server/legal-hold";
 import type { Tx } from "@/server/workspaces";
+import { settleMessageCards } from "./cards";
 import { addPeople, nextSeq, systemMessage } from "./channels";
 import { MessageError, requireChannel, stillInWorkspace, write, type Changed, type ChannelAccess } from "./core";
 import { isActive } from "./hub";
@@ -112,20 +114,31 @@ export async function sendMessage(userId: string, input: SendInput): Promise<Sen
       ? await import("@/server/agents/channel-mentions").then(({ agentsToBringIn }) => agentsToBringIn(userId, row.workspaceId, access.role, named))
       : [];
 
+  // Cards its words ask ride on its data; its close markers and answers settle earlier ones (cards.ts).
+  const asked = input.poll ? { cards: [], closes: [] } : readCards(body);
+  const data = asked.cards.length ? { ...input.data, cards: asked.cards } : (input.data ?? null);
   let notInChannel: string[] = [];
+  let answered: string[] = [];
   try {
-    await stored(row, root, { id, userId, body, fileIds, data: input.data ?? null, poll: input.poll ?? null, alsoInChannel, shown, named, broadcast, bringIn }, (outside) => (notInChannel = outside));
+    await stored(
+      row,
+      root,
+      { id, userId, body, fileIds, data, poll: input.poll ?? null, alsoInChannel, shown, named, broadcast, bringIn, closes: asked.closes },
+      (outside) => (notInChannel = outside),
+      (authors) => (answered = authors),
+    );
   } catch (error) {
     // The same message sent twice at once (a retry while the first was on its way): the second waited for the first and found its id taken.
     const earlier = await sentBefore(userId, id);
     if (earlier) return earlier;
     throw error;
   }
-  // Agents named in the channel answer in its thread (agents/channel-mentions.ts), once the message is stored.
-  // Loaded here: the agents' worker sends their answers through this module.
-  if (named.length && row.kind !== "direct") {
+  // Agents named in the channel answer in its thread (agents/channel-mentions.ts), once the message is stored;
+  // so does an agent whose card it answered. Loaded here: the agents' worker sends their answers through this module.
+  const heard = answered.filter((uid) => uid !== userId);
+  if ((named.length || heard.length) && row.kind !== "direct") {
     void import("@/server/agents/channel-mentions")
-      .then(({ startChannelMentionRuns }) => startChannelMentionRuns(id))
+      .then(({ startChannelMentionRuns }) => startChannelMentionRuns(id, heard))
       .catch((error) => console.error("[messages] could not ask the agents a message names", error));
   }
   previewSoon(id, body);
@@ -146,10 +159,12 @@ type Outgoing = {
   broadcast: "everyone" | "here" | null;
   /** Agents named to add to the channel first. */
   bringIn: string[];
+  /** Its close markers, for earlier cards of its writer. */
+  closes: CardClose[];
 };
 
 /** Stores a message being sent, with its files, mentions, thread and read marks, as one write. */
-async function stored(row: ChannelAccess["channel"], root: MessageRow | null, out: Outgoing, notInChannel: (outside: string[]) => void) {
+async function stored(row: ChannelAccess["channel"], root: MessageRow | null, out: Outgoing, notInChannel: (outside: string[]) => void, answered: (authors: string[]) => void) {
   const { id, userId, body, fileIds, alsoInChannel, shown, named, broadcast, bringIn } = out;
   await write(row.workspaceId, async (tx, changed) => {
     // The line saying who brought them in comes before the message.
@@ -178,6 +193,7 @@ async function stored(row: ChannelAccess["channel"], root: MessageRow | null, ou
     changed.message(id);
     changed.channel(row.id);
     changed.sent(id);
+    answered(await settleMessageCards(tx, changed, { channelId: row.id, root }, { id, authorId: userId, body, at: now, cards: out.data?.cards ?? [], closes: out.closes }));
 
     if (fileIds.length) {
       const attached = await tx
@@ -295,9 +311,11 @@ export async function editMessage(userId: string, messageId: unknown, input: { b
   const dropped = [...before].filter((uid) => !mentionedUserIds(body).includes(uid));
   await write(row.workspaceId, async (tx, changed) => {
     await tx.insert(messageVersion).values({ messageId: message.id, body: message.body });
+    // Its cards follow the words, each keeping what became of it.
+    const cards = message.data?.cards?.length || readCards(body).cards.length ? editedCards(message.data?.cards, body) : null;
     await tx
       .update(channelMessage)
-      .set({ body, plain: plainText(body), editedAt: new Date(), rev: changed.rev })
+      .set({ body, plain: plainText(body), editedAt: new Date(), rev: changed.rev, ...(cards ? { data: { ...message.data, cards } } : {}) })
       .where(eq(channelMessage.id, message.id));
     changed.message(message.id);
     const unnamed = dropped.length

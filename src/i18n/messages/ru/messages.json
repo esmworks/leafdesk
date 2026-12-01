@@ -390,5 +390,23 @@
       "duplicateOptions": "Два варианта совпадают.",
       "closesAt": "Выберите время закрытия в пределах года."
     }
+  },
+  "cards": {
+    "approve": "Одобрить",
+    "deny": "Отклонить",
+    "other": "Другое…",
+    "otherPlaceholder": "Ваш ответ",
+    "send": "Отправить",
+    "sendFailed": "Не удалось отправить ответ.",
+    "chosen": "{choice} — выбор: {person}",
+    "approved": "Одобрено: {person}",
+    "declined": "Отклонено: {person}",
+    "answered": "{person} ответил(а): {note}",
+    "changesRequested": "{person} просит изменений: {note}",
+    "replaced": "Спрошено снова ниже",
+    "superseded": "Новая версия {sha} ниже",
+    "closedBy": "Закрыто: {person}",
+    "shipped": "Слито",
+    "prClosed": "Закрыто без слияния"
   }
 }
