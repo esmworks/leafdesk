@@ -118,4 +118,5 @@ test("a line of the menu", () => {
   assert.equal(itemLine(item("Review", "2026-12-01T11:30:00.000Z", null), NOW, "en-GB", ZONE), "14:30  Review");
   // Tomorrow's: its weekday first (how the hour is padded is the system's own).
   assert.match(itemLine(item("Early", "2026-12-02T06:00:00.000Z", null), NOW, "en-GB", ZONE), /^Wed 0?9:00 {2}Early$/);
+  assert.equal(itemLine(item("Sabah", "2026-12-01T05:05:00.000Z", null), NOW, "tr", ZONE), "08:05  Sabah");
 });

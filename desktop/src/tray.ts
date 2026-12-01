@@ -93,9 +93,9 @@ export function itemLine(item: TodayItem, now: number, locale: string, timeZone?
   return `${day}${time}  ${item.title}`;
 }
 
-/** A time of day on the computer's clock, as `locale` writes it. */
+/** A time of day on the computer's clock, as `locale` writes it short (09:05 in Turkish, 9:05 AM in English). */
 export function clock(at: number, locale: string, timeZone?: string): string {
-  return new Intl.DateTimeFormat(locale, { hour: "numeric", minute: "2-digit", timeZone }).format(at);
+  return new Intl.DateTimeFormat(locale, { timeStyle: "short", timeZone }).format(at);
 }
 
 /** Time left, in whole minutes rounded up: "25 min", "1 hr 20 min" as `locale` writes units. */

@@ -525,6 +525,8 @@ let trayOrigin: string | undefined;
 let today: Today | null = null;
 let todayReadAt = 0;
 let todayReading = false;
+/** The last read found no session (the first start, before signing in): the next page loaded reads again. */
+let todaySignedOut = false;
 let trayMenuKey = "";
 const trayTimers: ReturnType<typeof setInterval>[] = [];
 /** A window coming forward reads the day again after this long, as signing in there may have changed it. */
@@ -592,7 +594,10 @@ async function readTodayNow() {
     let response = await get(workspace);
     if (response.status === 404 && workspace) response = await get();
     const read = response.ok ? readToday(await response.json().catch(() => null)) : null;
-    if (origin === trayOrigin) today = read;
+    if (origin === trayOrigin) {
+      today = read;
+      todaySignedOut = response.status === 401;
+    }
   } catch {
     // Offline or the server down: the last day read stays.
   } finally {
@@ -1053,6 +1058,10 @@ function followNavigation(contents: WebContents, event: Electron.Event<{ url: st
 
 /** Navigation, new windows and tabs, failed loads and the context menu of a tab's page. */
 function guard(contents: WebContents) {
+  // Signing in sets the cookie the menu bar item reads with: read the day once the page after it loads.
+  contents.on("did-finish-load", () => {
+    if (tray && todaySignedOut && isServerPage(contents.getURL(), trayOrigin)) void readTodayNow();
+  });
   contents.on("will-navigate", (event) => followNavigation(contents, event));
   contents.on("will-redirect", (event) => {
     if (event.isMainFrame) followNavigation(contents, event);
