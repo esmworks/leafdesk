@@ -22,13 +22,13 @@ try {
 // Imported after .env is loaded: the database client reads DATABASE_URL when it is created.
 const { and, eq, inArray } = await import("drizzle-orm");
 const { db } = await import("@/db");
-const { pageTask, user, workBlock, workspace, workspaceMember } = await import("@/db/schema");
+const { databaseSync, page, pageTask, user, workBlock, workspace, workspaceMember } = await import("@/db/schema");
 const { registerCollab } = await import("@/server/collab/bridge");
 const { archivePage, createPage, restorePage } = await import("@/server/pages");
 const { addProperty, createRows, getProperties, updateRowProperties } = await import("@/server/databases");
 const { setPagePermission } = await import("@/server/permissions");
 const { CalendarMoveError, calendarItems, moveCalendarItem } = await import("@/server/calendar");
-const { createWorkBlock, deleteWorkBlock, tasksToPlan, WorkBlockError } = await import("@/server/work-blocks");
+const { addWorkBlockToCalendar, createWorkBlock, deleteWorkBlock, tasksToPlan, WorkBlockError } = await import("@/server/work-blocks");
 const { noticeLater, runWorkBlockNotices } = await import("@/server/work-block-notices");
 type CalendarItem = import("@/lib/calendar-items").CalendarItem;
 
@@ -142,6 +142,43 @@ try {
   mine = await blocksOf(alice);
   check(byId(mine, tuesday)!.date === `${at(8, "13:00").toISOString()}/${at(8, "15:00").toISOString()}`, "a block moves to other times");
   check(byId(mine, thursday)!.date.endsWith(at(10, "16:30").toISOString()), "…and changes its length");
+
+  // ── Adding a block to a Google Calendar synced both ways ───────────────────────────────────
+  const calendar = await createPage({ userId: owner }, { workspaceId, kind: "database", title: `${RUN} Calendar` });
+  await addProperty(owner, calendar.id, { name: "When", type: "date" });
+  await addProperty(owner, calendar.id, { name: "Event ID", type: "text" });
+  await addProperty(owner, calendar.id, { name: "Description", type: "text" });
+  const calendarProps = await getProperties(calendar.id);
+  const calendarProp = (name: string) => calendarProps.find((p) => p.name === name)!.id;
+  await db.insert(databaseSync).values({
+    workspaceId,
+    databaseId: calendar.id,
+    source: "gcal",
+    siteUrl: "https://calendar.example.test",
+    query: { connectionId: `${RUN}-none`, calendarId: "primary", calendarName: "Team calendar", timeZone: "UTC", direction: "both" },
+    mapping: { key: calendarProp("Event ID"), when: calendarProp("When"), description: calendarProp("Description") },
+    secrets: "{}",
+    intervalMinutes: 0,
+  });
+  const events = () => db.select({ id: page.id, title: page.title, properties: page.properties }).from(page).where(eq(page.parentId, calendar.id));
+  const added = await addWorkBlockToCalendar(alice, workspaceId, thursday, calendar.id);
+  const [event] = await events();
+  check(added.calendar === "Team calendar" && event?.title === "Offer for X", "a block goes to a calendar as an event named by its task", { added, event });
+  const whenOf = (e: typeof event) => (e.properties as Record<string, unknown>)[calendarProp("When")];
+  check(whenOf(event) === `${at(10, "14:00").toISOString()}/${at(10, "16:30").toISOString()}`, "…at the block's time");
+  check(String((event.properties as Record<string, unknown>)[calendarProp("Description")]).endsWith(`/w/${workspaceId}/p/${offer}`), "…linking back to the task");
+  check(byId(await blocksOf(alice), thursday)?.inCalendar === true, "…and the block shows it is in the calendar");
+  await rejects(() => addWorkBlockToCalendar(alice, workspaceId, thursday, calendar.id), blockError("inCalendar"), "…once");
+  await rejects(() => addWorkBlockToCalendar(bob, workspaceId, thursday, calendar.id), blockError("notFound"), "nobody else adds her block");
+  const plain = await createPage({ userId: owner }, { workspaceId, kind: "database", title: `${RUN} Plain` });
+  await rejects(() => addWorkBlockToCalendar(alice, workspaceId, tuesday, plain.id), blockError("noCalendar"), "a database that isn't a two-way calendar takes no block");
+  // Two adds at once (two tabs) make one event.
+  const twice = await Promise.allSettled([addWorkBlockToCalendar(alice, workspaceId, tuesday, calendar.id), addWorkBlockToCalendar(alice, workspaceId, tuesday, calendar.id)]);
+  check(twice.filter((r) => r.status === "fulfilled").length === 1 && (await events()).length === 2, "two adds at once make one event", twice.map((r) => r.status));
+  await moveCalendarItem(alice, workspaceId, `block:${thursday}`, `${at(11, "09:00").toISOString()}/${at(11, "10:00").toISOString()}`, "UTC");
+  const moved = (await events()).find((e) => e.id === event.id)!;
+  check(whenOf(moved) === `${at(11, "09:00").toISOString()}/${at(11, "10:00").toISOString()}`, "moving the block moves its event");
+  await moveCalendarItem(alice, workspaceId, `block:${thursday}`, `${at(10, "14:00").toISOString()}/${at(10, "16:30").toISOString()}`, "UTC");
   planned = new Map((await tasksToPlan(alice, workspaceId)).map((t) => [t.key, t.plannedMinutes]));
   check(planned.get(offer) === 270, "…which the total follows", [...planned]);
   await rejects(
@@ -236,6 +273,8 @@ try {
   // ── Removing ────────────────────────────────────────────────────────────────────────────────
   await deleteWorkBlock(alice, workspaceId, call);
   check(!byId(await blocksOf(alice), call), "she removes a block");
+  await deleteWorkBlock(alice, workspaceId, thursday);
+  check((await events()).some((e) => e.id === event.id), "removing a block leaves its event in the calendar");
   await rejects(() => deleteWorkBlock(alice, workspaceId, call), blockError("notFound"), "…once");
 
   console.log(`\n${passed} checks passed`);
