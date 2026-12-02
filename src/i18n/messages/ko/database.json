@@ -426,6 +426,12 @@
       "percent_unchecked": "체크 해제됨"
     }
   },
+  "rowAgents": {
+    "working": "작업 중",
+    "queued": "대기 중",
+    "waiting": "승인 대기 중",
+    "label": "{name}: {state, select, working {작업 중} queued {대기 중} other {승인 대기 중}}"
+  },
   "board": {
     "needsSelectTitle": "보드는 선택, 상태, 사람, 날짜 같은 속성으로 행을 그룹화합니다",
     "needsSelectBody": "이 데이터베이스에는 아직 보드를 그룹화할 수 있는 속성이 없습니다.",

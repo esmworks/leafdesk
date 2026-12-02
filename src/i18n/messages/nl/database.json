@@ -426,6 +426,12 @@
       "percent_unchecked": "Niet aangevinkt"
     }
   },
+  "rowAgents": {
+    "working": "Aan het werk",
+    "queued": "In de wachtrij",
+    "waiting": "Wacht op goedkeuring",
+    "label": "{name}: {state, select, working {aan het werk} queued {in de wachtrij} other {wacht op goedkeuring}}"
+  },
   "board": {
     "needsSelectTitle": "Borden groeperen rijen op een eigenschap zoals een selectie, status, persoon of datum",
     "needsSelectBody": "Deze database heeft nog geen eigenschap waarop een bord kan groeperen.",

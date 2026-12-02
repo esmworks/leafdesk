@@ -45,6 +45,7 @@ import { useToday } from "./use-today";
 import { useToggleAllGroups } from "@/components/toggle-all";
 import type { Property, Row, View } from "./types";
 import type { DatabaseApi } from "./use-database";
+import { RowAgents } from "./row-agents";
 
 export function BoardView({
   workspaceId,
@@ -1108,6 +1109,7 @@ const Card = memo(function Card({
           ))}
         </div>
       )}
+      {row.agents && <RowAgents agents={row.agents} className="mt-2" />}
       {!readOnly && !editTitle && (
         <div className="absolute top-1.5 inset-e-1.5" onClick={(e) => e.stopPropagation()}>
           <button

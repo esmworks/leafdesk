@@ -426,6 +426,12 @@
       "percent_unchecked": "Chưa đánh dấu"
     }
   },
+  "rowAgents": {
+    "working": "Đang làm",
+    "queued": "Đang chờ",
+    "waiting": "Chờ phê duyệt",
+    "label": "{name}: {state, select, working {đang làm} queued {đang chờ} other {chờ phê duyệt}}"
+  },
   "board": {
     "needsSelectTitle": "Bảng Kanban nhóm các hàng theo một thuộc tính như lựa chọn, trạng thái, người hoặc ngày",
     "needsSelectBody": "Cơ sở dữ liệu này chưa có thuộc tính nào để bảng Kanban nhóm theo.",

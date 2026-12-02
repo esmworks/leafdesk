@@ -426,6 +426,12 @@
       "percent_unchecked": "غير محددة"
     }
   },
+  "rowAgents": {
+    "working": "يعمل",
+    "queued": "في الانتظار",
+    "waiting": "بانتظار الموافقة",
+    "label": "{name}: {state, select, working {يعمل} queued {في الانتظار} other {بانتظار الموافقة}}"
+  },
   "board": {
     "needsSelectTitle": "تجمّع اللوحات الصفوف حسب خاصية مثل الاختيار أو الحالة أو الشخص أو التاريخ",
     "needsSelectBody": "لا توجد في قاعدة البيانات هذه خاصية يمكن للوحة التجميع حسبها بعد.",

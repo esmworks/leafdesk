@@ -426,6 +426,12 @@
       "percent_unchecked": "Inte ikryssade"
     }
   },
+  "rowAgents": {
+    "working": "Arbetar",
+    "queued": "I kö",
+    "waiting": "Väntar på godkännande",
+    "label": "{name}: {state, select, working {arbetar} queued {i kö} other {väntar på godkännande}}"
+  },
   "board": {
     "needsSelectTitle": "Tavlor grupperar rader efter en egenskap, till exempel urval, status, person eller datum",
     "needsSelectBody": "Den här databasen har ännu ingen egenskap som en tavla kan gruppera efter.",

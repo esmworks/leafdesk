@@ -4,6 +4,9 @@
 
 ### Added
 
+- **See which rows agents are working on.** A row an agent's run works on, waits for or waits for
+  approval on shows the agent and its state on its board or gallery card, and its icon beside the
+  title in a table or list, updating as the run starts and ends.
 - **Assign a row to an agent.** A person property offers the workspace's agents you may use beside
   people; naming one in a row starts its run on that row, as if you had asked it, with your access
   as well as its own, and it moves the row along and comments like a teammate would. Only a

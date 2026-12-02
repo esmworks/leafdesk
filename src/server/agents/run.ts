@@ -131,6 +131,7 @@ import { THINKING_LEVELS } from "@/server/ai/thinking-levels";
 import { runTurns } from "@/server/assistant/turns";
 import { createDispatch, MAX_COMMENT, scheduledDatabase, setUpRun, type Ending, type Paused } from "@/server/assistant/dispatch";
 import { passingFailureRetries } from "@/server/assistant/turn-retry";
+import { rowRunMoved } from "./row-work";
 import { pruneTriggerConversations, queueAgentRun } from "@/server/triggers";
 import { noteScheduleOutcome } from "@/server/schedules";
 import { requireChannel } from "@/server/messages/core";
@@ -194,7 +195,9 @@ async function claim(limit: number): Promise<(typeof agentRun.$inferSelect)[]> {
   `);
   const ids = [...taken].map((r) => r.id);
   if (!ids.length) return [];
-  return db.select().from(agentRun).where(inArray(agentRun.id, ids)).orderBy(agentRun.createdAt);
+  const runs = await db.select().from(agentRun).where(inArray(agentRun.id, ids)).orderBy(agentRun.createdAt);
+  for (const run of runs) rowRunMoved(run.source);
+  return runs;
 }
 
 /**
@@ -262,6 +265,7 @@ async function finish(run: Run, values: Ending) {
     // As it is now: a helper asked with ask_agent that wasn't done in time became a task meanwhile (handoff.ts).
     .returning({ source: agentRun.source, answer: agentRun.answer, steps: agentRun.steps, prompt: agentRun.prompt });
   const source = ended && hasAgentSource(ended) ? ended.source : run.source;
+  rowRunMoved(source);
   // A chain's step that ended done hands on to the next (chains.ts): the chain's last run is the one reported.
   const handed = await chainStepEnded({ ...run, steps: ended?.steps ?? values.steps ?? run.steps }, values);
   // A schedule's runs failing again and again turn it off (server/schedules.ts).
@@ -383,6 +387,7 @@ async function replyInChannel(run: Pick<Run, "id" | "agentId">, source: Extract<
 /** Puts a run back to wait (for the workspace's AI allowance) until `at`. */
 async function later(run: Run, at: Date) {
   await db.update(agentRun).set({ status: "pending", nextAt: at }).where(eq(agentRun.id, run.id));
+  rowRunMoved(run.source);
 }
 
 /**
@@ -409,6 +414,7 @@ async function park(run: Run, agent: Agent, values: { state: AgentRunState; pend
       nextAt: deferred ?? new Date(Date.now() + APPROVAL_TIMEOUT_MS),
     })
     .where(eq(agentRun.id, run.id));
+  rowRunMoved(run.source);
   if (!deferred) await notifyApprovers(run, agent.userId);
 }
 

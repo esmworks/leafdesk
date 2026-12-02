@@ -59,6 +59,7 @@ import { inlineSign } from "@/components/direction";
 import { useToggleAllGroups } from "@/components/toggle-all";
 import { TITLE, type Property, type Row, type View } from "./types";
 import type { DatabaseApi } from "./use-database";
+import { RowAgents } from "./row-agents";
 import { lazyPart } from "@/components/lazy-part";
 
 // A column's menu and the new-property panel open on a click: loaded then.
@@ -607,6 +608,7 @@ export function TableView({
                 />
               </QuickAddContext>
             </div>
+            {row.agents && <RowAgents agents={row.agents} compact className="h-[33px] pe-2" />}
             {subItems.parentsOnly && line.children > 0 && (
               <span className="flex h-[33px] items-center pe-8">
                 <SubItemCount count={line.children} />

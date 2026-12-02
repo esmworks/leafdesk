@@ -426,6 +426,12 @@
       "percent_unchecked": "チェックなし"
     }
   },
+  "rowAgents": {
+    "working": "作業中",
+    "queued": "待機中",
+    "waiting": "承認待ち",
+    "label": "{name}：{state, select, working {作業中} queued {待機中} other {承認待ち}}"
+  },
   "board": {
     "needsSelectTitle": "ボードは、セレクト、ステータス、ユーザー、日付などのプロパティで行をグループ化します",
     "needsSelectBody": "このデータベースには、ボードでグループ化できるプロパティがまだありません。",

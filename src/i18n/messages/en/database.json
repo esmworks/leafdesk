@@ -426,6 +426,12 @@
       "percent_unchecked": "Unchecked"
     }
   },
+  "rowAgents": {
+    "working": "Working",
+    "queued": "Queued",
+    "waiting": "Waiting for approval",
+    "label": "{name}: {state, select, working {working} queued {queued} other {waiting for approval}}"
+  },
   "board": {
     "needsSelectTitle": "Boards group rows by a property such as a select, status, person or date",
     "needsSelectBody": "This database has no property a board can group by yet.",

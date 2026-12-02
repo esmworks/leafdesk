@@ -143,6 +143,7 @@ import { recordRowWrites } from "@/server/row-activity";
 import { queueRowWrites } from "@/server/row-follow";
 import { deleteForeverAllowed, workspacePeople, workspaceSettings, type WorkspacePerson } from "@/server/workspaces";
 import { agentPeople } from "@/server/agents/external-people";
+import type { RowAgentWork } from "@/lib/row-agents";
 import { agentMarks, isAgentUser } from "@/server/agents/users";
 import { recordAudit } from "@/server/audit";
 import { heldPageIds, refuseHeldPages } from "@/server/legal-hold";
@@ -3691,6 +3692,8 @@ export async function moveRowBeside(userId: string, rowId: string, targetId: str
 
 export type DatabaseRowWithPosition = DatabaseRow & {
   position: number;
+  /** Agents at work on the row now (server/agents/row-work.ts); views mark its card or line. */
+  agents?: RowAgentWork[];
   /** Gallery cover: the first image in the row's body. Only sent while a gallery view shows covers. */
   cover?: string | null;
 };

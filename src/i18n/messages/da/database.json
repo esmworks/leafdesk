@@ -426,6 +426,12 @@
       "percent_unchecked": "Ikke markeret"
     }
   },
+  "rowAgents": {
+    "working": "Arbejder",
+    "queued": "I kø",
+    "waiting": "Venter på godkendelse",
+    "label": "{name}: {state, select, working {arbejder} queued {i kø} other {venter på godkendelse}}"
+  },
   "board": {
     "needsSelectTitle": "Tavler grupperer rækker efter en egenskab som valg, status, person eller dato",
     "needsSelectBody": "Denne database har endnu ingen egenskab, en tavle kan gruppere efter.",

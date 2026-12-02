@@ -35,6 +35,7 @@ import * as pages from "@/server/pages";
 import * as templates from "@/server/templates";
 import { requireUserId } from "@/server/session";
 import { completeSprint, getSprints, setSprints } from "@/server/sprints";
+import { agentsOnRows } from "@/server/agents/row-work";
 
 export type ActionResult<T> = { ok: true; data: T } | { ok: false; error: string };
 
@@ -89,12 +90,15 @@ async function propertyAccessManagement(userId: string, databaseId: string, prop
 export async function loadDatabaseAction(databaseId: string, options: { covers?: boolean } = {}) {
   return run(async (userId) => {
     const snapshot = await databases.getDatabaseSnapshot(userId, databaseId, { covers: options.covers === true });
-    const [ai, management] = await Promise.all([
+    const [ai, management, working] = await Promise.all([
       databaseAi(databaseId, snapshot.properties, snapshot.rows),
       propertyAccessManagement(userId, databaseId, snapshot.properties),
+      // Only for the rows this viewer was given.
+      agentsOnRows(databaseId, snapshot.rows.map((r) => r.id)),
     ]);
+    const rows = snapshot.rows.map((r) => (working[r.id] ? { ...r, agents: working[r.id] } : r));
     // Map views draw their map from the server's tile settings (MAP_TILE_URL); null: maps are off.
-    return { ...snapshot, ...management, ai, map: env.mapTiles };
+    return { ...snapshot, rows, ...management, ai, map: env.mapTiles };
   });
 }
 

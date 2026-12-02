@@ -426,6 +426,12 @@
       "percent_unchecked": "İşaretsiz"
     }
   },
+  "rowAgents": {
+    "working": "Çalışıyor",
+    "queued": "Sırada",
+    "waiting": "Onay bekliyor",
+    "label": "{name}: {state, select, working {çalışıyor} queued {sırada} other {onay bekliyor}}"
+  },
   "board": {
     "needsSelectTitle": "Panolar satırları seçim, durum, kişi veya tarih gibi bir özelliğe göre gruplar",
     "needsSelectBody": "Bu veritabanında henüz panonun gruplayabileceği bir özellik yok.",

@@ -426,6 +426,12 @@
       "percent_unchecked": "Nicht angehakt"
     }
   },
+  "rowAgents": {
+    "working": "Arbeitet",
+    "queued": "In der Warteschlange",
+    "waiting": "Wartet auf Freigabe",
+    "label": "{name}: {state, select, working {arbeitet} queued {in der Warteschlange} other {wartet auf Freigabe}}"
+  },
   "board": {
     "needsSelectTitle": "Boards gruppieren Zeilen nach einer Eigenschaft wie Auswahl, Status, Person oder Datum",
     "needsSelectBody": "Diese Datenbank hat noch keine Eigenschaft, nach der ein Board gruppieren kann.",

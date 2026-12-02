@@ -426,6 +426,12 @@
       "percent_unchecked": "Tidak dicentang"
     }
   },
+  "rowAgents": {
+    "working": "Bekerja",
+    "queued": "Dalam antrean",
+    "waiting": "Menunggu persetujuan",
+    "label": "{name}: {state, select, working {bekerja} queued {dalam antrean} other {menunggu persetujuan}}"
+  },
   "board": {
     "needsSelectTitle": "Papan mengelompokkan baris menurut properti seperti pilihan, status, orang, atau tanggal",
     "needsSelectBody": "Basis data ini belum memiliki properti yang dapat dipakai papan untuk mengelompokkan.",

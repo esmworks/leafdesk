@@ -426,6 +426,12 @@
       "percent_unchecked": "לא מסומנים"
     }
   },
+  "rowAgents": {
+    "working": "עובד",
+    "queued": "בתור",
+    "waiting": "ממתין לאישור",
+    "label": "{name}: {state, select, working {עובד} queued {בתור} other {ממתין לאישור}}"
+  },
   "board": {
     "needsSelectTitle": "לוחות מקבצים שורות לפי מאפיין כמו בחירה, סטטוס, אדם או תאריך",
     "needsSelectBody": "עדיין אין במסד הנתונים הזה מאפיין שלוח יכול לקבץ לפיו.",

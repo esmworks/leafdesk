@@ -308,6 +308,11 @@ second. A paused or archived agent, AI turned off for the workspace, the agent's
 20 of its assigned runs already waiting start nothing either; assign it again later to ask anew.
 Assigned runs don't count toward the 5 runs owners may have waiting.
 
+While any agent's run on a row waits, works or waits for approval (an assignment's, an automation's,
+a request's), the row's card on a board or in a gallery shows the agent with its state (*Working*,
+*Queued*, *Waiting for approval*), and a table's or list's line shows its icon beside the title.
+Open views update as the run starts and ends.
+
 **External agents.** An outside AI agent (Claude Code, Cursor, any MCP client) can be a teammate that
 never runs inside Leafdesk. *Settings → Agents → New external agent* makes one: a name and icon like
 any agent, with its own user, shared with the workspace at *interact* and with you at full access,

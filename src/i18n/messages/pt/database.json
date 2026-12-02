@@ -426,6 +426,12 @@
       "percent_unchecked": "Desmarcadas"
     }
   },
+  "rowAgents": {
+    "working": "Trabalhando",
+    "queued": "Na fila",
+    "waiting": "Aguardando aprovação",
+    "label": "{name}: {state, select, working {trabalhando} queued {na fila} other {aguardando aprovação}}"
+  },
   "board": {
     "needsSelectTitle": "Os quadros agrupam as linhas por uma propriedade como seleção, status, pessoa ou data",
     "needsSelectBody": "Este banco de dados ainda não tem uma propriedade pela qual um quadro possa agrupar.",

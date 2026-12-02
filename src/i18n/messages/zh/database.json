@@ -426,6 +426,12 @@
       "percent_unchecked": "未勾选"
     }
   },
+  "rowAgents": {
+    "working": "工作中",
+    "queued": "排队中",
+    "waiting": "等待批准",
+    "label": "{name}：{state, select, working {工作中} queued {排队中} other {等待批准}}"
+  },
   "board": {
     "needsSelectTitle": "看板按单选、状态、人员或日期等属性对行进行分组",
     "needsSelectBody": "此数据库还没有可供看板分组的属性。",

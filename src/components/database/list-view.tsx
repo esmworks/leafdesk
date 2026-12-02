@@ -21,6 +21,7 @@ import { AddSubItemButton, SUB_ITEM_INDENT, SubItemCount, SubItemToggle, useSubI
 import type { Property, Row, View } from "./types";
 import { ViewSections, type SectionGroup } from "./view-sections";
 import type { DatabaseApi } from "./use-database";
+import { RowAgents } from "./row-agents";
 
 /** A line's height before it is measured (see useTableWindow). */
 const LINE_HEIGHT = 37;
@@ -274,6 +275,7 @@ function ListRow({
         ) : (
           <span className={cn("min-w-0 truncate text-sm font-medium", !row.title && "text-fg-faint", cellMarkClass(color, "title"))}>{label}</span>
         )}
+        {row.agents && <RowAgents agents={row.agents} compact />}
         {!nested && <SubItemCount count={line.children} />}
       </div>
       {shown.length > 0 && (

@@ -4,7 +4,8 @@
  * may use beside people (not paused ones, not to guests); naming one in a row starts one run of it on
  * that row, held to the member, which may change the row and reads that it was assigned; naming it
  * again while that run waits, keeping or removing the name, an automation's write and AI turned off
- * start none; assigned runs keep a limit of their own, apart from the runs owners ask for.
+ * start none; assigned runs keep a limit of their own, apart from the runs owners ask for. The rows'
+ * cards show the agents at work on them (row-work.ts) while their runs wait or work.
  * Creates its own users and workspace and deletes them afterwards.
  *
  *   pnpm tsx scripts/agent-assign-e2e.ts
@@ -33,6 +34,7 @@ type FakeChatRequest = import("@/server/ai/fake-openai").FakeChatRequest;
 const agents = await import("@/server/agents/manage");
 const { flushAgentRuns } = await import("@/server/agents/run");
 const { requestAgentRun } = await import("@/server/agents/requests");
+const { agentsOnRows } = await import("@/server/agents/row-work");
 const { MAX_REQUESTED_RUNS } = await import("@/lib/agents");
 
 const RUN = `agent-assign-e2e-${Date.now().toString(36)}`;
@@ -127,6 +129,14 @@ try {
   await updateRowProperties(ids.member, row.id, { [assignee.id]: [ids.owner] });
   await updateRowProperties(ids.member, row.id, { [assignee.id]: [ids.owner, builder.userId] });
   check((await assignedOn(builder.id, row.id)).length === 1, "keeping, removing and naming it again while its run waits starts no second run");
+  const [other] = await createRows(ids.member, tasks.id, [{ title: "Nobody's" }]);
+  const queued = await agentsOnRows(tasks.id, [row.id, other.id]);
+  check(
+    queued[row.id]?.length === 1 && queued[row.id][0].userId === builder.userId && queued[row.id][0].name === "Builder" && queued[row.id][0].state === "queued" && !queued[other.id],
+    "the row's card shows the agent as queued, and no other row shows it",
+    queued,
+  );
+  check(Object.keys(await agentsOnRows(tasks.id, [other.id])).length === 0, "…and only for the rows asked about (those the viewer was given)");
 
   fake.chats.length = 0;
   fake.setChat((request) => {
@@ -137,6 +147,7 @@ try {
   await flushAgentRuns();
   const [after] = await assignedOn(builder.id, row.id);
   check(after?.status === "done", "the run does its work", { status: after?.status, code: after?.code, error: after?.error });
+  check(!(await agentsOnRows(tasks.id, [row.id]))[row.id], "once it is done the card no longer shows the agent");
   check(everything(fake.chats[0]).includes("Member Mert assigned you the row below") && everything(fake.chats[0]).includes("Write the release notes"), "…reading that the member assigned it the row, and the row", everything(fake.chats[0]).slice(0, 2_000));
   const [moved] = await db.select({ properties: page.properties, updatedBy: page.updatedBy }).from(page).where(eq(page.id, row.id));
   const stage = (await getProperties(tasks.id)).find((p) => p.name === "Stage");

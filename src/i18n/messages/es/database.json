@@ -426,6 +426,12 @@
       "percent_unchecked": "Sin marcar"
     }
   },
+  "rowAgents": {
+    "working": "Trabajando",
+    "queued": "En cola",
+    "waiting": "Esperando aprobación",
+    "label": "{name}: {state, select, working {trabajando} queued {en cola} other {esperando aprobación}}"
+  },
   "board": {
     "needsSelectTitle": "Los tableros agrupan las filas por una propiedad como selección, estado, persona o fecha",
     "needsSelectBody": "Esta base de datos todavía no tiene ninguna propiedad por la que un tablero pueda agrupar.",

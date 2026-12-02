@@ -24,6 +24,7 @@ import { useNewRow } from "./use-new-row";
 import { ViewSections } from "./view-sections";
 import type { Property, Row, View } from "./types";
 import type { DatabaseApi } from "./use-database";
+import { RowAgents } from "./row-agents";
 
 /** Narrowest card per size; the grid fits as many as the width allows. */
 const CARD_WIDTH: Record<CardSize, string> = { small: "11rem", medium: "15rem", large: "20rem" };
@@ -246,6 +247,7 @@ const GalleryCard = memo(function GalleryCard({
             ))}
           </div>
         )}
+        {row.agents && <RowAgents agents={row.agents} className="mt-2" />}
       </div>
       {!readOnly && !editTitle && (
         <RowMenu

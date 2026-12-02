@@ -426,6 +426,12 @@
       "percent_unchecked": "ไม่ได้ติ๊ก"
     }
   },
+  "rowAgents": {
+    "working": "กำลังทำงาน",
+    "queued": "อยู่ในคิว",
+    "waiting": "รอการอนุมัติ",
+    "label": "{name}: {state, select, working {กำลังทำงาน} queued {อยู่ในคิว} other {รอการอนุมัติ}}"
+  },
   "board": {
     "needsSelectTitle": "บอร์ดจัดกลุ่มแถวตามคุณสมบัติ เช่น ตัวเลือก สถานะ บุคคล หรือวันที่",
     "needsSelectBody": "ฐานข้อมูลนี้ยังไม่มีคุณสมบัติที่บอร์ดใช้จัดกลุ่มได้",

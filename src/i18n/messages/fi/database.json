@@ -426,6 +426,12 @@
       "percent_unchecked": "Valitsemattomat"
     }
   },
+  "rowAgents": {
+    "working": "Työskentelee",
+    "queued": "Jonossa",
+    "waiting": "Odottaa hyväksyntää",
+    "label": "{name}: {state, select, working {työskentelee} queued {jonossa} other {odottaa hyväksyntää}}"
+  },
   "board": {
     "needsSelectTitle": "Taulut ryhmittelevät rivit ominaisuuden, kuten valinnan, tilan, henkilön tai päivämäärän, mukaan",
     "needsSelectBody": "Tällä tietokannalla ei ole vielä ominaisuutta, jonka mukaan taulu voi ryhmitellä.",

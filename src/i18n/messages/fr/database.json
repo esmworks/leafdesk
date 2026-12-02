@@ -426,6 +426,12 @@
       "percent_unchecked": "Non cochés"
     }
   },
+  "rowAgents": {
+    "working": "Au travail",
+    "queued": "En attente",
+    "waiting": "En attente d’approbation",
+    "label": "{name} : {state, select, working {au travail} queued {en attente} other {en attente d’approbation}}"
+  },
   "board": {
     "needsSelectTitle": "Les tableaux regroupent les lignes selon une propriété, par exemple une sélection, un statut, une personne ou une date",
     "needsSelectBody": "Cette base de données n’a pas encore de propriété permettant de regrouper un tableau.",

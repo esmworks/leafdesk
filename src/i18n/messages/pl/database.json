@@ -426,6 +426,12 @@
       "percent_unchecked": "Niezaznaczone"
     }
   },
+  "rowAgents": {
+    "working": "Pracuje",
+    "queued": "W kolejce",
+    "waiting": "Czeka na zatwierdzenie",
+    "label": "{name}: {state, select, working {pracuje} queued {w kolejce} other {czeka na zatwierdzenie}}"
+  },
   "board": {
     "needsSelectTitle": "Tablice grupują wiersze według właściwości, takiej jak wybór, status, osoba lub data",
     "needsSelectBody": "Ta baza danych nie ma jeszcze właściwości, według której tablica mogłaby grupować.",

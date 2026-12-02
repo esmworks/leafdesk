@@ -426,6 +426,12 @@
       "percent_unchecked": "Non selezionate"
     }
   },
+  "rowAgents": {
+    "working": "Al lavoro",
+    "queued": "In coda",
+    "waiting": "In attesa di approvazione",
+    "label": "{name}: {state, select, working {al lavoro} queued {in coda} other {in attesa di approvazione}}"
+  },
   "board": {
     "needsSelectTitle": "Le bacheche raggruppano le righe per una proprietà come selezione, stato, persona o data",
     "needsSelectBody": "Questo database non ha ancora una proprietà per cui una bacheca possa raggruppare.",
