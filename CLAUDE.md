@@ -386,7 +386,9 @@ BlockNote on Yjs; Tailwind v4; next-intl. Node 24, pnpm 11. A separate Electron 
   saved the turn; one parked or put back ends there without `done` and opens again under the same
   id. The answer itself is still `agent_run.answer`, and `use-agent-chat.ts` keeps the turn under way in the same list item (and key)
   as its answer, or the answer's text would flow in a second time. Messages sent while a chat run
-  answers wait in `conversation.queue` (`lib/agent-chat-queue.ts`); `chat-store.ts`
+  answers wait in `conversation.queue` (`lib/agent-chat-queue.ts`), except that those from the
+  run's own web session join it between turns (`converse`'s `beforeTurn` →
+  `chat-store.ts` `joinWaitingMessages`, under the same lock, records marked `joined`); `chat-store.ts`
   `closeChatTurn` runs before `finish` flips the status and, under the conversation row's lock (as
   `sendAgentChat` takes it), writes the answer and starts the queue's run (source `after`), so
   several user records can share one run id (keys and history merge them). Files an agent attaches

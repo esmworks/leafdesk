@@ -1,7 +1,8 @@
 // Client-safe: messages written to an agent while it answers (lib/agent-chat.ts). They wait with
 // the conversation (`conversation.queue`), at most MAX_QUEUED, and when the answer ends
 // (however it ends, server/agents/chat-store.ts closeChatTurn) they go together as the next turn:
-// one run whose prompt is each of them in order, kept in the conversation one by one.
+// one run whose prompt is each of them in order, kept in the conversation one by one. Those written
+// in the app's same session join the answer under way between its steps instead (joiningRun).
 
 import { uniqueAttachmentName } from "./chat-attachments";
 import type { AgentChatFileIn, AgentChatMessageRecord, AgentChatQueuedRecord, AgentChatQueuedView } from "./agent-chat";
@@ -69,3 +70,26 @@ export function mergeTurnQuestions<T extends Pick<AgentChatMessageRecord, "role"
   }
   return out;
 }
+
+/** What a chat run came from, as far as joining it goes (lib/agents.ts AgentRunSource, kind `chat`). */
+type JoinableSource = { fromApp?: boolean; telegram?: true; slack?: true; teams?: true; otherApp?: true; sessionId?: string };
+
+/**
+ * How many of the queue's first messages join the answer under way between its steps
+ * (agents/run.ts), instead of waiting for it to end: only to an answer asked in the app, the messages
+ * at the queue's head written there in the same web session, with no files (a run reads its files as
+ * it starts). The first that doesn't, and all after it, keep waiting, so the order holds.
+ */
+export function joiningRun(queue: readonly AgentChatQueuedRecord[], source: JoinableSource): number {
+  if (source.fromApp || source.telegram || source.slack || source.teams || source.otherApp) return 0;
+  let n = 0;
+  for (const q of queue) {
+    if (q.fromApp || q.via || q.files?.length || (q.sessionId ?? null) !== (source.sessionId ?? null) || !q.content.trim()) break;
+    n++;
+  }
+  return n;
+}
+
+/** What the model reads of messages that joined its work: after the results it waited for. */
+export const joinedPrompt = (messages: readonly string[]) =>
+  `The person wrote this while you were working. Take it into account from here on; it may change what they want:\n\n${turnPrompt(messages)}`;

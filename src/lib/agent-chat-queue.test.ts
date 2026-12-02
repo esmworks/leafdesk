@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { AgentChatQueuedRecord } from "./agent-chat";
-import { MAX_QUEUED, mergeTurnQuestions, queuedTurn, queueView, turnPrompt } from "./agent-chat-queue";
+import { joinedPrompt, joiningRun, MAX_QUEUED, mergeTurnQuestions, queuedTurn, queueView, turnPrompt } from "./agent-chat-queue";
 
 const item = (id: string, content: string, extra: Partial<AgentChatQueuedRecord> = {}): AgentChatQueuedRecord => ({ id, content, at: "2026-11-01T10:00:00.000Z", ...extra });
 
@@ -75,5 +75,32 @@ describe("agent chat queue", () => {
       { name: "a.md", size: 1 },
       { name: "b.md", size: 2 },
     ]);
+  });
+});
+
+describe("joiningRun", () => {
+  const web = { sessionId: "s1" };
+  it("takes the head of the queue written in the same web session", () => {
+    expect(joiningRun([item("a", "one", web), item("b", "two", web)], web)).toBe(2);
+    expect(joiningRun([], web)).toBe(0);
+  });
+  it("stops at the first message that must wait, keeping the order", () => {
+    const file = { files: [{ name: "a.csv", size: 1, text: "x" }] };
+    expect(joiningRun([item("a", "one", web), item("b", "two", { ...web, ...file }), item("c", "three", web)], web)).toBe(1);
+    expect(joiningRun([item("a", "one", { sessionId: "s2" }), item("b", "two", web)], web)).toBe(0);
+    expect(joiningRun([item("a", "one", { ...web, fromApp: true })], web)).toBe(0);
+    expect(joiningRun([item("a", "one", { ...web, via: "telegram" })], web)).toBe(0);
+    expect(joiningRun([item("a", "  ", web)], web)).toBe(0);
+  });
+  it("joins only an answer asked in the app", () => {
+    const queue = [item("a", "one")];
+    expect(joiningRun(queue, {})).toBe(1);
+    expect(joiningRun(queue, { fromApp: true })).toBe(0);
+    expect(joiningRun(queue, { telegram: true })).toBe(0);
+    expect(joiningRun(queue, { otherApp: true })).toBe(0);
+    expect(joiningRun([item("a", "one", web)], {})).toBe(0);
+  });
+  it("says the words are the person's, in order", () => {
+    expect(joinedPrompt(["first", " second "])).toMatch(/person wrote this while you were working[\s\S]*first\n\nsecond$/);
   });
 });

@@ -10,7 +10,7 @@ import { db } from "@/db";
 import { conversationFile, conversation, agentRun, file } from "@/db/schema";
 import type { ChatStepRecord } from "@/db/schema/ai";
 import { AGENT_CHAT_HISTORY, agentMessages, type AgentChatAnswerFile, type AgentChatMessageRecord } from "@/lib/agent-chat";
-import { mergeTurnQuestions, queuedTurn } from "@/lib/agent-chat-queue";
+import { joinedPrompt, joiningRun, mergeTurnQuestions, queuedTurn, turnPrompt } from "@/lib/agent-chat-queue";
 import { summaryTurn } from "@/lib/agent-chat-summary";
 import { readEmail, type AgentRunCode, type AgentStepRecord } from "@/lib/agents";
 import { firstLocalRead } from "@/lib/local-reads";
@@ -137,6 +137,47 @@ export async function answerFiles(runId: string): Promise<AgentChatAnswerFile[]>
     .innerJoin(file, eq(file.id, conversationFile.fileId))
     .where(eq(conversationFile.runId, runId))
     .orderBy(asc(conversationFile.createdAt));
+}
+
+/**
+ * The messages waiting for a chat run that join it now, between its steps (lib/agent-chat-queue.ts
+ * joiningRun says which): each is kept as a question of this run (`joined`), so the conversation and
+ * the model's history read them with the turn's question (and the run's prompt, for a run that
+ * starts over), and leaves the queue. Returns what the
+ * model reads of them, or null when none join (or the answer was already written). Never throws:
+ * the messages then wait for the answer to end, as before.
+ */
+export async function joinWaitingMessages(run: Pick<EndedRun, "id" | "source">): Promise<string | null> {
+  if (run.source.kind !== "chat") return null;
+  const source = run.source;
+  try {
+    return await db.transaction(async (tx) => {
+      const [found] = await tx
+        .select({ messages: conversation.messages, queue: conversation.queue })
+        .from(conversation)
+        .where(eq(conversation.id, source.conversationId))
+        .for("update");
+      if (!found || agentMessages(found.messages).some((m) => m.role === "assistant" && m.runId === run.id)) return null;
+      const n = joiningRun(found.queue, source);
+      if (!n) return null;
+      const taken = found.queue.slice(0, n);
+      const now = Date.now();
+      const records: AgentChatMessageRecord[] = taken.map((q, i) => ({ role: "user", content: q.content, runId: run.id, joined: true, at: new Date(now + i).toISOString() }));
+      await tx
+        .update(conversation)
+        .set({ messages: sql`${conversation.messages} || ${JSON.stringify(records)}::jsonb`, queue: found.queue.slice(n), updatedAt: new Date(now) })
+        .where(eq(conversation.id, source.conversationId));
+      // A run that starts over without its saved state (its worker stopped) reads them with its question.
+      await tx
+        .update(agentRun)
+        .set({ prompt: sql`${agentRun.prompt} || ${`\n\n${turnPrompt(taken.map((q) => q.content))}`}` })
+        .where(eq(agentRun.id, run.id));
+      return joinedPrompt(taken.map((q) => q.content));
+    });
+  } catch (error) {
+    console.error("[agents] could not join waiting messages to a chat run", redactError(error));
+    return null;
+  }
 }
 
 /**

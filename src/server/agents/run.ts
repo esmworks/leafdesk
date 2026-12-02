@@ -112,7 +112,7 @@ import { signalInbox } from "@/server/notifications";
 import { pushNotifications } from "@/server/push";
 import { tellRoutineEnded } from "@/server/telegram/routine";
 import { handoffEventText, handoffHold } from "./handoff";
-import { chatRunHistory, closeChatTurn } from "./chat-store";
+import { chatRunHistory, closeChatTurn, joinWaitingMessages } from "./chat-store";
 import { agentsWorker } from "./kick";
 import { chainNames, chainStepEnded } from "./chains";
 import { lastHandoff, proposalsForPrompt } from "./memory";
@@ -926,7 +926,7 @@ async function converse(
         escalated = true;
         return true;
       },
-      async *beforeTurn(round) {
+      async *beforeTurn(round, first) {
         if (agent.model === "auto") {
           routed = routeModel({ question: run.prompt.length, text: run.prompt, history: 0, files: 0, deep: agent.thinking === "deep", round, failed: escalated });
         }
@@ -940,6 +940,15 @@ async function converse(
         // The month's tokens may have run out since the run started or was taken again (other runs of
         // the agent use them too); a new run's first turn was checked in processRun.
         if ((round > firstRound || saved) && (await overMonthlyLimit(agent))) return ending({ status: "failed", code: "limitReached", steps, usage });
+        // What the person wrote in the same session while their chat's run worked joins it here, after
+        // the results it waited for (never between a call and its result), so the next step can follow
+        // it; the rest of the queue waits for the answer (chat-store.ts joinWaitingMessages).
+        if (!first && run.source.kind === "chat") {
+          const joined = await joinWaitingMessages(run);
+          const last = messages.at(-1);
+          if (joined && last?.role === "tool") messages[messages.length - 1] = { ...last, content: `${last.content}\n\n${joined}` };
+          else if (joined) messages.push({ role: "user", content: joined });
+        }
         return null;
       },
       afterTurn: async (result) => {

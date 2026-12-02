@@ -132,6 +132,8 @@ export type AgentChatMessageRecord = {
   summary?: true;
   /** A summary drawn from turns that read files on the person's computer (lib/local-reads.ts). */
   localRead?: true;
+  /** A question written while its answer was under way, which the agent read between its steps (lib/agent-chat-queue.ts joiningRun). */
+  joined?: true;
   at: string;
 };
 
@@ -247,6 +249,8 @@ export type AgentChatTurn = {
   attached: AgentChatAnswerFile[];
   /** The conversation's messages waiting for this answer to end. */
   queued: AgentChatQueuedView[];
+  /** Messages written meanwhile that the agent took into this answer between its steps (they left `queued`). */
+  joined: AgentChatMessageView[];
   /** Once it ended: the run that took the queued messages as the next turn, if any. */
   next: string | null;
 };

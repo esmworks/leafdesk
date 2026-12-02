@@ -89,6 +89,10 @@
 
 ### Changed
 
+- **A message to a working agent can change its course.** Written in the app while an agent's chat
+  answers, a message no longer waits for the whole answer: the agent reads it as soon as its current
+  step ends and goes on with it in mind, and the message moves from *Queued* up to the question.
+  Messages with files, and those from chat apps or connected apps, still wait for the next turn.
 - **Agents and the AI chat ride out a provider's bad minute.** A turn the AI provider fails in
   passing (overloaded, unreachable, an answer cut off, too slow) is asked again after 10 seconds
   and then 45, without calling the run's tools again; a refused key or a used-up quota still

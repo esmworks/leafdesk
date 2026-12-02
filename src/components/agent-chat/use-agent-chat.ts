@@ -8,7 +8,8 @@
  * is saved), reads the turn itself then (and every second while it can't follow it), and the agent's own
  * chat brings in the person's runs started otherwise (schedules, tasks, mentions), asked for again
  * as they go on. A message written while the agent answers waits in the conversation's queue and
- * goes as the next turn; the box takes a few text files (chat-files.tsx); the last turn can be done
+ * goes as the next turn, unless the agent takes it in between its steps (written in this session:
+ * the turn's `joined`); the box takes a few text files (chat-files.tsx); the last turn can be done
  * again or its question edited; a conversation can go on as a new one from its summary.
  */
 import { useTranslations } from "next-intl";
@@ -117,7 +118,7 @@ function timeline(messages: AgentChatMessageView[], runs: AgentChatRunView[], da
 /** The turn as last read, with the steps its run's events brought since, each in its place among the run's. */
 function withStreamed(turn: AgentChatTurn | null, streamed: { runId: string; steps: AgentChatStepView[] } | null, running: string | null): AgentChatTurn | null {
   if (!streamed || streamed.runId !== running || (turn && turn.runId !== streamed.runId)) return turn;
-  const base: AgentChatTurn = turn ?? { runId: streamed.runId, status: "running", code: null, answer: "", steps: [], pending: null, deferredUntil: null, connections: {}, attached: [], queued: [], next: null };
+  const base: AgentChatTurn = turn ?? { runId: streamed.runId, status: "running", code: null, answer: "", steps: [], pending: null, deferredUntil: null, connections: {}, attached: [], queued: [], joined: [], next: null };
   const steps = [...base.steps];
   streamed.steps.forEach((step, i) => (steps[i] = step));
   // Left out: a place none came to yet.
@@ -260,6 +261,15 @@ export function useAgentChat({ workspaceId, agentId, place }: { workspaceId: str
       const res = await read("agentChatTurn", workspaceId, running).catch(() => null);
       if (!on) return;
       if (res?.ok) {
+        // Messages the agent took in between its steps leave the queue and join the question.
+        const joined = res.data.joined;
+        if (joined.length) {
+          setMessages((list) => {
+            const have = new Set(list.map(questionKey));
+            const fresh = joined.filter((m) => !have.has(questionKey(m)));
+            return fresh.length ? [...list, ...fresh] : list;
+          });
+        }
         setTurn(res.data);
         setConnections((c) => ({ ...c, ...res.data.connections }));
         if (res.data.status === "done" || res.data.status === "failed") {

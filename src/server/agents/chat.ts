@@ -829,7 +829,8 @@ export async function chatTurn(userId: string, workspaceId: string, runId: strin
   const connections = await connectionNames(run.steps, pendingCall?.connectionId ?? null);
   const ended = run.status === "done" || run.status === "failed";
   const conversationId = run.source.kind === "chat" ? run.source.conversationId : "";
-  const [conversation] = await db.select({ queue: conversationTable.queue }).from(conversationTable).where(eq(conversationTable.id, conversationId));
+  const [conversation] = await db.select({ queue: conversationTable.queue, messages: conversationTable.messages }).from(conversationTable).where(eq(conversationTable.id, conversationId));
+  const joined = agentMessages(conversation?.messages ?? []).filter((m) => m.role === "user" && m.runId === run.id && m.joined);
   return {
     runId: run.id,
     status: run.status,
@@ -848,6 +849,7 @@ export async function chatTurn(userId: string, workspaceId: string, runId: strin
     connections,
     attached: await answerFiles(run.id),
     queued: queueView(conversation?.queue ?? []),
+    joined: await Promise.all(joined.map((m) => messageView(userId, m))),
     next: ended ? ((await nextQueuedRun(userId, run.id))?.id ?? null) : null,
   };
 }

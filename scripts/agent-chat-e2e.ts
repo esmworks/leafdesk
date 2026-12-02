@@ -9,7 +9,8 @@
  * monthly limit don't chat; each person's conversations are theirs alone (owners don't see a
  * member's, members don't see each other's); messages written while it answers wait (five at most,
  * each removable until it went) and go as one next turn, one holding another app's message never
- * keeping a correction at once, and messages left waiting going with the next one; text files go to
+ * keeping a correction at once, and messages left waiting going with the next one; one from the
+ * browser that asked joins the answer after its step under way instead; text files go to
  * the model framed, and a file it attaches is the person's alone; a conversation goes on from its
  * summary; a person searches their own conversations only; the last turn is done again or edited
  * (as it was asked, its answer's files gone); exported Markdown names the agent and nothing said.
@@ -469,6 +470,39 @@ try {
   check((await chat.chatTurn(ids.owner, workspaceId, asking.runId!)).next === nextRunId, "the ended turn names the run that took the queue");
   const alreadySent = await chat.removeQueuedAgentChat(ids.owner, { workspaceId, agentId: helper.id, place, conversationId: talk, queuedId: one.queued!.id });
   check(!alreadySent.removed && alreadySent.queued.length === 0, "taking out a message that went meanwhile says it was already sent", alreadySent);
+
+  // ── A message from the same browser joins the answer between its steps ────────────────────
+  fake.setChat((request) => (everything(request).includes("STEER-ONE") ? { text: "Steered." } : caller([{ name: "search_pages", arguments: { query: "steering" } }], "Never steered.")(request)));
+  fake.chats.length = 0;
+  const steered = await chat.sendAgentChat(ids.owner, { workspaceId, agentId: helper.id, place, conversationId: null, message: "Look around", sessionId: `${RUN}-s1` });
+  const steerTalk = steered.conversation.id;
+  const steer = (message: string, sessionId: string) => chat.sendAgentChat(ids.owner, { workspaceId, agentId: helper.id, place, conversationId: steerTalk, message, sessionId });
+  await steer("Actually STEER-ONE", `${RUN}-s1`);
+  await steer("From elsewhere WAIT-OTHER", `${RUN}-s2`);
+  await flushAgentRuns();
+  const steeredTurn = await chat.chatTurn(ids.owner, workspaceId, steered.runId!);
+  const afterSteer = await chat.getAgentConversation(ids.owner, workspaceId, helper.id, steerTalk, place);
+  const beforeStep = fake.chats.find((c) => !c.messages.some((m) => m.role === "tool"));
+  const afterStep = fake.chats.find((c) => c.messages.some((m) => m.role === "tool"));
+  check(
+    beforeStep && afterStep && !everything(beforeStep).includes("STEER-ONE") && everything(afterStep).includes("STEER-ONE") && everything(afterStep).includes("while you were working"),
+    "a message from the browser that asked reaches the model after the step under way, not before",
+    fake.chats.map((c) => everything(c).slice(-200)),
+  );
+  check(
+    afterSteer.messages.slice(0, 3).map((m) => `${m.role}:${m.content}`).join("|") === "user:Look around|user:Actually STEER-ONE|assistant:Steered." &&
+      afterSteer.messages[1].runId === steered.runId &&
+      steeredTurn.joined.map((m) => m.content).join("|") === "Actually STEER-ONE",
+    "it joins the question of the answer it changed, and the turn names it",
+    { messages: afterSteer.messages, joined: steeredTurn.joined },
+  );
+  const [steeredRun] = await db.select({ prompt: agentRun.prompt }).from(agentRun).where(eq(agentRun.id, steered.runId!));
+  check(steeredRun.prompt === "Look around\n\nActually STEER-ONE", "the run's prompt keeps it, for a run that starts over", steeredRun);
+  check(
+    afterSteer.messages.some((m) => m.role === "user" && m.content === "From elsewhere WAIT-OTHER" && m.runId !== steered.runId) && steeredTurn.next !== null,
+    "one from another session still waits, and goes as the next turn",
+    afterSteer.messages,
+  );
 
   // ── Another app's message and a Telegram one in one turn ───────────────────────────────────
   fake.setChat((request) =>

@@ -414,7 +414,11 @@ turned off, or an agent past its monthly limit leaves the chat saying so.
 - **Messages while it answers.** The agent answers one turn at a time per conversation; a message
   written meanwhile waits under the answer being written, marked *Queued* (up to 5, each removable
   until it goes). When the answer ends, however it ends, the waiting messages go together as its
-  next turn: one run reading them in order, each kept in the conversation as written. MCP's
+  next turn: one run reading them in order, each kept in the conversation as written. A message
+  without files, written in the app from the browser that asked, doesn't wait that long: once the
+  agent's current step ends, it reads the message before its next one and can change course, and
+  the message moves from *Queued* up to the question it joined. Messages from a chat app or a
+  connected app, and those with files, still wait for the next turn. MCP's
   `chat_with_agent` answers `status: queued` for such a message, and `get_agent_chat` lists those
   waiting.
 - **Files.** The paperclip attaches up to 3 text files to a message (CSV, TSV, TXT, Markdown, JSON,
