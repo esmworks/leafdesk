@@ -4,6 +4,9 @@
 
 ### Added
 
+- **What agents spent on a row.** A row's *Activity* starts with each agent's runs on it in the
+  last 30 days, with the tokens they used and, where the provider names a price, the cost.
+  Migration 0221.
 - **The rail shows when agents work for you.** The sidebar rail's *Agents* item shows a moving dot
   while runs you started (chats, rows you assigned, requests, mentions, schedules) wait or work;
   its tab's *Now* list shows them.

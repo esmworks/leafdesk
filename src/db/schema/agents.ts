@@ -278,6 +278,8 @@ export const agentRun = pgTable(
     index("agent_run_task_idx")
       .on(sql`(${t.source}->>'fromAgentId')`, t.createdAt)
       .where(sql`${t.source}->>'kind' = 'handoff' and ${t.source}->>'queued' = 'true'`),
+    // Runs on a row (an automation's, a request's, an assignment's): what agents spent on it (server/agents/row-work.ts).
+    index("agent_run_row_idx").on(sql`(${t.source}->>'rowId')`).where(sql`${t.source}->>'rowId' is not null`),
     // A person's own AI chat runs without an agent, and only it.
     check("agent_run_agent_check", sql`(${t.agentId} is null) = coalesce(${t.source}->>'kind' = 'assistant', false)`),
   ],

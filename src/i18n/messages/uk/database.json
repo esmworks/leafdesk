@@ -697,6 +697,9 @@
   },
   "rowActivity": {
     "title": "Активність",
+    "agentSpend": "Скільки агенти витратили на цей рядок за останні {days} днів",
+    "agentRuns": "{count, plural, one {# запуск} few {# запуски} many {# запусків} other {# запуску}}",
+    "agentTokens": "{count} токенів",
     "empty": "Активності ще немає",
     "showMore": "Показати більше",
     "someone": "Хтось",

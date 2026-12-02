@@ -697,6 +697,9 @@
   },
   "rowActivity": {
     "title": "פעילות",
+    "agentSpend": "מה סוכנים הוציאו על השורה הזו ב־{days} הימים האחרונים",
+    "agentRuns": "{count, plural, one {הרצה אחת} other {# הרצות}}",
+    "agentTokens": "{count} אסימונים",
     "empty": "אין עדיין פעילות",
     "showMore": "הצגת עוד",
     "someone": "מישהו",

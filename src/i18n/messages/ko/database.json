@@ -697,6 +697,9 @@
   },
   "rowActivity": {
     "title": "활동",
+    "agentSpend": "지난 {days}일 동안 에이전트가 이 행에 쓴 양",
+    "agentRuns": "{count, plural, other {실행 #회}}",
+    "agentTokens": "토큰 {count}개",
     "empty": "아직 활동 없음",
     "showMore": "더 보기",
     "someone": "누군가",

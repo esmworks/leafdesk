@@ -697,6 +697,9 @@
   },
   "rowActivity": {
     "title": "动态",
+    "agentSpend": "过去 {days} 天智能体在此行上的花费",
+    "agentRuns": "{count, plural, other {# 次运行}}",
+    "agentTokens": "{count} 个令牌",
     "empty": "还没有动态",
     "showMore": "显示更多",
     "someone": "有人",

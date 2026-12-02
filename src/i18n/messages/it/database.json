@@ -697,6 +697,9 @@
   },
   "rowActivity": {
     "title": "Attività",
+    "agentSpend": "Quanto hanno speso gli agenti per questa riga negli ultimi {days} giorni",
+    "agentRuns": "{count, plural, one {# esecuzione} other {# esecuzioni}}",
+    "agentTokens": "{count} token",
     "empty": "Ancora nessuna attività",
     "showMore": "Mostra altro",
     "someone": "Qualcuno",

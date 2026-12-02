@@ -1,0 +1,1 @@
+CREATE INDEX "agent_run_row_idx" ON "agent_run" USING btree (("source"->>'rowId')) WHERE "agent_run"."source"->>'rowId' is not null;

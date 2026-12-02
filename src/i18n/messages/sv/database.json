@@ -697,6 +697,9 @@
   },
   "rowActivity": {
     "title": "Aktivitet",
+    "agentSpend": "Vad agenter har förbrukat på den här raden de senaste {days} dagarna",
+    "agentRuns": "{count, plural, one {# körning} other {# körningar}}",
+    "agentTokens": "{count} tokens",
     "empty": "Ingen aktivitet än",
     "showMore": "Visa mer",
     "someone": "Någon",

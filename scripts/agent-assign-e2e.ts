@@ -6,7 +6,8 @@
  * again while that run waits, keeping or removing the name, an automation's write and AI turned off
  * start none; assigned runs keep a limit of their own, apart from the runs owners ask for. The rows'
  * cards show the agents at work on them (row-work.ts) while their runs wait or work, and the rail's
- * Agents item tells the member who assigned the row (sidebarAgents `working`).
+ * Agents item tells the member who assigned the row (sidebarAgents `working`); the row's activity
+ * tells what the agents' runs on it used (rowAgentSpend).
  * Creates its own users and workspace and deletes them afterwards.
  *
  *   pnpm tsx scripts/agent-assign-e2e.ts
@@ -35,7 +36,7 @@ type FakeChatRequest = import("@/server/ai/fake-openai").FakeChatRequest;
 const agents = await import("@/server/agents/manage");
 const { flushAgentRuns } = await import("@/server/agents/run");
 const { requestAgentRun } = await import("@/server/agents/requests");
-const { agentsOnRows } = await import("@/server/agents/row-work");
+const { agentsOnRows, rowAgentSpend } = await import("@/server/agents/row-work");
 const { MAX_REQUESTED_RUNS } = await import("@/lib/agents");
 
 const RUN = `agent-assign-e2e-${Date.now().toString(36)}`;
@@ -154,6 +155,10 @@ try {
   check(after?.status === "done", "the run does its work", { status: after?.status, code: after?.code, error: after?.error });
   check(!(await agentsOnRows(tasks.id, [row.id]))[row.id], "once it is done the card no longer shows the agent");
   check((await sidebarOf(ids.member))?.working === 0, "…nor the member's rail");
+  const spend = await rowAgentSpend(ids.member, row.id);
+  check(spend.days === 30 && spend.agents.length === 1 && spend.agents[0].name === "Builder" && spend.agents[0].runs === 1, "the row's activity tells what the agent's runs on it used", spend);
+  check((await rowAgentSpend(ids.member, other.id)).agents.length === 0, "…and nothing for a row it never worked on");
+  check((await rowAgentSpend(ids.guest, row.id)).agents.length === 0, "…and nothing to a guest, who can't open the row or use the agent");
   check(everything(fake.chats[0]).includes("Member Mert assigned you the row below") && everything(fake.chats[0]).includes("Write the release notes"), "…reading that the member assigned it the row, and the row", everything(fake.chats[0]).slice(0, 2_000));
   const [moved] = await db.select({ properties: page.properties, updatedBy: page.updatedBy }).from(page).where(eq(page.id, row.id));
   const stage = (await getProperties(tasks.id)).find((p) => p.name === "Stage");

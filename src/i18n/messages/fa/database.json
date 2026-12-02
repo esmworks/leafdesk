@@ -697,6 +697,9 @@
   },
   "rowActivity": {
     "title": "فعالیت",
+    "agentSpend": "هزینهٔ عامل‌ها برای این ردیف در {days} روز گذشته",
+    "agentRuns": "{count, plural, one {# اجرا} other {# اجرا}}",
+    "agentTokens": "{count} توکن",
     "empty": "هنوز فعالیتی وجود ندارد",
     "showMore": "نمایش بیشتر",
     "someone": "یک نفر",

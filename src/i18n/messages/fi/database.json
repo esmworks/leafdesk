@@ -697,6 +697,9 @@
   },
   "rowActivity": {
     "title": "Toiminta",
+    "agentSpend": "Mitä agentit käyttivät tähän riviin viimeisten {days} päivän aikana",
+    "agentRuns": "{count, plural, one {# ajo} other {# ajoa}}",
+    "agentTokens": "{count} tokenia",
     "empty": "Ei vielä toimintaa",
     "showMore": "Näytä lisää",
     "someone": "Joku",

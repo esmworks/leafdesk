@@ -313,7 +313,10 @@ a request's), the row's card on a board or in a gallery shows the agent with its
 *Queued*, *Waiting for approval*), and a table's or list's line shows its icon beside the title.
 Open views update as the run starts and ends. While runs you started (your chats, rows you assigned,
 requests, mentions, schedules you set) wait their turn or work, the *Agents* item of the sidebar's
-rail shows a moving dot; *Now* at the top of its tab lists them.
+rail shows a moving dot; *Now* at the top of its tab lists them. A row's *Activity* starts with what
+each agent's runs on it used while its runs are kept (30 days): runs, tokens and, where the provider
+names a price, the cost; only agents you may use are listed, and none to guests. Migration 0221
+indexes runs by their row for it.
 
 **External agents.** An outside AI agent (Claude Code, Cursor, any MCP client) can be a teammate that
 never runs inside Leafdesk. *Settings → Agents → New external agent* makes one: a name and icon like

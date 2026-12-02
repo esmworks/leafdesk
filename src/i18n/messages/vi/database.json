@@ -697,6 +697,9 @@
   },
   "rowActivity": {
     "title": "Hoạt động",
+    "agentSpend": "Mức các tác tử đã dùng cho dòng này trong {days} ngày qua",
+    "agentRuns": "{count, plural, other {# lần chạy}}",
+    "agentTokens": "{count} token",
     "empty": "Chưa có hoạt động nào",
     "showMore": "Hiện thêm",
     "someone": "Ai đó",

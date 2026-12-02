@@ -697,6 +697,9 @@
   },
   "rowActivity": {
     "title": "النشاط",
+    "agentSpend": "ما أنفقه الوكلاء على هذا الصف في آخر {days} يومًا",
+    "agentRuns": "{count, plural, one {تشغيل واحد} two {تشغيلان} few {# تشغيلات} many {# تشغيلًا} other {# تشغيل}}",
+    "agentTokens": "{count} رمز",
     "empty": "لا نشاط بعد",
     "showMore": "عرض المزيد",
     "someone": "شخص ما",

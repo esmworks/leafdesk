@@ -697,6 +697,9 @@
   },
   "rowActivity": {
     "title": "Aktivitas",
+    "agentSpend": "Yang dihabiskan agen untuk baris ini dalam {days} hari terakhir",
+    "agentRuns": "{count, plural, other {# eksekusi}}",
+    "agentTokens": "{count} token",
     "empty": "Belum ada aktivitas",
     "showMore": "Tampilkan lebih banyak",
     "someone": "Seseorang",

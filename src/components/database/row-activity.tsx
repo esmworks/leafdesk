@@ -1,11 +1,13 @@
 "use client";
 
 import { IconGlyph } from "@/components/builtin-icon";
-import { ChevronDown, ChevronRight, FileText, Sparkles } from "lucide-react";
+import { Bot, ChevronDown, ChevronRight, FileText, Sparkles } from "lucide-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { loadRowActivityAction } from "@/app/actions/databases";
+import { read } from "@/components/read";
 import { cn } from "@/components/ui";
+import type { RowAgentSpend } from "@/lib/row-agents";
 import { pageLabel } from "@/lib/labels";
 import { UserAvatar } from "@/components/user-avatar";
 import { MAX_ACTIVITY_PAGE, type ActivityValue } from "@/lib/row-activity";
@@ -88,6 +90,19 @@ export function RowActivity({ rowId, signal }: { rowId: string; signal: number }
     if (open) void load(0, Math.max(PAGE, shown.current));
   }, [open, signal, load]);
 
+  // What agents' runs on the row spent, read with the entries.
+  const [spend, setSpend] = useState<{ days: number; agents: RowAgentSpend[] } | null>(null);
+  useEffect(() => {
+    if (!open) return;
+    let current = true;
+    read("rowAgentSpend", rowId)
+      .then((res) => current && res.ok && setSpend(res.data))
+      .catch(() => {});
+    return () => {
+      current = false;
+    };
+  }, [open, signal, rowId]);
+
   const toggle = () => {
     setOpen((v) => {
       saveOpen(!v);
@@ -108,6 +123,7 @@ export function RowActivity({ rowId, signal }: { rowId: string; signal: number }
       </button>
       {open && (
         <div className="mt-1 px-1">
+          {spend && spend.agents.length > 0 && <AgentSpend days={spend.days} agents={spend.agents} />}
           {entries === null ? (
             error ? (
               <p className="text-xs text-danger">{error}</p>
@@ -298,4 +314,33 @@ export function Value({ value }: { value: ActivityValue | null }) {
     case "checklist":
       return <span className={strong}>{t("checklist", { done: value.done, total: value.total })}</span>;
   }
+}
+
+/** What each agent's runs on the row used, kept as long as its runs are (the last `days`). */
+function AgentSpend({ days, agents }: { days: number; agents: RowAgentSpend[] }) {
+  const t = useTranslations("database.rowActivity");
+  const format = useFormatter();
+  return (
+    <div className="mb-3">
+      <p className="mb-1 text-xs text-fg-muted">{t("agentSpend", { days })}</p>
+      <ul className="flex flex-col gap-1">
+        {agents.map((a) => (
+          <li key={a.userId} className="flex min-w-0 items-center gap-1.5 text-sm">
+            {a.icon ? <IconGlyph icon={a.icon} className="shrink-0" /> : <Bot className="size-4 shrink-0 text-fg-muted" aria-hidden />}
+            <span className="min-w-0 truncate text-fg">{a.name}</span>
+            <span className="shrink-0 text-xs text-fg-muted">
+              {[
+                t("agentRuns", { count: a.runs }),
+                t("agentTokens", { count: format.number(a.inputTokens + a.outputTokens, { notation: "compact" }) }),
+                // Some providers name no price: then only tokens are known.
+                a.costUsd > 0 && format.number(a.costUsd, { style: "currency", currency: "USD", maximumFractionDigits: a.costUsd < 1 ? 3 : 2 }),
+              ]
+                .filter(Boolean)
+                .join(" · ")}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
 }

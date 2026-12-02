@@ -697,6 +697,9 @@
   },
   "rowActivity": {
     "title": "Etkinlik",
+    "agentSpend": "Ajanların son {days} günde bu satıra harcadığı",
+    "agentRuns": "{count, plural, other {# çalışma}}",
+    "agentTokens": "{count} token",
     "empty": "Henüz etkinlik yok",
     "showMore": "Daha fazla göster",
     "someone": "Biri",

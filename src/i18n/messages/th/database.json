@@ -697,6 +697,9 @@
   },
   "rowActivity": {
     "title": "กิจกรรม",
+    "agentSpend": "สิ่งที่เอเจนต์ใช้กับแถวนี้ใน {days} วันที่ผ่านมา",
+    "agentRuns": "{count, plural, other {# ครั้ง}}",
+    "agentTokens": "{count} โทเค็น",
     "empty": "ยังไม่มีกิจกรรม",
     "showMore": "แสดงเพิ่มเติม",
     "someone": "บางคน",

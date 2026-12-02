@@ -697,6 +697,9 @@
   },
   "rowActivity": {
     "title": "Activiteit",
+    "agentSpend": "Wat agents de afgelopen {days} dagen aan deze rij hebben besteed",
+    "agentRuns": "{count, plural, one {# run} other {# runs}}",
+    "agentTokens": "{count} tokens",
     "empty": "Nog geen activiteit",
     "showMore": "Meer tonen",
     "someone": "Iemand",

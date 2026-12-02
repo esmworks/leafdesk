@@ -35,7 +35,7 @@ import * as pages from "@/server/pages";
 import * as templates from "@/server/templates";
 import { requireUserId } from "@/server/session";
 import { completeSprint, getSprints, setSprints } from "@/server/sprints";
-import { agentsOnRows } from "@/server/agents/row-work";
+import { agentsOnRows, rowAgentSpend } from "@/server/agents/row-work";
 
 export type ActionResult<T> = { ok: true; data: T } | { ok: false; error: string };
 
@@ -111,6 +111,11 @@ export async function loadRowAction(rowId: string) {
     ]);
     return { ...row, ...management, ai: { enabled: ai.enabled, states: ai.states[rowId] ?? {} } };
   });
+}
+
+/** What agents' runs on the row spent, for its activity (see server/agents/row-work rowAgentSpend). */
+export async function rowAgentSpendAction(rowId: string) {
+  return run((userId) => rowAgentSpend(userId, String(rowId)));
 }
 
 /** A page of the row's activity, newest first (see server/row-activity-feed). */

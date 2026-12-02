@@ -697,6 +697,9 @@
   },
   "rowActivity": {
     "title": "アクティビティ",
+    "agentSpend": "過去{days}日間にエージェントがこの行に使った量",
+    "agentRuns": "{count, plural, other {#回の実行}}",
+    "agentTokens": "{count}トークン",
     "empty": "アクティビティはまだありません",
     "showMore": "さらに表示",
     "someone": "誰か",

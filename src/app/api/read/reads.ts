@@ -7,7 +7,7 @@ import { ownConnectedAppsAction } from "@/app/actions/external-agents";
 import { agentActivityAction, agentChainsAction, agentCreationAction, agentFeedbackSummaryAction, agentMailboxesAction, agentTestsAction, listAgentVersionsAction, pendingAgentLimitRequestAction, sidebarAgentsAction } from "@/app/actions/agents";
 import { getJsonSyncAction } from "@/app/actions/json-sync";
 import { getConversationAction, listConversationsAction } from "@/app/actions/ai";
-import { listDatabasesAction, loadDatabaseAction, loadRowAction } from "@/app/actions/databases";
+import { listDatabasesAction, loadDatabaseAction, loadRowAction, rowAgentSpendAction } from "@/app/actions/databases";
 import { getThreadAction, listMailboxesAction, listThreadsAction, openDraftAction, openMailboxAction, prefetchBodiesAction, readBodyAction, refreshFolderAction, sendStatusAction, suggestAddressesAction } from "@/app/actions/mail";
 import { suggestSkillsAction } from "@/app/actions/skills";
 import { sidebarMeetingsAction } from "@/app/actions/meetings";
@@ -81,6 +81,7 @@ export const READS = {
   suggestSkills: suggestSkillsAction,
   loadDatabase: loadDatabaseAction,
   loadRow: loadRowAction,
+  rowAgentSpend: rowAgentSpendAction,
   listDatabases: listDatabasesAction,
   agentChatInfo: agentChatInfoAction,
   agentThread: agentThreadAction,

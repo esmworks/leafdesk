@@ -697,6 +697,9 @@
   },
   "rowActivity": {
     "title": "Активность",
+    "agentSpend": "Сколько агенты потратили на эту строку за последние {days} дней",
+    "agentRuns": "{count, plural, one {# запуск} few {# запуска} many {# запусков} other {# запуска}}",
+    "agentTokens": "{count} токенов",
     "empty": "Активности пока нет",
     "showMore": "Показать ещё",
     "someone": "Кто-то",

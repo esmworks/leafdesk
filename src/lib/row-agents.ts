@@ -29,3 +29,6 @@ export function rowAgents(runs: { userId: string; name: string; icon: string | n
   }
   return [...byAgent.values()].sort((a, b) => RANK[a.state] - RANK[b.state] || a.name.localeCompare(b.name));
 }
+
+/** What one agent's runs on a row used (server/agents/row-work.ts rowAgentSpend). */
+export type RowAgentSpend = { userId: string; name: string; icon: string | null; runs: number; inputTokens: number; outputTokens: number; costUsd: number };

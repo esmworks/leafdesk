@@ -697,6 +697,9 @@
   },
   "rowActivity": {
     "title": "Aktivitet",
+    "agentSpend": "Hvad agenter har brugt på denne række de sidste {days} dage",
+    "agentRuns": "{count, plural, one {# kørsel} other {# kørsler}}",
+    "agentTokens": "{count} tokens",
     "empty": "Ingen aktivitet endnu",
     "showMore": "Vis mere",
     "someone": "Nogen",
