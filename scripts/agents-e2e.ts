@@ -402,7 +402,11 @@ try {
   const props = await getProperties(tickets.id);
   const seen = await getPeople(ids.owner, props);
   const asEditor = seen.find((p) => p.id === botId);
-  check(asEditor?.isAgent === true && asEditor.agentIcon === "🧭" && !asEditor.active && asEditor.email === null, "a row it last edited names it as an agent, never offered as a person", asEditor);
+  check(
+    asEditor?.isAgent === true && asEditor.agentIcon === "🧭" && asEditor.active && asEditor.email === null,
+    "a row it last edited names it as an agent, offered to its owner as one to assign rows to, never as a person",
+    asEditor,
+  );
   const [author] = await commentUsers(ids.owner, ticket.id, [botId]);
   check(author?.isAgent === true && author.username === "Ticket triager" && author.agentIcon === "🧭", "its comments show it as an agent", author);
   const sharing = await listPagePermissions(ids.owner, tickets.id);

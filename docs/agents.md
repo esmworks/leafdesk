@@ -297,9 +297,10 @@ channel (`channel` in `list_agent_runs` and the REST API; the channel's name onl
 see it), end as `messageGone` when the message or its thread is deleted by then, and what they
 read and answered shows to the member who asked alone, not in their chat with the agent.
 
-**Assigning rows.** A person property of a database offers the workspace's agents you may use
-beside people (an agent that works only through its manager, only to those who may edit it; none
-to guests). Naming one in a row assigns the row to it: a run of the agent starts on that row as if
+**Assigning rows.** A person property of a database offers the workspace's agents you may edit
+beside people (none to guests): only those who may edit an agent ask it for runs, so share it at
+*Can edit* with the people who should hand it rows. An outside agent is offered to anyone it is
+shared with. Naming one in a row assigns the row to it: a run of the agent starts on that row as if
 you had asked for it (`via` `assigned` in its runs), held to your access as well as the agent's, and
 the agent may change the row and comment on it like any row's run. Only your own edit starts one:
 an agent's, an automation's or a sync's write naming it starts nothing, a name kept or taken off

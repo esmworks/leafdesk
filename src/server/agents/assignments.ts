@@ -1,7 +1,8 @@
 /**
  * Assigning a row to an agent: a member who names one of the workspace's agents in a row's person
- * property (agents they may use, offered there beside people: external-people.ts) queues a run of
- * it on that row, as if they had asked for it (source `request`, via `assigned`, held to their
+ * property (agents they may edit, as only they ask an agent for runs; offered there beside people:
+ * external-people.ts) queues a run of it on that row, as if they had asked for it (source
+ * `request`, via `assigned`, held to their
  * access as well as the agent's; lib/agent-assignments.ts gives its task). The agent works like a
  * teammate the row was given to: it may change the row and comment on it.
  *
@@ -57,8 +58,6 @@ async function start(actorId: string, databaseId: string, properties: PersonProp
       name: workspaceAgent.name,
       workspaceId: workspaceAgent.workspaceId,
       monthlyTokenLimit: workspaceAgent.monthlyTokenLimit,
-      reportsTo: workspaceAgent.reportsTo,
-      viaManagerOnly: workspaceAgent.viaManagerOnly,
     })
     .from(workspaceAgent)
     .where(
@@ -76,12 +75,9 @@ async function start(actorId: string, databaseId: string, properties: PersonProp
   const membership = await findMembership(actorId, workspaceId);
   if (!membership || isGuest(membership.role)) return;
   const levels = await agentLevels(actorId, workspaceId, agents.map((a) => a.id), membership.role);
-  // As the comments' @ menu offers them (mentions.ts): one that works only through its manager is
-  // assigned only by those who may edit it.
-  const mayAssign = (a: (typeof agents)[number]) => {
-    const level = levels.get(a.id) ?? "none";
-    return level !== "none" && !(a.viaManagerOnly && a.reportsTo && !hasAgentLevel(level, "edit"));
-  };
+  // Only those who may edit an agent ask it for runs (run.ts holds the run to that), as the person
+  // property offers it (external-people.ts).
+  const mayAssign = (a: (typeof agents)[number]) => hasAgentLevel(levels.get(a.id) ?? "none", "edit");
   const byUser = new Map(agents.filter((a) => a.workspaceId === workspaceId && mayAssign(a)).map((a) => [a.userId, a]));
   const wanted = named.filter((n) => byUser.has(n.userId)).slice(0, MAX_ASSIGNED_STARTS);
   if (!wanted.length || !(await aiAvailable(workspaceId))) return;

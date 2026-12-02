@@ -35,6 +35,7 @@ const { startFakeOpenAi, textOf } = await import("@/server/ai/fake-openai");
 type FakeChatRequest = import("@/server/ai/fake-openai").FakeChatRequest;
 const agents = await import("@/server/agents/manage");
 const { flushAgentRuns } = await import("@/server/agents/run");
+const { setAgentShare } = await import("@/server/agents/sharing");
 const { requestAgentRun } = await import("@/server/agents/requests");
 const { agentsOnRows, rowAgentSpend } = await import("@/server/agents/row-work");
 const { MAX_REQUESTED_RUNS } = await import("@/lib/agents");
@@ -103,6 +104,14 @@ try {
   await agents.updateAgent(ids.owner, paused.id, { enabled: false });
 
   // ── Offered beside people ─────────────────────────────────────────────────────────────────────
+  // Every member may talk to a new agent, but only those who may edit it ask it for runs.
+  check(!(await getPeople(ids.member, await getProperties(tasks.id))).some((p) => p.id === builder.userId), "an agent the member may only talk to isn't offered to them");
+  const unasked = await rejects(async () => {
+    const [row] = await createRows(ids.member, tasks.id, [{ title: "Not theirs to give" }]);
+    await updateRowProperties(ids.member, row.id, { [assignee.id]: [builder.userId] });
+  });
+  check(unasked?.code === "invalidPerson", "…nor can they name it", unasked?.message);
+  await setAgentShare(ids.owner, builder.id, { kind: "person", userId: ids.member }, "edit");
   const people = await getPeople(ids.member, await getProperties(tasks.id));
   const offered = people.find((p) => p.id === builder.userId);
   check(offered?.isAgent === true && offered.agentIcon === "🛠️" && offered.active, "a person property offers the workspace's agent beside people, marked as an agent", people);

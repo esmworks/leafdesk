@@ -3,8 +3,10 @@
  * though their users aren't people (workspacePeople leaves agents out). Naming one of the
  * workspace's own agents starts its run on the row (assignments.ts); an outside agent (kind
  * `external`, see external.ts) reads the rows assigned to it itself. Offered, and accepted in a
- * value, only to someone who may use the agent (any level on it, as its @ mention in comments is;
- * one that works only through its manager, to those who may edit it), never to guests.
+ * value, never to guests: one of the workspace's own agents only to those who may edit it, since
+ * naming it asks it for a run (only they do, run.ts); an outside agent to anyone who may use it
+ * (any level on it, as its @ mention in comments is; one that works only through its manager, to
+ * those who may edit it).
  */
 import { and, asc, eq, isNull } from "drizzle-orm";
 import { db } from "@/db";
@@ -19,6 +21,7 @@ export async function agentPeople(userId: string, workspaceId: string): Promise<
   const rows = await db
     .select({
       agentId: workspaceAgent.id,
+      kind: workspaceAgent.kind,
       id: workspaceAgent.userId,
       name: workspaceAgent.name,
       icon: workspaceAgent.icon,
@@ -33,6 +36,7 @@ export async function agentPeople(userId: string, workspaceId: string): Promise<
   return rows
     .filter((r) => {
       const level = levels.get(r.agentId) ?? "none";
+      if (r.kind === "internal") return hasAgentLevel(level, "edit");
       return level !== "none" && !(r.viaManagerOnly && r.reportsTo && !hasAgentLevel(level, "edit"));
     })
     .map(({ id, name, icon }) => ({ id, name, icon }));
