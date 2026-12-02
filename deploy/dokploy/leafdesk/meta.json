@@ -1,7 +1,7 @@
 {
   "id": "leafdesk",
   "name": "Leafdesk",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "Leafdesk is an open source workspace of pages and databases with real-time collaborative editing, AI chat and agents, an MCP server and a REST API.",
   "links": {
     "github": "https://github.com/esmworks/leafdesk",

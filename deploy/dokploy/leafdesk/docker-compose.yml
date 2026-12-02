@@ -1,6 +1,6 @@
 services:
   leafdesk:
-    image: ghcr.io/esmworks/leafdesk:0.9.0
+    image: ghcr.io/esmworks/leafdesk:0.10.0
     restart: unless-stopped
     depends_on:
       db:

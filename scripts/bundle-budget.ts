@@ -16,7 +16,8 @@ import { gzipSync } from "node:zlib";
  *   page or database (about 768 kB, the editor and the table view among it), then Settings (about
  *   470 kB) and the workspace's other routes (about 365 kB).
  * - `firstLoadShared`: every chunk any route loads first, together (about 1172 kB); it grows when
- *   code moves into first loads, even into a route the largest doesn't show. Of that, about 80 kB
+ *   code moves into first loads, even into a route the largest doesn't show (the desktop app's
+ *   `/quick-task` window, the New task form on a route of its own, about 35 kB). Of that, about 80 kB
  *   are what pages and databases do on their own: views' color rules, the "Available offline"
  *   switch, the meeting block's editor spec, reactions and the discussions panel, form
  *   conditions, place values and new chat cards, then suggested edits' pending count, the
@@ -206,7 +207,7 @@ import { gzipSync } from "node:zlib";
  * the messages store's restoring and keeping, and its read marks waiting for the server's answer,
  * run as it starts: about 1 kB to all first loads together, which stood at its budget: it rose 1 kB.
  */
-const BUDGET = { routeFirstLoad: 804, firstLoadShared: 1301, onDemandChunk: 450 };
+const BUDGET = { routeFirstLoad: 804, firstLoadShared: 1345, onDemandChunk: 450 };
 
 const NEXT = ".next";
 const kB = (bytes: number) => bytes / 1024;

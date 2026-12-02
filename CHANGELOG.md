@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+## 0.10.0 — 2026-12-03
+
+### Upgrading from 0.9.0
+
+- **Back up the database first.** Migrations 0216 to 0221 run automatically when the container
+  starts (from source, run `pnpm db:migrate`). They count a synced database's failed runs, add
+  agent run ratings, tests and draft instructions, notices and calendar events for planned time,
+  the indexes decision cards in team messages read, and an index for agents' runs on rows.
+- **New optional settings.** Ship cards in team messages read private repositories' pull requests
+  with `GITHUB_TOKEN`; `SHIP_CARD_CHECKS=off` stops asking GitHub. Download the new
+  `docker-compose.yml` to set them with Compose; otherwise `docker-compose.yml` and `.env` stay as
+  they are.
+- **Assigning rows to agents.** A person property now offers the workspace's agents to those who
+  may edit them; share an agent at *Can edit* with the people who should hand it rows.
+
 ### Added
 
 - **What agents spent on a row.** A row's *Activity* starts with each agent's runs on it in the
