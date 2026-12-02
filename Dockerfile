@@ -16,12 +16,19 @@ FROM deps AS build
 COPY . .
 # Placeholders so modules that read env at import time load during `next build`; nothing connects
 # (Better Auth, which queries the database when it is set up, is created on first use: lib/auth.ts).
-RUN DATABASE_URL=postgres://build:build@localhost:5432/build BETTER_AUTH_SECRET=build-only-placeholder-not-used-at-runtime-000000 pnpm build
+# LEAFDESK_IMAGE_BUILD keeps Turbopack's build cache off disk (next.config.ts): no build here reads
+# it again. The server's source maps (over a gigabyte) and file traces go too, as in the desktop
+# app's build (desktop/scripts/bundle-server.ts); stack traces then name the built chunks.
+RUN DATABASE_URL=postgres://build:build@localhost:5432/build BETTER_AUTH_SECRET=build-only-placeholder-not-used-at-runtime-000000 LEAFDESK_IMAGE_BUILD=1 pnpm build \
+  && rm -rf .next/cache \
+  && find .next/server \( -name '*.map' -o -name '*.nft.json' \) -delete
 
 FROM base AS runner
 ENV NODE_ENV=production HOSTNAME=0.0.0.0 PORT=3000 PATH=/app/node_modules/.bin:$PATH
-# Chinese, Japanese and Korean letters for PDFs made on the server (server/pdf.ts).
-RUN apt-get update && apt-get install -y --no-install-recommends fonts-noto-cjk && rm -rf /var/lib/apt/lists/*
+# Chinese, Japanese and Korean letters for PDFs made on the server (server/pdf.ts), which reads
+# only the sans-serif faces.
+RUN apt-get update && apt-get install -y --no-install-recommends fonts-noto-cjk && rm -rf /var/lib/apt/lists/* \
+  && rm -f /usr/share/fonts/opentype/noto/NotoSerifCJK*
 COPY --from=prod-deps /app/node_modules ./node_modules
 COPY --from=build --chown=node:node /app/.next ./.next
 COPY next.config.ts tsconfig.json server.ts ./

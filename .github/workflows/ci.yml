@@ -773,7 +773,7 @@ jobs:
   docker:
     name: Docker image
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
@@ -781,5 +781,38 @@ jobs:
         with:
           context: .
           push: false
+          load: true
+          tags: leafdesk:ci
           cache-from: type=gha,scope=ci
           cache-to: type=gha,scope=ci,mode=max
+
+      # Every self-hosted install downloads the whole image. Raise the limit only on purpose, in
+      # the same commit.
+      - name: Image size
+        run: |
+          size=$(docker image inspect leafdesk:ci --format '{{.Size}}')
+          limit=$((2500 * 1000 * 1000))
+          echo "Image: $((size / 1000 / 1000)) MB (limit $((limit / 1000 / 1000)) MB)"
+          docker history leafdesk:ci --format '{{.Size}}\t{{.CreatedBy}}' | cut -c1-150 | head -20
+          if [ "$size" -gt "$limit" ]; then echo "::error::The image is $((size / 1000 / 1000)) MB, over its limit"; exit 1; fi
+
+      # The image as a self-hosted install runs it: migrations, then the server, a sign-up.
+      - name: Image starts
+        run: |
+          docker network create leafdesk
+          docker run -d --name db --network leafdesk -e POSTGRES_USER=leafdesk -e POSTGRES_PASSWORD=leafdesk -e POSTGRES_DB=leafdesk postgres:18-alpine
+          until docker exec db pg_isready -U leafdesk -h 127.0.0.1 >/dev/null 2>&1; do sleep 1; done
+          docker run -d --name app --network leafdesk -p 3000:3000 \
+            -e DATABASE_URL=postgres://leafdesk:leafdesk@db:5432/leafdesk \
+            -e BETTER_AUTH_SECRET=ci-only-secret-that-protects-nothing-000000000000 \
+            -e APP_URL=http://localhost:3000 leafdesk:ci
+          for i in $(seq 1 90); do
+            curl -sf http://localhost:3000/api/health/ready >/dev/null && break
+            if [ "$i" = 90 ]; then docker logs app | tail -50; exit 1; fi
+            sleep 2
+          done
+          curl -sf -o /dev/null http://localhost:3000/sign-up
+          curl -sf -o /dev/null -H 'content-type: application/json' -H 'origin: http://localhost:3000' \
+            -d '{"email":"image@example.test","password":"image-check-password-0000","name":"Image"}' \
+            http://localhost:3000/api/auth/sign-up/email
+          docker logs app 2>&1 | tail -5
