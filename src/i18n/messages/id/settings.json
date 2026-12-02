@@ -693,6 +693,7 @@
       "rowHidden": "Baris yang tidak dapat Anda buka",
       "took": "memakan waktu {time}",
       "requestedBy": "diminta oleh {name} ({via, select, api {API} other {asisten AI}})",
+      "assignedBy": "ditugaskan pada baris oleh {name}",
       "scheduledBy": "dijadwalkan oleh {name}",
       "model": "model: {model}",
       "fromSchedule": "Menurut jadwal",

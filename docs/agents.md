@@ -297,12 +297,23 @@ channel (`channel` in `list_agent_runs` and the REST API; the channel's name onl
 see it), end as `messageGone` when the message or its thread is deleted by then, and what they
 read and answered shows to the member who asked alone, not in their chat with the agent.
 
+**Assigning rows.** A person property of a database offers the workspace's agents you may use
+beside people (an agent that works only through its manager, only to those who may edit it; none
+to guests). Naming one in a row assigns the row to it: a run of the agent starts on that row as if
+you had asked for it (`via` `assigned` in its runs), held to your access as well as the agent's, and
+the agent may change the row and comment on it like any row's run. Only your own edit starts one:
+an agent's, an automation's or a sync's write naming it starts nothing, a name kept or taken off
+starts nothing, and naming it again while its run on the row still waits or works starts no
+second. A paused or archived agent, AI turned off for the workspace, the agent's month used up or
+20 of its assigned runs already waiting start nothing either; assign it again later to ask anew.
+Assigned runs don't count toward the 5 runs owners may have waiting.
+
 **External agents.** An outside AI agent (Claude Code, Cursor, any MCP client) can be a teammate that
 never runs inside Leafdesk. *Settings → Agents → New external agent* makes one: a name and icon like
 any agent, with its own user, shared with the workspace at *interact* and with you at full access,
 and how it is reached, either one of *your own* connected apps (*Settings → Connected apps*, bound
 to the app and to you) or a token of its own, shown once. Put it in a person property of a database
-or mention it in a page or a comment, as with any agent; nothing starts, because Leafdesk has no run
+or mention it in a page or a comment, as with any agent; nothing starts here, because Leafdesk has no run
 to start. The outside agent reads its work with two tools, `list_assigned_work` (rows whose person
 properties name it and mentions of it not yet handled, with each row's status options) and
 `update_assigned_work` (set a row's status, comment as the agent, mark a mention handled). They are

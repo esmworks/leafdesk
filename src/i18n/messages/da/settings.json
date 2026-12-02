@@ -693,6 +693,7 @@
       "rowHidden": "En række, du ikke kan åbne",
       "took": "tog {time}",
       "requestedBy": "bedt om af {name} ({via, select, api {API} other {AI-assistent}})",
+      "assignedBy": "tildelt en række af {name}",
       "scheduledBy": "planlagt af {name}",
       "model": "model: {model}",
       "fromSchedule": "Efter en tidsplan",

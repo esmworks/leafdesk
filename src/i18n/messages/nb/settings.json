@@ -693,6 +693,7 @@
       "rowHidden": "En rad du ikke kan åpne",
       "took": "tok {time}",
       "requestedBy": "bedt om av {name} ({via, select, api {API} other {KI-assistent}})",
+      "assignedBy": "tildelt en rad av {name}",
       "scheduledBy": "planlagt av {name}",
       "model": "modell: {model}",
       "fromSchedule": "Etter tidsplan",

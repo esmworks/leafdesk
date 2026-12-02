@@ -693,6 +693,7 @@
       "rowHidden": "你无法打开的某一行",
       "took": "用时 {time}",
       "requestedBy": "由 {name} 请求（{via, select, api {API} other {AI 助手}}）",
+      "assignedBy": "{name}分配了一行",
       "scheduledBy": "由 {name} 设定计划",
       "model": "模型：{model}",
       "fromSchedule": "按计划",

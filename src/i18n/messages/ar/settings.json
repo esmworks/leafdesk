@@ -693,6 +693,7 @@
       "rowHidden": "صف لا يمكنك فتحه",
       "took": "استغرق {time}",
       "requestedBy": "طلبه {name} ({via, select, api {API} other {مساعد الذكاء الاصطناعي}})",
+      "assignedBy": "أسند إليه {name} صفًا",
       "scheduledBy": "جدوله {name}",
       "model": "النموذج: {model}",
       "fromSchedule": "وفق جدول زمني",

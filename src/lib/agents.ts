@@ -143,8 +143,11 @@ export type AgentRowChanges = (typeof AGENT_ROW_CHANGES)[number];
 export const isAgentRowChanges = (value: unknown): value is AgentRowChanges =>
   typeof value === "string" && (AGENT_ROW_CHANGES as readonly string[]).includes(value);
 
-/** Where an owner asked for a run: the REST API or an MCP client. */
-export const AGENT_RUN_VIAS = ["api", "mcp"] as const;
+/**
+ * Where a run was asked for: an owner over the REST API or an MCP client, or a member who assigned
+ * a row to the agent in a person property (server/agents/assignments.ts).
+ */
+export const AGENT_RUN_VIAS = ["api", "mcp", "assigned"] as const;
 export type AgentRunVia = (typeof AGENT_RUN_VIAS)[number];
 
 /**

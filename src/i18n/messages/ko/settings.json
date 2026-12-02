@@ -693,6 +693,7 @@
       "rowHidden": "열 수 없는 행",
       "took": "{time} 소요",
       "requestedBy": "{name} 요청({via, select, api {API} other {AI 어시스턴트}})",
+      "assignedBy": "{name}님이 행을 맡김",
       "scheduledBy": "{name}이(가) 예약함",
       "model": "모델: {model}",
       "fromSchedule": "일정에 따라",

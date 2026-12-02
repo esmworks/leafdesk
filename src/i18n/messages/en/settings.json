@@ -693,6 +693,7 @@
       "rowHidden": "A row you can’t open",
       "took": "took {time}",
       "requestedBy": "asked by {name} ({via, select, api {API} other {AI assistant}})",
+      "assignedBy": "assigned a row by {name}",
       "scheduledBy": "scheduled by {name}",
       "model": "model: {model}",
       "fromSchedule": "On a schedule",

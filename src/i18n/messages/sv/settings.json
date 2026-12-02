@@ -693,6 +693,7 @@
       "rowHidden": "En rad som du inte kan öppna",
       "took": "tog {time}",
       "requestedBy": "begärd av {name} ({via, select, api {API} other {AI-assistent}})",
+      "assignedBy": "tilldelad en rad av {name}",
       "scheduledBy": "schemalagd av {name}",
       "model": "modell: {model}",
       "fromSchedule": "Enligt schema",

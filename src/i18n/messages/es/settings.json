@@ -693,6 +693,7 @@
       "rowHidden": "Una fila que no puedes abrir",
       "took": "tardó {time}",
       "requestedBy": "pedida por {name} ({via, select, api {API} other {asistente de IA}})",
+      "assignedBy": "{name} le asignó una fila",
       "scheduledBy": "programada por {name}",
       "model": "modelo: {model}",
       "fromSchedule": "Programada",

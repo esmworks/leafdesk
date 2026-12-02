@@ -693,6 +693,7 @@
       "rowHidden": "Một hàng bạn không mở được",
       "took": "mất {time}",
       "requestedBy": "do {name} yêu cầu ({via, select, api {API} other {trợ lý AI}})",
+      "assignedBy": "{name} giao một dòng",
       "scheduledBy": "được {name} đặt lịch",
       "model": "mô hình: {model}",
       "fromSchedule": "Theo lịch",

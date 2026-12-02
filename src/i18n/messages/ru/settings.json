@@ -693,6 +693,7 @@
       "rowHidden": "Строка, которую вы не можете открыть",
       "took": "заняло {time}",
       "requestedBy": "по запросу: {name} ({via, select, api {API} other {ИИ-ассистент}})",
+      "assignedBy": "{name} назначил(а) строку",
       "scheduledBy": "расписание: {name}",
       "model": "модель: {model}",
       "fromSchedule": "По расписанию",

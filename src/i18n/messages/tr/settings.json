@@ -693,6 +693,7 @@
       "rowHidden": "Açamadığınız bir satır",
       "took": "{time} sürdü",
       "requestedBy": "{name} istedi ({via, select, api {API} other {yapay zekâ asistanı}})",
+      "assignedBy": "{name} bir satır atadı",
       "scheduledBy": "zamanlayan: {name}",
       "model": "model: {model}",
       "fromSchedule": "Zamanlamayla",

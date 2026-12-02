@@ -693,6 +693,7 @@
       "rowHidden": "ردیفی که نمی‌توانید باز کنید",
       "took": "{time} طول کشید",
       "requestedBy": "درخواست‌شده توسط {name} ({via, select, api {API} other {دستیار هوش مصنوعی}})",
+      "assignedBy": "{name} یک ردیف به آن سپرد",
       "scheduledBy": "زمان‌بندی‌شده توسط {name}",
       "model": "مدل: {model}",
       "fromSchedule": "طبق زمان‌بندی",

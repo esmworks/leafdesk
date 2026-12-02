@@ -693,6 +693,7 @@
       "rowHidden": "Een rij die je niet kunt openen",
       "took": "duurde {time}",
       "requestedBy": "gevraagd door {name} ({via, select, api {API} other {AI-assistent}})",
+      "assignedBy": "rij toegewezen door {name}",
       "scheduledBy": "gepland door {name}",
       "model": "model: {model}",
       "fromSchedule": "Volgens een planning",

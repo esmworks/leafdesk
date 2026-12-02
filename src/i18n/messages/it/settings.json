@@ -693,6 +693,7 @@
       "rowHidden": "Una riga che non puoi aprire",
       "took": "ha impiegato {time}",
       "requestedBy": "richiesta da {name} ({via, select, api {API} other {assistente IA}})",
+      "assignedBy": "riga assegnata da {name}",
       "scheduledBy": "pianificata da {name}",
       "model": "modello: {model}",
       "fromSchedule": "Pianificata",

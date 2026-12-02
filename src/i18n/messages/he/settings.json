@@ -693,6 +693,7 @@
       "rowHidden": "שורה שאין לך גישה אליה",
       "took": "נמשכה {time}",
       "requestedBy": "התבקשה על ידי {name} ({via, select, api {API} other {עוזר AI}})",
+      "assignedBy": "{name} הקצה לו שורה",
       "scheduledBy": "תוזמנה על ידי {name}",
       "model": "מודל: {model}",
       "fromSchedule": "לפי תזמון",

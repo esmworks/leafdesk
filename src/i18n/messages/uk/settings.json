@@ -693,6 +693,7 @@
       "rowHidden": "Рядок, який ви не можете відкрити",
       "took": "тривав {time}",
       "requestedBy": "на запит {name} ({via, select, api {API} other {асистент ШІ}})",
+      "assignedBy": "{name} призначив(-ла) рядок",
       "scheduledBy": "заплановано: {name}",
       "model": "модель: {model}",
       "fromSchedule": "За розкладом",

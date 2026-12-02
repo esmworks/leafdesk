@@ -105,8 +105,11 @@ export async function handoffEventText(source: HandoffSource) {
   return `The agent "${from?.name ?? "?"}" of this workspace ${reads}. Its task for you is below.`;
 }
 
-/** Runs that count toward an agent's MAX_REQUESTED_RUNS: asked for by owners, or given it as tasks by other agents. */
-export const requestedRuns = sql`(${agentRun.source}->>'kind' = 'request' or (${agentRun.source}->>'kind' = 'handoff' and ${agentRun.source}->>'queued' = 'true'))`;
+/**
+ * Runs that count toward an agent's MAX_REQUESTED_RUNS: asked for by owners, or given it as tasks
+ * by other agents. Rows assigned to it count toward a limit of their own (assignments.ts).
+ */
+export const requestedRuns = sql`((${agentRun.source}->>'kind' = 'request' and ${agentRun.source}->>'via' <> 'assigned') or (${agentRun.source}->>'kind' = 'handoff' and ${agentRun.source}->>'queued' = 'true'))`;
 
 // ----------------------------------------------------------------------------- asker's side
 

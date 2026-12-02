@@ -796,7 +796,8 @@ function RunItem({
           <div className="text-xs text-fg-faint">
             {format.dateTime(new Date(run.createdAt), { dateStyle: "medium", timeStyle: "short" })}
             {took && ` · ${t("took", { time: took })}`}
-            {run.request && ` · ${t("requestedBy", { name: run.request.byName, via: run.request.via })}`}
+            {run.request &&
+              ` · ${run.request.via === "assigned" ? t("assignedBy", { name: run.request.byName }) : t("requestedBy", { name: run.request.byName, via: run.request.via })}`}
             {run.schedule && ` · ${t("scheduledBy", { name: run.schedule.byName })}`}
             {run.usage?.model && ` · ${t("model", { model: run.usage.model })}`}
             {run.chat && ` · ${t("chattedBy", { name: run.chat.byName })}`}

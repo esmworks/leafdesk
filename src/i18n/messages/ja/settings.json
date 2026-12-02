@@ -693,6 +693,7 @@
       "rowHidden": "あなたが開けない行",
       "took": "所要時間：{time}",
       "requestedBy": "{name}が依頼（{via, select, api {API} other {AIアシスタント}}）",
+      "assignedBy": "{name}が行を割り当て",
       "scheduledBy": "{name}がスケジュール",
       "model": "モデル: {model}",
       "fromSchedule": "スケジュール実行",

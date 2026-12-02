@@ -27,6 +27,9 @@ const syncRun = new AsyncLocalStorage<true>();
 /** Runs `work` (a run writing its source into the rows) without queueing its writes for the source. */
 export const fromSync = <T>(work: () => Promise<T>) => syncRun.run(true, work);
 
+/** Whether this code writes rows for a sync's run (fromSync). */
+export const runningSync = () => syncRun.getStore() === true;
+
 type Change = { rowId: string; before: Record<string, unknown>; after: Record<string, unknown> };
 
 /** How long the list of databases whose syncs write back is kept; the syncs' manage.ts forget it on each change. */

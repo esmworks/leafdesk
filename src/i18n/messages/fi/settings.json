@@ -693,6 +693,7 @@
       "rowHidden": "Rivi, jota et voi avata",
       "took": "kesti {time}",
       "requestedBy": "pyytäjä {name} ({via, select, api {API} other {tekoälyavustaja}})",
+      "assignedBy": "{name} antoi rivin tehtäväksi",
       "scheduledBy": "ajastaja {name}",
       "model": "malli: {model}",
       "fromSchedule": "Ajastettu",

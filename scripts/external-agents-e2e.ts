@@ -189,9 +189,10 @@ async function main() {
   const [{ stillThere }] = await db.select({ stillThere: count() }).from(workspaceMember).where(and(eq(workspaceMember.userId, agent.userId), eq(workspaceMember.workspaceId, workspaceId)));
   check(stillThere === 1, "assigning it keeps it a member of the workspace");
 
+  // An agent that runs here is assigned like one outside (its run is agent-assign-e2e's); the outside agent's list stays its own.
   const internal = await agents.createAgent(ids.owner, workspaceId, { name: "Inside agent", instructions: "Runs here." });
   const internalAssigned = await rejects(() => databases.updateRowProperties(ids.owner, unassigned.id, { [assignee.id]: [internal.userId] }));
-  check(internalAssigned !== null, "an agent that runs here is still not a person to assign", internalAssigned?.message);
+  check(internalAssigned === null, "an agent that runs here is assigned in a person property too", internalAssigned?.message);
 
   // ── The tools, as the bound caller ────────────────────────────────────────────────────────
   const listed = await callTool(ids.owner, clients.code, "list_assigned_work", {});

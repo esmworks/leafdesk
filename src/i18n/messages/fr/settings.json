@@ -693,6 +693,7 @@
       "rowHidden": "Une ligne que vous ne pouvez pas ouvrir",
       "took": "a pris {time}",
       "requestedBy": "demandée par {name} ({via, select, api {API} other {assistant IA}})",
+      "assignedBy": "ligne attribuée par {name}",
       "scheduledBy": "planifiée par {name}",
       "model": "modèle : {model}",
       "fromSchedule": "Planifiée",

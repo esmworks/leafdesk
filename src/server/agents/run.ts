@@ -1072,6 +1072,7 @@ async function eventText(run: Run) {
   }
   if (run.source.kind === "request") {
     const [owner] = await db.select({ name: user.name }).from(user).where(eq(user.id, run.source.requestedBy));
+    if (run.source.via === "assigned") return `${owner?.name ?? "A member"} assigned you the row below.`;
     const via = run.source.via === "api" ? "the REST API" : "an AI assistant (MCP)";
     return `${owner?.name ?? "An owner"} asked for this run over ${via}${isRowRun(run.source) ? ", on the row below" : ""}.`;
   }

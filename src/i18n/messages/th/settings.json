@@ -693,6 +693,7 @@
       "rowHidden": "แถวที่คุณเปิดไม่ได้",
       "took": "ใช้เวลา {time}",
       "requestedBy": "ขอโดย {name} ({via, select, api {API} other {ผู้ช่วย AI}})",
+      "assignedBy": "{name} มอบหมายแถว",
       "scheduledBy": "กำหนดเวลาโดย {name}",
       "model": "โมเดล: {model}",
       "fromSchedule": "ตามกำหนดเวลา",

@@ -142,7 +142,7 @@ import { trackSchema } from "@/server/database-changes";
 import { recordRowWrites } from "@/server/row-activity";
 import { queueRowWrites } from "@/server/row-follow";
 import { deleteForeverAllowed, workspacePeople, workspaceSettings, type WorkspacePerson } from "@/server/workspaces";
-import { outsideAgentPeople } from "@/server/agents/external-people";
+import { agentPeople } from "@/server/agents/external-people";
 import { agentMarks, isAgentUser } from "@/server/agents/users";
 import { recordAudit } from "@/server/audit";
 import { heldPageIds, refuseHeldPages } from "@/server/legal-hold";
@@ -699,7 +699,7 @@ async function workspacePeopleOf(databaseId: string): Promise<WorkspacePerson[]>
 }
 
 /**
- * The people a person value may name for `userId`: those of workspacePeopleOf and the outside agents
+ * The people a person value may name for `userId`: those of workspacePeopleOf and the agents
  * (agents/external-people.ts) they may use, which get assigned work like teammates. Agents' own
  * writes name people only.
  */
@@ -708,7 +708,7 @@ async function assignablePeopleOf(userId: string, databaseId: string, asAgent: b
   if (!database) return [];
   const people = await workspacePeople(database.workspaceId);
   if (asAgent) return people;
-  const agents = await outsideAgentPeople(userId, database.workspaceId);
+  const agents = await agentPeople(userId, database.workspaceId);
   return [...people, ...agents.map((a) => ({ id: a.id, name: a.name, email: "", image: null, role: "guest" as const, agentIcon: a.icon }))];
 }
 
@@ -1314,12 +1314,15 @@ export async function announceAssignments(
   const seen = await assignmentsTheySee(databaseId, personProps.map((p) => p.id), changes);
   if (database) await recordAssignments(actorId, database.workspaceId, personProps, seen);
   await scheduleAssignmentEmails(actorId, personProps, seen);
+  // Agents named start working on the row (server/agents/assignments, which reaches back into this module).
+  await (await import("@/server/agents/assignments")).startAssignedAgents(actorId, databaseId, personProps, changes);
 }
 
 /**
  * What every saved row write sets off: the rows' activity (server/row-activity), authorizing the
  * files its values gained, assignment notices, the database's automations
- * (server/automations/queue), telling the rows' followers (server/row-follow) and moving the rows
+ * (server/automations/queue), runs of the agents a person property newly names
+ * (server/agents/assignments), telling the rows' followers (server/row-follow) and moving the rows
  * waiting for rows whose dates moved, and the changes a Google Sheets or Google Calendar sync
  * writes back (server/sync-writes). `created` for
  * new rows, whose `before` is empty; `shifted` for the moves themselves, which don't move more;
@@ -4083,8 +4086,8 @@ export async function getPeople(userId: string, properties: DatabaseProperty[]):
       active: true,
       image: avatarSrc(m.image),
     }));
-  // Outside agents the viewer may use are offered like teammates (agents/external-people.ts), marked as agents.
-  const outside = guest ? [] : await outsideAgentPeople(userId, database.workspaceId);
+  // Agents the viewer may assign rows to are offered like teammates (agents/external-people.ts), marked as agents.
+  const outside = guest ? [] : await agentPeople(userId, database.workspaceId);
   out.push(...outside.map((a) => ({ id: a.id, name: a.name, email: null, active: true, isAgent: true as const, agentIcon: a.icon })));
   const former = [...referenced].filter((id) => !members.some((m) => m.id === id) && !outside.some((a) => a.id === id));
   if (former.length) {

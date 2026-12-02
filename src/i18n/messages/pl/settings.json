@@ -693,6 +693,7 @@
       "rowHidden": "Wiersz, którego nie możesz otworzyć",
       "took": "trwało {time}",
       "requestedBy": "zlecone przez: {name} ({via, select, api {API} other {asystent AI}})",
+      "assignedBy": "wiersz przypisany przez {name}",
       "scheduledBy": "zaplanowane przez: {name}",
       "model": "model: {model}",
       "fromSchedule": "Według harmonogramu",

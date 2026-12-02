@@ -4,6 +4,11 @@
 
 ### Added
 
+- **Assign a row to an agent.** A person property offers the workspace's agents you may use beside
+  people; naming one in a row starts its run on that row, as if you had asked it, with your access
+  as well as its own, and it moves the row along and comments like a teammate would. Only a
+  person's edit starts one: agents', automations' and syncs' writes don't, and naming it again
+  while its run waits starts no second.
 - **Two tabs side by side in the desktop app.** *Show Beside Current Tab* in a tab's menu splits
   the window between the two; *Close Split View*, or picking another tab, goes back to one.
 - **Look at a row without opening it.** Space on a selected table cell or a focused line or card of

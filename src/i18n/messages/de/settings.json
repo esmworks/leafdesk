@@ -693,6 +693,7 @@
       "rowHidden": "Eine Zeile, die du nicht öffnen kannst",
       "took": "dauerte {time}",
       "requestedBy": "angefordert von {name} ({via, select, api {API} other {KI-Assistent}})",
+      "assignedBy": "Zeile zugewiesen von {name}",
       "scheduledBy": "eingeplant von {name}",
       "model": "Modell: {model}",
       "fromSchedule": "Nach Zeitplan",
