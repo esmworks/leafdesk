@@ -5,7 +5,8 @@
  * that row, held to the member, which may change the row and reads that it was assigned; naming it
  * again while that run waits, keeping or removing the name, an automation's write and AI turned off
  * start none; assigned runs keep a limit of their own, apart from the runs owners ask for. The rows'
- * cards show the agents at work on them (row-work.ts) while their runs wait or work.
+ * cards show the agents at work on them (row-work.ts) while their runs wait or work, and the rail's
+ * Agents item tells the member who assigned the row (sidebarAgents `working`).
  * Creates its own users and workspace and deletes them afterwards.
  *
  *   pnpm tsx scripts/agent-assign-e2e.ts
@@ -137,6 +138,10 @@ try {
     queued,
   );
   check(Object.keys(await agentsOnRows(tasks.id, [other.id])).length === 0, "…and only for the rows asked about (those the viewer was given)");
+  const sidebarOf = async (userId: string) => (await agents.sidebarAgents(userId, workspaceId)).find((a) => a.id === builder.id);
+  const forMember = await sidebarOf(ids.member);
+  check(forMember?.working === 1 && forMember.active === 0, "the member's rail shows the agent working for them (their own chats' counts stay apart)", forMember);
+  check((await sidebarOf(ids.owner))?.working === 0, "…and not the owner's, who didn't start the run");
 
   fake.chats.length = 0;
   fake.setChat((request) => {
@@ -148,6 +153,7 @@ try {
   const [after] = await assignedOn(builder.id, row.id);
   check(after?.status === "done", "the run does its work", { status: after?.status, code: after?.code, error: after?.error });
   check(!(await agentsOnRows(tasks.id, [row.id]))[row.id], "once it is done the card no longer shows the agent");
+  check((await sidebarOf(ids.member))?.working === 0, "…nor the member's rail");
   check(everything(fake.chats[0]).includes("Member Mert assigned you the row below") && everything(fake.chats[0]).includes("Write the release notes"), "…reading that the member assigned it the row, and the row", everything(fake.chats[0]).slice(0, 2_000));
   const [moved] = await db.select({ properties: page.properties, updatedBy: page.updatedBy }).from(page).where(eq(page.id, row.id));
   const stage = (await getProperties(tasks.id)).find((p) => p.name === "Stage");

@@ -488,6 +488,7 @@
       "new": "Et nytt svar"
     },
     "agentsWaiting": "En agent venter på avgjørelsen din",
+    "agentsWorking": "{count, plural, one {# agent jobber for deg} other {# agenter jobber for deg}}",
     "agentWaiting": "venter på avgjørelsen din",
     "tasksOverdue": "{count, plural, one {# oppgave er forsinket} other {# oppgaver er forsinket}}",
     "tasksToday": "{count, plural, one {# oppgave forfaller i dag} other {# oppgaver forfaller i dag}}"

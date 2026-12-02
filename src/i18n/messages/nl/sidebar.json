@@ -488,6 +488,7 @@
       "new": "Een nieuw antwoord"
     },
     "agentsWaiting": "Een agent wacht op je beslissing",
+    "agentsWorking": "{count, plural, one {# agent werkt voor je} other {# agents werken voor je}}",
     "agentWaiting": "wacht op je beslissing",
     "tasksOverdue": "{count, plural, one {# taak te laat} other {# taken te laat}}",
     "tasksToday": "{count, plural, one {# taak vandaag te doen} other {# taken vandaag te doen}}"

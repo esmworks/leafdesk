@@ -281,14 +281,20 @@ export type SidebarAgent = {
   active: number;
   /** Runs waiting for an answer to a change they want to make. */
   waiting: number;
+  /**
+   * Runs the viewer started (startedBy: chats, requests and rows they assigned, mentions,
+   * schedules) that wait their turn or work: the rail's Agents item moves while any do.
+   */
+  working: number;
   /** One of its runs, anyone's, waits for the viewer's decision on a call as an owner (approvers.ts). */
   approval?: true;
 };
 
 /**
  * The agents someone may talk to, for the sidebar: those listAgents gives them, none for guests. The
- * run counts are only the runs the viewer's own chats started (`chat` sources of that person, which
- * ownerSeesRun always shows them), so the sidebar never reveals a run someone else can't open.
+ * run counts are only the runs the viewer started (`active` and `waiting` their own chats', `chat`
+ * sources of that person; `working` any startedBy them), which they may always open, so the sidebar
+ * never reveals a run someone else can't.
  */
 export async function sidebarAgents(userId: string, workspaceId: string): Promise<SidebarAgent[]> {
   let agents: AgentView[];
@@ -303,18 +309,12 @@ export async function sidebarAgents(userId: string, workspaceId: string): Promis
   const runs = await db
     .select({
       agentId: agentRun.agentId,
-      active: sql<number>`count(*) filter (where ${agentRun.status} in ('pending', 'running'))::int`,
-      waiting: sql<number>`count(*) filter (where ${agentRun.status} = 'awaiting_approval')::int`,
+      active: sql<number>`count(*) filter (where ${agentRun.status} in ('pending', 'running') and ${agentRun.source}->>'kind' = 'chat')::int`,
+      waiting: sql<number>`count(*) filter (where ${agentRun.status} = 'awaiting_approval' and ${agentRun.source}->>'kind' = 'chat')::int`,
+      working: sql<number>`count(*) filter (where ${agentRun.status} in ('pending', 'running'))::int`,
     })
     .from(agentRun)
-    .where(
-      and(
-        eq(agentRun.workspaceId, workspaceId),
-        inArray(agentRun.status, ["pending", "running", "awaiting_approval"]),
-        sql`${agentRun.source}->>'kind' = 'chat'`,
-        sql`${agentRun.source}->>'userId' = ${userId}`,
-      ),
-    )
+    .where(and(eq(agentRun.workspaceId, workspaceId), inArray(agentRun.status, ["pending", "running", "awaiting_approval"]), startedBy(userId)))
     .groupBy(agentRun.agentId);
   const counts = new Map(runs.map((r) => [r.agentId, r]));
   return agents.map((a) => {
@@ -328,6 +328,7 @@ export async function sidebarAgents(userId: string, workspaceId: string): Promis
       edits: editsAgent(a),
       active: c?.active ?? 0,
       waiting: c?.waiting ?? 0,
+      working: c?.working ?? 0,
       ...(approvals.has(a.id) && { approval: true as const }),
     };
   });

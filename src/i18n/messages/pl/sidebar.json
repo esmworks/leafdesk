@@ -488,6 +488,7 @@
       "new": "Nowa odpowiedź"
     },
     "agentsWaiting": "Agent czeka na Twoją decyzję",
+    "agentsWorking": "{count, plural, one {# agent pracuje dla ciebie} few {# agenci pracują dla ciebie} many {# agentów pracuje dla ciebie} other {# agenta pracuje dla ciebie}}",
     "agentWaiting": "czeka na Twoją decyzję",
     "tasksOverdue": "{count, plural, one {# zadanie po terminie} few {# zadania po terminie} many {# zadań po terminie} other {# zadania po terminie}}",
     "tasksToday": "{count, plural, one {# zadanie na dziś} few {# zadania na dziś} many {# zadań na dziś} other {# zadania na dziś}}"

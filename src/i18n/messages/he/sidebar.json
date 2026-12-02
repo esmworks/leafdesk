@@ -488,6 +488,7 @@
       "new": "תשובה חדשה"
     },
     "agentsWaiting": "סוכן ממתין להחלטה שלך",
+    "agentsWorking": "{count, plural, one {סוכן אחד עובד בשבילך} other {# סוכנים עובדים בשבילך}}",
     "agentWaiting": "ממתין להחלטה שלך",
     "tasksOverdue": "{count, plural, one {משימה אחת באיחור} two {שתי משימות באיחור} other {# משימות באיחור}}",
     "tasksToday": "{count, plural, one {משימה אחת להיום} two {שתי משימות להיום} other {# משימות להיום}}"

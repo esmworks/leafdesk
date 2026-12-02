@@ -488,6 +488,7 @@
       "new": "پاسخ تازه"
     },
     "agentsWaiting": "عاملی منتظر تصمیم شماست",
+    "agentsWorking": "{count, plural, one {# عامل برای شما کار می‌کند} other {# عامل برای شما کار می‌کنند}}",
     "agentWaiting": "منتظر تصمیم شماست",
     "tasksOverdue": "{count, plural, one {# کار عقب افتاده} other {# کار عقب افتاده}}",
     "tasksToday": "{count, plural, one {# کار سررسید امروز} other {# کار سررسید امروز}}"

@@ -488,6 +488,7 @@
       "new": "新回答"
     },
     "agentsWaiting": "有智能体等待你的决定",
+    "agentsWorking": "{count, plural, other {# 个智能体正在为你工作}}",
     "agentWaiting": "等待你的决定",
     "tasksOverdue": "{count, plural, other {# 项任务已逾期}}",
     "tasksToday": "{count, plural, other {# 项任务今天到期}}"

@@ -488,6 +488,7 @@
       "new": "Uusi vastaus"
     },
     "agentsWaiting": "Agentti odottaa päätöstäsi",
+    "agentsWorking": "{count, plural, one {# agentti työskentelee puolestasi} other {# agenttia työskentelee puolestasi}}",
     "agentWaiting": "odottaa päätöstäsi",
     "tasksOverdue": "{count, plural, one {# tehtävä myöhässä} other {# tehtävää myöhässä}}",
     "tasksToday": "{count, plural, one {# tehtävä erääntyy tänään} other {# tehtävää erääntyy tänään}}"

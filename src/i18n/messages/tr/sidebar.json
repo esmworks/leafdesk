@@ -488,6 +488,7 @@
       "new": "Yeni bir cevap"
     },
     "agentsWaiting": "Bir ajan kararını bekliyor",
+    "agentsWorking": "{count, plural, other {# ajan senin için çalışıyor}}",
     "agentWaiting": "kararını bekliyor",
     "tasksOverdue": "{count, plural, one {# görevin süresi geçti} other {# görevin süresi geçti}}",
     "tasksToday": "{count, plural, one {# görev bugün bitmeli} other {# görev bugün bitmeli}}"

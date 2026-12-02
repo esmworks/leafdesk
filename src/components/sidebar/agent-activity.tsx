@@ -35,7 +35,7 @@ export function AgentActivity({ workspaceId, agents, offline }: { workspaceId: s
   const format = useFormatter();
   const [items, setItems] = useState<AgentActivityItem[]>([]);
   const [cleared, setCleared] = useState<number | null>(() => (typeof window === "undefined" ? null : readCleared(workspaceId)));
-  const counts = agents.map((a) => `${a.active}:${a.waiting}`).join();
+  const counts = agents.map((a) => `${a.active}:${a.waiting}:${a.working}`).join();
 
   const load = useCallback(() => {
     read("agentActivity", workspaceId)

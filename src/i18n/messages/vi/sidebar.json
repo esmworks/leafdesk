@@ -488,6 +488,7 @@
       "new": "Câu trả lời mới"
     },
     "agentsWaiting": "Một tác tử đang chờ bạn quyết định",
+    "agentsWorking": "{count, plural, other {# tác tử đang làm việc cho bạn}}",
     "agentWaiting": "đang chờ bạn quyết định",
     "tasksOverdue": "{count, plural, other {# việc quá hạn}}",
     "tasksToday": "{count, plural, other {# việc đến hạn hôm nay}}"

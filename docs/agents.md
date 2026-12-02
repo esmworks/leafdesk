@@ -311,7 +311,9 @@ Assigned runs don't count toward the 5 runs owners may have waiting.
 While any agent's run on a row waits, works or waits for approval (an assignment's, an automation's,
 a request's), the row's card on a board or in a gallery shows the agent with its state (*Working*,
 *Queued*, *Waiting for approval*), and a table's or list's line shows its icon beside the title.
-Open views update as the run starts and ends.
+Open views update as the run starts and ends. While runs you started (your chats, rows you assigned,
+requests, mentions, schedules you set) wait their turn or work, the *Agents* item of the sidebar's
+rail shows a moving dot; *Now* at the top of its tab lists them.
 
 **External agents.** An outside AI agent (Claude Code, Cursor, any MCP client) can be a teammate that
 never runs inside Leafdesk. *Settings → Agents → New external agent* makes one: a name and icon like

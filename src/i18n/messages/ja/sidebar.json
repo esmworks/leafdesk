@@ -488,6 +488,7 @@
       "new": "新しい回答"
     },
     "agentsWaiting": "エージェントがあなたの判断を待っています",
+    "agentsWorking": "{count, plural, other {#件のエージェントが作業中}}",
     "agentWaiting": "あなたの判断待ち",
     "tasksOverdue": "{count, plural, other {期限切れのタスク：#件}}",
     "tasksToday": "{count, plural, other {今日が期限のタスク：#件}}"

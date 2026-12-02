@@ -4,6 +4,9 @@
 
 ### Added
 
+- **The rail shows when agents work for you.** The sidebar rail's *Agents* item shows a moving dot
+  while runs you started (chats, rows you assigned, requests, mentions, schedules) wait or work;
+  its tab's *Now* list shows them.
 - **See which rows agents are working on.** A row an agent's run works on, waits for or waits for
   approval on shows the agent and its state on its board or gallery card, and its icon beside the
   title in a table or list, updating as the run starts and ends.

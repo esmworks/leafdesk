@@ -778,16 +778,18 @@ export function Sidebar({
   const panelShown = !collapsed || !!sidebar?.drawerOpen;
   const [peekTab, setPeekTab] = useState<SidebarTab | null>(null);
   const shownTab = (collapsed && peekTab) || tab;
-  // The runs of the agents' list move on while it is open: its counts are read again every so often.
+  // The runs of the agents' list move on while it is open, and while agents work for the person
+  // (the rail's Agents item moves then, until they are done): its counts are read again every so often.
+  const agentsWorking = agents.filter((a) => a.working > 0).length;
   useEffect(() => {
-    if (shownTab !== "agents" || offline) return;
+    if ((shownTab !== "agents" && agentsWorking === 0) || offline) return;
     const timer = window.setInterval(() => {
       read("sidebarAgents", workspaceId)
         .then((result) => result.ok && setAgents(result.data))
         .catch(() => {});
     }, AGENT_COUNTS_MS);
     return () => window.clearInterval(timer);
-  }, [shownTab, offline, workspaceId]);
+  }, [shownTab, agentsWorking, offline, workspaceId]);
   // Overdue rows and to-dos and those due today, on My tasks: read as the sidebar comes, every few
   // minutes and as the window comes back (a heavier read than the inbox's, so not on its signals).
   const [dueTasks, setDueTasks] = useState({ overdue: 0, today: 0 });
@@ -1515,6 +1517,7 @@ export function Sidebar({
         key === "messages" && !messagesUnread.count && messagesUnread.dot ? { tone: "accent", label: tMessages("unreadChannels") } :
         key === "chat" && chatMark ? { tone: chatMark, label: t(`rail.chat.${chatMark}`) }
         : key === "agents" && agents.some((a) => a.waiting > 0 || a.approval) ? { tone: "accent", label: t("rail.agentsWaiting") }
+        : key === "agents" && agentsWorking > 0 ? { tone: "busy", label: t("rail.agentsWorking", { count: agentsWorking }) }
         : undefined,
       goKey: RAIL_GO_KEYS[key],
       group: TAB_GROUPS[key],
