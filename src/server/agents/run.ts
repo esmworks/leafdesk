@@ -130,6 +130,7 @@ import { ANSWER_NOW } from "@/server/ai/turns";
 import { THINKING_LEVELS } from "@/server/ai/thinking-levels";
 import { runTurns } from "@/server/assistant/turns";
 import { createDispatch, MAX_COMMENT, scheduledDatabase, setUpRun, type Ending, type Paused } from "@/server/assistant/dispatch";
+import { passingFailureRetries } from "@/server/assistant/turn-retry";
 import { pruneTriggerConversations, queueAgentRun } from "@/server/triggers";
 import { noteScheduleOutcome } from "@/server/schedules";
 import { requireChannel } from "@/server/messages/core";
@@ -731,6 +732,7 @@ async function converse(
   const budget = await promptRoomFor(run.workspaceId, feature);
   let routed: RouteChoice | null = null;
   let escalated = false;
+  const passingFailure = passingFailureRetries(signal);
   const room = (messages: AiMessage[]) => roomToRead(messages, () => budget - system.length - toolsSize - messages.reduce((n, m) => n + m.content.length, 0) - 300);
 
   const registry: Registry = { sources: [], byKey: new Map() };
@@ -912,8 +914,9 @@ async function converse(
       spentUsd: () => usage.costUsd,
       limitUsd,
       // The fast model failed or found the prompt too long: this turn goes again on the main one.
+      // Otherwise a provider failing in passing asks the turn again after a wait (turn-retry.ts).
       retryTurn: (error) => {
-        if (agent.model !== "auto" || routed?.tier !== "fast" || escalated || !isAiError(error) || !["provider", "timeout", "tooLarge", "empty"].includes(error.code)) return false;
+        if (agent.model !== "auto" || routed?.tier !== "fast" || escalated || !isAiError(error) || !["provider", "timeout", "tooLarge", "empty"].includes(error.code)) return passingFailure(error);
         escalated = true;
         return true;
       },

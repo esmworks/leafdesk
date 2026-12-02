@@ -75,6 +75,10 @@
 
 ### Changed
 
+- **Agents and the AI chat ride out a provider's bad minute.** A turn the AI provider fails in
+  passing (overloaded, unreachable, an answer cut off, too slow) is asked again after 10 seconds
+  and then 45, without calling the run's tools again; a refused key or a used-up quota still
+  fails at once.
 - **Holding E in the Mail tab archives one thread.** A move key held down, or pressed again within
   a moment, no longer moves the next thread that just opened as well; the same goes for `#` and `!`.
 - **Read notifications leave your other devices.** A notification read or archived in the inbox is

@@ -47,7 +47,9 @@ access is the bound, not the answerer's. A run takes model turns until it answer
 `AI_RUN_LIMIT_USD` (10 US dollars by default; then it answers with what it has), and makes at most
 5 changes and comments. Runs are queued and done a few at
 a time (`AI_CONCURRENCY`), each turn within the workspace's AI allowance
-(`AI_WORKSPACE_RATE_LIMIT`): a run waits for its turn rather than failing. Each run is kept for
+(`AI_WORKSPACE_RATE_LIMIT`): a run waits for its turn rather than failing. A turn the provider
+fails in passing (overloaded, unreachable, an answer cut off, too slow) is asked again after 10
+seconds and then after 45; the tools it already called are not called again. Each run is kept for
 30 days after it finishes, with what the agent did step by step, its final answer, the tokens it
 used, and why it failed: `aiOff` (the workspace turned AI off), `agentDisabled` (the agent was
 paused or archived), `noAccess` (it can't open what it works on), `rowGone`, `databaseGone`,

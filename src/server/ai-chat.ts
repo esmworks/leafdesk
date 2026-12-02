@@ -133,6 +133,7 @@ import { dropChatWaiting, noteChatWaiting, pushChatAnswered, tellsPerson } from 
 import { FIND_TOOLS, lazyMoreTools, USE_TOOL } from "@/server/ai-more-tools";
 import { chatToolset } from "@/server/connections/tools";
 import { createChatDispatch, type ResolvedScope } from "@/server/assistant/chat-dispatch";
+import { passingFailureRetries } from "@/server/assistant/turn-retry";
 import { kickAgents } from "@/server/agents/kick";
 import { startTriggered } from "@/server/triggers";
 import { noteScheduleOutcome } from "@/server/schedules";
@@ -828,6 +829,7 @@ async function* converseChat(run: AssistantRun, setup: ChatSetup, signal: AbortS
     let routed: RouteChoice | null = null;
     let shownRoute = steps.findLast((s): s is ChatRouteRecord => s.kind === "route")?.model ?? null;
     let escalated = false;
+    const passingFailure = passingFailureRetries(signal);
     const earlierChars = earlier.reduce((n, m) => n + m.content.length, 0);
     // What ended a planning turn: its card and text.
     type PlanEnding = { card: PlanCard; text: string };
@@ -891,7 +893,7 @@ async function* converseChat(run: AssistantRun, setup: ChatSetup, signal: AbortS
         },
         // The fast model failed or found the prompt too long: this turn goes again on the main one.
         retryTurn: (error) => {
-          if (!pair || routed?.tier !== "fast" || escalated || !isAiError(error) || !["provider", "timeout", "tooLarge", "empty"].includes(error.code)) return false;
+          if (!pair || routed?.tier !== "fast" || escalated || !isAiError(error) || !["provider", "timeout", "tooLarge", "empty"].includes(error.code)) return passingFailure(error);
           escalated = true;
           return true;
         },

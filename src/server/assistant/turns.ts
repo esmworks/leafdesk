@@ -40,9 +40,11 @@ export type TurnHooks<Y, E> = {
   afterTurn: (result: AiResult) => Promise<E | null>;
   /**
    * A turn failed (after the room hook had no more to drop): true asks the same turn again, with
-   * whatever the hook changed (Auto moves it to the main model). Text already shown is taken back.
+   * whatever the hook changed (Auto moves it to the main model, a passing provider failure waits a
+   * little first: turn-retry.ts). Text already shown is taken back. The turn's calls were never
+   * answered, so asking again repeats nothing the run did.
    */
-  retryTurn?: (error: unknown) => boolean;
+  retryTurn?: (error: unknown) => boolean | Promise<boolean>;
   /** The model found the prompt too long: drops what it can and says whether it did (`streamed`: text already shown this turn). */
   makeRoom: (streamed: boolean) => boolean;
   /** What the model wrote before calling tools: thinking aloud, kept as a step where the hook keeps it. */
@@ -111,7 +113,7 @@ export async function* runTurns<Y, E>(
       } catch (error) {
         // Too long for the model: the same turn is asked again with room made.
         if (isAiError(error) && error.code === "tooLarge" && hooks.makeRoom(Boolean(streamed))) continue;
-        if (hooks.retryTurn?.(error)) {
+        if (await hooks.retryTurn?.(error)) {
           if (shown) yield { type: "reset" };
           continue;
         }

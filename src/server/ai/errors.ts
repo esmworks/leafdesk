@@ -10,6 +10,12 @@ export class AiError extends Error {
     message: string,
     /** For "rateLimited": how long until another request is allowed. */
     readonly retryAfterMs?: number,
+    /**
+     * For "provider" and "timeout": the failure looks passing (an overloaded or unreachable
+     * provider, a stream cut off), so the same turn may be asked again a little later
+     * (assistant/turn-retry.ts). A refused key, an exhausted quota or a bad request never is.
+     */
+    readonly transient = false,
   ) {
     super(message);
     this.name = "AiError";

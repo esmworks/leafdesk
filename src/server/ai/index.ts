@@ -20,7 +20,7 @@
  * nothing here knows about pages.
  */
 import { randomUUID } from "node:crypto";
-import { isContextOverflow, Type, type Api, type AssistantMessage, type Context, type Message, type Model, type Tool } from "@earendil-works/pi-ai";
+import { isContextOverflow, isRetryableAssistantError, Type, type Api, type AssistantMessage, type Context, type Message, type Model, type Tool } from "@earendil-works/pi-ai";
 import { sharedLimiter, takeAll, type SlidingWindowLimiter } from "@/lib/rate-limit";
 import { env } from "@/lib/env";
 import { stripInvisible } from "@/lib/invisible-text";
@@ -673,13 +673,16 @@ function failure(
   let result: AiError;
   // The caller's cancel wins, however the provider reported it (an error, a closed stream).
   if (state.cancelled) result = new AiError("aborted", "Cancelled");
-  else if (state.timedOut) result = new AiError("timeout", "The AI provider took too long to answer");
+  else if (state.timedOut) result = new AiError("timeout", "The AI provider took too long to answer", undefined, true);
   else if (message?.stopReason === "aborted" || (error instanceof Error && error.name === "AbortError")) {
     result = new AiError("aborted", "Cancelled");
   } else if (error instanceof AiError) result = error;
   else {
     const detail = message?.errorMessage ?? (error instanceof Error ? error.message : String(error));
-    result = new AiError("provider", `The AI provider failed: ${detail}`);
+    // The library's own reading of what passes (5xx, overloaded, a dropped connection), which never
+    // counts a quota or billing refusal: those fail the same way however often they are asked.
+    const transient = isRetryableAssistantError({ ...(message ?? {}), stopReason: "error", errorMessage: detail } as AssistantMessage);
+    result = new AiError("provider", `The AI provider failed: ${detail}`, undefined, transient);
   }
   logUsage({ ...entry, status: result.code, detail: result.code === "provider" ? result.message : entry.detail });
   return result;
