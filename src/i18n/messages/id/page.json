@@ -1422,7 +1422,7 @@
     "deferred": "Ditahan sampai jam tenang berakhir ({time})…",
     "deferredApproval": "Agen menahan sebuah panggilan sampai jam tenangnya berakhir ({time}). Anda dapat menyetujuinya sekarang.",
     "queued": "Dalam antrean",
-    "queuedHint": "Dikirim ke {name} setelah selesai menjawab",
+    "queuedHint": "{name} membacanya setelah langkahnya saat ini, atau setelah selesai menjawab",
     "removeQueued": "Hapus dari antrean",
     "queuedAlreadySent": "Pesan itu sudah terkirim ke agen.",
     "newWithSummary": "Percakapan baru dengan ringkasan",

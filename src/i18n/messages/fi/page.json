@@ -1422,7 +1422,7 @@
     "deferred": "Odottaa hiljaisten tuntien loppuun ({time})…",
     "deferredApproval": "Agentti pidättää kutsun hiljaisten tuntiensa loppuun ({time}). Voit hyväksyä sen nyt.",
     "queued": "Jonossa",
-    "queuedHint": "Menee agentille {name}, kun se on vastannut",
+    "queuedHint": "{name} lukee sen nykyisen vaiheensa jälkeen tai kun se on vastannut",
     "removeQueued": "Poista jonosta",
     "queuedAlreadySent": "Viesti oli jo lähtenyt agentille.",
     "newWithSummary": "Uusi keskustelu tiivistelmän kanssa",

@@ -1422,7 +1422,7 @@
     "deferred": "Wacht tot de stille uren voorbij zijn ({time})…",
     "deferredApproval": "De agent houdt een aanroep vast tot zijn stille uren voorbij zijn ({time}). Je kunt hem nu goedkeuren.",
     "queued": "In de wachtrij",
-    "queuedHint": "Gaat naar {name} zodra het heeft geantwoord",
+    "queuedHint": "{name} leest het na de huidige stap, of zodra het heeft geantwoord",
     "removeQueued": "Uit de wachtrij halen",
     "queuedAlreadySent": "Dat bericht was al naar de agent verstuurd.",
     "newWithSummary": "Nieuw gesprek met een samenvatting",

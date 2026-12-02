@@ -1422,7 +1422,7 @@
     "deferred": "Sessiz saatler bitene kadar bekletiliyor ({time})…",
     "deferredApproval": "Ajan, sessiz saatleri bitene kadar ({time}) bir çağrıyı bekletiyor. Şimdi onaylayabilirsiniz.",
     "queued": "Sırada",
-    "queuedHint": "{name} yanıtını bitirince ona gider",
+    "queuedHint": "{name} bunu şu anki adımından sonra ya da yanıtını bitirince okur",
     "removeQueued": "Sıradan çıkar",
     "queuedAlreadySent": "Bu mesaj ajana zaten gönderilmişti.",
     "newWithSummary": "Özetle yeni sohbet",

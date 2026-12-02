@@ -126,7 +126,7 @@ import { pruneDailyChanges } from "./daily-changes";
 import { noticeAgentSpending } from "@/server/ai-limit-notices";
 import { pruneAiUsage } from "@/server/ai/usage-store";
 import { dropOldToolResults, roomToRead } from "@/server/ai/compact";
-import { ANSWER_NOW } from "@/server/ai/turns";
+import { ANSWER_NOW, isLastTurn } from "@/server/ai/turns";
 import { THINKING_LEVELS } from "@/server/ai/thinking-levels";
 import { runTurns } from "@/server/assistant/turns";
 import { createDispatch, MAX_COMMENT, scheduledDatabase, setUpRun, type Ending, type Paused } from "@/server/assistant/dispatch";
@@ -941,12 +941,14 @@ async function converse(
         // the agent use them too); a new run's first turn was checked in processRun.
         if ((round > firstRound || saved) && (await overMonthlyLimit(agent))) return ending({ status: "failed", code: "limitReached", steps, usage });
         // What the person wrote in the same session while their chat's run worked joins it here, after
-        // the results it waited for (never between a call and its result), so the next step can follow
-        // it; the rest of the queue waits for the answer (chat-store.ts joinWaitingMessages).
-        if (!first && run.source.kind === "chat") {
+        // the results it waited for (never between a call and its result), as their own message, out
+        // of the tool results that making room drops; the rest of the queue waits for the answer
+        // (chat-store.ts joinWaitingMessages). Not on a turn that must answer without tools: the
+        // message then gets a turn of its own.
+        if (!first && run.source.kind === "chat" && !isLastTurn(round, usage.costUsd, limitUsd)) {
           const joined = await joinWaitingMessages(run);
           const last = messages.at(-1);
-          if (joined && last?.role === "tool") messages[messages.length - 1] = { ...last, content: `${last.content}\n\n${joined}` };
+          if (joined && last?.role === "user") messages[messages.length - 1] = { ...last, content: `${last.content}\n\n${joined}` };
           else if (joined) messages.push({ role: "user", content: joined });
         }
         return null;

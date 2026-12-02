@@ -1422,7 +1422,7 @@
     "deferred": "暂缓至安静时段结束（{time}）…",
     "deferredApproval": "智能体将一个调用暂缓至安静时段结束（{time}）。你现在即可批准。",
     "queued": "排队中",
-    "queuedHint": "{name} 回答完后发给它",
+    "queuedHint": "{name} 会在当前步骤之后或回答完后读到它",
     "removeQueued": "移出队列",
     "queuedAlreadySent": "这条消息已经发送给代理了。",
     "newWithSummary": "带摘要的新对话",

@@ -1422,7 +1422,7 @@
     "deferred": "Wartet bis zum Ende der Ruhezeit ({time})…",
     "deferredApproval": "Der Agent hält einen Aufruf bis zum Ende seiner Ruhezeit ({time}) zurück. Du kannst ihn jetzt freigeben.",
     "queued": "In der Warteschlange",
-    "queuedHint": "Geht an {name}, sobald es geantwortet hat",
+    "queuedHint": "{name} liest sie nach seinem aktuellen Schritt oder sobald es geantwortet hat",
     "removeQueued": "Aus der Warteschlange entfernen",
     "queuedAlreadySent": "Diese Nachricht war schon an den Agenten gegangen.",
     "newWithSummary": "Neue Unterhaltung mit Zusammenfassung",

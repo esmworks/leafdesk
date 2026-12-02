@@ -1422,7 +1422,7 @@
     "deferred": "Đang giữ đến khi hết giờ yên lặng ({time})…",
     "deferredApproval": "Tác tử đang giữ một lệnh gọi đến khi hết giờ yên lặng ({time}). Bạn có thể phê duyệt ngay bây giờ.",
     "queued": "Đang chờ",
-    "queuedHint": "Sẽ gửi đến {name} sau khi trả lời xong",
+    "queuedHint": "{name} sẽ đọc sau bước hiện tại, hoặc sau khi trả lời xong",
     "removeQueued": "Xóa khỏi hàng chờ",
     "queuedAlreadySent": "Tin nhắn đó đã được gửi đến tác nhân rồi.",
     "newWithSummary": "Cuộc trò chuyện mới kèm tóm tắt",

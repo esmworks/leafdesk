@@ -1422,7 +1422,7 @@
     "deferred": "Retida até o fim das horas de silêncio ({time})…",
     "deferredApproval": "O agente retém uma chamada até o fim das horas de silêncio ({time}). Você pode aprová-la agora.",
     "queued": "Na fila",
-    "queuedHint": "Vai para {name} quando ele tiver respondido",
+    "queuedHint": "{name} vai lê-la depois do passo atual, ou quando tiver respondido",
     "removeQueued": "Remover da fila",
     "queuedAlreadySent": "Essa mensagem já tinha sido enviada ao agente.",
     "newWithSummary": "Nova conversa com um resumo",

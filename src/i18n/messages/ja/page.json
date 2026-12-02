@@ -1422,7 +1422,7 @@
     "deferred": "静かな時間が終わるまで保留中（{time}）…",
     "deferredApproval": "エージェントは静かな時間が終わるまで（{time}）呼び出しを保留しています。今すぐ承認できます。",
     "queued": "待機中",
-    "queuedHint": "{name} の回答が終わると送られます",
+    "queuedHint": "{name} が今のステップを終えたとき、または回答を終えたときに読みます",
     "removeQueued": "待機列から外す",
     "queuedAlreadySent": "そのメッセージはすでにエージェントに送信されていました。",
     "newWithSummary": "要約付きの新しい会話",

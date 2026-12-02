@@ -1422,7 +1422,7 @@
     "deferred": "Wstrzymane do końca godzin ciszy ({time})…",
     "deferredApproval": "Agent wstrzymuje wywołanie do końca godzin ciszy ({time}). Możesz je teraz zatwierdzić.",
     "queued": "W kolejce",
-    "queuedHint": "Trafi do {name}, gdy skończy odpowiadać",
+    "queuedHint": "{name} przeczyta ją po bieżącym kroku albo gdy skończy odpowiadać",
     "removeQueued": "Usuń z kolejki",
     "queuedAlreadySent": "Ta wiadomość została już wysłana do agenta.",
     "newWithSummary": "Nowa rozmowa z podsumowaniem",

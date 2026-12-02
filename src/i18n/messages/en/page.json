@@ -1422,7 +1422,7 @@
     "deferred": "Held until quiet hours end ({time})…",
     "deferredApproval": "The agent holds a call until its quiet hours end ({time}). You can approve it now.",
     "queued": "Queued",
-    "queuedHint": "Goes to {name} once it has answered",
+    "queuedHint": "{name} reads it after its current step, or once it has answered",
     "removeQueued": "Remove from the queue",
     "queuedAlreadySent": "That message had already gone to the agent.",
     "newWithSummary": "New conversation with a summary",

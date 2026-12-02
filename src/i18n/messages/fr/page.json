@@ -1422,7 +1422,7 @@
     "deferred": "En attente jusqu’à la fin des heures calmes ({time})…",
     "deferredApproval": "L’agent retient un appel jusqu’à la fin de ses heures calmes ({time}). Vous pouvez l’approuver dès maintenant.",
     "queued": "En attente",
-    "queuedHint": "Partira vers {name} une fois sa réponse terminée",
+    "queuedHint": "{name} le lira après son étape en cours, ou une fois sa réponse terminée",
     "removeQueued": "Retirer de la file d’attente",
     "queuedAlreadySent": "Ce message avait déjà été envoyé à l’agent.",
     "newWithSummary": "Nouvelle conversation avec un résumé",

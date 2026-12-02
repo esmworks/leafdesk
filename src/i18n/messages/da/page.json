@@ -1422,7 +1422,7 @@
     "deferred": "Venter til de stille timer er slut ({time})…",
     "deferredApproval": "Agenten holder et kald tilbage, til dens stille timer er slut ({time}). Du kan godkende det nu.",
     "queued": "I kø",
-    "queuedHint": "Går til {name}, når den har svaret",
+    "queuedHint": "{name} læser den efter sit nuværende trin, eller når den har svaret",
     "removeQueued": "Fjern fra køen",
     "queuedAlreadySent": "Den besked var allerede sendt til agenten.",
     "newWithSummary": "Ny samtale med et resumé",

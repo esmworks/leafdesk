@@ -1422,7 +1422,7 @@
     "deferred": "조용한 시간이 끝날 때까지 보류 중({time})…",
     "deferredApproval": "에이전트가 조용한 시간이 끝날 때까지({time}) 호출을 보류하고 있습니다. 지금 승인할 수 있습니다.",
     "queued": "대기 중",
-    "queuedHint": "{name}의 답변이 끝나면 전달됩니다",
+    "queuedHint": "{name}이(가) 지금 단계를 마치거나 답변을 끝내면 읽습니다",
     "removeQueued": "대기열에서 빼기",
     "queuedAlreadySent": "그 메시지는 이미 에이전트에게 전송되었습니다.",
     "newWithSummary": "요약으로 새 대화",

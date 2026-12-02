@@ -1422,7 +1422,7 @@
     "deferred": "Väntar tills de tysta timmarna är slut ({time})…",
     "deferredApproval": "Agenten håller kvar ett anrop tills dess tysta timmar är slut ({time}). Du kan godkänna det nu.",
     "queued": "I kö",
-    "queuedHint": "Går till {name} när den har svarat",
+    "queuedHint": "{name} läser den efter sitt nuvarande steg, eller när den har svarat",
     "removeQueued": "Ta bort från kön",
     "queuedAlreadySent": "Det meddelandet hade redan skickats till agenten.",
     "newWithSummary": "Ny konversation med en sammanfattning",
