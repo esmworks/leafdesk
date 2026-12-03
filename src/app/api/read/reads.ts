@@ -4,7 +4,7 @@ import { automationChannelsAction } from "@/app/actions/automations";
 import { bookingCalendarsAction, bookingLinksAction } from "@/app/actions/booking";
 import { calendarItemsAction } from "@/app/actions/calendar";
 import { ownConnectedAppsAction } from "@/app/actions/external-agents";
-import { agentActivityAction, agentChainsAction, agentCreationAction, agentFeedbackSummaryAction, agentMailboxesAction, agentTestsAction, listAgentVersionsAction, pendingAgentLimitRequestAction, sidebarAgentsAction } from "@/app/actions/agents";
+import { agentChainsAction, agentCreationAction, agentFeedbackSummaryAction, agentMailboxesAction, agentTestsAction, listAgentVersionsAction, pendingAgentLimitRequestAction, sidebarAgentsAction } from "@/app/actions/agents";
 import { getJsonSyncAction } from "@/app/actions/json-sync";
 import { getConversationAction, listConversationsAction } from "@/app/actions/ai";
 import { listDatabasesAction, loadDatabaseAction, loadRowAction, rowAgentSpendAction } from "@/app/actions/databases";
@@ -54,7 +54,6 @@ export const READS = {
   taskCounts: taskCountsAction,
   runProposals: runProposalsAction,
   sidebarAgents: sidebarAgentsAction,
-  agentActivity: agentActivityAction,
   agentChains: agentChainsAction,
   sidebarMeetings: sidebarMeetingsAction,
   calendarItems: calendarItemsAction,

@@ -499,15 +499,5 @@
     "empty": "Nic tu jeszcze nie ma.",
     "location": "Lokalizacja",
     "date": "Data"
-  },
-  "agentActivity": {
-    "heading": "Teraz",
-    "clear": "Wyczyść",
-    "waiting": "Czeka na Ciebie",
-    "running": "Pracuje",
-    "queued": "W kolejce",
-    "done": "Gotowe {time}",
-    "failed": "Nie powiodło się {time}",
-    "untitled": "Uruchomienie"
   }
 }

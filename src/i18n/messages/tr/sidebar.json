@@ -499,15 +499,5 @@
     "empty": "Burada henüz bir şey yok.",
     "location": "Konum",
     "date": "Tarih"
-  },
-  "agentActivity": {
-    "heading": "Şimdi",
-    "clear": "Temizle",
-    "waiting": "Sizi bekliyor",
-    "running": "Çalışıyor",
-    "queued": "Sırada",
-    "done": "Bitti, {time}",
-    "failed": "Başarısız, {time}",
-    "untitled": "Bir çalışma"
   }
 }
