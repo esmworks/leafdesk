@@ -791,7 +791,7 @@ jobs:
       - name: Image size
         run: |
           size=$(docker image inspect leafdesk:ci --format '{{.Size}}')
-          limit=$((2500 * 1000 * 1000))
+          limit=$((2000 * 1000 * 1000))
           echo "Image: $((size / 1000 / 1000)) MB (limit $((limit / 1000 / 1000)) MB)"
           docker history leafdesk:ci --format '{{.Size}}\t{{.CreatedBy}}' | cut -c1-150 | head -20
           if [ "$size" -gt "$limit" ]; then echo "::error::The image is $((size / 1000 / 1000)) MB, over its limit"; exit 1; fi
