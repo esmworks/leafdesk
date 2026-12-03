@@ -499,15 +499,5 @@
     "empty": "Тут поки нічого немає.",
     "location": "Розташування",
     "date": "Дата"
-  },
-  "agentActivity": {
-    "heading": "Зараз",
-    "clear": "Очистити",
-    "waiting": "Чекає на вас",
-    "running": "Працює",
-    "queued": "У черзі",
-    "done": "Готово {time}",
-    "failed": "Помилка {time}",
-    "untitled": "Запуск"
   }
 }

@@ -499,15 +499,5 @@
     "empty": "这里还没有内容。",
     "location": "位置",
     "date": "日期"
-  },
-  "agentActivity": {
-    "heading": "现在",
-    "clear": "清除",
-    "waiting": "等你处理",
-    "running": "进行中",
-    "queued": "排队中",
-    "done": "已完成 {time}",
-    "failed": "失败 {time}",
-    "untitled": "一次运行"
   }
 }

@@ -9,11 +9,11 @@
   traces in the logs now name the built files instead of the sources. CI checks the image's size
   and that it starts and signs someone up.
 
-### Fixed
+### Removed
 
-- **A chat is one line in the agents' Now list.** Each message to an agent listed its own line
-  under the agent's icon, so one conversation read as several agents; a chat now shows once, under
-  its title, as waiting or working while any of its messages is.
+- **The agents tab's Now list.** It listed each message sent to an agent as its own line under the
+  agent's icon, above the agents, so what you wrote read as more agents. The tab lists only the
+  agents again; each still pulses while it works for you and counts the runs waiting for your answer.
 
 ## 0.10.0 — 2026-12-03
 

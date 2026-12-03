@@ -499,15 +499,5 @@
     "empty": "Ancora niente qui.",
     "location": "Posizione",
     "date": "Data"
-  },
-  "agentActivity": {
-    "heading": "Adesso",
-    "clear": "Cancella",
-    "waiting": "Ti aspetta",
-    "running": "Al lavoro",
-    "queued": "In coda",
-    "done": "Fatto {time}",
-    "failed": "Non riuscito {time}",
-    "untitled": "Un’esecuzione"
   }
 }

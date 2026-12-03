@@ -499,15 +499,5 @@
     "empty": "لا شيء هنا بعد.",
     "location": "الموقع",
     "date": "التاريخ"
-  },
-  "agentActivity": {
-    "heading": "الآن",
-    "clear": "مسح",
-    "waiting": "بانتظارك",
-    "running": "يعمل",
-    "queued": "في قائمة الانتظار",
-    "done": "اكتمل {time}",
-    "failed": "فشل {time}",
-    "untitled": "تشغيل"
   }
 }

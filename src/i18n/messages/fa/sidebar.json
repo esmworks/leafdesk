@@ -499,15 +499,5 @@
     "empty": "هنوز چیزی اینجا نیست.",
     "location": "محل",
     "date": "تاریخ"
-  },
-  "agentActivity": {
-    "heading": "اکنون",
-    "clear": "پاک کردن",
-    "waiting": "منتظر شما",
-    "running": "در حال کار",
-    "queued": "در صف",
-    "done": "انجام شد {time}",
-    "failed": "ناموفق {time}",
-    "untitled": "یک اجرا"
   }
 }

@@ -499,15 +499,5 @@
     "empty": "Hier ist noch nichts.",
     "location": "Ort",
     "date": "Datum"
-  },
-  "agentActivity": {
-    "heading": "Jetzt",
-    "clear": "Leeren",
-    "waiting": "Wartet auf dich",
-    "running": "Arbeitet",
-    "queued": "In der Warteschlange",
-    "done": "Fertig {time}",
-    "failed": "Fehlgeschlagen {time}",
-    "untitled": "Ein Lauf"
   }
 }
