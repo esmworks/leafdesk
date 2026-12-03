@@ -2,12 +2,13 @@
  * The agents tab's Now list (rules pure in lib/agent-activity.ts): the runs the person started
  * (startedBy: their chats, requests, mentions, schedules) of the agents they may talk to, those
  * going or waiting for them and those that ended in the last hours, as viewRuns shows runs to them.
+ * A chat's runs (one per message) make one line under the conversation's title.
  * Read by the tab (`read("agentActivity")`) while it is open.
  */
 import { and, desc, eq, gt, inArray, or } from "drizzle-orm";
 import { db } from "@/db";
-import { agentRun } from "@/db/schema";
-import { ACTIVITY_ENDED_MS, ACTIVITY_MAX, activityLabel, activityState, sortActivity, type AgentActivityItem } from "@/lib/agent-activity";
+import { agentRun, conversation } from "@/db/schema";
+import { ACTIVITY_ENDED_MS, ACTIVITY_MAX, activityLabel, activityState, oneLinePerChat, type AgentActivityItem } from "@/lib/agent-activity";
 import { agentPagePath } from "@/lib/agent-page";
 import { agentSettingsPath } from "@/lib/agent-settings";
 import { editsAgent, isAgentRun } from "@/lib/agents";
@@ -41,22 +42,34 @@ export async function agentActivity(userId: string, workspaceId: string, now = n
   if (!runs.length) return [];
   const owner = (await workspaceOwnerIds(workspaceId)).includes(userId);
   const views = await viewRuns(userId, runs, { exact: false, owner });
-  return sortActivity(
-    views.flatMap((view, i): AgentActivityItem[] => {
-      const run = runs[i];
-      const agent = byId.get(run.agentId);
-      if (!agent) return [];
-      const state = activityState(view.status);
-      return [
-        {
-          runId: view.id,
-          agentId: agent.id,
-          label: activityLabel(view),
-          state,
-          at: (state === "done" || state === "failed" ? view.finishedAt : null) ?? view.createdAt,
-          href: run.source.kind === "chat" || !editsAgent(agent) ? agentPagePath(workspaceId, agent.id) : agentSettingsPath(workspaceId, agent.id, "runs", view.id),
-        },
-      ];
-    }),
+  const chats = [...new Set(runs.flatMap((run) => (run.source.kind === "chat" ? [run.source.conversationId] : [])))];
+  const titles = new Map(
+    chats.length
+      ? (
+          await db
+            .select({ id: conversation.id, title: conversation.title })
+            .from(conversation)
+            .where(and(inArray(conversation.id, chats), eq(conversation.userId, userId)))
+        ).map((row) => [row.id, row.title.replace(/\s+/g, " ").trim()])
+      : [],
   );
+  const items = views.flatMap((view, i): (AgentActivityItem & { chat: string | null })[] => {
+    const run = runs[i];
+    const agent = byId.get(run.agentId);
+    if (!agent) return [];
+    const state = activityState(view.status);
+    const chat = run.source.kind === "chat" ? run.source.conversationId : null;
+    return [
+      {
+        runId: view.id,
+        agentId: agent.id,
+        label: (chat && titles.get(chat)) || activityLabel(view),
+        state,
+        at: (state === "done" || state === "failed" ? view.finishedAt : null) ?? view.createdAt,
+        href: chat || !editsAgent(agent) ? agentPagePath(workspaceId, agent.id) : agentSettingsPath(workspaceId, agent.id, "runs", view.id),
+        chat,
+      },
+    ];
+  });
+  return oneLinePerChat(items, (item) => item.chat).map(({ chat: _chat, ...item }) => item);
 }
