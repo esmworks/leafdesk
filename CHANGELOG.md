@@ -9,6 +9,12 @@
   traces in the logs now name the built files instead of the sources. CI checks the image's size
   and that it starts and signs someone up.
 
+### Fixed
+
+- **A chat is one line in the agents' Now list.** Each message to an agent listed its own line
+  under the agent's icon, so one conversation read as several agents; a chat now shows once, under
+  its title, as waiting or working while any of its messages is.
+
 ## 0.10.0 — 2026-12-03
 
 ### Upgrading from 0.9.0
