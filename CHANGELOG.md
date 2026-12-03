@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Changed
+
+- **A smaller Docker image.** The image no longer carries the build's cache, the server's source
+  maps or the serif CJK fonts, which PDFs never used; it is about 1.8 GB unpacked, down from 4.5 GB. Server stack
+  traces in the logs now name the built files instead of the sources. CI checks the image's size
+  and that it starts and signs someone up.
+
 ## 0.10.0 — 2026-12-03
 
 ### Upgrading from 0.9.0

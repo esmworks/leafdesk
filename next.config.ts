@@ -35,10 +35,12 @@ const config = (phase: string): NextConfig => ({
   // second copy doesn't take its nodes (synced-body's suggested-edits view).
   serverExternalPackages: ["postgres", "@blocknote/server-util", "prosemirror-model", "jsdom", "yjs", "nodemailer", "@earendil-works/pi-ai", "unpdf", "pdfmake", "web-push", "imapflow", "mailparser"],
   experimental: {
-    // The desktop app's build starts from nothing on every runner and never reads Turbopack's
-    // cache again; written to disk as the build ends, it kept the macOS runner's `next build` open
-    // for more than 20 minutes after the build was done.
-    ...(process.env.LEAFDESK_STANDALONE === "1" && { turbopackFileSystemCacheForBuild: false }),
+    // The desktop app's and the Docker image's builds start from nothing every time and never read
+    // Turbopack's cache again; written to disk as the build ends (over a gigabyte), it kept the
+    // macOS runner's `next build` open for more than 20 minutes after the build was done.
+    ...((process.env.LEAFDESK_STANDALONE === "1" || process.env.LEAFDESK_IMAGE_BUILD === "1") && {
+      turbopackFileSystemCacheForBuild: false,
+    }),
     // Dev only: Turbopack's disk cache under .next/dev never shrinks. With a dev server in the main
     // checkout and in each worktree it grew to 6-36 GB per checkout within days and filled the
     // disk. Restarts compile from scratch instead.
