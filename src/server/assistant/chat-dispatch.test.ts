@@ -19,7 +19,24 @@ vi.mock("@/server/ai", () => ({
   },
 }));
 vi.mock("@/server/connected-app", () => ({ withinWorkspace: (_u: string, _w: string, work: () => unknown) => work() }));
-vi.mock("@/server/ai-chat-mail", () => ({ isChatMailTool: () => false, MAIL_TOOL_NAMES: { draft: "draft_mail" }, prepareMailDraft: vi.fn(), runChatMailTool: vi.fn(), saveMailDraft: vi.fn() }));
+vi.mock("@/server/ai-chat-mail", () => ({
+  isChatMailTool: (name: string) => name === "sort_mail",
+  isChatMailSort: (name: string) => name === "sort_mail",
+  MAIL_TOOL_NAMES: { draft: "draft_mail" },
+  prepareMailDraft: vi.fn(),
+  runChatMailTool: vi.fn(),
+  saveMailDraft: vi.fn(),
+  // Threads of the person's mail to sort: the folder of the call, and what was applied.
+  prepareMailSort: async (_u: string, _w: string, args: { action: string; folder?: string }) => ({
+    did: args.action,
+    folder: args.folder ?? null,
+    action: { action: "sortMail", target: null, title: args.folder ?? null, changes: [], content: null },
+  }),
+  applyMailSort: async (_u: string, sort: { did: string; folder: string | null }) => {
+    applied.push(`sort:${sort.folder ?? sort.did}`);
+    return { content: "Sorted." };
+  },
+}));
 vi.mock("@/server/ai-chat-web", () => ({ isChatWebTool: () => false, PLAN_TOOL: { name: "plan" }, runChatWebTool: vi.fn(), runPlan: vi.fn() }));
 vi.mock("@/server/ai-memory", () => ({ applyMemory: vi.fn(), MEMORY_TOOL_NAMES: new Set(["remember"]), prepareMemory: vi.fn(), READ_MEMORY_TOOL: { name: "read_memory" }, readChatMemory: vi.fn() }));
 vi.mock("@/server/ai-reminders", () => ({
@@ -253,5 +270,38 @@ describe("a planning turn (plan first)", () => {
   it("refuses reminders, which change things too", async () => {
     const out = await planning().answer({ id: "c1", name: "remind_person", arguments: { text: "x", at: "2030-01-01 09:00" } }, null, 10_000);
     expect(out).toMatchObject({ isError: true });
+  });
+});
+
+describe("sorting the person's mail in the AI chat", () => {
+  const sort = (folder: string) => ({ id: `call-${folder}`, name: "sort_mail", arguments: { query: "from:npm", action: "move", folder } });
+  /** The answer searched the person's mail: words no one in the conversation wrote. */
+  const searched: ChatStepRecord = { kind: "mail", action: "search", query: "from:npm", results: 15 };
+
+  it("asks about it as a change, and don't ask again then covers the same sort only", async () => {
+    const dispatch = dispatchWith({ mailTools: new Set(["sort_mail"]), steps: [searched] });
+    const asked = await dispatch.answer(sort("npm"), null, 10_000);
+    expect("ask" in asked && asked.ask).toMatchObject({ action: "sortMail", eachTimeReason: "outside" });
+    expect("ask" in asked && asked.ask.eachTime).toBeUndefined();
+    await dispatch.answer(sort("npm"), "always", 10_000);
+    expect(dispatch.mode).toBe("ask");
+    expect("ask" in (await dispatch.answer({ ...sort("npm"), id: "again" }, null, 10_000))).toBe(false);
+    expect("ask" in (await dispatch.answer(sort("Clients"), null, 10_000))).toBe(true);
+    expect(applied).toEqual(["sort:npm", "sort:npm"]);
+  });
+
+  it("asks about archiving or marking each time once outside words were read: they hold to no place", async () => {
+    const dispatch = dispatchWith({ mailTools: new Set(["sort_mail"]), steps: [searched] });
+    const archive = (id: string) => ({ id, name: "sort_mail", arguments: { query: "from:npm", action: "archive" } });
+    const asked = await dispatch.answer(archive("a1"), null, 10_000);
+    expect("ask" in asked && asked.ask).toMatchObject({ eachTime: true, eachTimeReason: "outside" });
+    await dispatch.answer(archive("a1"), "always", 10_000);
+    expect("ask" in (await dispatch.answer(archive("a2"), null, 10_000))).toBe(true);
+  });
+
+  it("sorts nothing where changes are off", async () => {
+    const dispatch = dispatchWith({ mailTools: new Set(["sort_mail"]), mode: "read", initialMode: "read" });
+    expect(await dispatch.answer(sort("npm"), null, 10_000)).toMatchObject({ isError: true });
+    expect(applied).toEqual([]);
   });
 });

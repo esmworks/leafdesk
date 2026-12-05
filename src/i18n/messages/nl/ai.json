@@ -373,7 +373,10 @@
           "star": "Met ster:",
           "unstar": "Ster verwijderd:",
           "archive": "Gearchiveerd:"
-        }
+        },
+        "sortDeclined": "Sorteren geweigerd:",
+        "sortFailed": "Kon niet sorteren:",
+        "more": "en nog {count}"
       },
       "route": "Auto → {model}",
       "routeWhy": "Auto → {model} ({why})",
@@ -423,7 +426,8 @@
         "addComment": "Deze opmerking toevoegen?",
         "createDatabase": "Deze database toevoegen?",
         "createForm": "Dit formulier toevoegen?",
-        "draftMail": "Deze e-mail als concept opslaan?"
+        "draftMail": "Deze e-mail als concept opslaan?",
+        "sortMail": "{did, select, move {Deze e-mails naar ‘{folder}’ verplaatsen?} archive {Deze e-mails archiveren?} read {Deze e-mails als gelezen markeren?} unread {Deze e-mails als ongelezen markeren?} star {Deze e-mails een ster geven?} other {De ster van deze e-mails halen?}}"
       },
       "in": "In",
       "row": "Rij",
@@ -457,6 +461,9 @@
       "letterhead": "Briefpapier: {name}",
       "fileSource": "Rijen uit: {name}",
       "draftMailHint": "Hij gaat naar je map Concepten: er wordt niets verzonden tot je hem verstuurt vanuit Mail",
+      "sortMailHint": "{count, plural, one {# e-mailgesprek} other {# e-mailgesprekken}} · ongedaan te maken in Mail",
+      "sortMailNewFolder": "{count, plural, one {# e-mailgesprek} other {# e-mailgesprekken}} · de map ‘{folder}’ wordt in je mailbox gemaakt",
+      "sortMailMore": "en nog {count}",
       "mailFrom": "Van",
       "mailTo": "Aan",
       "mailCc": "Cc",

@@ -1406,9 +1406,13 @@ function ChangePrompt({
   const decisions = action.eachTime || !always ? EACH_TIME_DECISIONS : DECISIONS;
   // A note for all the person's workspaces, the workspace or a teamspace says where it goes.
   const layer = memory ? action.memoryLayer : undefined;
+  // Threads of the person's mail to sort: what is done to them, how many, the first subjects.
+  const sort = action.mailSort;
   const question =
     action.action === "connection"
       ? t("question.connection", { connection: action.connection?.name ?? "" })
+      : sort
+        ? t("question.sortMail", { did: sort.did, folder: action.title ?? "" })
       : layer
         ? t(`memoryLayer.${action.action === "forget" ? "forget" : "remember"}.${layer.layer}`, { place: layer.place ?? "" })
         : t(`question.${action.action}`);
@@ -1434,7 +1438,7 @@ function ChangePrompt({
           <p className="border-s-2 border-border ps-2 text-xs break-words text-fg-muted">“{action.title}”</p>
         )}
         {action.title && web && <p className="rounded bg-bg-subtle px-2 py-1 font-mono text-xs break-all whitespace-pre-wrap text-fg">{action.title}</p>}
-        {action.title && !comment && !web && (
+        {action.title && !comment && !web && !sort && (
           <p className="font-medium break-words text-fg">
             {memory || reminder ? (
               `“${action.title}”`
@@ -1466,6 +1470,12 @@ function ChangePrompt({
             t(action.action === "readWeb" ? "readWebHint" : "searchWebHint")
           ) : draft ? (
             t("draftMailHint")
+          ) : sort ? (
+            sort.makesFolder ? (
+              t("sortMailNewFolder", { count: sort.threads, folder: action.title ?? "" })
+            ) : (
+              t("sortMailHint", { count: sort.threads })
+            )
           ) : action.target ? (
             <>
               {t(action.action === "updateRow" ? "row" : action.action === "editPage" || makesFile(action.action) || comment ? "page" : "in")}
@@ -1492,6 +1502,16 @@ function ChangePrompt({
               ) : null,
             )}
           </dl>
+        )}
+        {sort && (
+          <ul className="space-y-0.5 text-xs">
+            {sort.subjects.map((subject, i) => (
+              <li key={i} className="truncate">
+                {subject}
+              </li>
+            ))}
+            {sort.threads > sort.subjects.length && <li className="text-fg-muted">{t("sortMailMore", { count: sort.threads - sort.subjects.length })}</li>}
+          </ul>
         )}
         {action.source && <p className="text-xs break-words text-fg-muted">{t("fileSource", { name: action.source })}</p>}
         {action.letterhead && <p className="text-xs break-words text-fg-muted">{t("letterhead", { name: action.letterhead })}</p>}

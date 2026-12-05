@@ -373,7 +373,10 @@
           "star": "Diberi bintang:",
           "unstar": "Bintang dihapus:",
           "archive": "Diarsipkan:"
-        }
+        },
+        "sortDeclined": "Pengurutan ditolak:",
+        "sortFailed": "Tidak dapat mengurutkan:",
+        "more": "dan {count} lainnya"
       },
       "route": "Otomatis → {model}",
       "routeWhy": "Otomatis → {model} ({why})",
@@ -423,7 +426,8 @@
         "addComment": "Tambahkan komentar ini?",
         "createDatabase": "Tambahkan basis data ini?",
         "createForm": "Tambahkan formulir ini?",
-        "draftMail": "Simpan email ini sebagai draf?"
+        "draftMail": "Simpan email ini sebagai draf?",
+        "sortMail": "{did, select, move {Pindahkan email ini ke “{folder}”?} archive {Arsipkan email ini?} read {Tandai email ini sudah dibaca?} unread {Tandai email ini belum dibaca?} star {Beri bintang pada email ini?} other {Hapus bintang dari email ini?}}"
       },
       "in": "Di",
       "row": "Baris",
@@ -457,6 +461,9 @@
       "letterhead": "Kop surat: {name}",
       "fileSource": "Baris dari: {name}",
       "draftMailHint": "Email masuk ke folder Draf: tidak ada yang dikirim sampai Anda mengirimnya dari Mail",
+      "sortMailHint": "{count, plural, other {# utas email}} · dapat dibatalkan di Email",
+      "sortMailNewFolder": "{count, plural, other {# utas email}} · folder “{folder}” dibuat di kotak surat Anda",
+      "sortMailMore": "dan {count} lainnya",
       "mailFrom": "Dari",
       "mailTo": "Kepada",
       "mailCc": "Cc",

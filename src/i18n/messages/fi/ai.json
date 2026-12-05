@@ -373,7 +373,10 @@
           "star": "Tähdellä merkitty:",
           "unstar": "Tähti poistettu:",
           "archive": "Arkistoitu:"
-        }
+        },
+        "sortDeclined": "Lajittelu hylätty:",
+        "sortFailed": "Lajittelu ei onnistunut:",
+        "more": "ja {count} muuta"
       },
       "route": "Auto → {model}",
       "routeWhy": "Auto → {model} ({why})",
@@ -423,7 +426,8 @@
         "addComment": "Lisätäänkö tämä kommentti?",
         "createDatabase": "Lisätäänkö tämä tietokanta?",
         "createForm": "Lisätäänkö tämä lomake?",
-        "draftMail": "Tallennetaanko tämä sähköposti luonnokseksi?"
+        "draftMail": "Tallennetaanko tämä sähköposti luonnokseksi?",
+        "sortMail": "{did, select, move {Siirretäänkö nämä sähköpostit kansioon ”{folder}”?} archive {Arkistoidaanko nämä sähköpostit?} read {Merkitäänkö nämä sähköpostit luetuiksi?} unread {Merkitäänkö nämä sähköpostit lukemattomiksi?} star {Merkitäänkö nämä sähköpostit tähdellä?} other {Poistetaanko tähti näistä sähköposteista?}}"
       },
       "in": "Sijainti",
       "row": "Rivi",
@@ -457,6 +461,9 @@
       "letterhead": "Kirjelomake: {name}",
       "fileSource": "Rivit: {name}",
       "draftMailHint": "Se menee Luonnokset-kansioon: mitään ei lähetetä ennen kuin lähetät sen Postista",
+      "sortMailHint": "{count, plural, one {# sähköpostiketju} other {# sähköpostiketjua}} · voit perua sen Postissa",
+      "sortMailNewFolder": "{count, plural, one {# sähköpostiketju} other {# sähköpostiketjua}} · kansio ”{folder}” luodaan postilaatikkoosi",
+      "sortMailMore": "ja {count} muuta",
       "mailFrom": "Lähettäjä",
       "mailTo": "Vastaanottaja",
       "mailCc": "Kopio",

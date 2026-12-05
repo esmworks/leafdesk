@@ -373,7 +373,10 @@
           "star": "已加星标:",
           "unstar": "已取消星标:",
           "archive": "已归档:"
-        }
+        },
+        "sortDeclined": "已拒绝整理:",
+        "sortFailed": "无法整理:",
+        "more": "另外 {count} 个"
       },
       "route": "自动 → {model}",
       "routeWhy": "自动 → {model} ({why})",
@@ -423,7 +426,8 @@
         "addComment": "添加这条评论？",
         "createDatabase": "添加这个数据库？",
         "createForm": "添加这个表单？",
-        "draftMail": "将这封邮件保存为草稿?"
+        "draftMail": "将这封邮件保存为草稿?",
+        "sortMail": "{did, select, move {将这些邮件移到“{folder}”?} archive {归档这些邮件?} read {将这些邮件标为已读?} unread {将这些邮件标为未读?} star {给这些邮件加星标?} other {取消这些邮件的星标?}}"
       },
       "in": "位于",
       "row": "行",
@@ -457,6 +461,9 @@
       "letterhead": "信笺：{name}",
       "fileSource": "行来自：{name}",
       "draftMailHint": "它会保存在你的草稿文件夹中:在你从邮件中发送之前,不会发送任何内容",
+      "sortMailHint": "{count, plural, other {# 个邮件会话}} · 可在邮件中撤销",
+      "sortMailNewFolder": "{count, plural, other {# 个邮件会话}} · 将在你的邮箱中新建文件夹“{folder}”",
+      "sortMailMore": "另外 {count} 个",
       "mailFrom": "发件人",
       "mailTo": "收件人",
       "mailCc": "抄送",

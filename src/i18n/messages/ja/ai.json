@@ -373,7 +373,10 @@
           "star": "スターを付けました:",
           "unstar": "スターを外しました:",
           "archive": "アーカイブしました:"
-        }
+        },
+        "sortDeclined": "整理を拒否しました:",
+        "sortFailed": "整理できませんでした:",
+        "more": "ほか {count} 件"
       },
       "route": "自動 → {model}",
       "routeWhy": "自動 → {model} ({why})",
@@ -423,7 +426,8 @@
         "addComment": "このコメントを追加しますか？",
         "createDatabase": "このデータベースを追加しますか？",
         "createForm": "このフォームを追加しますか？",
-        "draftMail": "このメールを下書きとして保存しますか?"
+        "draftMail": "このメールを下書きとして保存しますか?",
+        "sortMail": "{did, select, move {これらのメールを「{folder}」に移動しますか?} archive {これらのメールをアーカイブしますか?} read {これらのメールを既読にしますか?} unread {これらのメールを未読にしますか?} star {これらのメールにスターを付けますか?} other {これらのメールのスターを外しますか?}}"
       },
       "in": "場所",
       "row": "行",
@@ -457,6 +461,9 @@
       "letterhead": "レターヘッド: {name}",
       "fileSource": "行の出典：{name}",
       "draftMailHint": "下書きフォルダーに保存されます。メールから送信するまで何も送られません",
+      "sortMailHint": "{count, plural, other {# 件のスレッド}} · メールで元に戻せます",
+      "sortMailNewFolder": "{count, plural, other {# 件のスレッド}} · フォルダ「{folder}」がメールボックスに作成されます",
+      "sortMailMore": "ほか {count} 件",
       "mailFrom": "差出人",
       "mailTo": "宛先",
       "mailCc": "CC",

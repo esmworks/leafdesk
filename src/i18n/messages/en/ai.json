@@ -373,7 +373,10 @@
           "star": "Starred:",
           "unstar": "Unstarred:",
           "archive": "Archived:"
-        }
+        },
+        "sortDeclined": "Declined sorting:",
+        "sortFailed": "Couldn't sort:",
+        "more": "and {count} more"
       },
       "route": "Auto → {model}",
       "routeWhy": "Auto → {model} ({why})",
@@ -423,7 +426,8 @@
         "addComment": "Add this comment?",
         "createDatabase": "Add this database?",
         "createForm": "Add this form?",
-        "draftMail": "Save this email as a draft?"
+        "draftMail": "Save this email as a draft?",
+        "sortMail": "{did, select, move {Move these emails to “{folder}”?} archive {Archive these emails?} read {Mark these emails as read?} unread {Mark these emails as unread?} star {Star these emails?} other {Unstar these emails?}}"
       },
       "in": "In",
       "row": "Row",
@@ -457,6 +461,9 @@
       "letterhead": "Letterhead: {name}",
       "fileSource": "Rows of: {name}",
       "draftMailHint": "It goes to your Drafts folder: nothing is sent until you send it from Mail",
+      "sortMailHint": "{count, plural, one {# email thread} other {# email threads}} · you can undo it in Mail",
+      "sortMailNewFolder": "{count, plural, one {# email thread} other {# email threads}} · the folder “{folder}” is made in your mailbox",
+      "sortMailMore": "and {count} more",
       "mailFrom": "From",
       "mailTo": "To",
       "mailCc": "Cc",

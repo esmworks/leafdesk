@@ -100,6 +100,7 @@
     "tool": "Bu değişiklik yapılsın mı ({tool})?",
     "readWeb": "Bu web sayfası okunsun mu? Adresindeki her şey o siteye ulaşır:",
     "searchWeb": "Bu, web'de aransın mı? Sözcükler arama hizmetine ulaşır:",
+    "sortMail": "{count, plural, other {# e-posta konuşması}} düzenlensin mi?",
     "aPage": "bir sayfa",
     "yes": "Evet",
     "always": "Evet, bir daha sorma",

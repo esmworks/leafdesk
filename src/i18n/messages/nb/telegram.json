@@ -100,6 +100,7 @@
     "tool": "Gjøre denne endringen ({tool})?",
     "readWeb": "Vil du lese denne nettsiden? Alt i adressen når fram til det nettstedet:",
     "searchWeb": "Vil du søke på nettet etter dette? Ordene når fram til søketjenesten:",
+    "sortMail": "Sortere {count, plural, one {# e-posttråd} other {# e-posttråder}}?",
     "aPage": "en side",
     "yes": "Ja",
     "always": "Ja, ikke spør igjen",

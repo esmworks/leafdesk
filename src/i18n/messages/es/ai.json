@@ -373,7 +373,10 @@
           "star": "Destacado:",
           "unstar": "Ya no destacado:",
           "archive": "Archivado:"
-        }
+        },
+        "sortDeclined": "Ordenación rechazada:",
+        "sortFailed": "No se pudo ordenar:",
+        "more": "y {count} más"
       },
       "route": "Auto → {model}",
       "routeWhy": "Auto → {model} ({why})",
@@ -423,7 +426,8 @@
         "addComment": "¿Añadir este comentario?",
         "createDatabase": "¿Añadir esta base de datos?",
         "createForm": "¿Añadir este formulario?",
-        "draftMail": "¿Guardar este correo como borrador?"
+        "draftMail": "¿Guardar este correo como borrador?",
+        "sortMail": "{did, select, move {¿Mover estos correos a «{folder}»?} archive {¿Archivar estos correos?} read {¿Marcar estos correos como leídos?} unread {¿Marcar estos correos como no leídos?} star {¿Destacar estos correos?} other {¿Quitar el destacado de estos correos?}}"
       },
       "in": "En",
       "row": "Fila",
@@ -457,6 +461,9 @@
       "letterhead": "Membrete: {name}",
       "fileSource": "Filas de: {name}",
       "draftMailHint": "Va a tu carpeta Borradores: no se envía nada hasta que lo envíes desde Correo",
+      "sortMailHint": "{count, plural, one {# conversación} other {# conversaciones}} · puedes deshacerlo en Correo",
+      "sortMailNewFolder": "{count, plural, one {# conversación} other {# conversaciones}} · se crea la carpeta «{folder}» en tu buzón",
+      "sortMailMore": "y {count} más",
       "mailFrom": "De",
       "mailTo": "Para",
       "mailCc": "CC",

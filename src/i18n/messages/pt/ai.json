@@ -373,7 +373,10 @@
           "star": "Com estrela:",
           "unstar": "Sem estrela:",
           "archive": "Arquivado:"
-        }
+        },
+        "sortDeclined": "Organização recusada:",
+        "sortFailed": "Não foi possível organizar:",
+        "more": "e mais {count}"
       },
       "route": "Auto → {model}",
       "routeWhy": "Auto → {model} ({why})",
@@ -423,7 +426,8 @@
         "addComment": "Adicionar este comentário?",
         "createDatabase": "Adicionar este banco de dados?",
         "createForm": "Adicionar este formulário?",
-        "draftMail": "Salvar este e-mail como rascunho?"
+        "draftMail": "Salvar este e-mail como rascunho?",
+        "sortMail": "{did, select, move {Mover estes e-mails para “{folder}”?} archive {Arquivar estes e-mails?} read {Marcar estes e-mails como lidos?} unread {Marcar estes e-mails como não lidos?} star {Marcar estes e-mails com estrela?} other {Remover a estrela destes e-mails?}}"
       },
       "in": "Em",
       "row": "Linha",
@@ -457,6 +461,9 @@
       "letterhead": "Papel timbrado: {name}",
       "fileSource": "Linhas de: {name}",
       "draftMailHint": "Ele vai para sua pasta Rascunhos: nada é enviado até você enviá-lo pelo E-mail",
+      "sortMailHint": "{count, plural, one {# conversa} other {# conversas}} · pode desfazer no E-mail",
+      "sortMailNewFolder": "{count, plural, one {# conversa} other {# conversas}} · a pasta “{folder}” é criada na sua caixa",
+      "sortMailMore": "e mais {count}",
       "mailFrom": "De",
       "mailTo": "Para",
       "mailCc": "Cc",

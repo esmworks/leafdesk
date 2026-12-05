@@ -16,14 +16,24 @@ const mocks = vi.hoisted(() => ({
   saveDraft: vi.fn(async () => ({ id: "d-1", messageId: "<d@x>", attachments: [] })),
   saveSummary: vi.fn(async () => {}),
   mailAction: vi.fn(async () => {}),
+  makeOwnFolder: vi.fn(async (_client: unknown, _box: unknown, name: string) => ({ id: "f-new", name, path: name, role: null })),
   boxes: [] as object[],
   /** What a query awaited without .limit() gives: the Drafts folder, or a thread's messages. */
   awaited: [] as object[],
+  /** Answers of the next queries awaited, in turn, before `awaited`. */
+  queue: [] as object[][],
 }));
 vi.mock("@/db", () => {
   const rows = () => mocks.boxes;
-  const chain = { from: () => chain, where: () => chain, orderBy: () => chain, limit: async () => rows(), then: (ok: (v: object[]) => unknown) => Promise.resolve(mocks.awaited).then(ok) };
-  return { db: { select: () => chain } };
+  const chain = {
+    from: () => chain,
+    innerJoin: () => chain,
+    where: () => chain,
+    orderBy: () => chain,
+    limit: async () => rows(),
+    then: (ok: (v: object[]) => unknown) => Promise.resolve(mocks.queue.shift() ?? mocks.awaited).then(ok),
+  };
+  return { db: { select: () => chain, selectDistinct: () => chain } };
 });
 vi.mock("@/server/connected-app", async (original) => ({ ...(await original<typeof import("@/server/connected-app")>()), connectedAppCall: mocks.connectedAppCall }));
 vi.mock("@/server/mail-client/read", () => ({ listMailboxes: mocks.listMailboxes, listThreads: mocks.listThreads, mailTabShown: mocks.mailTabShown, openMailbox: mocks.openMailbox, ownMessage: mocks.ownMessage }));
@@ -31,10 +41,13 @@ vi.mock("@/server/mail-client/ai", () => ({ threadForAi: mocks.threadForAi, save
 vi.mock("@/server/mail-client/write", () => ({ mailAction: mocks.mailAction }));
 vi.mock("@/server/mail-client/ai-files", () => ({ mailFileForAi: mocks.mailFileForAi }));
 vi.mock("@/server/mail-client/drafts", () => ({ saveDraft: mocks.saveDraft }));
+vi.mock("@/server/mail-client/folders", () => ({ makeOwnFolder: mocks.makeOwnFolder }));
+vi.mock("@/server/mail-client/pool", () => ({ withImap: async (_box: unknown, work: (client: object) => unknown) => work({}) }));
+vi.mock("@/server/mail-client/access", () => ({ requireOwnMailbox: async () => box }));
 vi.mock("@/server/mail/locale", () => ({ recipientLocale: async () => "en" }));
 vi.mock("next-intl", async (original) => ({ ...(await original<object>()), createTranslator: () => (key: string, values: Record<string, string>) => `${key}: ${values.name} ${values.date}` }));
 
-const { AGENT_MAIL_ACTION_NAMES, agentMailToolset, chatMailToolset, MAIL_TOOL_NAMES, prepareMailDraft, runAgentMailAction, runChatMailTool, saveMailDraft } = await import("./ai-chat-mail");
+const { AGENT_MAIL_ACTION_NAMES, agentMailToolset, applyMailSort, chatMailToolset, MAIL_TOOL_NAMES, prepareMailDraft, prepareMailSort, runAgentMailAction, runChatMailTool, saveMailDraft } = await import("./ai-chat-mail");
 const { RowMailError } = await import("@/server/row-mail/settings");
 const { MailConnectError } = await import("@/server/row-mail/connect");
 
@@ -64,12 +77,13 @@ beforeEach(() => {
   mocks.mailTabShown.mockResolvedValue(true);
   mocks.boxes = [box];
   mocks.awaited = [{ id: "folder-drafts" }];
+  mocks.queue = [];
 });
 
 describe("chatMailToolset", () => {
-  it("offers the reading tools, and draft_mail where changes are on", async () => {
+  it("offers the reading tools, and draft_mail and sort_mail where changes are on", async () => {
     expect((await chatMailToolset("u1", "ws-1", { writes: false })).map((t) => t.name)).toEqual(["search_mail", "read_mail", "read_mail_attachment"]);
-    expect((await chatMailToolset("u1", "ws-1", { writes: true })).map((t) => t.name)).toEqual(["search_mail", "read_mail", "read_mail_attachment", "draft_mail"]);
+    expect((await chatMailToolset("u1", "ws-1", { writes: true })).map((t) => t.name)).toEqual(["search_mail", "read_mail", "read_mail_attachment", "draft_mail", "sort_mail"]);
   });
 
   it("offers nothing without the Mail tab, or to a connected app such as the Telegram bot", async () => {
@@ -371,5 +385,113 @@ describe("an agent sorting and summarizing mail", () => {
     const summary = await runAgentMailAction("u1", "ws-1", { name: "summarize_mail", arguments: { message_id: "m-1", summary: "Ayşe wants a price by Friday." } }, scope);
     expect(summary).toMatchObject({ isError: true });
     expect(mocks.saveSummary).not.toHaveBeenCalled();
+  });
+});
+
+describe("the person's chat sorting their mail", () => {
+  const folders = [
+    { id: "f-1", mailboxId: "box-1", name: "Inbox", path: "INBOX", role: "inbox", delimiter: "/" },
+    { id: "f-npm", mailboxId: "box-1", name: "npm", path: "npm", role: null, delimiter: "/" },
+    { id: "f-clients", mailboxId: "box-1", name: "Clients", path: "Clients", role: null, delimiter: "/" },
+    { id: "f-sent", mailboxId: "box-1", name: "Sent", path: "Sent", role: "sent", delimiter: "/" },
+    { id: "f-trash", mailboxId: "box-1", name: "Trash", path: "Trash", role: "trash", delimiter: "/" },
+  ];
+  // A search lists each thread once, from the inbox, wherever its messages are.
+  const item = (threadId: string) => thread({ threadId, folderId: "f-1", messageId: `m-${threadId}`, subject: `Published ${threadId}` });
+  const at = (threadId: string, folderId: string) => ({ mailboxId: "box-1", folderId, threadId });
+  /** The mailboxes, their folders, then where each page's threads are. */
+  const reads = (places: object[][], own = folders) => (mocks.queue = [[box], own, ...places]);
+
+  it("takes every thread the query finds, page after page, from the folders it is in, and asks once for them all", async () => {
+    reads([[at("t-1", "f-1"), at("t-2", "f-1"), at("t-2", "f-sent")], [at("t-3", "f-clients"), at("t-4", "f-npm"), at("t-5", "f-trash")]]);
+    mocks.listThreads.mockResolvedValueOnce({ items: [item("t-1"), item("t-2")], next: "c-2" }).mockResolvedValueOnce({ items: [item("t-3"), item("t-4"), item("t-5")], next: null });
+    const sort = await prepareMailSort("u1", "ws-1", { query: "from:support@npmjs.com", action: "move", folder: "NPM" });
+    if (!("action" in sort)) throw new Error(sort.content);
+    expect(mocks.listThreads).toHaveBeenLastCalledWith("u1", expect.objectContaining({ search: "from:support@npmjs.com", cursor: "c-2" }));
+    // Sent mail stays in Sent; the thread in npm already and the one in the trash stay where they are.
+    expect(sort.groups).toEqual([
+      { mailboxId: "box-1", folderId: "f-1", threadIds: ["t-1", "t-2"] },
+      { mailboxId: "box-1", folderId: "f-clients", threadIds: ["t-3"] },
+    ]);
+    expect(sort.more).toBe(false);
+    expect(sort.action).toMatchObject({ action: "sortMail", title: "NPM", mailSort: { did: "move", threads: 3, makesFolder: false, subjects: ["Published t-1", "Published t-2", "Published t-3"] } });
+
+    const out = await applyMailSort("u1", sort, "approve");
+    expect(mocks.mailAction).toHaveBeenCalledWith("u1", { mailboxId: "box-1", folderId: "f-1", threadIds: ["t-1", "t-2"], action: "move", to: "f-npm" });
+    expect(mocks.mailAction).toHaveBeenCalledWith("u1", { mailboxId: "box-1", folderId: "f-clients", threadIds: ["t-3"], action: "move", to: "f-npm" });
+    expect(mocks.makeOwnFolder).not.toHaveBeenCalled();
+    expect(out.content).toMatch(/^Done: 3 threads moved to "NPM"/);
+    expect(out.step).toMatchObject({ kind: "mail", action: "sort", did: "move", threads: 3, url: "/w/ws-1/mail?box=box-1&f=f-npm" });
+  });
+
+  it("stops at 200 threads still to sort, past those sorted already, and says more match", async () => {
+    const ids = Array.from({ length: 250 }, (_, i) => `t-${i}`);
+    const page = (from: number, to: number) => ids.slice(from, to);
+    // The first 50 are in npm already: a second call goes on past them.
+    const placesFor = (list: string[]) => list.map((id) => at(id, Number(id.slice(2)) < 50 ? "f-npm" : "f-1"));
+    const pages = [page(0, 50), page(50, 100), page(100, 150), page(150, 200), page(200, 250)];
+    reads(pages.map(placesFor));
+    for (const [i, list] of pages.entries()) mocks.listThreads.mockResolvedValueOnce({ items: list.map(item), next: i < pages.length - 1 ? `c-${i}` : "c-end" });
+    const sort = await prepareMailSort("u1", "ws-1", { query: "npm", action: "move", folder: "npm" });
+    if (!("action" in sort)) throw new Error(sort.content);
+    expect(sort.threads).toBe(200);
+    expect(sort.groups[0].threadIds[0]).toBe("t-50");
+    expect(sort.more).toBe(true);
+    expect((await applyMailSort("u1", sort, "approve")).content).toMatch(/call sort_mail again with the same query/);
+  });
+
+  it("makes the folder only when new_folder asks for it", async () => {
+    const own = folders.filter((f) => f.id !== "f-npm");
+    mocks.listThreads.mockResolvedValue({ items: [item("t-1")], next: null });
+    reads([[at("t-1", "f-1")]], own);
+    expect(await prepareMailSort("u1", "ws-1", { query: "npm", action: "move", folder: "npm" })).toMatchObject({ isError: true, content: expect.stringMatching(/There is no folder "npm".*"Inbox"/) });
+
+    reads([[at("t-1", "f-1")]], own);
+    const sort = await prepareMailSort("u1", "ws-1", { query: "npm", action: "move", folder: "npm", new_folder: true });
+    if (!("action" in sort)) throw new Error(sort.content);
+    expect(sort.action.mailSort).toMatchObject({ makesFolder: true, threads: 1 });
+    const out = await applyMailSort("u1", sort, "approve");
+    expect(mocks.makeOwnFolder).toHaveBeenCalledWith({}, box, "npm");
+    expect(mocks.mailAction).toHaveBeenCalledWith("u1", expect.objectContaining({ action: "move", to: "f-new" }));
+    expect(out.step).toMatchObject({ made: true, threads: 1 });
+
+    reads([[at("t-1", "f-1")]], own);
+    expect(await prepareMailSort("u1", "ws-1", { query: "npm", action: "move", folder: "a/b", new_folder: true })).toMatchObject({ isError: true });
+  });
+
+  it("takes message_ids' threads from wherever their messages are", async () => {
+    mocks.queue = [[box], folders, [{ mailboxId: "box-1", threadId: "t-9", subject: "Invoice" }], [at("t-9", "f-1"), at("t-9", "f-clients")]];
+    const sort = await prepareMailSort("u1", "ws-1", { message_ids: ["m-9"], action: "archive" });
+    if (!("action" in sort)) throw new Error(sort.content);
+    expect(sort.groups.map((g) => g.folderId)).toEqual(["f-1", "f-clients"]);
+    expect(sort.threads).toBe(1);
+    expect((await applyMailSort("u1", sort, "approve")).content).toMatch(/^Done: 1 thread archived/);
+  });
+
+  it("changes nothing when declined, and says so when the mail server takes none of it", async () => {
+    reads([[at("t-1", "f-1")]]);
+    mocks.listThreads.mockResolvedValue({ items: [item("t-1")], next: null });
+    const sort = await prepareMailSort("u1", "ws-1", { query: "npm", action: "archive" });
+    if (!("action" in sort)) throw new Error(sort.content);
+    expect(await applyMailSort("u1", sort, "decline")).toMatchObject({ step: { outcome: "declined" } });
+    expect(mocks.mailAction).not.toHaveBeenCalled();
+    mocks.mailAction.mockRejectedValueOnce(new RowMailError("gone"));
+    expect(await applyMailSort("u1", sort, "approve")).toMatchObject({ isError: true, step: { outcome: "failed" } });
+  });
+
+  it("refuses calls it can't take", async () => {
+    const check = async (args: Record<string, unknown>) => {
+      reads([[at("t-1", "f-sent")]]);
+      return prepareMailSort("u1", "ws-1", args);
+    };
+    mocks.listThreads.mockResolvedValue({ items: [item("t-1")], next: null });
+    expect(await check({ action: "move", folder: "npm" })).toMatchObject({ isError: true, content: expect.stringMatching(/either as query or as message_ids/) });
+    expect(await check({ query: "x", message_ids: ["m-1"], action: "read" })).toMatchObject({ isError: true });
+    expect(await check({ query: "x", action: "read", folder: "npm" })).toMatchObject({ isError: true, content: expect.stringMatching(/only with action move/) });
+    expect(await check({ query: "x", action: "delete" })).toMatchObject({ isError: true });
+    expect(await check({ query: "x", action: "move" })).toMatchObject({ isError: true, content: expect.stringMatching(/needs the folder/) });
+    // Sent mail isn't moved out of the Sent folder, though it may be marked.
+    expect(await check({ query: "x", action: "move", folder: "npm" })).toMatchObject({ isError: true, content: expect.stringMatching(/No thread to move/) });
+    expect(await check({ query: "x", action: "read" })).toHaveProperty("action");
   });
 });

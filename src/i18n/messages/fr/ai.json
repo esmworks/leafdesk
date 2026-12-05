@@ -373,7 +373,10 @@
           "star": "Suivi :",
           "unstar": "Plus suivi :",
           "archive": "Archivé :"
-        }
+        },
+        "sortDeclined": "Tri refusé :",
+        "sortFailed": "Tri impossible :",
+        "more": "et {count} de plus"
       },
       "route": "Auto → {model}",
       "routeWhy": "Auto → {model} ({why})",
@@ -423,7 +426,8 @@
         "addComment": "Ajouter ce commentaire ?",
         "createDatabase": "Ajouter cette base de données ?",
         "createForm": "Ajouter ce formulaire ?",
-        "draftMail": "Enregistrer cet e-mail comme brouillon ?"
+        "draftMail": "Enregistrer cet e-mail comme brouillon ?",
+        "sortMail": "{did, select, move {Déplacer ces e-mails vers « {folder} » ?} archive {Archiver ces e-mails ?} read {Marquer ces e-mails comme lus ?} unread {Marquer ces e-mails comme non lus ?} star {Ajouter une étoile à ces e-mails ?} other {Retirer l'étoile de ces e-mails ?}}"
       },
       "in": "Dans",
       "row": "Ligne",
@@ -457,6 +461,9 @@
       "letterhead": "En-tête : {name}",
       "fileSource": "Lignes de : {name}",
       "draftMailHint": "Il va dans votre dossier Brouillons : rien n'est envoyé tant que vous ne l'envoyez pas depuis Mail",
+      "sortMailHint": "{count, plural, one {# conversation} other {# conversations}} · annulable depuis Mail",
+      "sortMailNewFolder": "{count, plural, one {# conversation} other {# conversations}} · le dossier « {folder} » est créé dans votre boîte",
+      "sortMailMore": "et {count} de plus",
       "mailFrom": "De",
       "mailTo": "À",
       "mailCc": "Cc",

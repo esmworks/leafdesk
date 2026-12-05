@@ -373,7 +373,10 @@
           "star": "Aggiunto a Speciali:",
           "unstar": "Tolto da Speciali:",
           "archive": "Archiviato:"
-        }
+        },
+        "sortDeclined": "Riordino rifiutato:",
+        "sortFailed": "Impossibile riordinare:",
+        "more": "e altre {count}"
       },
       "route": "Auto → {model}",
       "routeWhy": "Auto → {model} ({why})",
@@ -423,7 +426,8 @@
         "addComment": "Aggiungere questo commento?",
         "createDatabase": "Aggiungere questo database?",
         "createForm": "Aggiungere questo modulo?",
-        "draftMail": "Salvare questa email come bozza?"
+        "draftMail": "Salvare questa email come bozza?",
+        "sortMail": "{did, select, move {Spostare queste email in «{folder}»?} archive {Archiviare queste email?} read {Segnare queste email come lette?} unread {Segnare queste email come non lette?} star {Aggiungere la stella a queste email?} other {Togliere la stella da queste email?}}"
       },
       "in": "In",
       "row": "Riga",
@@ -457,6 +461,9 @@
       "letterhead": "Carta intestata: {name}",
       "fileSource": "Righe di: {name}",
       "draftMailHint": "Va nella cartella Bozze: non viene inviato nulla finché non la invii da Posta",
+      "sortMailHint": "{count, plural, one {# conversazione} other {# conversazioni}} · puoi annullarlo in Posta",
+      "sortMailNewFolder": "{count, plural, one {# conversazione} other {# conversazioni}} · la cartella «{folder}» viene creata nella tua casella",
+      "sortMailMore": "e altre {count}",
       "mailFrom": "Da",
       "mailTo": "A",
       "mailCc": "Cc",

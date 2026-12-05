@@ -65,3 +65,17 @@ export async function makeFolder(client: ImapFlow, box: Box, name: string, role:
     .returning();
   return row;
 }
+
+/**
+ * Makes a folder of the owner's own (no role) named `name` at the top of the mailbox, the server's
+ * namespace prefix added where it wants one, and lists it after the role folders.
+ */
+export async function makeOwnFolder(client: ImapFlow, box: Box, name: string): Promise<FolderRow> {
+  const made = await client.mailboxCreate([name]);
+  const [row] = await db
+    .insert(mailFolder)
+    .values({ mailboxId: box.id, path: made.path, name, role: null, position: MAIL_FOLDER_ROLES.length })
+    .onConflictDoUpdate({ target: [mailFolder.mailboxId, mailFolder.path], set: { name } })
+    .returning();
+  return row;
+}

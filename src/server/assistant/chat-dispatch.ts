@@ -25,7 +25,7 @@ import { MAX_REMINDERS_PER_RUN, reminderText, reminderTime } from "@/lib/ai-remi
 import { AiError, type AiToolCall } from "@/server/ai";
 import { withinWorkspace } from "@/server/connected-app";
 import type { ChatDecision } from "@/server/ai-chat-approvals";
-import { isChatMailTool, MAIL_TOOL_NAMES, prepareMailDraft, runChatMailTool, saveMailDraft } from "@/server/ai-chat-mail";
+import { applyMailSort, isChatMailSort, isChatMailTool, MAIL_TOOL_NAMES, prepareMailDraft, prepareMailSort, runChatMailTool, saveMailDraft } from "@/server/ai-chat-mail";
 import { isChatWebTool, PLAN_TOOL, runChatWebTool, runPlan } from "@/server/ai-chat-web";
 import { applyMemory, MEMORY_TOOL_NAMES, prepareMemory, READ_MEMORY_TOOL, readChatMemory } from "@/server/ai-memory";
 import { noteWrite } from "@/lib/memory-rule";
@@ -272,6 +272,21 @@ export function createChatDispatch(cx: ChatDispatchContext) {
       return runChatWebTool(call, registry, left);
     }
     if (cx.mailTools.has(call.name) && isChatMailTool(call.name)) {
+      // Sorting the person's own mail is a change like any other (it stays in their mailbox and the
+      // Mail tab undoes it): asked about in `ask`, "don't ask again" then covering the same sort.
+      if (isChatMailSort(call.name)) {
+        if (mode === "read") return { content: "Changes are off in this chat: say what you would sort instead.", isError: true };
+        const sort = await once(call, () => prepareMailSort(userId, workspaceId, call.arguments));
+        if (!("action" in sort)) return sort;
+        // A move holds to its folder; archiving and marking have no place to hold to, so are asked about each time.
+        const key = sort.folder === null ? null : `sortMail:move:${sort.folder.toLocaleLowerCase()}`;
+        if (!decision && mode === "ask" && !(key && alike.has(key))) return { ask: { ...sort.action, ...eachTimeNow(key !== null) } };
+        if (decision === "always" && cx.autoChanges) {
+          if (!outside()) mode = "auto";
+          else if (key) alike.add(key);
+        }
+        return applyMailSort(userId, sort, decision ?? "approve");
+      }
       if (call.name !== MAIL_TOOL_NAMES.draft) return runChatMailTool(userId, workspaceId, call, registry, left);
       // A draft could carry what the model read to an address an email named: each is asked
       // about, in every mode, and "don't ask again" doesn't cover the next.

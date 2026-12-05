@@ -28,7 +28,7 @@ import { formatBytes } from "@/lib/files";
 import { normalizeAddress } from "@/lib/mail";
 import { draftHtml } from "@/lib/mail-ai";
 import { mailFileKind } from "@/lib/mail-ai-files";
-import { ALL_INBOXES, movableTo, type MailAgentDeed, type MailAgentMark, type MailThreadItem } from "@/lib/mail-client";
+import { ALL_INBOXES, MAIL_MAX_THREADS, MAX_MAIL_FOLDERS, movableTo, type MailAgentDeed, type MailAgentMark, type MailThreadItem } from "@/lib/mail-client";
 import { AccessError } from "@/server/access";
 import { AiError, type AiTool } from "@/server/ai";
 import { externalData } from "@/server/ai/frame";
@@ -45,6 +45,9 @@ import { conversationText } from "@/server/mail-client/ai-prompts";
 import { saveDraft } from "@/server/mail-client/drafts";
 import { outgoingBody } from "@/server/mail-client/outgoing";
 import { listMailboxes, listThreads, mailTabShown, openMailbox, ownMessage } from "@/server/mail-client/read";
+import { requireOwnMailbox } from "@/server/mail-client/access";
+import { makeOwnFolder } from "@/server/mail-client/folders";
+import { withImap } from "@/server/mail-client/pool";
 import { mailAction } from "@/server/mail-client/write";
 
 export const MAIL_TOOL_NAMES = { search: "search_mail", read: "read_mail", attachment: "read_mail_attachment", draft: "draft_mail" } as const;
@@ -156,6 +159,29 @@ const AGENT_ACTION_TOOLS: AiTool[] = [
   },
 ];
 
+/**
+ * sort_mail as the person's own chat has it: many threads in one call (all a search matches, not
+ * only the page search_mail lists), one ask for them all, and a folder made for a move when the
+ * person wants a new one (prepareMailSort).
+ */
+const CHAT_SORT_TOOL: AiTool = {
+  name: AGENT_MAIL_ACTION_NAMES.sort,
+  description:
+    "Sorts threads of the person's email, once they approve: marks them read or unread, stars or unstars them, archives them, or moves them to a folder of their mailbox by its name. Give the threads as a query (every thread search_mail would find with it, up to 200, not only the 15 it lists) or as message_ids. Never the trash or junk, never deleting: the person can undo any of it in the Mail tab.",
+  parameters: {
+    type: "object",
+    properties: {
+      query: { type: "string", description: "The threads search_mail finds with this query, all of them (as search_mail takes it: from:, subject:, after: …)." },
+      message_ids: { type: "array", items: { type: "string" }, description: "Or these threads, by message_ids from search_mail or read_mail." },
+      action: { type: "string", enum: [...SORT_ACTIONS] },
+      folder: { type: "string", description: "For move: the folder's name, as the Mail tab shows it." },
+      new_folder: { type: "boolean", description: "For move: true when the person wants the threads in a folder the mailbox may not have yet; it is made, by the name in folder." },
+    },
+    required: ["action"],
+    additionalProperties: false,
+  },
+};
+
 /** The mail tools of an agent's run held to these mailboxes (agents/mail.ts runMailboxes): none without one. */
 export const agentMailToolset = (boxes: readonly string[]): AiTool[] => (boxes.length ? [...READ_TOOLS, AGENT_DRAFT_TOOL, ...AGENT_ACTION_TOOLS] : []);
 
@@ -166,10 +192,12 @@ export const agentMailToolset = (boxes: readonly string[]): AiTool[] => (boxes.l
  */
 export async function chatMailToolset(userId: string, workspaceId: string, { writes }: { writes: boolean }): Promise<AiTool[]> {
   if (connectedAppCall(userId) || !(await mailTabShown(userId, workspaceId))) return [];
-  return writes ? [...READ_TOOLS, DRAFT_TOOL] : READ_TOOLS;
+  return writes ? [...READ_TOOLS, DRAFT_TOOL, CHAT_SORT_TOOL] : READ_TOOLS;
 }
 
-export const isChatMailTool = (name: string) => (Object.values(MAIL_TOOL_NAMES) as string[]).includes(name);
+export const isChatMailTool = (name: string) => (Object.values(MAIL_TOOL_NAMES) as string[]).includes(name) || name === CHAT_SORT_TOOL.name;
+/** The chat's sort_mail, which changes the person's mail and so is answered as a change (chat-dispatch.ts). */
+export const isChatMailSort = (name: string) => name === CHAT_SORT_TOOL.name;
 
 const argumentNames = (tool: AiTool) => Object.keys((tool.parameters as { properties?: object }).properties ?? {});
 const text = (value: unknown, max: number) => (typeof value === "string" ? value.trim().slice(0, max) : "");
@@ -570,3 +598,230 @@ async function locate(messageId: string) {
     .where(eq(mailMessage.id, messageId));
   return row ? mailPath(row.workspaceId, row) : null;
 }
+
+/**
+ * Threads one sort_mail call of the chat sorts, search pages it looks through for them, the
+ * subjects its ask shows, and a new folder's name, at most.
+ */
+const SORT_THREADS = MAIL_MAX_THREADS;
+const SORT_PAGES = 20;
+const SORT_SUBJECTS = 8;
+const FOLDER_NAME_CHARS = 100;
+
+/** Where a thread's messages are: a search lists a thread once, from the inbox, wherever they are. */
+type Place = { mailboxId: string; folderId: string; threadId: string };
+const threadKey = (t: { mailboxId: string; threadId: string }) => `${t.mailboxId}:${t.threadId}`;
+
+/**
+ * Threads sort_mail would sort, as the person is asked about them. A run parked on the ask and
+ * taken up by another process prepares the call again, so a query may then find a few more.
+ */
+export type PreparedSort = {
+  action: ChatActionView;
+  workspaceId: string;
+  did: MailSortAction;
+  /** A move's folder by name, and each mailbox's folder it goes to (null: made for it). */
+  folder: string | null;
+  targets: Map<string, string | null>;
+  /** The threads by the mailbox and folder their messages are in, which mailAction takes them from. */
+  groups: { mailboxId: string; folderId: string; threadIds: string[] }[];
+  first: { subject: string };
+  threads: number;
+  /** The query found more threads to sort than one call takes. */
+  more: boolean;
+};
+
+/** The folders the messages of these threads are in, one row per thread and folder. */
+async function placesOf(keys: { mailboxId: string; threadId: string }[]): Promise<Place[]> {
+  if (!keys.length) return [];
+  return db
+    .selectDistinct({ mailboxId: mailMessage.mailboxId, folderId: mailMessage.folderId, threadId: mailMessage.threadId })
+    .from(mailMessage)
+    .where(sql`(${mailMessage.mailboxId}, ${mailMessage.threadId}) in (${sql.join(
+      keys.map((k) => sql`(${k.mailboxId}, ${k.threadId})`),
+      sql`, `,
+    )})`);
+}
+
+/**
+ * Checks a sort_mail call of the person's chat and works out what it sorts: the threads a query
+ * finds (search page after page, up to SORT_THREADS still to sort) or the message_ids' threads, by
+ * the mailbox and folder their messages are in, never from the trash or junk (nor, for a move,
+ * from sent mail or drafts), and for a move each mailbox's folder by its name, made for it where
+ * `new_folder` asks and the mailbox has none.
+ */
+export async function prepareMailSort(userId: string, workspaceId: string, args: Record<string, unknown>): Promise<PreparedSort | ToolOutcome> {
+  const refused = unknownArguments(CHAT_SORT_TOOL.name, args, argumentNames(CHAT_SORT_TOOL));
+  if (refused) return refused;
+  const did = SORT_ACTIONS.find((a) => a === args.action);
+  if (!did) return { content: `action is one of ${SORT_ACTIONS.join(", ")}.`, isError: true };
+  const query = text(args.query, 500);
+  const ids = Array.isArray(args.message_ids) ? [...new Set(args.message_ids.filter((id): id is string => typeof id === "string" && id.length > 0 && id.length <= 100))] : [];
+  if (!query === !ids.length) return { content: "Give the threads either as query or as message_ids.", isError: true };
+  if (ids.length > SORT_THREADS) return { content: `At most ${SORT_THREADS} message_ids at once.`, isError: true };
+  const moves = did === "move" || did === "archive";
+  if (did !== "move" && (args.folder !== undefined || args.new_folder !== undefined)) return { content: "folder and new_folder go only with action move.", isError: true };
+  const name = oneLine(text(args.folder, FOLDER_NAME_CHARS + 1));
+  if (did === "move" && !name) return { content: "A move needs the folder's name.", isError: true };
+  if (name.length > FOLDER_NAME_CHARS) return { content: `A folder's name has at most ${FOLDER_NAME_CHARS} characters.`, isError: true };
+
+  const boxes = await db.select().from(mailbox).where(and(eq(mailbox.workspaceId, workspaceId), eq(mailbox.userId, userId)));
+  if (!boxes.length) return { content: "The person has no mailbox here.", isError: true };
+  const folders = await db
+    .select()
+    .from(mailFolder)
+    .where(
+      inArray(
+        mailFolder.mailboxId,
+        boxes.map((b) => b.id),
+      ),
+    );
+  const folderOf = new Map(folders.map((f) => [f.id, f]));
+
+  // A move's folder in each mailbox the threads are in: one by that name, else made where asked.
+  const targets = new Map<string, string | null>();
+  let refusal: string | null = null;
+  const wanted = name.toLocaleLowerCase();
+  const targetIn = (boxId: string): string | null | undefined => {
+    if (targets.has(boxId)) return targets.get(boxId);
+    const own = folders.filter((f) => f.mailboxId === boxId && movableTo(f) && f.role !== "trash" && f.role !== "junk");
+    const found = own.find((f) => f.name.toLocaleLowerCase() === wanted || f.path.toLocaleLowerCase() === wanted);
+    const delimiter = folders.find((f) => f.mailboxId === boxId && f.delimiter)?.delimiter ?? "/";
+    if (found) targets.set(boxId, found.id);
+    else if (args.new_folder !== true) {
+      refusal = `There is no folder "${name}" in ${boxes.find((b) => b.id === boxId)?.address ?? "the mailbox"}. Its folders: ${own.map((f) => `"${f.name}"`).join(", ") || "none"}. Nothing was moved; with new_folder true it is made, if that is what the person wants.`;
+    } else if (name.includes(delimiter) || name.includes("/") || /[\u0000-\u001f*%]/.test(name)) refusal = `A new folder's name can't hold "${delimiter}", "/", "*" or "%".`;
+    else if (folders.filter((f) => f.mailboxId === boxId).length >= MAX_MAIL_FOLDERS) {
+      refusal = `The mailbox has ${MAX_MAIL_FOLDERS} folders, the most the Mail tab lists: no new one is made. Move them to one of its folders.`;
+    } else targets.set(boxId, null);
+    return targets.get(boxId);
+  };
+  // What of a thread is sorted: its messages in the folders it may take them from, a move's
+  // leaving those already in the folder.
+  const sortable = (p: Place) => {
+    const folder = folderOf.get(p.folderId);
+    if (!folder || folder.role === "trash" || folder.role === "junk" || (moves && !movableTo(folder))) return false;
+    if (did !== "move") return true;
+    const to = targetIn(p.mailboxId);
+    return to !== undefined && to !== p.folderId;
+  };
+  const chosen = new Map<string, Place[]>();
+  const subjects = new Map<string, string>();
+  // Takes the threads in this order, each with the places it is sorted from; false once full.
+  const take = (keys: { mailboxId: string; threadId: string }[], places: Place[]) => {
+    for (const key of keys) {
+      const own = places.filter((p) => threadKey(p) === threadKey(key) && sortable(p));
+      if (refusal) return false;
+      if (!own.length || chosen.has(threadKey(key))) continue;
+      if (chosen.size >= SORT_THREADS) return false;
+      chosen.set(threadKey(key), own);
+    }
+    return true;
+  };
+  let more = false;
+  try {
+    if (query) {
+      let cursor: string | null = null;
+      for (let page = 0; page < SORT_PAGES; page++) {
+        const listed = await listThreads(userId, { mailboxId: ALL_INBOXES, folderId: "", workspaceId, search: query, cursor });
+        for (const item of listed.items) subjects.set(threadKey(item), item.subject);
+        const full = !take(listed.items, await placesOf(listed.items));
+        cursor = listed.items.length ? listed.next : null;
+        if (refusal || !cursor) break;
+        if (full || chosen.size >= SORT_THREADS) {
+          more = true;
+          break;
+        }
+      }
+    } else {
+      const rows = await db
+        .select({ mailboxId: mailMessage.mailboxId, threadId: mailMessage.threadId, subject: mailMessage.subject })
+        .from(mailMessage)
+        .innerJoin(mailbox, eq(mailbox.id, mailMessage.mailboxId))
+        .where(and(inArray(mailMessage.id, ids), eq(mailbox.userId, userId), eq(mailbox.workspaceId, workspaceId)));
+      for (const row of rows) subjects.set(threadKey(row), row.subject);
+      take(rows, await placesOf(rows));
+    }
+  } catch (error) {
+    if (error instanceof RowMailError || error instanceof AccessError) return { content: "The mail can't be searched now. Leave it as it is.", isError: true };
+    throw error;
+  }
+  if (refusal) return { content: refusal, isError: true };
+  if (!chosen.size) {
+    return { content: did === "move" ? `No thread to move: none matched, or all are in "${name}" already.` : "No email matched, so nothing is sorted.", isError: true };
+  }
+
+  const groups = new Map<string, PreparedSort["groups"][number]>();
+  for (const place of [...chosen.values()].flat()) {
+    const key = `${place.mailboxId}:${place.folderId}`;
+    const group = groups.get(key) ?? { mailboxId: place.mailboxId, folderId: place.folderId, threadIds: [] };
+    group.threadIds.push(place.threadId);
+    groups.set(key, group);
+  }
+  const shown = [...chosen.keys()].slice(0, SORT_SUBJECTS).map((key) => oneLine(subjects.get(key) ?? "") || "(no subject)");
+  const makesFolder = [...targets.values()].some((id) => id === null);
+  return {
+    workspaceId,
+    did,
+    folder: did === "move" ? name : null,
+    targets,
+    groups: [...groups.values()],
+    first: { subject: shown[0] },
+    threads: chosen.size,
+    more,
+    action: { action: "sortMail", target: null, title: did === "move" ? name : null, changes: [], content: null, mailSort: { did, threads: chosen.size, subjects: shown, makesFolder } },
+  };
+}
+
+/** Sorts the threads the person approved (making the folder of a move first), or says that nothing changed. */
+export async function applyMailSort(userId: string, prepared: PreparedSort, decision: "approve" | "always" | "decline"): Promise<ToolOutcome> {
+  const { did, folder } = prepared;
+  const step = { kind: "mail" as const, action: "sort" as const, subject: prepared.first.subject, did, folder, threads: prepared.threads };
+  if (decision === "decline") {
+    return { content: "The person declined this: nothing was sorted. Don't try it again; ask them what they want instead.", step: { ...step, url: null, outcome: "declined" } };
+  }
+  let made = false;
+  let place: string | null = null;
+  for (const [boxId, existing] of prepared.targets) {
+    if (existing) continue;
+    try {
+      const box = await requireOwnMailbox(userId, boxId);
+      const row = await withImap(box, (client) => makeOwnFolder(client, box, folder ?? ""));
+      prepared.targets.set(boxId, row.id);
+      made = true;
+    } catch (error) {
+      if (!(error instanceof RowMailError || error instanceof AccessError || error instanceof MailConnectError || isImapRefusal(error))) throw error;
+    }
+  }
+  const sorted = new Set<string>();
+  for (const group of prepared.groups) {
+    const to = did === "move" ? prepared.targets.get(group.mailboxId) : undefined;
+    if (did === "move" && !to) continue;
+    try {
+      await mailAction(userId, { mailboxId: group.mailboxId, folderId: group.folderId, threadIds: group.threadIds, action: did, ...(to ? { to } : {}) });
+      for (const threadId of group.threadIds) sorted.add(threadKey({ mailboxId: group.mailboxId, threadId }));
+      place ??= to ? mailPath(prepared.workspaceId, { mailboxId: group.mailboxId, folderId: to }) : did === "archive" ? null : mailPath(prepared.workspaceId, group);
+    } catch (error) {
+      if (!(error instanceof RowMailError || error instanceof AccessError || error instanceof MailConnectError)) throw error;
+    }
+  }
+  if (!sorted.size) {
+    return { content: "The mail server didn't take the change: nothing was sorted. Say so, and that the Mail tab can do it.", isError: true, step: { ...step, url: null, outcome: "failed" } };
+  }
+  const count = sorted.size;
+  const left = prepared.threads - count;
+  const done = `${SORT_DONE[did]}${folder ? ` "${folder}"` : ""}`;
+  return {
+    content: [
+      `Done: ${count} ${count === 1 ? "thread" : "threads"} ${done}${made ? " (the folder was made)" : ""}.`,
+      left ? `${left} couldn't be sorted: the mail server didn't take them.` : "",
+      prepared.more ? `More threads match than one call takes: call ${CHAT_SORT_TOOL.name} again with the same query for the next ones.` : "",
+    ]
+      .filter(Boolean)
+      .join(" "),
+    step: { ...step, threads: count, url: place, ...(made ? { made: true as const } : {}) },
+  };
+}
+
+/** The mail server refused an IMAP command (a CREATE it won't take): imapflow's error carries the tagged answer's status. */
+const isImapRefusal = (error: unknown) => error instanceof Error && ((error as { responseStatus?: string }).responseStatus === "NO" || (error as { responseStatus?: string }).responseStatus === "BAD");

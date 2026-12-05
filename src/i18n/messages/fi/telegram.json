@@ -100,6 +100,7 @@
     "tool": "Tehdäänkö tämä muutos ({tool})?",
     "readWeb": "Luetaanko tämä verkkosivu? Kaikki sen osoitteessa oleva päätyy sille sivustolle:",
     "searchWeb": "Haetaanko tätä verkosta? Sanat päätyvät hakupalveluun:",
+    "sortMail": "Lajitellaanko {count, plural, one {# sähköpostiketju} other {# sähköpostiketjua}}?",
     "aPage": "sivu",
     "yes": "Kyllä",
     "always": "Kyllä, älä kysy uudelleen",

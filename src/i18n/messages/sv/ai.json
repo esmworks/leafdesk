@@ -373,7 +373,10 @@
           "star": "Stjärnmärkt:",
           "unstar": "Stjärna borttagen:",
           "archive": "Arkiverat:"
-        }
+        },
+        "sortDeclined": "Sortering avböjd:",
+        "sortFailed": "Kunde inte sortera:",
+        "more": "och {count} till"
       },
       "route": "Auto → {model}",
       "routeWhy": "Auto → {model} ({why})",
@@ -423,7 +426,8 @@
         "addComment": "Lägga till den här kommentaren?",
         "createDatabase": "Lägga till den här databasen?",
         "createForm": "Lägga till det här formuläret?",
-        "draftMail": "Spara det här mejlet som utkast?"
+        "draftMail": "Spara det här mejlet som utkast?",
+        "sortMail": "{did, select, move {Flytta de här mejlen till ”{folder}”?} archive {Arkivera de här mejlen?} read {Markera de här mejlen som lästa?} unread {Markera de här mejlen som olästa?} star {Stjärnmärka de här mejlen?} other {Ta bort stjärnan från de här mejlen?}}"
       },
       "in": "I",
       "row": "Rad",
@@ -457,6 +461,9 @@
       "letterhead": "Brevhuvud: {name}",
       "fileSource": "Rader från: {name}",
       "draftMailHint": "Det hamnar i mappen Utkast: inget skickas förrän du skickar det från Mail",
+      "sortMailHint": "{count, plural, one {# mejltråd} other {# mejltrådar}} · kan ångras i Mejl",
+      "sortMailNewFolder": "{count, plural, one {# mejltråd} other {# mejltrådar}} · mappen ”{folder}” skapas i din brevlåda",
+      "sortMailMore": "och {count} till",
       "mailFrom": "Från",
       "mailTo": "Till",
       "mailCc": "Kopia",

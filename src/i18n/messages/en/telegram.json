@@ -100,6 +100,7 @@
     "tool": "Make this change ({tool})?",
     "readWeb": "Read this web page? Everything in its address reaches that site:",
     "searchWeb": "Search the web for this? The words reach the search service:",
+    "sortMail": "Sort {count, plural, one {# email thread} other {# email threads}}?",
     "aPage": "a page",
     "yes": "Yes",
     "always": "Yes, don't ask again",

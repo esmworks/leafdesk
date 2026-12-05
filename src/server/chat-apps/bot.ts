@@ -457,6 +457,9 @@ export function approvalText(t: Translator, action: ChatActionView): string {
   } else if (action.action === "readWeb" || action.action === "searchWeb") {
     // The address or the words, whole, as they would leave the workspace.
     lines.push(escapeHtml(t(`approval.${action.action}`)), `<pre>${escapeHtml(action.title ?? "")}</pre>`);
+  } else if (action.action === "sortMail") {
+    // Not offered here either (server/ai-chat-mail.ts): how many threads, should one come.
+    lines.push(escapeHtml(t("approval.sortMail", { count: action.mailSort?.threads ?? 0 })));
   } else if (action.action === "draftMail") {
     // Not offered here: the mail tools stay in the app (server/ai-chat-mail.ts). The subject, should one come.
     lines.push(`<pre>${escapeHtml(action.title ?? "")}</pre>`);

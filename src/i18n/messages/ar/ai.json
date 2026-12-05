@@ -373,7 +373,10 @@
           "star": "أُضيفت نجمة:",
           "unstar": "أُزيلت النجمة:",
           "archive": "أُرشف:"
-        }
+        },
+        "sortDeclined": "رُفض الترتيب:",
+        "sortFailed": "تعذّر الترتيب:",
+        "more": "و{count} أخرى"
       },
       "route": "تلقائي → {model}",
       "routeWhy": "تلقائي → {model} ({why})",
@@ -423,7 +426,8 @@
         "addComment": "إضافة هذا التعليق؟",
         "createDatabase": "إضافة قاعدة البيانات هذه؟",
         "createForm": "إضافة هذا النموذج؟",
-        "draftMail": "هل تريد حفظ هذه الرسالة كمسودة؟"
+        "draftMail": "هل تريد حفظ هذه الرسالة كمسودة؟",
+        "sortMail": "{did, select, move {نقل هذه الرسائل إلى «{folder}»؟} archive {أرشفة هذه الرسائل؟} read {وضع علامة مقروءة على هذه الرسائل؟} unread {وضع علامة غير مقروءة على هذه الرسائل؟} star {تمييز هذه الرسائل بنجمة؟} other {إزالة النجمة من هذه الرسائل؟}}"
       },
       "in": "في",
       "row": "الصف",
@@ -457,6 +461,9 @@
       "letterhead": "الترويسة: {name}",
       "fileSource": "الصفوف من: {name}",
       "draftMailHint": "تُحفظ في مجلد المسودات: لا يُرسل شيء حتى ترسلها من البريد",
+      "sortMailHint": "{count, plural, one {محادثة واحدة} two {محادثتان} few {# محادثات} many {# محادثة} other {# محادثة}} · يمكنك التراجع عن ذلك في البريد",
+      "sortMailNewFolder": "{count, plural, one {محادثة واحدة} two {محادثتان} few {# محادثات} many {# محادثة} other {# محادثة}} · يُنشأ المجلد «{folder}» في صندوق بريدك",
+      "sortMailMore": "و{count} أخرى",
       "mailFrom": "من",
       "mailTo": "إلى",
       "mailCc": "نسخة",

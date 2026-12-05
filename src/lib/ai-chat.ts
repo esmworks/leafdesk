@@ -1,7 +1,7 @@
 // Client-safe: shared by the AI chat's server side (src/server/ai-chat.ts, /api/ai/chat) and its
 // panel (src/components/ai-chat).
 
-import type { ChatAttachmentRecord, ChatRouteRecord, ChatChange, ChatConnectionRecord, ChatMailRecord, ChatMemoryRecord, ChatPlanMode, ChatProposalRecord, ChatQuestionsRecord, ChatReminderRecord, ChatStepRecord, ChatToolRecord, ChatWebRecord, ChatWriteAction, ChatWriteStepAction } from "@/db/schema/ai";
+import type { ChatAttachmentRecord, ChatRouteRecord, ChatChange, ChatConnectionRecord, ChatMailRecord, ChatMemoryRecord, ChatPlanMode, ChatProposalRecord, ChatQuestionsRecord, ChatReminderRecord, ChatStepRecord, ChatToolRecord, ChatWebRecord, ChatWriteAction, ChatWriteStepAction, MailSortAction } from "@/db/schema/ai";
 import type { PageKind } from "@/db/schema/app";
 import type { BlockChange } from "./page-diff";
 import type { AiErrorCode } from "./ai";
@@ -174,6 +174,7 @@ export type ChatWriteView = {
  * further tools that changes something (`tool`): its title, and what it is given as content. A web page to read or a web
  * search (asked in every mode, see lib/web-calls.ts): the address or the words as title. A mail
  * draft (`draftMail`, asked in every mode): its subject as title, its text as content and `mail`.
+ * Sorting the person's mail (`sortMail`): `mailSort`, and the folder of a move as title.
  */
 export type ChatActionView = {
   /**
@@ -182,13 +183,18 @@ export type ChatActionView = {
    * of theirs cancelled or moved (the same, content its time then or its new one), a call
    * to a connection's tool, or a web call.
    */
-  action: ChatWriteAction | "remember" | "forget" | "remind" | "cancelReminder" | "moveReminder" | "connection" | "tool" | "readWeb" | "searchWeb" | "draftMail";
+  action: ChatWriteAction | "remember" | "forget" | "remind" | "cancelReminder" | "moveReminder" | "connection" | "tool" | "readWeb" | "searchWeb" | "draftMail" | "sortMail";
   /** A reminder moved (`moveReminder`, content: its new time): the time it had, "YYYY-MM-DD HH:MM" on the person's clock. */
   reminderWas?: string;
   /** A call to a connection's tool: the connection. */
   connection?: { name: string; icon: string | null };
   /** A draft of the person's mail (server/ai-chat-mail.ts, asked in every mode): who it is from and to; `title` its subject, `content` its text. */
   mail?: { from: string; to: string[]; cc: string[] };
+  /**
+   * Threads of the person's mail to sort (server/ai-chat-mail.ts prepareMailSort): what is done to
+   * them, how many, the subjects of the first few, and whether the folder of a move is made for it.
+   */
+  mailSort?: { did: MailSortAction; threads: number; subjects: string[]; makesFolder: boolean };
   /**
    * Asked about every time: "don't ask again" isn't offered, and the card and the Telegram bot
    * read only this. server/assistant/chat-dispatch.ts sets it on every ask the choice never

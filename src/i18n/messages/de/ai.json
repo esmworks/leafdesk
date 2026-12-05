@@ -373,7 +373,10 @@
           "star": "Markiert:",
           "unstar": "Markierung entfernt:",
           "archive": "Archiviert:"
-        }
+        },
+        "sortDeclined": "Sortieren abgelehnt:",
+        "sortFailed": "Konnte nicht sortieren:",
+        "more": "und {count} weitere"
       },
       "route": "Automatisch → {model}",
       "routeWhy": "Automatisch → {model} ({why})",
@@ -423,7 +426,8 @@
         "addComment": "Diesen Kommentar hinzufügen?",
         "createDatabase": "Diese Datenbank hinzufügen?",
         "createForm": "Dieses Formular hinzufügen?",
-        "draftMail": "Diese E-Mail als Entwurf speichern?"
+        "draftMail": "Diese E-Mail als Entwurf speichern?",
+        "sortMail": "{did, select, move {Diese E-Mails nach „{folder}“ verschieben?} archive {Diese E-Mails archivieren?} read {Diese E-Mails als gelesen markieren?} unread {Diese E-Mails als ungelesen markieren?} star {Diese E-Mails mit Stern versehen?} other {Stern von diesen E-Mails entfernen?}}"
       },
       "in": "In",
       "row": "Zeile",
@@ -457,6 +461,9 @@
       "letterhead": "Briefkopf: {name}",
       "fileSource": "Zeilen aus: {name}",
       "draftMailHint": "Sie landet in Ihrem Entwürfe-Ordner: Nichts wird gesendet, bis Sie sie in Mail senden",
+      "sortMailHint": "{count, plural, one {# E-Mail-Konversation} other {# E-Mail-Konversationen}} · lässt sich in Mail rückgängig machen",
+      "sortMailNewFolder": "{count, plural, one {# E-Mail-Konversation} other {# E-Mail-Konversationen}} · der Ordner „{folder}“ wird in Ihrem Postfach angelegt",
+      "sortMailMore": "und {count} weitere",
       "mailFrom": "Von",
       "mailTo": "An",
       "mailCc": "Cc",

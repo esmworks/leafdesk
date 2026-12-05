@@ -210,15 +210,19 @@ export function StepLine({ step, onSource }: { step: ChatStepView; onSource: (so
         : step.action === "summary"
           ? t("steps.mail.summarized")
           : step.action === "sort"
-            ? step.did === "move"
-              ? t("steps.mail.moved", { folder: step.folder ?? "" })
-              : t(`steps.mail.sorted.${step.did}`)
+            ? step.outcome
+              ? t(step.outcome === "declined" ? "steps.mail.sortDeclined" : "steps.mail.sortFailed")
+              : step.did === "move"
+                ? t("steps.mail.moved", { folder: step.folder ?? "" })
+                : t(`steps.mail.sorted.${step.did}`)
             : t(`steps.mail.draft.${step.outcome}`);
+    // The chat sorts several threads at once: the first one's subject, then how many more.
+    const more = step.action === "sort" && step.threads && step.threads > 1 ? step.threads - 1 : 0;
     return (
       <>
-        {step.action === "draft" && step.outcome === "failed" ? (
+        {(step.action === "draft" || step.action === "sort") && step.outcome === "failed" ? (
           <CircleAlert className={cn(icon, "text-danger")} />
-        ) : step.action === "draft" && step.outcome === "declined" ? (
+        ) : (step.action === "draft" || step.action === "sort") && step.outcome === "declined" ? (
           <Ban className={icon} />
         ) : (
           <Mail className={icon} />
@@ -233,6 +237,7 @@ export function StepLine({ step, onSource }: { step: ChatStepView; onSource: (so
             <span className="min-w-0 truncate text-fg">{subject}</span>
           )}
           {step.action === "draft" && step.to.length > 0 && <span className="min-w-0 shrink truncate">{t("steps.mail.to", { to: step.to.join(", ") })}</span>}
+          {more > 0 && <span className="shrink-0">{t("steps.mail.more", { count: more })}</span>}
         </span>
       </>
     );

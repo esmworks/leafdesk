@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Added
+
+- **The AI chat sorts your mail.** Ask it to put the mail from a sender in a folder, archive it or
+  mark it read, and it does so to every thread a search finds (up to 200) after one question,
+  making the folder when you want a new one. It never deletes, never moves to the trash or junk
+  and leaves sent mail in Sent; the Mail tab undoes any of it. Not in *Read only*.
+
 ### Changed
 
 - **A smaller Docker image.** The image no longer carries the build's cache, the server's source

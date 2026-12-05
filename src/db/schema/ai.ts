@@ -205,8 +205,10 @@ export type ChatWebRecord =
  * subject), or a draft saved (`done`, with where it is), declined by the person or `failed`. `url`
  * is the Mail tab's address of the thread or the drafts. `earlier`:
  * an agent's chat run whose conversation read email before (agents/run.ts), held to what one that
- * read it may do. An agent's run also sorts a thread (`sort`); `summary` is a thread's summary kept
- * by an earlier run, when runs still kept them.
+ * read it may do. An agent's run sorts a thread (`sort`), the person's chat several at once
+ * (`threads`, how many; `folder` made for the move: `made`), and an ask about it the person
+ * declined or a mail server that took none of it is `outcome` (none: done); `summary` is a
+ * thread's summary kept by an earlier run, when runs still kept them.
  */
 export type ChatMailRecord =
   | { kind: "mail"; action: "search"; query: string; results: number }
@@ -214,10 +216,20 @@ export type ChatMailRecord =
   | { kind: "mail"; action: "read"; subject: string; url: string }
   | { kind: "mail"; action: "attachment"; name: string; subject: string; url: string }
   | { kind: "mail"; action: "draft"; subject: string; to: string[]; url: string | null; outcome: "done" | "failed" | "declined" }
-  | { kind: "mail"; action: "sort"; subject: string; did: MailSortAction; folder: string | null; url: string }
+  | {
+      kind: "mail";
+      action: "sort";
+      subject: string;
+      did: MailSortAction;
+      folder: string | null;
+      url: string | null;
+      threads?: number;
+      made?: true;
+      outcome?: "failed" | "declined";
+    }
   | { kind: "mail"; action: "summary"; subject: string; url: string };
 
-/** What an agent's sort_mail did to a thread (server/ai-chat-mail.ts): `move` names the folder. */
+/** What sort_mail did to threads (server/ai-chat-mail.ts): `move` names the folder. */
 export type MailSortAction = "read" | "unread" | "star" | "unstar" | "archive" | "move";
 
 /**

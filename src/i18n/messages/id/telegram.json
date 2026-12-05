@@ -100,6 +100,7 @@
     "tool": "Lakukan perubahan ini ({tool})?",
     "readWeb": "Baca halaman web ini? Semua isi alamatnya sampai ke situs tersebut:",
     "searchWeb": "Cari ini di web? Kata-katanya sampai ke layanan pencarian:",
+    "sortMail": "Urutkan {count, plural, other {# utas email}}?",
     "aPage": "sebuah halaman",
     "yes": "Ya",
     "always": "Ya, jangan tanya lagi",

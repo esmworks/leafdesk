@@ -373,7 +373,10 @@
           "star": "Đã gắn sao:",
           "unstar": "Đã bỏ sao:",
           "archive": "Đã lưu trữ:"
-        }
+        },
+        "sortDeclined": "Đã từ chối sắp xếp:",
+        "sortFailed": "Không thể sắp xếp:",
+        "more": "và {count} chuỗi khác"
       },
       "route": "Tự động → {model}",
       "routeWhy": "Tự động → {model} ({why})",
@@ -423,7 +426,8 @@
         "addComment": "Thêm bình luận này?",
         "createDatabase": "Thêm cơ sở dữ liệu này?",
         "createForm": "Thêm biểu mẫu này?",
-        "draftMail": "Lưu email này thành bản nháp?"
+        "draftMail": "Lưu email này thành bản nháp?",
+        "sortMail": "{did, select, move {Chuyển các email này vào “{folder}”?} archive {Lưu trữ các email này?} read {Đánh dấu các email này là đã đọc?} unread {Đánh dấu các email này là chưa đọc?} star {Gắn sao các email này?} other {Bỏ sao các email này?}}"
       },
       "in": "Trong",
       "row": "Hàng",
@@ -457,6 +461,9 @@
       "letterhead": "Tiêu đề thư: {name}",
       "fileSource": "Các hàng của: {name}",
       "draftMailHint": "Email được lưu vào thư mục Nháp: không gì được gửi cho đến khi bạn gửi từ Thư",
+      "sortMailHint": "{count, plural, other {# chuỗi email}} · có thể hoàn tác trong Thư",
+      "sortMailNewFolder": "{count, plural, other {# chuỗi email}} · thư mục “{folder}” sẽ được tạo trong hộp thư của bạn",
+      "sortMailMore": "và {count} chuỗi khác",
       "mailFrom": "Từ",
       "mailTo": "Đến",
       "mailCc": "Cc",

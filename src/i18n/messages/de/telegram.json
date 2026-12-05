@@ -100,6 +100,7 @@
     "tool": "Diese Änderung vornehmen ({tool})?",
     "readWeb": "Diese Webseite lesen? Alles in ihrer Adresse erreicht diese Website:",
     "searchWeb": "Im Web danach suchen? Die Wörter erreichen den Suchdienst:",
+    "sortMail": "{count, plural, one {# E-Mail-Konversation} other {# E-Mail-Konversationen}} sortieren?",
     "aPage": "eine Seite",
     "yes": "Ja",
     "always": "Ja, nicht mehr fragen",

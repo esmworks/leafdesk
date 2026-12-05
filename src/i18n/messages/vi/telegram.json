@@ -100,6 +100,7 @@
     "tool": "Thực hiện thay đổi này ({tool})?",
     "readWeb": "Đọc trang web này? Mọi thứ trong địa chỉ của nó đều đến trang web đó:",
     "searchWeb": "Tìm nội dung này trên web? Các từ khóa đến dịch vụ tìm kiếm:",
+    "sortMail": "Sắp xếp {count, plural, other {# chuỗi email}}?",
     "aPage": "một trang",
     "yes": "Có",
     "always": "Có, đừng hỏi lại",

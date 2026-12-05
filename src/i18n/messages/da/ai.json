@@ -373,7 +373,10 @@
           "star": "Stjernemarkeret:",
           "unstar": "Stjerne fjernet:",
           "archive": "Arkiveret:"
-        }
+        },
+        "sortDeclined": "Sortering afvist:",
+        "sortFailed": "Kunne ikke sortere:",
+        "more": "og {count} mere"
       },
       "route": "Auto → {model}",
       "routeWhy": "Auto → {model} ({why})",
@@ -423,7 +426,8 @@
         "addComment": "Vil du tilføje denne kommentar?",
         "createDatabase": "Vil du tilføje denne database?",
         "createForm": "Vil du tilføje denne formular?",
-        "draftMail": "Gem denne e-mail som kladde?"
+        "draftMail": "Gem denne e-mail som kladde?",
+        "sortMail": "{did, select, move {Flyt disse mails til “{folder}”?} archive {Arkivér disse mails?} read {Markér disse mails som læst?} unread {Markér disse mails som ulæst?} star {Stjernemarkér disse mails?} other {Fjern stjernen fra disse mails?}}"
       },
       "in": "I",
       "row": "Række",
@@ -457,6 +461,9 @@
       "letterhead": "Brevpapir: {name}",
       "fileSource": "Rækker fra: {name}",
       "draftMailHint": "Den lægges i din mappe Kladder: intet sendes, før du sender den fra Mail",
+      "sortMailHint": "{count, plural, one {# mailtråd} other {# mailtråde}} · kan fortrydes i Mail",
+      "sortMailNewFolder": "{count, plural, one {# mailtråd} other {# mailtråde}} · mappen “{folder}” oprettes i din postkasse",
+      "sortMailMore": "og {count} mere",
       "mailFrom": "Fra",
       "mailTo": "Til",
       "mailCc": "Cc",

@@ -373,7 +373,10 @@
           "star": "Oznaczono gwiazdką:",
           "unstar": "Usunięto gwiazdkę:",
           "archive": "Zarchiwizowano:"
-        }
+        },
+        "sortDeclined": "Odrzucono porządkowanie:",
+        "sortFailed": "Nie udało się uporządkować:",
+        "more": "i {count} więcej"
       },
       "route": "Auto → {model}",
       "routeWhy": "Auto → {model} ({why})",
@@ -423,7 +426,8 @@
         "addComment": "Dodać ten komentarz?",
         "createDatabase": "Dodać tę bazę danych?",
         "createForm": "Dodać ten formularz?",
-        "draftMail": "Zapisać tę wiadomość jako wersję roboczą?"
+        "draftMail": "Zapisać tę wiadomość jako wersję roboczą?",
+        "sortMail": "{did, select, move {Przenieść te e-maile do „{folder}”?} archive {Zarchiwizować te e-maile?} read {Oznaczyć te e-maile jako przeczytane?} unread {Oznaczyć te e-maile jako nieprzeczytane?} star {Oznaczyć te e-maile gwiazdką?} other {Usunąć gwiazdkę z tych e-maili?}}"
       },
       "in": "W",
       "row": "Wiersz",
@@ -457,6 +461,9 @@
       "letterhead": "Papier firmowy: {name}",
       "fileSource": "Wiersze z: {name}",
       "draftMailHint": "Trafi do folderu Wersje robocze: nic nie zostanie wysłane, dopóki nie wyślesz jej z Poczty",
+      "sortMailHint": "{count, plural, one {# wątek} few {# wątki} many {# wątków} other {# wątku}} · można to cofnąć w Poczcie",
+      "sortMailNewFolder": "{count, plural, one {# wątek} few {# wątki} many {# wątków} other {# wątku}} · folder „{folder}” zostanie utworzony w Twojej skrzynce",
+      "sortMailMore": "i {count} więcej",
       "mailFrom": "Od",
       "mailTo": "Do",
       "mailCc": "DW",

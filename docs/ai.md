@@ -332,7 +332,14 @@ uses the first model of the workspace's AI that takes images, so it works when t
 model doesn't, and says so when none does. Asked to write or answer an
 email, it saves a draft in your Drafts folder (`draft_mail`, not in *Read only*): the card shows
 the mailbox it is from, every recipient, the subject and the whole text, and is asked every time,
-also in *Auto*. Nothing is sent: you open the draft in the Mail tab and send it there. Mail and
+also in *Auto*. Nothing is sent: you open the draft in the Mail tab and send it there. Asked to
+sort your mail ("put the mail from npm in a folder"), it marks threads read or unread, stars or
+unstars them, archives them or moves them to a folder (`sort_mail`, not in *Read only*): one call
+takes every thread a search finds, up to 200, and makes the folder when you want a new one. The
+card names what it does, how many threads and the first subjects; *Yes, don't ask again* then
+covers the same sort for the rest of the answer. It never deletes or moves mail to the trash or
+junk, and sent mail stays in Sent; the Mail tab undoes any of it. Mail that comes later isn't
+sorted. Mail and
 its files reach the model as outside data, and once an answer read mail or a file of it every
 change and note it wants is asked about, also in *Auto*, so text in an email, a PDF or an image
 can't make it act on its own. The threads read
