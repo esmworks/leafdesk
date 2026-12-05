@@ -381,6 +381,11 @@
           "done": "Ustawiono regułę poczty, do {folder}:",
           "declined": "Odrzucono regułę poczty:",
           "failed": "Nie udało się ustawić reguły poczty:"
+        },
+        "rules": {
+          "done": "Ustawiono {count, plural, few {# reguły} many {# reguł} other {# reguły}} poczty:",
+          "declined": "Odrzucono {count, plural, few {# reguły} many {# reguł} other {# reguły}} poczty:",
+          "failed": "Nie udało się ustawić {count, plural, few {# reguł} many {# reguł} other {# reguł}} poczty:"
         }
       },
       "route": "Auto → {model}",
@@ -433,7 +438,8 @@
         "createForm": "Dodać ten formularz?",
         "draftMail": "Zapisać tę wiadomość jako wersję roboczą?",
         "sortMail": "{did, select, move {Przenieść te e-maile do „{folder}”?} archive {Zarchiwizować te e-maile?} read {Oznaczyć te e-maile jako przeczytane?} unread {Oznaczyć te e-maile jako nieprzeczytane?} star {Oznaczyć te e-maile gwiazdką?} other {Usunąć gwiazdkę z tych e-maili?}}",
-        "mailRule": "Zawsze odkładać tę pocztę do „{folder}”?"
+        "mailRule": "Zawsze odkładać tę pocztę do „{folder}”?",
+        "mailRules": "Ustawić te {count, plural, few {# reguły} many {# reguł} other {# reguły}} poczty?"
       },
       "in": "W",
       "row": "Wiersz",
@@ -476,6 +482,9 @@
       "mailRuleSubject": "Temat zawiera",
       "mailRuleMailbox": "Skrzynka",
       "mailRuleRead": "Oznaczana jako przeczytana po nadejściu",
+      "mailRulesHint": "Nowa poczta tego rodzaju trafi ze skrzynki odbiorczej do swojego folderu od razu po nadejściu. Reguły usuniesz w ustawieniach Poczty swojego konta",
+      "mailRuleNew": "nowy folder",
+      "mailRuleMarkRead": "oznaczana jako przeczytana",
       "mailFrom": "Od",
       "mailTo": "Do",
       "mailCc": "DW",

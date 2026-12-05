@@ -381,6 +381,11 @@
           "done": "Mailregel ingesteld, naar {folder}:",
           "declined": "Mailregel geweigerd:",
           "failed": "Kon de mailregel niet instellen:"
+        },
+        "rules": {
+          "done": "{count} mailregels ingesteld:",
+          "declined": "{count} mailregels geweigerd:",
+          "failed": "Kon {count} mailregels niet instellen:"
         }
       },
       "route": "Auto → {model}",
@@ -433,7 +438,8 @@
         "createForm": "Dit formulier toevoegen?",
         "draftMail": "Deze e-mail als concept opslaan?",
         "sortMail": "{did, select, move {Deze e-mails naar ‘{folder}’ verplaatsen?} archive {Deze e-mails archiveren?} read {Deze e-mails als gelezen markeren?} unread {Deze e-mails als ongelezen markeren?} star {Deze e-mails een ster geven?} other {De ster van deze e-mails halen?}}",
-        "mailRule": "Deze mail altijd in ‘{folder}’ zetten?"
+        "mailRule": "Deze mail altijd in ‘{folder}’ zetten?",
+        "mailRules": "Deze {count} mailregels instellen?"
       },
       "in": "In",
       "row": "Rij",
@@ -476,6 +482,9 @@
       "mailRuleSubject": "Onderwerp bevat",
       "mailRuleMailbox": "Mailbox",
       "mailRuleRead": "Bij aankomst als gelezen gemarkeerd",
+      "mailRulesHint": "Nieuwe mail zoals deze gaat bij aankomst vanuit de inbox naar de eigen map. Je kunt de regels weghalen in de Mail-instellingen van je account",
+      "mailRuleNew": "nieuwe map",
+      "mailRuleMarkRead": "als gelezen gemarkeerd",
       "mailFrom": "Van",
       "mailTo": "Aan",
       "mailCc": "Cc",

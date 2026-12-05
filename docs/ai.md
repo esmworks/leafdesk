@@ -340,8 +340,9 @@ card names what it does, how many threads and the first subjects; *Yes, don't as
 covers the same sort for the rest of the answer. It never deletes or moves mail to the trash or
 junk, and sent mail stays in Sent; the Mail tab undoes any of it. For mail that comes later it
 sets a folder rule (`add_mail_rule`, not in *Read only*): mail from a sender or a domain, with
-words in its subject or both goes to the folder as it arrives, marked read if you say so. That is
-asked every time, also in *Auto*, and the rule is removed under Account › Email and calendar
+words in its subject or both goes to the folder as it arrives, marked read if you say so. Every
+rule you ask for at once comes on one card, up to 50, listing each with its folder; that card is
+asked every time, also in *Auto*, and a rule is removed under Account › Email and calendar
 ([Email](email-on-rows.md)). Mail and
 its files reach the model as outside data, and once an answer read mail or a file of it every
 change and note it wants is asked about, also in *Auto*, so text in an email, a PDF or an image

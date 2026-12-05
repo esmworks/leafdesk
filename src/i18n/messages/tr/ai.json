@@ -381,6 +381,11 @@
           "done": "Posta kuralı kuruldu, {folder} klasörüne:",
           "declined": "Posta kuralı reddedildi:",
           "failed": "Posta kuralı kurulamadı:"
+        },
+        "rules": {
+          "done": "{count} posta kuralı kuruldu:",
+          "declined": "{count} posta kuralı reddedildi:",
+          "failed": "{count} posta kuralı kurulamadı:"
         }
       },
       "route": "Otomatik → {model}",
@@ -433,7 +438,8 @@
         "createForm": "Bu form eklensin mi?",
         "draftMail": "Bu e-posta taslak olarak kaydedilsin mi?",
         "sortMail": "{did, select, move {Bu e-postalar “{folder}” klasörüne taşınsın mı?} archive {Bu e-postalar arşivlensin mi?} read {Bu e-postalar okundu olarak işaretlensin mi?} unread {Bu e-postalar okunmadı olarak işaretlensin mi?} star {Bu e-postalar yıldızlansın mı?} other {Bu e-postaların yıldızı kaldırılsın mı?}}",
-        "mailRule": "Bu postalar hep “{folder}” klasörüne konsun mu?"
+        "mailRule": "Bu postalar hep “{folder}” klasörüne konsun mu?",
+        "mailRules": "Bu {count} posta kuralı kurulsun mu?"
       },
       "in": "Yer:",
       "row": "Satır:",
@@ -476,6 +482,9 @@
       "mailRuleSubject": "Konusunda",
       "mailRuleMailbox": "Posta kutusu",
       "mailRuleRead": "Gelir gelmez okundu işaretlenir",
+      "mailRulesHint": "Bunun gibi yeni postalar gelir gelmez gelen kutusundan kendi klasörüne taşınır. Kuralları hesabınızın Posta ayarlarından kaldırabilirsiniz",
+      "mailRuleNew": "yeni klasör",
+      "mailRuleMarkRead": "okundu işaretlenir",
       "mailFrom": "Kimden",
       "mailTo": "Kime",
       "mailCc": "Bilgi",

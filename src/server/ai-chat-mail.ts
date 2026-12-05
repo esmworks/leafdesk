@@ -188,21 +188,32 @@ const CHAT_SORT_TOOL: AiTool = {
  * add_mail_rule as the person's own chat has it: a folder rule (mail-client/folder-rules.ts) for
  * mail still to come, asked about each time (prepareMailRule).
  */
+/** The most rules one add_mail_rule call sets, all asked about on one card. */
+export const MAX_RULES_PER_CALL = 50;
+
+const RULE_ITEM = {
+  type: "object",
+  properties: {
+    sender: { type: "string", description: "An email address, or a domain (npmjs.com) for everyone at it." },
+    subject: { type: "string", description: "Words the subject holds." },
+    folder: { type: "string", description: "The folder's name, as the Mail tab shows it." },
+    new_folder: { type: "boolean", description: "true when the person wants a folder the mailbox may not have yet; it is made, by the name in folder." },
+    mark_read: { type: "boolean" },
+  },
+  required: ["folder"],
+  additionalProperties: false,
+};
+
 const CHAT_RULE_TOOL: AiTool = {
   name: "add_mail_rule",
-  description:
-    "Files the person's mail still to come in a folder as it arrives, once they approve: mail from a sender (an address, or a domain for everyone there) and/or with words in its subject goes from the inbox to that folder, marked read with mark_read. Mail already there isn't moved: sort_mail does that. The person removes a rule in their account's Mail settings.",
+  description: `Files the person's mail still to come in folders as it arrives, once they approve: each rule sends mail from a sender (an address, or a domain for everyone there) and/or with words in its subject from the inbox to its folder, marked read with mark_read. Put every rule the person wants in one call (up to ${MAX_RULES_PER_CALL}): they approve them all on one card. Mail already there isn't moved: sort_mail does that. The person removes a rule in their account's Mail settings.`,
   parameters: {
     type: "object",
     properties: {
-      sender: { type: "string", description: "An email address, or a domain (npmjs.com) for everyone at it." },
-      subject: { type: "string", description: "Words the subject holds." },
-      folder: { type: "string", description: "The folder's name, as the Mail tab shows it." },
-      new_folder: { type: "boolean", description: "true when the person wants a folder the mailbox may not have yet; it is made, by the name in folder." },
-      mark_read: { type: "boolean" },
+      rules: { type: "array", minItems: 1, maxItems: MAX_RULES_PER_CALL, items: RULE_ITEM },
       mailbox: { type: "string", description: "Which of the person's mailboxes, by its address, when they have several; else their default one." },
     },
-    required: ["folder"],
+    required: ["rules"],
     additionalProperties: false,
   },
 };
@@ -850,40 +861,41 @@ export async function applyMailSort(userId: string, prepared: PreparedSort, deci
   };
 }
 
-/** A folder rule add_mail_rule would make, as the person is asked about it. */
+/** A folder rule add_mail_rule would make: its folder by name, and its id (null: made for it). */
+type PreparedRuleItem = { folder: string; folderId: string | null; sender: string | null; subject: string | null; markRead: boolean };
+
+/** The folder rules one add_mail_rule call would make, as the person is asked about them, all at once. */
 export type PreparedRule = {
   action: ChatActionView;
   workspaceId: string;
   box: { id: string; address: string };
-  /** The folder by name, and its id (null: made for it). */
-  folder: string;
-  folderId: string | null;
-  sender: string | null;
-  subject: string | null;
-  markRead: boolean;
+  rules: PreparedRuleItem[];
 };
 
 /** What a rule names, as the model is told and the step says it: from:, subject: or both. */
 const ruleWhat = (rule: { sender: string | null; subject: string | null }) =>
   [rule.sender ? `from:${rule.sender}` : "", rule.subject ? `subject:"${rule.subject.replace(/"/g, "'")}"` : ""].filter(Boolean).join(" ");
 
+/** The step's text of several rules: what each holds for, cut where the line would be long anyway. */
+const rulesWhat = (rules: readonly PreparedRuleItem[]) => {
+  const all = rules.map(ruleWhat).join(", ");
+  return all.length > 500 ? `${all.slice(0, 499)}…` : all;
+};
+
+const RULE_ARGUMENTS = Object.keys(RULE_ITEM.properties);
+
 /**
- * Checks an add_mail_rule call of the person's chat: the mailbox (by its address, else the default
- * one), the sender and subject words (lib/mail-folder-rules.ts), and the folder by its name, made
- * for it where `new_folder` asks and the mailbox has none.
+ * Checks the rules of an add_mail_rule call against the person's mailbox and its folders (a call
+ * of one rule's fields, as the tool once took them, is read as a list of one). A rule repeating an
+ * earlier one's sender and words replaces it.
  */
 export async function prepareMailRule(userId: string, workspaceId: string, args: Record<string, unknown>): Promise<PreparedRule | ToolOutcome> {
-  const refused = unknownArguments(CHAT_RULE_TOOL.name, args, argumentNames(CHAT_RULE_TOOL));
+  const single = args.rules === undefined && args.folder !== undefined;
+  const refused = unknownArguments(CHAT_RULE_TOOL.name, args, single ? [...RULE_ARGUMENTS, "mailbox"] : argumentNames(CHAT_RULE_TOOL));
   if (refused) return refused;
-  const sender = folderRuleSender(args.sender);
-  if (sender === undefined) return { content: "sender is an email address or a domain (not a public mail service's, such as gmail.com).", isError: true };
-  const subject = folderRuleSubject(args.subject);
-  if (subject === undefined) return { content: `subject is at most ${FOLDER_RULE_SUBJECT_CHARS} characters.`, isError: true };
-  if (!sender && !subject) return { content: "A rule needs a sender, subject words or both.", isError: true };
-  if (args.mark_read !== undefined && typeof args.mark_read !== "boolean") return { content: "mark_read is true or false.", isError: true };
-  const name = oneLine(text(args.folder, FOLDER_NAME_CHARS + 1));
-  if (!name) return { content: "A rule needs the folder's name.", isError: true };
-  if (name.length > FOLDER_NAME_CHARS) return { content: `A folder's name has at most ${FOLDER_NAME_CHARS} characters.`, isError: true };
+  const asked = single ? [Object.fromEntries(RULE_ARGUMENTS.map((k) => [k, args[k]]))] : args.rules;
+  if (!Array.isArray(asked) || !asked.length) return { content: "rules lists the rules to set, at least one.", isError: true };
+  if (asked.length > MAX_RULES_PER_CALL) return { content: `One call sets at most ${MAX_RULES_PER_CALL} rules: set the rest in another call.`, isError: true };
 
   const boxes = await db.select().from(mailbox).where(and(eq(mailbox.workspaceId, workspaceId), eq(mailbox.userId, userId))).orderBy(desc(mailbox.isDefault), asc(mailbox.createdAt));
   const wantedBox = text(args.mailbox, 320).toLowerCase();
@@ -891,59 +903,121 @@ export async function prepareMailRule(userId: string, workspaceId: string, args:
   if (!box) return { content: wantedBox ? `The person has no mailbox ${wantedBox} here. Their mailboxes: ${boxes.map((b) => b.address).join(", ") || "none"}.` : "The person has no mailbox here.", isError: true };
   const folders = await db.select().from(mailFolder).where(eq(mailFolder.mailboxId, box.id));
   const own = folders.filter((f) => fileableTo(f));
-  const wanted = name.toLocaleLowerCase();
-  const found = own.find((f) => f.name.toLocaleLowerCase() === wanted || f.path.toLocaleLowerCase() === wanted);
-  if (!found) {
-    if (args.new_folder !== true) {
-      return { content: `There is no folder "${name}" a rule can file in, in ${box.address}. Its folders: ${own.map((f) => `"${f.name}"`).join(", ") || "none"}. Nothing was set; with new_folder true it is made, if that is what the person wants.`, isError: true };
+  const delimiter = folders.find((f) => f.delimiter)?.delimiter ?? "/";
+  const made = new Set<string>();
+
+  const rules: PreparedRuleItem[] = [];
+  for (const [i, item] of asked.entries()) {
+    const at = asked.length > 1 ? `rules[${i}]: ` : "";
+    if (!item || typeof item !== "object" || Array.isArray(item)) return { content: `${at}a rule is an object with folder and sender, subject or both.`, isError: true };
+    const rule = item as Record<string, unknown>;
+    const extra = Object.keys(rule).filter((k) => !RULE_ARGUMENTS.includes(k));
+    if (extra.length) return { content: `${at}a rule takes only ${RULE_ARGUMENTS.join(", ")}, not ${extra.join(", ")}.`, isError: true };
+    const sender = folderRuleSender(rule.sender);
+    if (sender === undefined) return { content: `${at}sender is an email address or a domain (not a public mail service's, such as gmail.com).`, isError: true };
+    const subject = folderRuleSubject(rule.subject);
+    if (subject === undefined) return { content: `${at}subject is at most ${FOLDER_RULE_SUBJECT_CHARS} characters.`, isError: true };
+    if (!sender && !subject) return { content: `${at}a rule needs a sender, subject words or both.`, isError: true };
+    if (rule.mark_read !== undefined && typeof rule.mark_read !== "boolean") return { content: `${at}mark_read is true or false.`, isError: true };
+    const name = oneLine(text(rule.folder, FOLDER_NAME_CHARS + 1));
+    if (!name) return { content: `${at}a rule needs the folder's name.`, isError: true };
+    if (name.length > FOLDER_NAME_CHARS) return { content: `${at}a folder's name has at most ${FOLDER_NAME_CHARS} characters.`, isError: true };
+    const wanted = name.toLocaleLowerCase();
+    const found = own.find((f) => f.name.toLocaleLowerCase() === wanted || f.path.toLocaleLowerCase() === wanted);
+    if (!found && !made.has(wanted)) {
+      if (rule.new_folder !== true) {
+        return { content: `${at}there is no folder "${name}" a rule can file in, in ${box.address}. Its folders: ${own.map((f) => `"${f.name}"`).join(", ") || "none"}. Nothing was set; with new_folder true it is made, if that is what the person wants.`, isError: true };
+      }
+      if (name.includes(delimiter) || name.includes("/") || /[\u0000-\u001f*%]/.test(name)) return { content: `${at}a new folder's name can't hold "${delimiter}", "/", "*" or "%".`, isError: true };
+      if (folders.length + made.size >= MAX_MAIL_FOLDERS) return { content: `The mailbox has ${MAX_MAIL_FOLDERS} folders, the most the Mail tab lists: no new one is made.`, isError: true };
+      if (folders.some((f) => f.name.toLocaleLowerCase() === wanted)) return { content: `${at}"${name}" is a folder mail can't be filed in (the inbox, sent mail, drafts, the trash or junk). Pick another.`, isError: true };
+      made.add(wanted);
     }
-    const delimiter = folders.find((f) => f.delimiter)?.delimiter ?? "/";
-    if (name.includes(delimiter) || name.includes("/") || /[\u0000-\u001f*%]/.test(name)) return { content: `A new folder's name can't hold "${delimiter}", "/", "*" or "%".`, isError: true };
-    if (folders.length >= MAX_MAIL_FOLDERS) return { content: `The mailbox has ${MAX_MAIL_FOLDERS} folders, the most the Mail tab lists: no new one is made.`, isError: true };
-    if (folders.some((f) => f.name.toLocaleLowerCase() === wanted)) return { content: `"${name}" is a folder mail can't be filed in (the inbox, sent mail, drafts, the trash or junk). Pick another.`, isError: true };
+    const kept = { folder: found?.name ?? rules.find((r) => !r.folderId && r.folder.toLocaleLowerCase() === wanted)?.folder ?? name, folderId: found?.id ?? null, sender, subject, markRead: rule.mark_read === true };
+    const same = rules.findIndex((r) => r.sender === sender && r.subject === subject);
+    if (same >= 0) rules.splice(same, 1);
+    rules.push(kept);
   }
-  const markRead = args.mark_read === true;
   return {
     workspaceId,
     box: { id: box.id, address: box.address },
-    folder: found?.name ?? name,
-    folderId: found?.id ?? null,
-    sender,
-    subject,
-    markRead,
+    rules,
     action: {
       action: "mailRule",
       eachTime: true,
       target: null,
-      title: found?.name ?? name,
+      title: rules.length === 1 ? rules[0].folder : null,
       changes: [],
       content: null,
-      mailRule: { mailbox: box.address, sender, subject, markRead, makesFolder: !found },
+      mailRule: { mailbox: box.address, rules: rules.map((r) => ({ sender: r.sender, subject: r.subject, folder: r.folder, markRead: r.markRead, makesFolder: !r.folderId })) },
     },
   };
 }
 
-/** Makes the rule the person approved (and its folder first, where it is made for it), or says that nothing was set. */
+/** Makes the rules the person approved (and the folders made for them first), or says that nothing was set; a rule the server or the limit refuses leaves the others set. */
 export async function applyMailRule(userId: string, prepared: PreparedRule, decision: "approve" | "always" | "decline"): Promise<ToolOutcome> {
-  const what = ruleWhat(prepared);
-  const step = { kind: "mail" as const, action: "rule" as const, what, folder: prepared.folder };
+  const { rules } = prepared;
+  const several = rules.length > 1;
+  const stepOf = (list: readonly PreparedRuleItem[], url: string | null, outcome?: "failed" | "declined") => ({
+    kind: "mail" as const,
+    action: "rule" as const,
+    what: several ? rulesWhat(list) : ruleWhat(list[0]),
+    folder: list[0].folder,
+    url,
+    ...(several ? { count: list.length } : {}),
+    ...(outcome ? { outcome } : {}),
+  });
   if (decision === "decline") {
-    return { content: "The person declined this rule: nothing was set. Don't try it again; ask them what they want instead.", step: { ...step, url: null, outcome: "declined" } };
+    return { content: `The person declined ${several ? "these rules" : "this rule"}: nothing was set. Don't try again; ask them what they want instead.`, step: stepOf(rules, null, "declined") };
   }
-  let folderId = prepared.folderId;
-  try {
+  const refused = (error: unknown) => error instanceof RowMailError || error instanceof AccessError || error instanceof MailConnectError || isImapRefusal(error);
+  const madeIds = new Map<string, string | null>();
+  const set: (PreparedRuleItem & { folderId: string; had: string | null })[] = [];
+  const failed: PreparedRuleItem[] = [];
+  for (const rule of rules) {
+    let folderId = rule.folderId;
     if (!folderId) {
-      const box = await requireOwnMailbox(userId, prepared.box.id);
-      folderId = (await withImap(box, (client) => makeOwnFolder(client, box, prepared.folder))).id;
+      const key = rule.folder.toLocaleLowerCase();
+      if (!madeIds.has(key)) {
+        try {
+          const box = await requireOwnMailbox(userId, prepared.box.id);
+          madeIds.set(key, (await withImap(box, (client) => makeOwnFolder(client, box, rule.folder))).id);
+        } catch (error) {
+          if (!refused(error)) throw error;
+          madeIds.set(key, null);
+        }
+      }
+      folderId = madeIds.get(key) ?? null;
     }
-    await setFolderRule(userId, { mailboxId: prepared.box.id, folderId, sender: prepared.sender, subject: prepared.subject, markRead: prepared.markRead });
-  } catch (error) {
-    if (!(error instanceof RowMailError || error instanceof AccessError || error instanceof MailConnectError || isImapRefusal(error))) throw error;
-    return { content: "The rule couldn't be set: the mail server didn't make the folder, or the mailbox keeps too many rules. Say so.", isError: true, step: { ...step, url: null, outcome: "failed" } };
+    if (!folderId) {
+      failed.push(rule);
+      continue;
+    }
+    try {
+      await setFolderRule(userId, { mailboxId: prepared.box.id, folderId, sender: rule.sender, subject: rule.subject, markRead: rule.markRead });
+      set.push({ ...rule, folderId, had: rule.folderId });
+    } catch (error) {
+      if (!refused(error)) throw error;
+      failed.push(rule);
+    }
   }
+  if (!set.length) {
+    return { content: `${several ? "No rule" : "The rule"} could be set: the mail server didn't make the folder, or the mailbox keeps too many rules. Say so.`, isError: true, step: stepOf(rules, null, "failed") };
+  }
+  // Several folders: the step opens the first one's.
+  const url = mailPath(prepared.workspaceId, { mailboxId: prepared.box.id, folderId: set[0].folderId });
+  const told = set.map((r) => `${ruleWhat(r)} → "${r.folder}"${r.markRead ? " (marked read)" : ""}`);
+  const madeNames = [...new Set(set.filter((r) => !r.had).map((r) => r.folder))];
   return {
-    content: `Done: mail with ${what} coming to ${prepared.box.address} now goes to "${prepared.folder}"${prepared.markRead ? ", marked read" : ""}${prepared.folderId ? "" : " (the folder was made)"}. Mail already there wasn't moved. The person removes the rule in their account's Mail settings.`,
-    step: { ...step, url: mailPath(prepared.workspaceId, { mailboxId: prepared.box.id, folderId }) },
+    content: [
+      `Done: mail coming to ${prepared.box.address} now goes to its folder as it arrives: ${told.join("; ")}.`,
+      madeNames.length ? `Folders made: ${madeNames.map((n) => `"${n}"`).join(", ")}.` : "",
+      failed.length ? `Not set (the mail server didn't make the folder, or the mailbox keeps too many rules): ${failed.map(ruleWhat).join("; ")}. Say so.` : "",
+      "Mail already there wasn't moved. The person removes a rule in their account's Mail settings.",
+    ]
+      .filter(Boolean)
+      .join(" "),
+    step: stepOf(set, url),
   };
 }
 

@@ -381,6 +381,11 @@
           "done": "Regra de e-mail criada, para {folder}:",
           "declined": "Regra de e-mail recusada:",
           "failed": "Não foi possível criar a regra de e-mail:"
+        },
+        "rules": {
+          "done": "{count} regras de e-mail criadas:",
+          "declined": "{count} regras de e-mail recusadas:",
+          "failed": "Não foi possível criar {count} regras de e-mail:"
         }
       },
       "route": "Auto → {model}",
@@ -433,7 +438,8 @@
         "createForm": "Adicionar este formulário?",
         "draftMail": "Salvar este e-mail como rascunho?",
         "sortMail": "{did, select, move {Mover estes e-mails para “{folder}”?} archive {Arquivar estes e-mails?} read {Marcar estes e-mails como lidos?} unread {Marcar estes e-mails como não lidos?} star {Marcar estes e-mails com estrela?} other {Remover a estrela destes e-mails?}}",
-        "mailRule": "Arquivar sempre estes e-mails em “{folder}”?"
+        "mailRule": "Arquivar sempre estes e-mails em “{folder}”?",
+        "mailRules": "Criar estas {count} regras de e-mail?"
       },
       "in": "Em",
       "row": "Linha",
@@ -476,6 +482,9 @@
       "mailRuleSubject": "Assunto contém",
       "mailRuleMailbox": "Caixa",
       "mailRuleRead": "Marcado como lido ao chegar",
+      "mailRulesHint": "Novos e-mails como este vão da caixa de entrada para a sua pasta assim que chegam. Pode remover as regras nas definições de E-mail da sua conta",
+      "mailRuleNew": "pasta nova",
+      "mailRuleMarkRead": "marcado como lido",
       "mailFrom": "De",
       "mailTo": "Para",
       "mailCc": "Cc",

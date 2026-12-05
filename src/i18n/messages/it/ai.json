@@ -381,6 +381,11 @@
           "done": "Regola creata, in {folder}:",
           "declined": "Regola rifiutata:",
           "failed": "Impossibile creare la regola:"
+        },
+        "rules": {
+          "done": "{count} regole create:",
+          "declined": "{count} regole rifiutate:",
+          "failed": "Impossibile creare {count} regole:"
         }
       },
       "route": "Auto → {model}",
@@ -433,7 +438,8 @@
         "createForm": "Aggiungere questo modulo?",
         "draftMail": "Salvare questa email come bozza?",
         "sortMail": "{did, select, move {Spostare queste email in «{folder}»?} archive {Archiviare queste email?} read {Segnare queste email come lette?} unread {Segnare queste email come non lette?} star {Aggiungere la stella a queste email?} other {Togliere la stella da queste email?}}",
-        "mailRule": "Archiviare sempre questa posta in «{folder}»?"
+        "mailRule": "Archiviare sempre questa posta in «{folder}»?",
+        "mailRules": "Creare queste {count} regole?"
       },
       "in": "In",
       "row": "Riga",
@@ -476,6 +482,9 @@
       "mailRuleSubject": "Oggetto contiene",
       "mailRuleMailbox": "Casella",
       "mailRuleRead": "Segnata come letta all'arrivo",
+      "mailRulesHint": "La nuova posta come questa va dalla posta in arrivo alla sua cartella appena arriva. Puoi togliere le regole nelle impostazioni Posta del tuo account",
+      "mailRuleNew": "nuova cartella",
+      "mailRuleMarkRead": "segnata come letta",
       "mailFrom": "Da",
       "mailTo": "A",
       "mailCc": "Cc",

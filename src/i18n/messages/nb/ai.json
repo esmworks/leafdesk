@@ -381,6 +381,11 @@
           "done": "E-postregel satt opp, til {folder}:",
           "declined": "E-postregel avslått:",
           "failed": "Kunne ikke sette opp e-postregelen:"
+        },
+        "rules": {
+          "done": "{count} e-postregler satt opp:",
+          "declined": "{count} e-postregler avslått:",
+          "failed": "Kunne ikke sette opp {count} e-postregler:"
         }
       },
       "route": "Auto → {model}",
@@ -433,7 +438,8 @@
         "createForm": "Vil du legge til dette skjemaet?",
         "draftMail": "Lagre denne e-posten som utkast?",
         "sortMail": "{did, select, move {Flytte disse e-postene til «{folder}»?} archive {Arkivere disse e-postene?} read {Merke disse e-postene som lest?} unread {Merke disse e-postene som ulest?} star {Stjernemerke disse e-postene?} other {Fjerne stjernen fra disse e-postene?}}",
-        "mailRule": "Legge denne e-posten i «{folder}» hver gang?"
+        "mailRule": "Legge denne e-posten i «{folder}» hver gang?",
+        "mailRules": "Sette opp disse {count} e-postreglene?"
       },
       "in": "I",
       "row": "Rad",
@@ -476,6 +482,9 @@
       "mailRuleSubject": "Emnet inneholder",
       "mailRuleMailbox": "Postkasse",
       "mailRuleRead": "Merkes som lest når den kommer",
+      "mailRulesHint": "Ny e-post som denne flyttes fra innboksen til sin mappe så snart den kommer. Du kan fjerne reglene i kontoens E-post-innstillinger",
+      "mailRuleNew": "ny mappe",
+      "mailRuleMarkRead": "merket som lest",
       "mailFrom": "Fra",
       "mailTo": "Til",
       "mailCc": "Kopi",

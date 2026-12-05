@@ -498,7 +498,7 @@ describe("the person's chat sorting their mail", () => {
   });
 });
 
-describe("the person's chat setting a folder rule", () => {
+describe("the person's chat setting folder rules", () => {
   const folders = [
     { id: "f-1", mailboxId: "box-1", name: "Inbox", path: "INBOX", role: "inbox", delimiter: "/" },
     { id: "f-npm", mailboxId: "box-1", name: "npm", path: "npm", role: null, delimiter: "/" },
@@ -507,49 +507,72 @@ describe("the person's chat setting a folder rule", () => {
   ];
   /** The person's mailboxes, then the default one's folders. */
   const reads = (own = folders) => (mocks.queue = [[box], own]);
+  const prepare = (rules: object[], more: object = {}) => {
+    reads();
+    return prepareMailRule("u1", "ws-1", { rules, ...more });
+  };
 
   it("files a sender's mail in a folder it names, asked each time, and sets the rule only once approved", async () => {
-    reads();
-    const rule = await prepareMailRule("u1", "ws-1", { sender: "Support@npmjs.com", folder: "NPM", mark_read: true });
+    const rule = await prepare([{ sender: "Support@npmjs.com", folder: "NPM", mark_read: true }]);
     if (!("action" in rule)) throw new Error(rule.content);
-    expect(rule.action).toMatchObject({ action: "mailRule", eachTime: true, title: "npm", mailRule: { mailbox: box.address, sender: "support@npmjs.com", subject: null, markRead: true, makesFolder: false } });
+    expect(rule.action).toMatchObject({ action: "mailRule", eachTime: true, title: "npm", mailRule: { mailbox: box.address, rules: [{ sender: "support@npmjs.com", subject: null, folder: "npm", markRead: true, makesFolder: false }] } });
     expect(mocks.setFolderRule).not.toHaveBeenCalled();
 
     const out = await applyMailRule("u1", rule, "approve");
     expect(mocks.setFolderRule).toHaveBeenCalledWith("u1", { mailboxId: "box-1", folderId: "f-npm", sender: "support@npmjs.com", subject: null, markRead: true });
-    expect(out.content).toMatch(/^Done: mail with from:support@npmjs\.com coming to me@example\.test now goes to "npm", marked read/);
+    expect(out.content).toMatch(/^Done: mail coming to me@example\.test now goes to its folder as it arrives: from:support@npmjs\.com → "npm" \(marked read\)/);
     expect(out.step).toEqual({ kind: "mail", action: "rule", what: "from:support@npmjs.com", folder: "npm", url: "/w/ws-1/mail?box=box-1&f=f-npm" });
   });
 
-  it("takes subject words, with or without a sender, and files in the archive too", async () => {
-    reads();
-    const rule = await prepareMailRule("u1", "ws-1", { subject: "  Weekly   digest ", folder: "archive" });
+  it("asks about many rules on one card and sets them all, making each new folder once", async () => {
+    const rule = await prepare([
+      { sender: "linkedin.com", folder: "LinkedIn", new_folder: true },
+      { sender: "akbank.com", folder: "Banka", new_folder: true },
+      { sender: "yapikredi.com.tr", folder: "banka", new_folder: true },
+      { subject: "  Weekly   digest ", folder: "archive" },
+      { sender: "linkedin.com", folder: "npm" },
+    ]);
     if (!("action" in rule)) throw new Error(rule.content);
-    expect(rule).toMatchObject({ folderId: "f-arch", sender: null, subject: "Weekly digest" });
-    reads();
-    expect(await prepareMailRule("u1", "ws-1", { sender: "acme.test", subject: "invoice", folder: "npm" })).toMatchObject({ sender: "acme.test", subject: "invoice" });
-  });
-
-  it("makes the folder only when new_folder asks for it, and never one named like a folder rules can't file in", async () => {
-    reads();
-    expect(await prepareMailRule("u1", "ws-1", { sender: "a@b.test", folder: "Clients" })).toMatchObject({ isError: true, content: expect.stringMatching(/There is no folder "Clients".*"npm", "Archive"/) });
-    reads();
-    const rule = await prepareMailRule("u1", "ws-1", { sender: "a@b.test", folder: "Clients", new_folder: true });
-    if (!("action" in rule)) throw new Error(rule.content);
-    expect(rule.action.mailRule).toMatchObject({ makesFolder: true });
+    // The second linkedin.com rule replaced the first; "banka" is the folder "Banka" made for the rule before it.
+    expect(rule.action.title).toBeNull();
+    expect(rule.action.mailRule?.rules).toEqual([
+      { sender: "akbank.com", subject: null, folder: "Banka", markRead: false, makesFolder: true },
+      { sender: "yapikredi.com.tr", subject: null, folder: "Banka", markRead: false, makesFolder: true },
+      { sender: null, subject: "Weekly digest", folder: "Archive", markRead: false, makesFolder: false },
+      { sender: "linkedin.com", subject: null, folder: "npm", markRead: false, makesFolder: false },
+    ]);
     const out = await applyMailRule("u1", rule, "approve");
-    expect(mocks.makeOwnFolder).toHaveBeenCalledWith({}, box, "Clients");
-    expect(mocks.setFolderRule).toHaveBeenCalledWith("u1", expect.objectContaining({ folderId: "f-new" }));
-    expect(out.content).toMatch(/the folder was made/);
-    reads();
-    expect(await prepareMailRule("u1", "ws-1", { sender: "a@b.test", folder: "Trash", new_folder: true })).toMatchObject({ isError: true, content: expect.stringMatching(/can't be filed in/) });
-    reads();
-    expect(await prepareMailRule("u1", "ws-1", { sender: "a@b.test", folder: "a/b", new_folder: true })).toMatchObject({ isError: true });
+    expect(mocks.makeOwnFolder).toHaveBeenCalledTimes(1);
+    expect(mocks.makeOwnFolder).toHaveBeenCalledWith({}, box, "Banka");
+    expect(mocks.setFolderRule).toHaveBeenCalledTimes(4);
+    expect(mocks.setFolderRule).toHaveBeenCalledWith("u1", expect.objectContaining({ sender: "yapikredi.com.tr", folderId: "f-new" }));
+    expect(out.content).toMatch(/Folders made: "Banka"/);
+    expect(out.step).toMatchObject({ count: 4, folder: "Banka", what: 'from:akbank.com, from:yapikredi.com.tr, subject:"Weekly digest", from:linkedin.com' });
   });
 
-  it("sets nothing when declined, and says so when the server or the rules' limit refuses", async () => {
+  it("leaves the others set when one is refused, and says which", async () => {
+    const rule = await prepare([{ sender: "a.test", folder: "npm" }, { sender: "b.test", folder: "npm" }]);
+    if (!("action" in rule)) throw new Error(rule.content);
+    mocks.setFolderRule.mockResolvedValueOnce({ id: "r", previous: null }).mockRejectedValueOnce(new RowMailError("invalid"));
+    const out = await applyMailRule("u1", rule, "approve");
+    expect(out.content).toMatch(/Not set .*: from:b\.test/);
+    expect(out.step).toMatchObject({ count: 1, what: "from:a.test" });
+  });
+
+  it("still reads one rule's fields, as the tool once took them", async () => {
     reads();
-    const rule = await prepareMailRule("u1", "ws-1", { sender: "a@b.test", folder: "npm" });
+    expect(await prepareMailRule("u1", "ws-1", { sender: "acme.test", subject: "invoice", folder: "npm" })).toMatchObject({ rules: [{ sender: "acme.test", subject: "invoice", folderId: "f-npm" }] });
+  });
+
+  it("makes a folder only when new_folder asks for it, and never one named like a folder rules can't file in", async () => {
+    expect(await prepare([{ sender: "a@b.test", folder: "Clients" }])).toMatchObject({ isError: true, content: expect.stringMatching(/there is no folder "Clients".*"npm", "Archive"/) });
+    expect(await prepare([{ sender: "a@b.test", folder: "npm" }, { sender: "c@b.test", folder: "Clients" }])).toMatchObject({ isError: true, content: expect.stringMatching(/^rules\[1\]: there is no folder/) });
+    expect(await prepare([{ sender: "a@b.test", folder: "Trash", new_folder: true }])).toMatchObject({ isError: true, content: expect.stringMatching(/can't be filed in/) });
+    expect(await prepare([{ sender: "a@b.test", folder: "a/b", new_folder: true }])).toMatchObject({ isError: true });
+  });
+
+  it("sets nothing when declined, and says so when the server or the rules' limit refuses all", async () => {
+    const rule = await prepare([{ sender: "a@b.test", folder: "npm" }]);
     if (!("action" in rule)) throw new Error(rule.content);
     expect(await applyMailRule("u1", rule, "decline")).toMatchObject({ step: { outcome: "declined", url: null } });
     expect(mocks.setFolderRule).not.toHaveBeenCalled();
@@ -558,16 +581,15 @@ describe("the person's chat setting a folder rule", () => {
   });
 
   it("refuses calls it can't take", async () => {
-    const check = async (args: Record<string, unknown>) => {
-      reads();
-      return prepareMailRule("u1", "ws-1", args);
-    };
-    expect(await check({ folder: "npm" })).toMatchObject({ isError: true, content: expect.stringMatching(/needs a sender, subject words or both/) });
-    expect(await check({ sender: "gmail.com", folder: "npm" })).toMatchObject({ isError: true, content: expect.stringMatching(/public mail service/) });
-    expect(await check({ subject: "x".repeat(201), folder: "npm" })).toMatchObject({ isError: true });
-    expect(await check({ sender: "a@b.test" })).toMatchObject({ isError: true, content: expect.stringMatching(/folder's name/) });
-    expect(await check({ sender: "a@b.test", folder: "npm", mark_read: "yes" })).toMatchObject({ isError: true });
-    expect(await check({ sender: "a@b.test", folder: "npm", mailbox: "other@example.test" })).toMatchObject({ isError: true, content: expect.stringMatching(/no mailbox other@example\.test/) });
-    expect(await check({ sender: "a@b.test", folder: "npm", query: "x" })).toMatchObject({ isError: true });
+    expect(await prepare([{ folder: "npm" }])).toMatchObject({ isError: true, content: expect.stringMatching(/needs a sender, subject words or both/) });
+    expect(await prepare([{ sender: "gmail.com", folder: "npm" }])).toMatchObject({ isError: true, content: expect.stringMatching(/public mail service/) });
+    expect(await prepare([{ subject: "x".repeat(201), folder: "npm" }])).toMatchObject({ isError: true });
+    expect(await prepare([{ sender: "a@b.test" }])).toMatchObject({ isError: true, content: expect.stringMatching(/folder's name/) });
+    expect(await prepare([{ sender: "a@b.test", folder: "npm", mark_read: "yes" }])).toMatchObject({ isError: true });
+    expect(await prepare([{ sender: "a@b.test", folder: "npm", query: "x" }])).toMatchObject({ isError: true, content: expect.stringMatching(/not query/) });
+    expect(await prepare([])).toMatchObject({ isError: true });
+    expect(await prepare(Array.from({ length: 51 }, (_, i) => ({ sender: `a${i}@b.test`, folder: "npm" })))).toMatchObject({ isError: true, content: expect.stringMatching(/at most 50/) });
+    expect(await prepare([{ sender: "a@b.test", folder: "npm" }], { mailbox: "other@example.test" })).toMatchObject({ isError: true, content: expect.stringMatching(/no mailbox other@example\.test/) });
+    expect(await prepare([{ sender: "a@b.test", folder: "npm" }], { query: "x" })).toMatchObject({ isError: true });
   });
 });

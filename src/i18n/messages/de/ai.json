@@ -381,6 +381,11 @@
           "done": "E-Mail-Regel eingerichtet, nach {folder}:",
           "declined": "E-Mail-Regel abgelehnt:",
           "failed": "E-Mail-Regel konnte nicht eingerichtet werden:"
+        },
+        "rules": {
+          "done": "{count} E-Mail-Regeln eingerichtet:",
+          "declined": "{count} E-Mail-Regeln abgelehnt:",
+          "failed": "{count} E-Mail-Regeln konnten nicht eingerichtet werden:"
         }
       },
       "route": "Automatisch → {model}",
@@ -433,7 +438,8 @@
         "createForm": "Dieses Formular hinzufügen?",
         "draftMail": "Diese E-Mail als Entwurf speichern?",
         "sortMail": "{did, select, move {Diese E-Mails nach „{folder}“ verschieben?} archive {Diese E-Mails archivieren?} read {Diese E-Mails als gelesen markieren?} unread {Diese E-Mails als ungelesen markieren?} star {Diese E-Mails mit Stern versehen?} other {Stern von diesen E-Mails entfernen?}}",
-        "mailRule": "Diese E-Mails immer in „{folder}“ ablegen?"
+        "mailRule": "Diese E-Mails immer in „{folder}“ ablegen?",
+        "mailRules": "Diese {count} E-Mail-Regeln einrichten?"
       },
       "in": "In",
       "row": "Zeile",
@@ -476,6 +482,9 @@
       "mailRuleSubject": "Betreff enthält",
       "mailRuleMailbox": "Postfach",
       "mailRuleRead": "Beim Eingang als gelesen markiert",
+      "mailRulesHint": "Neue E-Mails wie diese kommen beim Eingang aus dem Posteingang in ihren Ordner. Sie können die Regeln in den Mail-Einstellungen Ihres Kontos entfernen",
+      "mailRuleNew": "neuer Ordner",
+      "mailRuleMarkRead": "als gelesen markiert",
       "mailFrom": "Von",
       "mailTo": "An",
       "mailCc": "Cc",

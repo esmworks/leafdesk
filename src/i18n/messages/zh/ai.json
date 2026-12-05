@@ -381,6 +381,11 @@
           "done": "已设置邮件规则，移到 {folder}:",
           "declined": "已拒绝邮件规则:",
           "failed": "无法设置邮件规则:"
+        },
+        "rules": {
+          "done": "已设置 {count} 条邮件规则:",
+          "declined": "已拒绝 {count} 条邮件规则:",
+          "failed": "无法设置 {count} 条邮件规则:"
         }
       },
       "route": "自动 → {model}",
@@ -433,7 +438,8 @@
         "createForm": "添加这个表单？",
         "draftMail": "将这封邮件保存为草稿?",
         "sortMail": "{did, select, move {将这些邮件移到“{folder}”?} archive {归档这些邮件?} read {将这些邮件标为已读?} unread {将这些邮件标为未读?} star {给这些邮件加星标?} other {取消这些邮件的星标?}}",
-        "mailRule": "总是把这些邮件放进“{folder}”?"
+        "mailRule": "总是把这些邮件放进“{folder}”?",
+        "mailRules": "设置这 {count} 条邮件规则?"
       },
       "in": "位于",
       "row": "行",
@@ -476,6 +482,9 @@
       "mailRuleSubject": "主题包含",
       "mailRuleMailbox": "邮箱",
       "mailRuleRead": "到达时标为已读",
+      "mailRulesHint": "今后这类新邮件一到达就会从收件箱移到各自的文件夹。你可以在账户的邮件设置中删除这些规则",
+      "mailRuleNew": "新文件夹",
+      "mailRuleMarkRead": "标为已读",
       "mailFrom": "发件人",
       "mailTo": "收件人",
       "mailCc": "抄送",

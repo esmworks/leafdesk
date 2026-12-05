@@ -381,6 +381,11 @@
           "done": "Aturan email dibuat, ke {folder}:",
           "declined": "Aturan email ditolak:",
           "failed": "Tidak dapat membuat aturan email:"
+        },
+        "rules": {
+          "done": "{count} aturan email dibuat:",
+          "declined": "{count} aturan email ditolak:",
+          "failed": "Tidak dapat membuat {count} aturan email:"
         }
       },
       "route": "Otomatis → {model}",
@@ -433,7 +438,8 @@
         "createForm": "Tambahkan formulir ini?",
         "draftMail": "Simpan email ini sebagai draf?",
         "sortMail": "{did, select, move {Pindahkan email ini ke “{folder}”?} archive {Arsipkan email ini?} read {Tandai email ini sudah dibaca?} unread {Tandai email ini belum dibaca?} star {Beri bintang pada email ini?} other {Hapus bintang dari email ini?}}",
-        "mailRule": "Selalu simpan email ini di “{folder}”?"
+        "mailRule": "Selalu simpan email ini di “{folder}”?",
+        "mailRules": "Buat {count} aturan email ini?"
       },
       "in": "Di",
       "row": "Baris",
@@ -476,6 +482,9 @@
       "mailRuleSubject": "Subjek berisi",
       "mailRuleMailbox": "Kotak surat",
       "mailRuleRead": "Ditandai sudah dibaca saat tiba",
+      "mailRulesHint": "Email baru seperti ini dipindahkan dari kotak masuk ke foldernya begitu tiba. Anda dapat menghapus aturannya di pengaturan Email akun Anda",
+      "mailRuleNew": "folder baru",
+      "mailRuleMarkRead": "ditandai sudah dibaca",
       "mailFrom": "Dari",
       "mailTo": "Kepada",
       "mailCc": "Cc",

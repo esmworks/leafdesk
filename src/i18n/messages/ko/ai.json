@@ -381,6 +381,11 @@
           "done": "메일 규칙 설정됨, {folder}(으)로:",
           "declined": "메일 규칙 거절함:",
           "failed": "메일 규칙을 설정할 수 없음:"
+        },
+        "rules": {
+          "done": "메일 규칙 {count}개 설정됨:",
+          "declined": "메일 규칙 {count}개 거절함:",
+          "failed": "메일 규칙 {count}개를 설정할 수 없음:"
         }
       },
       "route": "자동 → {model}",
@@ -433,7 +438,8 @@
         "createForm": "이 양식을 추가할까요?",
         "draftMail": "이 이메일을 임시 보관함에 저장할까요?",
         "sortMail": "{did, select, move {이 이메일을 ‘{folder}’(으)로 옮길까요?} archive {이 이메일을 보관할까요?} read {이 이메일을 읽음으로 표시할까요?} unread {이 이메일을 읽지 않음으로 표시할까요?} star {이 이메일에 별표를 할까요?} other {이 이메일의 별표를 뺄까요?}}",
-        "mailRule": "이 메일을 항상 ‘{folder}’에 넣을까요?"
+        "mailRule": "이 메일을 항상 ‘{folder}’에 넣을까요?",
+        "mailRules": "이 메일 규칙 {count}개를 설정할까요?"
       },
       "in": "위치",
       "row": "행",
@@ -476,6 +482,9 @@
       "mailRuleSubject": "제목",
       "mailRuleMailbox": "메일함",
       "mailRuleRead": "도착하면 읽음으로 표시",
+      "mailRulesHint": "이런 새 메일은 도착하는 즉시 받은편지함에서 각자의 폴더로 옮겨집니다. 규칙은 계정의 메일 설정에서 지울 수 있습니다",
+      "mailRuleNew": "새 폴더",
+      "mailRuleMarkRead": "읽음으로 표시",
       "mailFrom": "보낸 사람",
       "mailTo": "받는 사람",
       "mailCc": "참조",

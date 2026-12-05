@@ -381,6 +381,11 @@
           "done": "Règle créée, vers {folder} :",
           "declined": "Règle refusée :",
           "failed": "Impossible de créer la règle :"
+        },
+        "rules": {
+          "done": "{count} règles créées :",
+          "declined": "{count} règles refusées :",
+          "failed": "Impossible de créer {count} règles :"
         }
       },
       "route": "Auto → {model}",
@@ -433,7 +438,8 @@
         "createForm": "Ajouter ce formulaire ?",
         "draftMail": "Enregistrer cet e-mail comme brouillon ?",
         "sortMail": "{did, select, move {Déplacer ces e-mails vers « {folder} » ?} archive {Archiver ces e-mails ?} read {Marquer ces e-mails comme lus ?} unread {Marquer ces e-mails comme non lus ?} star {Ajouter une étoile à ces e-mails ?} other {Retirer l'étoile de ces e-mails ?}}",
-        "mailRule": "Toujours classer ces e-mails dans « {folder} » ?"
+        "mailRule": "Toujours classer ces e-mails dans « {folder} » ?",
+        "mailRules": "Créer ces {count} règles ?"
       },
       "in": "Dans",
       "row": "Ligne",
@@ -476,6 +482,9 @@
       "mailRuleSubject": "Objet contenant",
       "mailRuleMailbox": "Boîte",
       "mailRuleRead": "Marqué comme lu à l'arrivée",
+      "mailRulesHint": "Les nouveaux e-mails de ce type vont de la boîte de réception vers leur dossier dès leur arrivée. Vous pouvez supprimer les règles dans les réglages Mail de votre compte",
+      "mailRuleNew": "nouveau dossier",
+      "mailRuleMarkRead": "marqué comme lu",
       "mailFrom": "De",
       "mailTo": "À",
       "mailCc": "Cc",

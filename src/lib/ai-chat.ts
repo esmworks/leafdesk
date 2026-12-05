@@ -175,8 +175,21 @@ export type ChatWriteView = {
  * search (asked in every mode, see lib/web-calls.ts): the address or the words as title. A mail
  * draft (`draftMail`, asked in every mode): its subject as title, its text as content and `mail`.
  * Sorting the person's mail (`sortMail`): `mailSort`, and the folder of a move as title; a folder
- * rule for mail to come (`mailRule`): `mailRule`, and its folder as title.
+ * rules for mail to come (`mailRule`): `mailRule`, and the folder as title when there is one rule.
  */
+type MailRuleView = NonNullable<ChatActionView["mailRule"]>["rules"][number];
+
+/**
+ * The folder rules an ask is about. An ask parked before one call took several holds one rule's
+ * fields beside the mailbox, its folder the title.
+ */
+export function mailRulesOf(action: Pick<ChatActionView, "mailRule" | "title">): MailRuleView[] {
+  const asked = action.mailRule as (ChatActionView["mailRule"] & Partial<Omit<MailRuleView, "folder">>) | undefined;
+  if (!asked) return [];
+  if (Array.isArray(asked.rules)) return asked.rules;
+  return [{ sender: asked.sender ?? null, subject: asked.subject ?? null, folder: action.title ?? "", markRead: asked.markRead === true, makesFolder: asked.makesFolder === true }];
+}
+
 export type ChatActionView = {
   /**
    * A change to the workspace, a note about the person to keep or drop (title: its text), a
@@ -196,8 +209,12 @@ export type ChatActionView = {
    * them, how many, the subjects of the first few, and whether the folder of a move is made for it.
    */
   mailSort?: { did: MailSortAction; threads: number; subjects: string[]; makesFolder: boolean };
-  /** A folder rule for the person's mail to come (`mailRule`, asked in every mode; the folder as title): the mailbox, what it holds for, and whether the folder is made for it. */
-  mailRule?: { mailbox: string; sender: string | null; subject: string | null; markRead: boolean; makesFolder: boolean };
+  /**
+   * Folder rules for the person's mail to come (`mailRule`, asked in every mode, all on one card;
+   * the folder as title when there is one rule): the mailbox, and for each rule what it holds for,
+   * its folder and whether that is made for it.
+   */
+  mailRule?: { mailbox: string; rules: { sender: string | null; subject: string | null; folder: string; markRead: boolean; makesFolder: boolean }[] };
   /**
    * Asked about every time: "don't ask again" isn't offered, and the card and the Telegram bot
    * read only this. server/assistant/chat-dispatch.ts sets it on every ask the choice never

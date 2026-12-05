@@ -381,6 +381,11 @@
           "done": "Mailregel oprettet, til {folder}:",
           "declined": "Mailregel afvist:",
           "failed": "Kunne ikke oprette mailreglen:"
+        },
+        "rules": {
+          "done": "{count} mailregler oprettet:",
+          "declined": "{count} mailregler afvist:",
+          "failed": "Kunne ikke oprette {count} mailregler:"
         }
       },
       "route": "Auto → {model}",
@@ -433,7 +438,8 @@
         "createForm": "Vil du tilføje denne formular?",
         "draftMail": "Gem denne e-mail som kladde?",
         "sortMail": "{did, select, move {Flyt disse mails til “{folder}”?} archive {Arkivér disse mails?} read {Markér disse mails som læst?} unread {Markér disse mails som ulæst?} star {Stjernemarkér disse mails?} other {Fjern stjernen fra disse mails?}}",
-        "mailRule": "Læg altid denne mail i “{folder}”?"
+        "mailRule": "Læg altid denne mail i “{folder}”?",
+        "mailRules": "Opret disse {count} mailregler?"
       },
       "in": "I",
       "row": "Række",
@@ -476,6 +482,9 @@
       "mailRuleSubject": "Emnet indeholder",
       "mailRuleMailbox": "Postkasse",
       "mailRuleRead": "Markeres som læst ved ankomst",
+      "mailRulesHint": "Ny mail som denne flyttes fra indbakken til sin mappe, så snart den kommer. Du kan fjerne reglerne i din kontos Mail-indstillinger",
+      "mailRuleNew": "ny mappe",
+      "mailRuleMarkRead": "markeret som læst",
       "mailFrom": "Fra",
       "mailTo": "Til",
       "mailCc": "Cc",

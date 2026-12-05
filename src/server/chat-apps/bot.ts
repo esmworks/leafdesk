@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { AGENT_CHAT_FILE_LIMITS, agentChatFileType } from "@/lib/agent-chat-files";
-import { CHAT_MODES, type ChatActionView, type ChatMode, type ChatSourceView, type ChatStepView } from "@/lib/ai-chat";
+import { CHAT_MODES, mailRulesOf, type ChatActionView, type ChatMode, type ChatSourceView, type ChatStepView } from "@/lib/ai-chat";
 import { decodeBytes } from "@/lib/file-viewer";
 import { formatBytes } from "@/lib/files";
 import { MAX_REDO_NOTE } from "@/lib/connections";
@@ -458,8 +458,8 @@ export function approvalText(t: Translator, action: ChatActionView): string {
     // The address or the words, whole, as they would leave the workspace.
     lines.push(escapeHtml(t(`approval.${action.action}`)), `<pre>${escapeHtml(action.title ?? "")}</pre>`);
   } else if (action.action === "mailRule") {
-    // Not offered here either (server/ai-chat-mail.ts): the folder, should one come.
-    lines.push(`<pre>${escapeHtml(action.title ?? "")}</pre>`);
+    // Not offered here either (server/ai-chat-mail.ts): the folders, should one come.
+    lines.push(`<pre>${escapeHtml([...new Set(mailRulesOf(action).map((r) => r.folder))].join(", "))}</pre>`);
   } else if (action.action === "sortMail") {
     // Not offered here either (server/ai-chat-mail.ts): how many threads, should one come.
     lines.push(escapeHtml(t("approval.sortMail", { count: action.mailSort?.threads ?? 0 })));

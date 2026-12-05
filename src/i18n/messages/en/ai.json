@@ -381,6 +381,11 @@
           "done": "Mail rule set, to {folder}:",
           "declined": "Declined the mail rule:",
           "failed": "Couldn't set the mail rule:"
+        },
+        "rules": {
+          "done": "{count} mail rules set:",
+          "declined": "Declined {count} mail rules:",
+          "failed": "Couldn't set {count} mail rules:"
         }
       },
       "route": "Auto → {model}",
@@ -433,7 +438,8 @@
         "createForm": "Add this form?",
         "draftMail": "Save this email as a draft?",
         "sortMail": "{did, select, move {Move these emails to “{folder}”?} archive {Archive these emails?} read {Mark these emails as read?} unread {Mark these emails as unread?} star {Star these emails?} other {Unstar these emails?}}",
-        "mailRule": "Always file this mail in “{folder}”?"
+        "mailRule": "Always file this mail in “{folder}”?",
+        "mailRules": "Set these {count} mail rules?"
       },
       "in": "In",
       "row": "Row",
@@ -476,6 +482,9 @@
       "mailRuleSubject": "Subject has",
       "mailRuleMailbox": "Mailbox",
       "mailRuleRead": "Marked read as it arrives",
+      "mailRulesHint": "New mail like this goes from the inbox to each folder as it arrives. You can remove the rules in your account’s Mail settings",
+      "mailRuleNew": "new folder",
+      "mailRuleMarkRead": "marked read",
       "mailFrom": "From",
       "mailTo": "To",
       "mailCc": "Cc",

@@ -57,6 +57,7 @@ import {
   changedMemory,
   changedThings,
   makesFile,
+  mailRulesOf,
   memoryPagePath,
   type ChatMode,
   type ChatOptions,
@@ -1374,6 +1375,9 @@ const isMemory = (action: PendingChange["action"]) => action.action === "remembe
  * A change the model asks to make, in the box's place: what, where, the values and text it sets,
  * and the choices (1, 2, 3 on the keyboard; Escape says no).
  */
+/** A rule's sender as the person reads it: an address, or @domain for everyone there. */
+const senderShown = (sender: string) => (sender.includes("@") ? sender : `@${sender}`);
+
 function ChangePrompt({
   pending,
   always,
@@ -1408,13 +1412,18 @@ function ChangePrompt({
   const layer = memory ? action.memoryLayer : undefined;
   // Threads of the person's mail to sort: what is done to them, how many, the first subjects.
   const sort = action.mailSort;
+  // One folder rule is shown field by field; several as a list, approved together.
+  const rules = mailRulesOf(action);
+  const rule = rules.length === 1 ? rules[0] : null;
   const question =
     action.action === "connection"
       ? t("question.connection", { connection: action.connection?.name ?? "" })
       : sort
         ? t("question.sortMail", { did: sort.did, folder: action.title ?? "" })
-        : action.mailRule
-          ? t("question.mailRule", { folder: action.title ?? "" })
+        : rule
+          ? t("question.mailRule", { folder: rule.folder })
+          : action.mailRule
+            ? t("question.mailRules", { count: rules.length })
       : layer
         ? t(`memoryLayer.${action.action === "forget" ? "forget" : "remember"}.${layer.layer}`, { place: layer.place ?? "" })
         : t(`question.${action.action}`);
@@ -1472,8 +1481,10 @@ function ChangePrompt({
             t(action.action === "readWeb" ? "readWebHint" : "searchWebHint")
           ) : draft ? (
             t("draftMailHint")
+          ) : rule ? (
+            t(rule.makesFolder ? "mailRuleNewFolder" : "mailRuleHint", { folder: rule.folder })
           ) : action.mailRule ? (
-            t(action.mailRule.makesFolder ? "mailRuleNewFolder" : "mailRuleHint", { folder: action.title ?? "" })
+            t("mailRulesHint")
           ) : sort ? (
             sort.makesFolder ? (
               t("sortMailNewFolder", { count: sort.threads, folder: action.title ?? "" })
@@ -1507,13 +1518,13 @@ function ChangePrompt({
             )}
           </dl>
         )}
-        {action.mailRule && (
+        {rule && (
           <dl className="grid grid-cols-[auto_1fr] gap-x-2 text-xs">
             {(
               [
-                ["mailRuleFrom", action.mailRule.sender ? (action.mailRule.sender.includes("@") ? action.mailRule.sender : `@${action.mailRule.sender}`) : null],
-                ["mailRuleSubject", action.mailRule.subject],
-                ["mailRuleMailbox", action.mailRule.mailbox],
+                ["mailRuleFrom", rule.sender ? senderShown(rule.sender) : null],
+                ["mailRuleSubject", rule.subject],
+                ["mailRuleMailbox", action.mailRule?.mailbox],
               ] as const
             ).map(([label, value]) =>
               value ? (
@@ -1523,8 +1534,29 @@ function ChangePrompt({
                 </Fragment>
               ) : null,
             )}
-            {action.mailRule.markRead && <dd className="col-span-2 text-fg-muted">{t("mailRuleRead")}</dd>}
+            {rule.markRead && <dd className="col-span-2 text-fg-muted">{t("mailRuleRead")}</dd>}
           </dl>
+        )}
+        {action.mailRule && !rule && (
+          <>
+            <ul className="max-h-64 space-y-0.5 overflow-y-auto text-xs">
+              {rules.map((r, i) => (
+                <li key={i} className="flex min-w-0 items-baseline gap-1.5">
+                  <span className="min-w-0 truncate">{[r.sender ? senderShown(r.sender) : "", r.subject ? `“${r.subject}”` : ""].filter(Boolean).join(" · ")}</span>
+                  <span className="shrink-0 text-fg-muted">→</span>
+                  <span className="shrink-0 font-medium">{r.folder}</span>
+                  {(r.makesFolder || r.markRead) && (
+                    <span className="shrink-0 text-fg-muted">
+                      {[r.makesFolder ? t("mailRuleNew") : "", r.markRead ? t("mailRuleMarkRead") : ""].filter(Boolean).join(" · ")}
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
+            <p className="text-xs text-fg-muted">
+              {t("mailRuleMailbox")} <span className="text-fg">{action.mailRule.mailbox}</span>
+            </p>
+          </>
         )}
         {sort && (
           <ul className="space-y-0.5 text-xs">

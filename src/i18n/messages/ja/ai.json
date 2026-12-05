@@ -381,6 +381,11 @@
           "done": "メールルールを設定しました ({folder}):",
           "declined": "メールルールを拒否しました:",
           "failed": "メールルールを設定できませんでした:"
+        },
+        "rules": {
+          "done": "{count} 件のメールルールを設定しました:",
+          "declined": "{count} 件のメールルールを拒否しました:",
+          "failed": "{count} 件のメールルールを設定できませんでした:"
         }
       },
       "route": "自動 → {model}",
@@ -433,7 +438,8 @@
         "createForm": "このフォームを追加しますか？",
         "draftMail": "このメールを下書きとして保存しますか?",
         "sortMail": "{did, select, move {これらのメールを「{folder}」に移動しますか?} archive {これらのメールをアーカイブしますか?} read {これらのメールを既読にしますか?} unread {これらのメールを未読にしますか?} star {これらのメールにスターを付けますか?} other {これらのメールのスターを外しますか?}}",
-        "mailRule": "これらのメールを常に「{folder}」に入れますか?"
+        "mailRule": "これらのメールを常に「{folder}」に入れますか?",
+        "mailRules": "これら {count} 件のメールルールを設定しますか?"
       },
       "in": "場所",
       "row": "行",
@@ -476,6 +482,9 @@
       "mailRuleSubject": "件名",
       "mailRuleMailbox": "メールボックス",
       "mailRuleRead": "届いたときに既読にする",
+      "mailRulesHint": "今後このようなメールは届いたときに受信トレイからそれぞれのフォルダへ移動されます。ルールはアカウントのメール設定で削除できます",
+      "mailRuleNew": "新しいフォルダ",
+      "mailRuleMarkRead": "既読にする",
       "mailFrom": "差出人",
       "mailTo": "宛先",
       "mailCc": "CC",

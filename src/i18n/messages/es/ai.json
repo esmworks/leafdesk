@@ -381,6 +381,11 @@
           "done": "Regla de correo creada, a {folder}:",
           "declined": "Regla de correo rechazada:",
           "failed": "No se pudo crear la regla de correo:"
+        },
+        "rules": {
+          "done": "{count} reglas de correo creadas:",
+          "declined": "{count} reglas de correo rechazadas:",
+          "failed": "No se pudieron crear {count} reglas de correo:"
         }
       },
       "route": "Auto → {model}",
@@ -433,7 +438,8 @@
         "createForm": "¿Añadir este formulario?",
         "draftMail": "¿Guardar este correo como borrador?",
         "sortMail": "{did, select, move {¿Mover estos correos a «{folder}»?} archive {¿Archivar estos correos?} read {¿Marcar estos correos como leídos?} unread {¿Marcar estos correos como no leídos?} star {¿Destacar estos correos?} other {¿Quitar el destacado de estos correos?}}",
-        "mailRule": "¿Archivar siempre este correo en «{folder}»?"
+        "mailRule": "¿Archivar siempre este correo en «{folder}»?",
+        "mailRules": "¿Crear estas {count} reglas de correo?"
       },
       "in": "En",
       "row": "Fila",
@@ -476,6 +482,9 @@
       "mailRuleSubject": "Asunto contiene",
       "mailRuleMailbox": "Buzón",
       "mailRuleRead": "Marcado como leído al llegar",
+      "mailRulesHint": "El correo nuevo como este irá desde la bandeja de entrada a su carpeta en cuanto llegue. Puedes quitar las reglas en los ajustes de Correo de tu cuenta",
+      "mailRuleNew": "carpeta nueva",
+      "mailRuleMarkRead": "marcado como leído",
       "mailFrom": "De",
       "mailTo": "Para",
       "mailCc": "CC",

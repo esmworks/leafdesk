@@ -700,7 +700,7 @@ several mailboxes, whose thread ids can repeat, so the list keys threads by `ite
   the writer reads the answered mail's row (`rowOfMessage`, the composer's `MailMessageView.row`, then `operations.ts` `visibleRow` as the person) and the person's
   `ai-memory.ts` notes; a thread's tasks are parsed in the browser (`lib/mail-tasks.ts`) and added by
   `mail-client/tasks.ts` as to-dos mentioning the person (row page, else daily note), checked again there;
-  the AI chat's `search_mail`, `read_mail`, `read_mail_attachment`, `draft_mail`, `sort_mail` and `add_mail_rule` (asked each time) are `server/ai-chat-mail.ts` (only the person's
+  the AI chat's `search_mail`, `read_mail`, `read_mail_attachment`, `draft_mail`, `sort_mail` and `add_mail_rule` (a call's rules asked about together, each time; `lib/ai-chat.ts` `mailRulesOf` reads an ask parked with one rule's fields) are `server/ai-chat-mail.ts` (only the person's
   own chat in the app: never research, connected apps such as the Telegram bot or MCP; reads make
   the rest of the answer ask, drafts ask in every mode and never send; the chat's `sort_mail`, not
   the agents' one-thread tool, takes every thread a query finds, `prepareMailSort`, asked about as

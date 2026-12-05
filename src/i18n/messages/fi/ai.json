@@ -381,6 +381,11 @@
           "done": "Postisääntö asetettu, kansioon {folder}:",
           "declined": "Postisääntö hylätty:",
           "failed": "Postisääntöä ei voitu asettaa:"
+        },
+        "rules": {
+          "done": "{count} postisääntöä asetettu:",
+          "declined": "{count} postisääntöä hylätty:",
+          "failed": "{count} postisääntöä ei voitu asettaa:"
         }
       },
       "route": "Auto → {model}",
@@ -433,7 +438,8 @@
         "createForm": "Lisätäänkö tämä lomake?",
         "draftMail": "Tallennetaanko tämä sähköposti luonnokseksi?",
         "sortMail": "{did, select, move {Siirretäänkö nämä sähköpostit kansioon ”{folder}”?} archive {Arkistoidaanko nämä sähköpostit?} read {Merkitäänkö nämä sähköpostit luetuiksi?} unread {Merkitäänkö nämä sähköpostit lukemattomiksi?} star {Merkitäänkö nämä sähköpostit tähdellä?} other {Poistetaanko tähti näistä sähköposteista?}}",
-        "mailRule": "Laitetaanko tämä posti aina kansioon ”{folder}”?"
+        "mailRule": "Laitetaanko tämä posti aina kansioon ”{folder}”?",
+        "mailRules": "Asetetaanko nämä {count} postisääntöä?"
       },
       "in": "Sijainti",
       "row": "Rivi",
@@ -476,6 +482,9 @@
       "mailRuleSubject": "Aihe sisältää",
       "mailRuleMailbox": "Postilaatikko",
       "mailRuleRead": "Merkitään luetuksi saapuessa",
+      "mailRulesHint": "Tällainen uusi posti siirtyy saapuneista omaan kansioonsa heti tullessaan. Voit poistaa säännöt tilisi Posti-asetuksista",
+      "mailRuleNew": "uusi kansio",
+      "mailRuleMarkRead": "merkitään luetuksi",
       "mailFrom": "Lähettäjä",
       "mailTo": "Vastaanottaja",
       "mailCc": "Kopio",

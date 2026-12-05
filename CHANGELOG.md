@@ -11,7 +11,7 @@
 - **Folder rules for mail.** *Always move to* in a conversation's right-click menu sends a sender's
   mail, or everyone's at their domain, to one of the mailbox's folders as it comes, and moves what
   the list shows from them at once; the AI chat sets such rules too, also for words in the subject,
-  after asking each time. Filed mail isn't notified. Rules are listed and removed under Account ›
+  asking about all the rules it sets at once on one card. Filed mail isn't notified. Rules are listed and removed under Account ›
   Email and calendar. Migration 0222.
 
 ### Changed

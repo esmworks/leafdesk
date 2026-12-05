@@ -228,7 +228,8 @@ export type ChatMailRecord =
       made?: true;
       outcome?: "failed" | "declined";
     }
-  | { kind: "mail"; action: "rule"; what: string; folder: string; url: string | null; outcome?: "failed" | "declined" }
+  /** Folder rules set (add_mail_rule): what each holds for, the first one's folder, and with several, how many (`what` lists them). */
+  | { kind: "mail"; action: "rule"; what: string; folder: string; url: string | null; count?: number; outcome?: "failed" | "declined" }
   | { kind: "mail"; action: "summary"; subject: string; url: string };
 
 /** What sort_mail did to threads (server/ai-chat-mail.ts): `move` names the folder. */

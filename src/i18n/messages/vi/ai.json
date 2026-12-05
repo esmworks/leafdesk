@@ -381,6 +381,11 @@
           "done": "Đã đặt quy tắc thư, vào {folder}:",
           "declined": "Đã từ chối quy tắc thư:",
           "failed": "Không thể đặt quy tắc thư:"
+        },
+        "rules": {
+          "done": "Đã đặt {count} quy tắc thư:",
+          "declined": "Đã từ chối {count} quy tắc thư:",
+          "failed": "Không thể đặt {count} quy tắc thư:"
         }
       },
       "route": "Tự động → {model}",
@@ -433,7 +438,8 @@
         "createForm": "Thêm biểu mẫu này?",
         "draftMail": "Lưu email này thành bản nháp?",
         "sortMail": "{did, select, move {Chuyển các email này vào “{folder}”?} archive {Lưu trữ các email này?} read {Đánh dấu các email này là đã đọc?} unread {Đánh dấu các email này là chưa đọc?} star {Gắn sao các email này?} other {Bỏ sao các email này?}}",
-        "mailRule": "Luôn để những thư này trong “{folder}”?"
+        "mailRule": "Luôn để những thư này trong “{folder}”?",
+        "mailRules": "Đặt {count} quy tắc thư này?"
       },
       "in": "Trong",
       "row": "Hàng",
@@ -476,6 +482,9 @@
       "mailRuleSubject": "Tiêu đề chứa",
       "mailRuleMailbox": "Hộp thư",
       "mailRuleRead": "Đánh dấu đã đọc khi đến",
+      "mailRulesHint": "Thư mới như thế này sẽ được chuyển từ hộp thư đến vào thư mục của nó ngay khi đến. Bạn có thể xóa các quy tắc trong cài đặt Thư của tài khoản",
+      "mailRuleNew": "thư mục mới",
+      "mailRuleMarkRead": "đánh dấu đã đọc",
       "mailFrom": "Từ",
       "mailTo": "Đến",
       "mailCc": "Cc",

@@ -381,6 +381,11 @@
           "done": "Mejlregel skapad, till {folder}:",
           "declined": "Mejlregel avböjd:",
           "failed": "Kunde inte skapa mejlregeln:"
+        },
+        "rules": {
+          "done": "{count} mejlregler skapade:",
+          "declined": "{count} mejlregler avböjda:",
+          "failed": "Kunde inte skapa {count} mejlregler:"
         }
       },
       "route": "Auto → {model}",
@@ -433,7 +438,8 @@
         "createForm": "Lägga till det här formuläret?",
         "draftMail": "Spara det här mejlet som utkast?",
         "sortMail": "{did, select, move {Flytta de här mejlen till ”{folder}”?} archive {Arkivera de här mejlen?} read {Markera de här mejlen som lästa?} unread {Markera de här mejlen som olästa?} star {Stjärnmärka de här mejlen?} other {Ta bort stjärnan från de här mejlen?}}",
-        "mailRule": "Lägga det här mejlet i ”{folder}” varje gång?"
+        "mailRule": "Lägga det här mejlet i ”{folder}” varje gång?",
+        "mailRules": "Skapa de här {count} mejlreglerna?"
       },
       "in": "I",
       "row": "Rad",
@@ -476,6 +482,9 @@
       "mailRuleSubject": "Ämnet innehåller",
       "mailRuleMailbox": "Brevlåda",
       "mailRuleRead": "Markeras som läst när det kommer",
+      "mailRulesHint": "Nya mejl som det här flyttas från inkorgen till sin mapp så fort de kommer. Du kan ta bort reglerna i kontots Mejl-inställningar",
+      "mailRuleNew": "ny mapp",
+      "mailRuleMarkRead": "markeras som läst",
       "mailFrom": "Från",
       "mailTo": "Till",
       "mailCc": "Kopia",
