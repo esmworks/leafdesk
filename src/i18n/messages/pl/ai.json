@@ -376,7 +376,12 @@
         },
         "sortDeclined": "Odrzucono porządkowanie:",
         "sortFailed": "Nie udało się uporządkować:",
-        "more": "i {count} więcej"
+        "more": "i {count} więcej",
+        "rule": {
+          "done": "Ustawiono regułę poczty, do {folder}:",
+          "declined": "Odrzucono regułę poczty:",
+          "failed": "Nie udało się ustawić reguły poczty:"
+        }
       },
       "route": "Auto → {model}",
       "routeWhy": "Auto → {model} ({why})",
@@ -427,7 +432,8 @@
         "createDatabase": "Dodać tę bazę danych?",
         "createForm": "Dodać ten formularz?",
         "draftMail": "Zapisać tę wiadomość jako wersję roboczą?",
-        "sortMail": "{did, select, move {Przenieść te e-maile do „{folder}”?} archive {Zarchiwizować te e-maile?} read {Oznaczyć te e-maile jako przeczytane?} unread {Oznaczyć te e-maile jako nieprzeczytane?} star {Oznaczyć te e-maile gwiazdką?} other {Usunąć gwiazdkę z tych e-maili?}}"
+        "sortMail": "{did, select, move {Przenieść te e-maile do „{folder}”?} archive {Zarchiwizować te e-maile?} read {Oznaczyć te e-maile jako przeczytane?} unread {Oznaczyć te e-maile jako nieprzeczytane?} star {Oznaczyć te e-maile gwiazdką?} other {Usunąć gwiazdkę z tych e-maili?}}",
+        "mailRule": "Zawsze odkładać tę pocztę do „{folder}”?"
       },
       "in": "W",
       "row": "Wiersz",
@@ -464,6 +470,12 @@
       "sortMailHint": "{count, plural, one {# wątek} few {# wątki} many {# wątków} other {# wątku}} · można to cofnąć w Poczcie",
       "sortMailNewFolder": "{count, plural, one {# wątek} few {# wątki} many {# wątków} other {# wątku}} · folder „{folder}” zostanie utworzony w Twojej skrzynce",
       "sortMailMore": "i {count} więcej",
+      "mailRuleHint": "Nowa poczta tego rodzaju trafi tam ze skrzynki odbiorczej od razu po nadejściu. Regułę usuniesz w ustawieniach Poczty swojego konta",
+      "mailRuleNewFolder": "Nowa poczta tego rodzaju trafi tam ze skrzynki odbiorczej od razu po nadejściu. Folder „{folder}” zostanie utworzony w Twojej skrzynce",
+      "mailRuleFrom": "Od",
+      "mailRuleSubject": "Temat zawiera",
+      "mailRuleMailbox": "Skrzynka",
+      "mailRuleRead": "Oznaczana jako przeczytana po nadejściu",
       "mailFrom": "Od",
       "mailTo": "Do",
       "mailCc": "DW",

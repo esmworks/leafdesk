@@ -49,6 +49,7 @@
       "mailboxes": "sähköposti postilaatikko imap smtp allekirjoitus",
       "imageSenders": "kuvat luotetut lähettäjät sähköposti",
       "senderRules": "tärkeät muut saapuneet osiot uutiskirjeet estä estetty lähettäjät roskaposti spam lajittele",
+      "folderRules": "kansiosäännöt suodattimet suodatin siirrä arkistoi tunniste automaattinen saapuva lajittele",
       "calendars": "ical syöte tilaa kalenteri",
       "storageAccounts": "drive s3 tiedostot pilvi",
       "connectedApps": "oauth asiakkaat pääsy mitätöi yhdistetyt sovellukset työkalut mcp",

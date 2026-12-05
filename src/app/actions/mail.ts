@@ -8,6 +8,7 @@ import { AccessError } from "@/server/access";
 import { getThread, listMailboxes, listThreads, openMailbox, prefetchBodies, readBody, refreshFolder, refreshMailbox } from "@/server/mail-client/read";
 import { suggestAddresses } from "@/server/mail-client/contacts";
 import { discardDraft, openDraft, saveDraft } from "@/server/mail-client/drafts";
+import { removeFolderRule, setFolderRule, type FolderRuleInput } from "@/server/mail-client/folder-rules";
 import { forgetImageSender, trustImageSender } from "@/server/mail-client/images";
 import { removeSenderRule, setSenderRule } from "@/server/mail-client/senders";
 import { addMailTasks, type AddedMailTasks, type MailTasksInput } from "@/server/mail-client/tasks";
@@ -114,6 +115,16 @@ export async function setSenderRuleAction(input: { sender: string; kind: SenderR
 /** Takes a sender's rule away (from Settings, or Undo in Mail). */
 export async function removeSenderRuleAction(input: { sender: string }): Promise<ActionResult<null>> {
   return run((userId) => removeSenderRule(userId, input));
+}
+
+/** Files a mailbox's mail from a sender (and/or with words in its subject) in a folder from now on. */
+export async function setFolderRuleAction(input: FolderRuleInput): Promise<ActionResult<{ id: string; previous: { folderId: string; markRead: boolean } | null }>> {
+  return run((userId) => setFolderRule(userId, input));
+}
+
+/** Takes a folder rule away (from Settings, or Undo in Mail). */
+export async function removeFolderRuleAction(input: { id: string }): Promise<ActionResult<null>> {
+  return run((userId) => removeFolderRule(userId, input));
 }
 
 /** Leaves the mailing list a message came from, by its one-click POST or a mail to the list. */

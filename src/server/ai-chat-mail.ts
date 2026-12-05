@@ -28,6 +28,7 @@ import { formatBytes } from "@/lib/files";
 import { normalizeAddress } from "@/lib/mail";
 import { draftHtml } from "@/lib/mail-ai";
 import { mailFileKind } from "@/lib/mail-ai-files";
+import { fileableTo, FOLDER_RULE_SUBJECT_CHARS, folderRuleSender, folderRuleSubject } from "@/lib/mail-folder-rules";
 import { ALL_INBOXES, MAIL_MAX_THREADS, MAX_MAIL_FOLDERS, movableTo, type MailAgentDeed, type MailAgentMark, type MailThreadItem } from "@/lib/mail-client";
 import { AccessError } from "@/server/access";
 import { AiError, type AiTool } from "@/server/ai";
@@ -46,6 +47,7 @@ import { saveDraft } from "@/server/mail-client/drafts";
 import { outgoingBody } from "@/server/mail-client/outgoing";
 import { listMailboxes, listThreads, mailTabShown, openMailbox, ownMessage } from "@/server/mail-client/read";
 import { requireOwnMailbox } from "@/server/mail-client/access";
+import { setFolderRule } from "@/server/mail-client/folder-rules";
 import { makeOwnFolder } from "@/server/mail-client/folders";
 import { withImap } from "@/server/mail-client/pool";
 import { mailAction } from "@/server/mail-client/write";
@@ -182,6 +184,29 @@ const CHAT_SORT_TOOL: AiTool = {
   },
 };
 
+/**
+ * add_mail_rule as the person's own chat has it: a folder rule (mail-client/folder-rules.ts) for
+ * mail still to come, asked about each time (prepareMailRule).
+ */
+const CHAT_RULE_TOOL: AiTool = {
+  name: "add_mail_rule",
+  description:
+    "Files the person's mail still to come in a folder as it arrives, once they approve: mail from a sender (an address, or a domain for everyone there) and/or with words in its subject goes from the inbox to that folder, marked read with mark_read. Mail already there isn't moved: sort_mail does that. The person removes a rule in their account's Mail settings.",
+  parameters: {
+    type: "object",
+    properties: {
+      sender: { type: "string", description: "An email address, or a domain (npmjs.com) for everyone at it." },
+      subject: { type: "string", description: "Words the subject holds." },
+      folder: { type: "string", description: "The folder's name, as the Mail tab shows it." },
+      new_folder: { type: "boolean", description: "true when the person wants a folder the mailbox may not have yet; it is made, by the name in folder." },
+      mark_read: { type: "boolean" },
+      mailbox: { type: "string", description: "Which of the person's mailboxes, by its address, when they have several; else their default one." },
+    },
+    required: ["folder"],
+    additionalProperties: false,
+  },
+};
+
 /** The mail tools of an agent's run held to these mailboxes (agents/mail.ts runMailboxes): none without one. */
 export const agentMailToolset = (boxes: readonly string[]): AiTool[] => (boxes.length ? [...READ_TOOLS, AGENT_DRAFT_TOOL, ...AGENT_ACTION_TOOLS] : []);
 
@@ -192,10 +217,12 @@ export const agentMailToolset = (boxes: readonly string[]): AiTool[] => (boxes.l
  */
 export async function chatMailToolset(userId: string, workspaceId: string, { writes }: { writes: boolean }): Promise<AiTool[]> {
   if (connectedAppCall(userId) || !(await mailTabShown(userId, workspaceId))) return [];
-  return writes ? [...READ_TOOLS, DRAFT_TOOL, CHAT_SORT_TOOL] : READ_TOOLS;
+  return writes ? [...READ_TOOLS, DRAFT_TOOL, CHAT_SORT_TOOL, CHAT_RULE_TOOL] : READ_TOOLS;
 }
 
-export const isChatMailTool = (name: string) => (Object.values(MAIL_TOOL_NAMES) as string[]).includes(name) || name === CHAT_SORT_TOOL.name;
+export const isChatMailTool = (name: string) => (Object.values(MAIL_TOOL_NAMES) as string[]).includes(name) || name === CHAT_SORT_TOOL.name || name === CHAT_RULE_TOOL.name;
+/** The chat's add_mail_rule, a standing rule for mail to come, asked about each time (chat-dispatch.ts). */
+export const isChatMailRule = (name: string) => name === CHAT_RULE_TOOL.name;
 /** The chat's sort_mail, which changes the person's mail and so is answered as a change (chat-dispatch.ts). */
 export const isChatMailSort = (name: string) => name === CHAT_SORT_TOOL.name;
 
@@ -820,6 +847,103 @@ export async function applyMailSort(userId: string, prepared: PreparedSort, deci
       .filter(Boolean)
       .join(" "),
     step: { ...step, threads: count, url: place, ...(made ? { made: true as const } : {}) },
+  };
+}
+
+/** A folder rule add_mail_rule would make, as the person is asked about it. */
+export type PreparedRule = {
+  action: ChatActionView;
+  workspaceId: string;
+  box: { id: string; address: string };
+  /** The folder by name, and its id (null: made for it). */
+  folder: string;
+  folderId: string | null;
+  sender: string | null;
+  subject: string | null;
+  markRead: boolean;
+};
+
+/** What a rule names, as the model is told and the step says it: from:, subject: or both. */
+const ruleWhat = (rule: { sender: string | null; subject: string | null }) =>
+  [rule.sender ? `from:${rule.sender}` : "", rule.subject ? `subject:"${rule.subject.replace(/"/g, "'")}"` : ""].filter(Boolean).join(" ");
+
+/**
+ * Checks an add_mail_rule call of the person's chat: the mailbox (by its address, else the default
+ * one), the sender and subject words (lib/mail-folder-rules.ts), and the folder by its name, made
+ * for it where `new_folder` asks and the mailbox has none.
+ */
+export async function prepareMailRule(userId: string, workspaceId: string, args: Record<string, unknown>): Promise<PreparedRule | ToolOutcome> {
+  const refused = unknownArguments(CHAT_RULE_TOOL.name, args, argumentNames(CHAT_RULE_TOOL));
+  if (refused) return refused;
+  const sender = folderRuleSender(args.sender);
+  if (sender === undefined) return { content: "sender is an email address or a domain (not a public mail service's, such as gmail.com).", isError: true };
+  const subject = folderRuleSubject(args.subject);
+  if (subject === undefined) return { content: `subject is at most ${FOLDER_RULE_SUBJECT_CHARS} characters.`, isError: true };
+  if (!sender && !subject) return { content: "A rule needs a sender, subject words or both.", isError: true };
+  if (args.mark_read !== undefined && typeof args.mark_read !== "boolean") return { content: "mark_read is true or false.", isError: true };
+  const name = oneLine(text(args.folder, FOLDER_NAME_CHARS + 1));
+  if (!name) return { content: "A rule needs the folder's name.", isError: true };
+  if (name.length > FOLDER_NAME_CHARS) return { content: `A folder's name has at most ${FOLDER_NAME_CHARS} characters.`, isError: true };
+
+  const boxes = await db.select().from(mailbox).where(and(eq(mailbox.workspaceId, workspaceId), eq(mailbox.userId, userId))).orderBy(desc(mailbox.isDefault), asc(mailbox.createdAt));
+  const wantedBox = text(args.mailbox, 320).toLowerCase();
+  const box = wantedBox ? boxes.find((b) => b.address.toLowerCase() === wantedBox) : boxes[0];
+  if (!box) return { content: wantedBox ? `The person has no mailbox ${wantedBox} here. Their mailboxes: ${boxes.map((b) => b.address).join(", ") || "none"}.` : "The person has no mailbox here.", isError: true };
+  const folders = await db.select().from(mailFolder).where(eq(mailFolder.mailboxId, box.id));
+  const own = folders.filter((f) => fileableTo(f));
+  const wanted = name.toLocaleLowerCase();
+  const found = own.find((f) => f.name.toLocaleLowerCase() === wanted || f.path.toLocaleLowerCase() === wanted);
+  if (!found) {
+    if (args.new_folder !== true) {
+      return { content: `There is no folder "${name}" a rule can file in, in ${box.address}. Its folders: ${own.map((f) => `"${f.name}"`).join(", ") || "none"}. Nothing was set; with new_folder true it is made, if that is what the person wants.`, isError: true };
+    }
+    const delimiter = folders.find((f) => f.delimiter)?.delimiter ?? "/";
+    if (name.includes(delimiter) || name.includes("/") || /[\u0000-\u001f*%]/.test(name)) return { content: `A new folder's name can't hold "${delimiter}", "/", "*" or "%".`, isError: true };
+    if (folders.length >= MAX_MAIL_FOLDERS) return { content: `The mailbox has ${MAX_MAIL_FOLDERS} folders, the most the Mail tab lists: no new one is made.`, isError: true };
+    if (folders.some((f) => f.name.toLocaleLowerCase() === wanted)) return { content: `"${name}" is a folder mail can't be filed in (the inbox, sent mail, drafts, the trash or junk). Pick another.`, isError: true };
+  }
+  const markRead = args.mark_read === true;
+  return {
+    workspaceId,
+    box: { id: box.id, address: box.address },
+    folder: found?.name ?? name,
+    folderId: found?.id ?? null,
+    sender,
+    subject,
+    markRead,
+    action: {
+      action: "mailRule",
+      eachTime: true,
+      target: null,
+      title: found?.name ?? name,
+      changes: [],
+      content: null,
+      mailRule: { mailbox: box.address, sender, subject, markRead, makesFolder: !found },
+    },
+  };
+}
+
+/** Makes the rule the person approved (and its folder first, where it is made for it), or says that nothing was set. */
+export async function applyMailRule(userId: string, prepared: PreparedRule, decision: "approve" | "always" | "decline"): Promise<ToolOutcome> {
+  const what = ruleWhat(prepared);
+  const step = { kind: "mail" as const, action: "rule" as const, what, folder: prepared.folder };
+  if (decision === "decline") {
+    return { content: "The person declined this rule: nothing was set. Don't try it again; ask them what they want instead.", step: { ...step, url: null, outcome: "declined" } };
+  }
+  let folderId = prepared.folderId;
+  try {
+    if (!folderId) {
+      const box = await requireOwnMailbox(userId, prepared.box.id);
+      folderId = (await withImap(box, (client) => makeOwnFolder(client, box, prepared.folder))).id;
+    }
+    await setFolderRule(userId, { mailboxId: prepared.box.id, folderId, sender: prepared.sender, subject: prepared.subject, markRead: prepared.markRead });
+  } catch (error) {
+    if (!(error instanceof RowMailError || error instanceof AccessError || error instanceof MailConnectError || isImapRefusal(error))) throw error;
+    return { content: "The rule couldn't be set: the mail server didn't make the folder, or the mailbox keeps too many rules. Say so.", isError: true, step: { ...step, url: null, outcome: "failed" } };
+  }
+  return {
+    content: `Done: mail with ${what} coming to ${prepared.box.address} now goes to "${prepared.folder}"${prepared.markRead ? ", marked read" : ""}${prepared.folderId ? "" : " (the folder was made)"}. Mail already there wasn't moved. The person removes the rule in their account's Mail settings.`,
+    step: { ...step, url: mailPath(prepared.workspaceId, { mailboxId: prepared.box.id, folderId }) },
   };
 }
 

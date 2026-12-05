@@ -20,8 +20,18 @@ vi.mock("@/server/ai", () => ({
 }));
 vi.mock("@/server/connected-app", () => ({ withinWorkspace: (_u: string, _w: string, work: () => unknown) => work() }));
 vi.mock("@/server/ai-chat-mail", () => ({
-  isChatMailTool: (name: string) => name === "sort_mail",
+  isChatMailTool: (name: string) => name === "sort_mail" || name === "add_mail_rule",
   isChatMailSort: (name: string) => name === "sort_mail",
+  isChatMailRule: (name: string) => name === "add_mail_rule",
+  // A rule is asked about each time, in every mode.
+  prepareMailRule: async (_u: string, _w: string, args: { folder: string }) => ({
+    folder: args.folder,
+    action: { action: "mailRule", eachTime: true, target: null, title: args.folder, changes: [], content: null },
+  }),
+  applyMailRule: async (_u: string, rule: { folder: string }) => {
+    applied.push(`rule:${rule.folder}`);
+    return { content: "Set." };
+  },
   MAIL_TOOL_NAMES: { draft: "draft_mail" },
   prepareMailDraft: vi.fn(),
   runChatMailTool: vi.fn(),
@@ -302,6 +312,25 @@ describe("sorting the person's mail in the AI chat", () => {
   it("sorts nothing where changes are off", async () => {
     const dispatch = dispatchWith({ mailTools: new Set(["sort_mail"]), mode: "read", initialMode: "read" });
     expect(await dispatch.answer(sort("npm"), null, 10_000)).toMatchObject({ isError: true });
+    expect(applied).toEqual([]);
+  });
+});
+
+describe("a folder rule in the AI chat", () => {
+  const rule = (id: string) => ({ id, name: "add_mail_rule", arguments: { sender: "support@npmjs.com", folder: "npm" } });
+
+  it("is asked about each time, even after don't ask again and where nothing outside was read", async () => {
+    const dispatch = dispatchWith({ mailTools: new Set(["add_mail_rule"]), mode: "auto" });
+    const asked = await dispatch.answer(rule("r1"), null, 10_000);
+    expect("ask" in asked && asked.ask).toMatchObject({ action: "mailRule", eachTime: true });
+    await dispatch.answer(rule("r1"), "always", 10_000);
+    expect("ask" in (await dispatch.answer(rule("r2"), null, 10_000))).toBe(true);
+    expect(applied).toEqual(["rule:npm"]);
+  });
+
+  it("sets nothing where changes are off", async () => {
+    const dispatch = dispatchWith({ mailTools: new Set(["add_mail_rule"]), mode: "read", initialMode: "read" });
+    expect(await dispatch.answer(rule("r1"), null, 10_000)).toMatchObject({ isError: true });
     expect(applied).toEqual([]);
   });
 });

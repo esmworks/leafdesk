@@ -174,7 +174,8 @@ export type ChatWriteView = {
  * further tools that changes something (`tool`): its title, and what it is given as content. A web page to read or a web
  * search (asked in every mode, see lib/web-calls.ts): the address or the words as title. A mail
  * draft (`draftMail`, asked in every mode): its subject as title, its text as content and `mail`.
- * Sorting the person's mail (`sortMail`): `mailSort`, and the folder of a move as title.
+ * Sorting the person's mail (`sortMail`): `mailSort`, and the folder of a move as title; a folder
+ * rule for mail to come (`mailRule`): `mailRule`, and its folder as title.
  */
 export type ChatActionView = {
   /**
@@ -183,7 +184,7 @@ export type ChatActionView = {
    * of theirs cancelled or moved (the same, content its time then or its new one), a call
    * to a connection's tool, or a web call.
    */
-  action: ChatWriteAction | "remember" | "forget" | "remind" | "cancelReminder" | "moveReminder" | "connection" | "tool" | "readWeb" | "searchWeb" | "draftMail" | "sortMail";
+  action: ChatWriteAction | "remember" | "forget" | "remind" | "cancelReminder" | "moveReminder" | "connection" | "tool" | "readWeb" | "searchWeb" | "draftMail" | "sortMail" | "mailRule";
   /** A reminder moved (`moveReminder`, content: its new time): the time it had, "YYYY-MM-DD HH:MM" on the person's clock. */
   reminderWas?: string;
   /** A call to a connection's tool: the connection. */
@@ -195,6 +196,8 @@ export type ChatActionView = {
    * them, how many, the subjects of the first few, and whether the folder of a move is made for it.
    */
   mailSort?: { did: MailSortAction; threads: number; subjects: string[]; makesFolder: boolean };
+  /** A folder rule for the person's mail to come (`mailRule`, asked in every mode; the folder as title): the mailbox, what it holds for, and whether the folder is made for it. */
+  mailRule?: { mailbox: string; sender: string | null; subject: string | null; markRead: boolean; makesFolder: boolean };
   /**
    * Asked about every time: "don't ask again" isn't offered, and the card and the Telegram bot
    * read only this. server/assistant/chat-dispatch.ts sets it on every ask the choice never

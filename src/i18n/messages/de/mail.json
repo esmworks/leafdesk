@@ -253,5 +253,10 @@
     "blocked": "{sender} blockiert. Mails von dort gehen in den Spam.",
     "toOther": "Mails von {sender} gehen ab jetzt in Sonstige",
     "toFocus": "Mails von {sender} gehen ab jetzt in Fokus"
+  },
+  "rules": {
+    "always": "Ihre E-Mails immer verschieben nach",
+    "alwaysFrom": "E-Mails von {sender} immer verschieben nach",
+    "filed": "E-Mails von {sender} kommen ab jetzt in {folder}"
   }
 }

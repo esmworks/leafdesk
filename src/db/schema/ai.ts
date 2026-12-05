@@ -207,7 +207,8 @@ export type ChatWebRecord =
  * an agent's chat run whose conversation read email before (agents/run.ts), held to what one that
  * read it may do. An agent's run sorts a thread (`sort`), the person's chat several at once
  * (`threads`, how many; `folder` made for the move: `made`), and an ask about it the person
- * declined or a mail server that took none of it is `outcome` (none: done); `summary` is a
+ * declined or a mail server that took none of it is `outcome` (none: done); a folder rule the
+ * chat set for mail to come (`rule`: `what` it names as from:/subject:, its folder); `summary` is a
  * thread's summary kept by an earlier run, when runs still kept them.
  */
 export type ChatMailRecord =
@@ -227,6 +228,7 @@ export type ChatMailRecord =
       made?: true;
       outcome?: "failed" | "declined";
     }
+  | { kind: "mail"; action: "rule"; what: string; folder: string; url: string | null; outcome?: "failed" | "declined" }
   | { kind: "mail"; action: "summary"; subject: string; url: string };
 
 /** What sort_mail did to threads (server/ai-chat-mail.ts): `move` names the folder. */

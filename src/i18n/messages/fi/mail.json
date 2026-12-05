@@ -253,5 +253,10 @@
     "blocked": "{sender} estetty. Hänen postinsa menee roskapostiin.",
     "toOther": "Posti lähettäjältä {sender} menee tästä lähtien Muihin",
     "toFocus": "Posti lähettäjältä {sender} menee tästä lähtien Tärkeisiin"
+  },
+  "rules": {
+    "always": "Siirrä heidän postinsa aina kansioon",
+    "alwaysFrom": "Siirrä lähettäjän {sender} posti aina kansioon",
+    "filed": "Lähettäjän {sender} posti siirtyy nyt kansioon {folder}"
   }
 }

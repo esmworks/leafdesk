@@ -376,7 +376,12 @@
         },
         "sortDeclined": "Lajittelu hylätty:",
         "sortFailed": "Lajittelu ei onnistunut:",
-        "more": "ja {count} muuta"
+        "more": "ja {count} muuta",
+        "rule": {
+          "done": "Postisääntö asetettu, kansioon {folder}:",
+          "declined": "Postisääntö hylätty:",
+          "failed": "Postisääntöä ei voitu asettaa:"
+        }
       },
       "route": "Auto → {model}",
       "routeWhy": "Auto → {model} ({why})",
@@ -427,7 +432,8 @@
         "createDatabase": "Lisätäänkö tämä tietokanta?",
         "createForm": "Lisätäänkö tämä lomake?",
         "draftMail": "Tallennetaanko tämä sähköposti luonnokseksi?",
-        "sortMail": "{did, select, move {Siirretäänkö nämä sähköpostit kansioon ”{folder}”?} archive {Arkistoidaanko nämä sähköpostit?} read {Merkitäänkö nämä sähköpostit luetuiksi?} unread {Merkitäänkö nämä sähköpostit lukemattomiksi?} star {Merkitäänkö nämä sähköpostit tähdellä?} other {Poistetaanko tähti näistä sähköposteista?}}"
+        "sortMail": "{did, select, move {Siirretäänkö nämä sähköpostit kansioon ”{folder}”?} archive {Arkistoidaanko nämä sähköpostit?} read {Merkitäänkö nämä sähköpostit luetuiksi?} unread {Merkitäänkö nämä sähköpostit lukemattomiksi?} star {Merkitäänkö nämä sähköpostit tähdellä?} other {Poistetaanko tähti näistä sähköposteista?}}",
+        "mailRule": "Laitetaanko tämä posti aina kansioon ”{folder}”?"
       },
       "in": "Sijainti",
       "row": "Rivi",
@@ -464,6 +470,12 @@
       "sortMailHint": "{count, plural, one {# sähköpostiketju} other {# sähköpostiketjua}} · voit perua sen Postissa",
       "sortMailNewFolder": "{count, plural, one {# sähköpostiketju} other {# sähköpostiketjua}} · kansio ”{folder}” luodaan postilaatikkoosi",
       "sortMailMore": "ja {count} muuta",
+      "mailRuleHint": "Tällainen uusi posti siirtyy sinne saapuneista heti tullessaan. Voit poistaa säännön tilisi Posti-asetuksista",
+      "mailRuleNewFolder": "Tällainen uusi posti siirtyy sinne saapuneista heti tullessaan. Kansio ”{folder}” luodaan postilaatikkoosi",
+      "mailRuleFrom": "Lähettäjä",
+      "mailRuleSubject": "Aihe sisältää",
+      "mailRuleMailbox": "Postilaatikko",
+      "mailRuleRead": "Merkitään luetuksi saapuessa",
       "mailFrom": "Lähettäjä",
       "mailTo": "Vastaanottaja",
       "mailCc": "Kopio",

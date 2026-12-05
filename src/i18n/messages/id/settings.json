@@ -49,6 +49,7 @@
       "mailboxes": "email kotak masuk imap smtp tanda tangan",
       "imageSenders": "gambar foto pengirim tepercaya email",
       "senderRules": "fokus lainnya kotak masuk bagian buletin blokir diblokir pengirim spam urutkan",
+      "folderRules": "aturan folder filter pindah arsip label otomatis masuk urutkan",
       "calendars": "ical umpan berlangganan kalender",
       "storageAccounts": "drive s3 file cloud",
       "connectedApps": "oauth klien akses cabut alat mcp",

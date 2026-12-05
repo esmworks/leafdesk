@@ -12,7 +12,7 @@
  * changes like the one it was said to: the same kind in the same database or page (`alike`), for
  * the rest of the answer. What it asks then says why (`eachTimeReason`). Whatever the mode, each change in a connected service, each
  * draft of mail, each web call carrying what the person didn't write, each note and each further
- * tool that reaches people is asked about, each time: such an ask carries `eachTime`, the one
+ * tool that reaches people and each folder rule for mail to come is asked about, each time: such an ask carries `eachTime`, the one
  * mark the card and the Telegram bot read to leave the choice out, so a new kind of ask sets it.
  *
  * Agents answer their calls with assistant/dispatch.ts, under rules of their own.
@@ -25,7 +25,7 @@ import { MAX_REMINDERS_PER_RUN, reminderText, reminderTime } from "@/lib/ai-remi
 import { AiError, type AiToolCall } from "@/server/ai";
 import { withinWorkspace } from "@/server/connected-app";
 import type { ChatDecision } from "@/server/ai-chat-approvals";
-import { applyMailSort, isChatMailSort, isChatMailTool, MAIL_TOOL_NAMES, prepareMailDraft, prepareMailSort, runChatMailTool, saveMailDraft } from "@/server/ai-chat-mail";
+import { applyMailRule, applyMailSort, isChatMailRule, isChatMailSort, isChatMailTool, MAIL_TOOL_NAMES, prepareMailDraft, prepareMailRule, prepareMailSort, runChatMailTool, saveMailDraft } from "@/server/ai-chat-mail";
 import { isChatWebTool, PLAN_TOOL, runChatWebTool, runPlan } from "@/server/ai-chat-web";
 import { applyMemory, MEMORY_TOOL_NAMES, prepareMemory, READ_MEMORY_TOOL, readChatMemory } from "@/server/ai-memory";
 import { noteWrite } from "@/lib/memory-rule";
@@ -286,6 +286,14 @@ export function createChatDispatch(cx: ChatDispatchContext) {
           else if (key) alike.add(key);
         }
         return applyMailSort(userId, sort, decision ?? "approve");
+      }
+      // A rule files mail still to come, for good: asked about each time, in every mode.
+      if (isChatMailRule(call.name)) {
+        if (mode === "read") return { content: "Changes are off in this chat: say what rule you would set instead.", isError: true };
+        const rule = await once(call, () => prepareMailRule(userId, workspaceId, call.arguments));
+        if (!("action" in rule)) return rule;
+        if (!decision) return { ask: rule.action };
+        return applyMailRule(userId, rule, decision);
       }
       if (call.name !== MAIL_TOOL_NAMES.draft) return runChatMailTool(userId, workspaceId, call, registry, left);
       // A draft could carry what the model read to an address an email named: each is asked

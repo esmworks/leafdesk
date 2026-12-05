@@ -192,13 +192,18 @@ export async function indexUids(client: ImapFlow, box: Box, folder: FolderRow, u
  * Tells the agents watching the mailbox's inbox (agents/mail-trigger.ts) of mail just come, and
  * pushes it to the owner's devices (notify.ts): loaded only then, since agents' and push code reach
  * far. Mail from an address the owner blocked goes to the junk (senders.ts), and neither tells of
- * it. Never throws, nor holds up the index.
+ * it; mail a folder rule files (folder-rules.ts) goes to its folder, and isn't pushed. Never
+ * throws, nor holds up the index.
  */
 function arrived(box: Box, messageIds: string[]) {
   if (!messageIds.length) return;
+  // Blocked senders' mail goes to the junk first; what is still in the inbox then goes by its folder rules.
   void import("./senders")
     .then((m) => m.junkBlocked(box, messageIds))
-    .catch((error) => console.warn(`[mail-client] blocked mail in ${box.id} stayed in the inbox:`, (error as Error)?.message ?? error));
+    .catch((error) => console.warn(`[mail-client] blocked mail in ${box.id} stayed in the inbox:`, (error as Error)?.message ?? error))
+    .then(() => import("./folder-rules"))
+    .then((m) => m.fileArrived(box, messageIds))
+    .catch((error) => console.warn(`[mail-client] mail in ${box.id} wasn't filed by its rules:`, (error as Error)?.message ?? error));
   void import("@/server/agents/mail-trigger")
     .then((m) => m.mailArrived(box, messageIds))
     .catch((error) => console.warn(`[mail-client] new mail in ${box.id} reached no agent:`, (error as Error)?.message ?? error));

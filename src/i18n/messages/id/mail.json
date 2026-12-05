@@ -253,5 +253,10 @@
     "blocked": "{sender} diblokir. Email darinya masuk ke spam.",
     "toOther": "Email dari {sender} masuk ke Lainnya mulai sekarang",
     "toFocus": "Email dari {sender} masuk ke Fokus mulai sekarang"
+  },
+  "rules": {
+    "always": "Selalu pindahkan email mereka ke",
+    "alwaysFrom": "Selalu pindahkan email dari {sender} ke",
+    "filed": "Email dari {sender} masuk ke {folder} mulai sekarang"
   }
 }

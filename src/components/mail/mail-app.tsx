@@ -4,7 +4,7 @@ import { Bot, Clock, Database, Inbox, Paperclip, RefreshCw, Search, Star } from 
 import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { emptyFolderAction, mailActionAction, refreshMailboxAction, removeSenderRuleAction, setSenderRuleAction } from "@/app/actions/mail";
+import { emptyFolderAction, mailActionAction, refreshMailboxAction, removeFolderRuleAction, removeSenderRuleAction, setFolderRuleAction, setSenderRuleAction } from "@/app/actions/mail";
 import { lazyPart } from "@/components/lazy-part";
 import { read } from "@/components/read";
 import { SelectBox, useSelection } from "@/components/selection";
@@ -676,6 +676,33 @@ export function MailApp({ workspaceId, ai }: { workspaceId: string; ai: boolean 
     [items, act, section, openKey, go, t, tc],
   );
 
+  /**
+   * A sender's mail, an address's or everyone's at a domain, goes to one of the mailbox's folders
+   * as it comes from now on (a folder rule), and their conversations listed from that mailbox go
+   * there now. Undo moves them back and puts the rule back as it was.
+   */
+  const fileSender = useCallback(
+    async (mailboxId: string, sender: string, to: MailFolderView, name: string) => {
+      const result = await setFolderRuleAction({ mailboxId, folderId: to.id, sender }).catch(() => null);
+      if (!result?.ok) return showToast({ message: result?.error ?? tc("genericError") });
+      const { id, previous } = result.data;
+      const restore = () => void (previous ? setFolderRuleAction({ mailboxId, sender, ...previous }) : removeFolderRuleAction({ id }));
+      const theirs = items.filter((i) => {
+        const address = i.mark.address.toLowerCase();
+        return i.mailboxId === mailboxId && i.folderId !== to.id && (address === sender || (!sender.includes("@") && senderDomain(address) === sender));
+      });
+      act(theirs, "move", to);
+      const moved = theirs.length ? lastUndo.current?.undo : undefined;
+      const undo = () => {
+        moved?.();
+        restore();
+      };
+      showToast({ message: t("rules.filed", { sender, folder: name }), undo });
+      lastUndo.current = { undo, toast: currentToast()?.id };
+    },
+    [items, act, t, tc],
+  );
+
   /** The pane's draft was saved or thrown away: the address follows it, and the drafts list. */
   const paneSaved = useCallback(
     (id: string | null, open: boolean) => {
@@ -1051,6 +1078,7 @@ export function MailApp({ workspaceId, ai }: { workspaceId: string; ai: boolean 
             }}
             section={section}
             onSender={(sender, kind) => void sortSender(sender, kind)}
+            onFile={(sender, to, name) => void fileSender(menu.item.mailboxId, sender, to, name)}
           />
         )}
         {snoozing && <SnoozePicker at={snoozing.at} onClose={() => setSnoozing(null)} onPick={(until) => act(snoozing.targets, "snooze", undefined, until)} />}

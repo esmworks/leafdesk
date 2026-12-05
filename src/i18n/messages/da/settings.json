@@ -49,6 +49,7 @@
       "mailboxes": "e-mail indbakke IMAP SMTP postkasse signatur",
       "imageSenders": "billeder grafik betroede afsendere mail",
       "senderRules": "fokus andet indbakke sektioner nyhedsbreve bloker blokeret afsendere uønsket spam sorter",
+      "folderRules": "mapperegler filtre filter flyt arkivér etiket automatisk indgående sortér",
       "calendars": "iCal feed abonnér kalender",
       "storageAccounts": "drev S3 filer sky",
       "connectedApps": "OAuth klienter adgang tilbagekald værktøjer mcp",

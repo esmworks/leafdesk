@@ -170,6 +170,16 @@ domain. The rules hold in all of the person's mailboxes, can be undone at once, 
 under Account › Email and calendar, *Sender rules*, where one is removed. A blocked address's mail
 starts no agent's run, and only mail in *Focus* comes as a notification.
 
+*Always move to* in the same menu files a sender's mail (or everyone's at their domain) in one of
+the mailbox's own folders or its archive: what the list shows from them goes there at once, and
+mail they send later leaves the inbox as it comes, without a notification. The AI chat sets such
+a folder rule too, also for words in the subject ("put npm's mail in a folder from now on"),
+always after asking. A rule holds in its own mailbox, the first one made that fits wins, blocked
+senders' mail goes to the junk first, and mail already in the inbox or another folder isn't
+touched. The rules are listed under Account › Email and calendar, *Folder rules*, where one is
+removed; a rule goes when its folder does. A rule's mail still starts the runs of agents watching
+the mailbox.
+
 Mail from a mailing list shows *Unsubscribe* beside its answers. When the list offers a
 one-click address (List-Unsubscribe-Post) the server posts to it, else a mail asking for it goes to
 the list's address from the mailbox (kept in Sent); either happens after a confirmation, and only

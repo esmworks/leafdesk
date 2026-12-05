@@ -376,7 +376,12 @@
         },
         "sortDeclined": "Düzenleme reddedildi:",
         "sortFailed": "Düzenlenemedi:",
-        "more": "ve {count} tane daha"
+        "more": "ve {count} tane daha",
+        "rule": {
+          "done": "Posta kuralı kuruldu, {folder} klasörüne:",
+          "declined": "Posta kuralı reddedildi:",
+          "failed": "Posta kuralı kurulamadı:"
+        }
       },
       "route": "Otomatik → {model}",
       "routeWhy": "Otomatik → {model} ({why})",
@@ -427,7 +432,8 @@
         "createDatabase": "Bu veritabanı eklensin mi?",
         "createForm": "Bu form eklensin mi?",
         "draftMail": "Bu e-posta taslak olarak kaydedilsin mi?",
-        "sortMail": "{did, select, move {Bu e-postalar “{folder}” klasörüne taşınsın mı?} archive {Bu e-postalar arşivlensin mi?} read {Bu e-postalar okundu olarak işaretlensin mi?} unread {Bu e-postalar okunmadı olarak işaretlensin mi?} star {Bu e-postalar yıldızlansın mı?} other {Bu e-postaların yıldızı kaldırılsın mı?}}"
+        "sortMail": "{did, select, move {Bu e-postalar “{folder}” klasörüne taşınsın mı?} archive {Bu e-postalar arşivlensin mi?} read {Bu e-postalar okundu olarak işaretlensin mi?} unread {Bu e-postalar okunmadı olarak işaretlensin mi?} star {Bu e-postalar yıldızlansın mı?} other {Bu e-postaların yıldızı kaldırılsın mı?}}",
+        "mailRule": "Bu postalar hep “{folder}” klasörüne konsun mu?"
       },
       "in": "Yer:",
       "row": "Satır:",
@@ -464,6 +470,12 @@
       "sortMailHint": "{count, plural, other {# e-posta konuşması}} · Posta'dan geri alabilirsiniz",
       "sortMailNewFolder": "{count, plural, other {# e-posta konuşması}} · “{folder}” klasörü posta kutunuzda oluşturulur",
       "sortMailMore": "ve {count} tane daha",
+      "mailRuleHint": "Bunun gibi yeni postalar gelir gelmez gelen kutusundan oraya taşınır. Kuralı hesabınızın Posta ayarlarından kaldırabilirsiniz",
+      "mailRuleNewFolder": "Bunun gibi yeni postalar gelir gelmez gelen kutusundan oraya taşınır. “{folder}” klasörü posta kutunuzda oluşturulur",
+      "mailRuleFrom": "Gönderen",
+      "mailRuleSubject": "Konusunda",
+      "mailRuleMailbox": "Posta kutusu",
+      "mailRuleRead": "Gelir gelmez okundu işaretlenir",
       "mailFrom": "Kimden",
       "mailTo": "Kime",
       "mailCc": "Bilgi",

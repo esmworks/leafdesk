@@ -253,5 +253,10 @@
     "blocked": "{sender} blokkert. E-posten deres går til søppelpost.",
     "toOther": "E-post fra {sender} går til Annet fra nå av",
     "toFocus": "E-post fra {sender} går til Fokus fra nå av"
+  },
+  "rules": {
+    "always": "Flytt alltid e-posten deres til",
+    "alwaysFrom": "Flytt alltid e-post fra {sender} til",
+    "filed": "E-post fra {sender} flyttes nå til {folder}"
   }
 }

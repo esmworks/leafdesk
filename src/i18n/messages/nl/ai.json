@@ -376,7 +376,12 @@
         },
         "sortDeclined": "Sorteren geweigerd:",
         "sortFailed": "Kon niet sorteren:",
-        "more": "en nog {count}"
+        "more": "en nog {count}",
+        "rule": {
+          "done": "Mailregel ingesteld, naar {folder}:",
+          "declined": "Mailregel geweigerd:",
+          "failed": "Kon de mailregel niet instellen:"
+        }
       },
       "route": "Auto → {model}",
       "routeWhy": "Auto → {model} ({why})",
@@ -427,7 +432,8 @@
         "createDatabase": "Deze database toevoegen?",
         "createForm": "Dit formulier toevoegen?",
         "draftMail": "Deze e-mail als concept opslaan?",
-        "sortMail": "{did, select, move {Deze e-mails naar ‘{folder}’ verplaatsen?} archive {Deze e-mails archiveren?} read {Deze e-mails als gelezen markeren?} unread {Deze e-mails als ongelezen markeren?} star {Deze e-mails een ster geven?} other {De ster van deze e-mails halen?}}"
+        "sortMail": "{did, select, move {Deze e-mails naar ‘{folder}’ verplaatsen?} archive {Deze e-mails archiveren?} read {Deze e-mails als gelezen markeren?} unread {Deze e-mails als ongelezen markeren?} star {Deze e-mails een ster geven?} other {De ster van deze e-mails halen?}}",
+        "mailRule": "Deze mail altijd in ‘{folder}’ zetten?"
       },
       "in": "In",
       "row": "Rij",
@@ -464,6 +470,12 @@
       "sortMailHint": "{count, plural, one {# e-mailgesprek} other {# e-mailgesprekken}} · ongedaan te maken in Mail",
       "sortMailNewFolder": "{count, plural, one {# e-mailgesprek} other {# e-mailgesprekken}} · de map ‘{folder}’ wordt in je mailbox gemaakt",
       "sortMailMore": "en nog {count}",
+      "mailRuleHint": "Nieuwe mail zoals deze gaat bij aankomst vanuit de inbox daarheen. Je kunt de regel weghalen in de Mail-instellingen van je account",
+      "mailRuleNewFolder": "Nieuwe mail zoals deze gaat bij aankomst vanuit de inbox daarheen. De map ‘{folder}’ wordt in je mailbox gemaakt",
+      "mailRuleFrom": "Van",
+      "mailRuleSubject": "Onderwerp bevat",
+      "mailRuleMailbox": "Mailbox",
+      "mailRuleRead": "Bij aankomst als gelezen gemarkeerd",
       "mailFrom": "Van",
       "mailTo": "Aan",
       "mailCc": "Cc",

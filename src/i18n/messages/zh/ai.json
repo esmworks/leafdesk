@@ -376,7 +376,12 @@
         },
         "sortDeclined": "已拒绝整理:",
         "sortFailed": "无法整理:",
-        "more": "另外 {count} 个"
+        "more": "另外 {count} 个",
+        "rule": {
+          "done": "已设置邮件规则，移到 {folder}:",
+          "declined": "已拒绝邮件规则:",
+          "failed": "无法设置邮件规则:"
+        }
       },
       "route": "自动 → {model}",
       "routeWhy": "自动 → {model} ({why})",
@@ -427,7 +432,8 @@
         "createDatabase": "添加这个数据库？",
         "createForm": "添加这个表单？",
         "draftMail": "将这封邮件保存为草稿?",
-        "sortMail": "{did, select, move {将这些邮件移到“{folder}”?} archive {归档这些邮件?} read {将这些邮件标为已读?} unread {将这些邮件标为未读?} star {给这些邮件加星标?} other {取消这些邮件的星标?}}"
+        "sortMail": "{did, select, move {将这些邮件移到“{folder}”?} archive {归档这些邮件?} read {将这些邮件标为已读?} unread {将这些邮件标为未读?} star {给这些邮件加星标?} other {取消这些邮件的星标?}}",
+        "mailRule": "总是把这些邮件放进“{folder}”?"
       },
       "in": "位于",
       "row": "行",
@@ -464,6 +470,12 @@
       "sortMailHint": "{count, plural, other {# 个邮件会话}} · 可在邮件中撤销",
       "sortMailNewFolder": "{count, plural, other {# 个邮件会话}} · 将在你的邮箱中新建文件夹“{folder}”",
       "sortMailMore": "另外 {count} 个",
+      "mailRuleHint": "今后这类新邮件一到达就会从收件箱移到那里。你可以在账户的邮件设置中删除此规则",
+      "mailRuleNewFolder": "今后这类新邮件一到达就会从收件箱移到那里。将在你的邮箱中新建文件夹“{folder}”",
+      "mailRuleFrom": "发件人",
+      "mailRuleSubject": "主题包含",
+      "mailRuleMailbox": "邮箱",
+      "mailRuleRead": "到达时标为已读",
       "mailFrom": "发件人",
       "mailTo": "收件人",
       "mailCc": "抄送",

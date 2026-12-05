@@ -376,7 +376,12 @@
         },
         "sortDeclined": "Sortering avböjd:",
         "sortFailed": "Kunde inte sortera:",
-        "more": "och {count} till"
+        "more": "och {count} till",
+        "rule": {
+          "done": "Mejlregel skapad, till {folder}:",
+          "declined": "Mejlregel avböjd:",
+          "failed": "Kunde inte skapa mejlregeln:"
+        }
       },
       "route": "Auto → {model}",
       "routeWhy": "Auto → {model} ({why})",
@@ -427,7 +432,8 @@
         "createDatabase": "Lägga till den här databasen?",
         "createForm": "Lägga till det här formuläret?",
         "draftMail": "Spara det här mejlet som utkast?",
-        "sortMail": "{did, select, move {Flytta de här mejlen till ”{folder}”?} archive {Arkivera de här mejlen?} read {Markera de här mejlen som lästa?} unread {Markera de här mejlen som olästa?} star {Stjärnmärka de här mejlen?} other {Ta bort stjärnan från de här mejlen?}}"
+        "sortMail": "{did, select, move {Flytta de här mejlen till ”{folder}”?} archive {Arkivera de här mejlen?} read {Markera de här mejlen som lästa?} unread {Markera de här mejlen som olästa?} star {Stjärnmärka de här mejlen?} other {Ta bort stjärnan från de här mejlen?}}",
+        "mailRule": "Lägga det här mejlet i ”{folder}” varje gång?"
       },
       "in": "I",
       "row": "Rad",
@@ -464,6 +470,12 @@
       "sortMailHint": "{count, plural, one {# mejltråd} other {# mejltrådar}} · kan ångras i Mejl",
       "sortMailNewFolder": "{count, plural, one {# mejltråd} other {# mejltrådar}} · mappen ”{folder}” skapas i din brevlåda",
       "sortMailMore": "och {count} till",
+      "mailRuleHint": "Nya mejl som det här flyttas dit från inkorgen så fort de kommer. Du kan ta bort regeln i kontots Mejl-inställningar",
+      "mailRuleNewFolder": "Nya mejl som det här flyttas dit från inkorgen så fort de kommer. Mappen ”{folder}” skapas i din brevlåda",
+      "mailRuleFrom": "Från",
+      "mailRuleSubject": "Ämnet innehåller",
+      "mailRuleMailbox": "Brevlåda",
+      "mailRuleRead": "Markeras som läst när det kommer",
       "mailFrom": "Från",
       "mailTo": "Till",
       "mailCc": "Kopia",

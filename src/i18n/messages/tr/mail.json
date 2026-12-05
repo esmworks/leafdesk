@@ -253,5 +253,10 @@
     "blocked": "{sender} engellendi. Postaları Gereksiz’e gider.",
     "toOther": "{sender} postaları bundan sonra Diğer’e gelecek",
     "toFocus": "{sender} postaları bundan sonra Odak’a gelecek"
+  },
+  "rules": {
+    "always": "Postalarını hep şuraya taşı",
+    "alwaysFrom": "{sender} postalarını hep şuraya taşı",
+    "filed": "{sender} postaları bundan sonra {folder} klasörüne gidecek"
   }
 }

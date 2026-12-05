@@ -376,7 +376,12 @@
         },
         "sortDeclined": "Tri refusé :",
         "sortFailed": "Tri impossible :",
-        "more": "et {count} de plus"
+        "more": "et {count} de plus",
+        "rule": {
+          "done": "Règle créée, vers {folder} :",
+          "declined": "Règle refusée :",
+          "failed": "Impossible de créer la règle :"
+        }
       },
       "route": "Auto → {model}",
       "routeWhy": "Auto → {model} ({why})",
@@ -427,7 +432,8 @@
         "createDatabase": "Ajouter cette base de données ?",
         "createForm": "Ajouter ce formulaire ?",
         "draftMail": "Enregistrer cet e-mail comme brouillon ?",
-        "sortMail": "{did, select, move {Déplacer ces e-mails vers « {folder} » ?} archive {Archiver ces e-mails ?} read {Marquer ces e-mails comme lus ?} unread {Marquer ces e-mails comme non lus ?} star {Ajouter une étoile à ces e-mails ?} other {Retirer l'étoile de ces e-mails ?}}"
+        "sortMail": "{did, select, move {Déplacer ces e-mails vers « {folder} » ?} archive {Archiver ces e-mails ?} read {Marquer ces e-mails comme lus ?} unread {Marquer ces e-mails comme non lus ?} star {Ajouter une étoile à ces e-mails ?} other {Retirer l'étoile de ces e-mails ?}}",
+        "mailRule": "Toujours classer ces e-mails dans « {folder} » ?"
       },
       "in": "Dans",
       "row": "Ligne",
@@ -464,6 +470,12 @@
       "sortMailHint": "{count, plural, one {# conversation} other {# conversations}} · annulable depuis Mail",
       "sortMailNewFolder": "{count, plural, one {# conversation} other {# conversations}} · le dossier « {folder} » est créé dans votre boîte",
       "sortMailMore": "et {count} de plus",
+      "mailRuleHint": "Les nouveaux e-mails de ce type y vont depuis la boîte de réception dès leur arrivée. Vous pouvez supprimer la règle dans les réglages Mail de votre compte",
+      "mailRuleNewFolder": "Les nouveaux e-mails de ce type y vont depuis la boîte de réception dès leur arrivée. Le dossier « {folder} » est créé dans votre boîte",
+      "mailRuleFrom": "De",
+      "mailRuleSubject": "Objet contenant",
+      "mailRuleMailbox": "Boîte",
+      "mailRuleRead": "Marqué comme lu à l'arrivée",
       "mailFrom": "De",
       "mailTo": "À",
       "mailCc": "Cc",

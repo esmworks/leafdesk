@@ -376,7 +376,12 @@
         },
         "sortDeclined": "Sortering afvist:",
         "sortFailed": "Kunne ikke sortere:",
-        "more": "og {count} mere"
+        "more": "og {count} mere",
+        "rule": {
+          "done": "Mailregel oprettet, til {folder}:",
+          "declined": "Mailregel afvist:",
+          "failed": "Kunne ikke oprette mailreglen:"
+        }
       },
       "route": "Auto → {model}",
       "routeWhy": "Auto → {model} ({why})",
@@ -427,7 +432,8 @@
         "createDatabase": "Vil du tilføje denne database?",
         "createForm": "Vil du tilføje denne formular?",
         "draftMail": "Gem denne e-mail som kladde?",
-        "sortMail": "{did, select, move {Flyt disse mails til “{folder}”?} archive {Arkivér disse mails?} read {Markér disse mails som læst?} unread {Markér disse mails som ulæst?} star {Stjernemarkér disse mails?} other {Fjern stjernen fra disse mails?}}"
+        "sortMail": "{did, select, move {Flyt disse mails til “{folder}”?} archive {Arkivér disse mails?} read {Markér disse mails som læst?} unread {Markér disse mails som ulæst?} star {Stjernemarkér disse mails?} other {Fjern stjernen fra disse mails?}}",
+        "mailRule": "Læg altid denne mail i “{folder}”?"
       },
       "in": "I",
       "row": "Række",
@@ -464,6 +470,12 @@
       "sortMailHint": "{count, plural, one {# mailtråd} other {# mailtråde}} · kan fortrydes i Mail",
       "sortMailNewFolder": "{count, plural, one {# mailtråd} other {# mailtråde}} · mappen “{folder}” oprettes i din postkasse",
       "sortMailMore": "og {count} mere",
+      "mailRuleHint": "Ny mail som denne flyttes derhen fra indbakken, så snart den kommer. Du kan fjerne reglen i din kontos Mail-indstillinger",
+      "mailRuleNewFolder": "Ny mail som denne flyttes derhen fra indbakken, så snart den kommer. Mappen “{folder}” oprettes i din postkasse",
+      "mailRuleFrom": "Fra",
+      "mailRuleSubject": "Emnet indeholder",
+      "mailRuleMailbox": "Postkasse",
+      "mailRuleRead": "Markeres som læst ved ankomst",
       "mailFrom": "Fra",
       "mailTo": "Til",
       "mailCc": "Cc",

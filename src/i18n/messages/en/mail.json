@@ -253,5 +253,10 @@
     "blocked": "{sender} blocked. Their mail goes to the junk.",
     "toOther": "Mail from {sender} goes to Other from now on",
     "toFocus": "Mail from {sender} goes to Focus from now on"
+  },
+  "rules": {
+    "always": "Always move their mail to",
+    "alwaysFrom": "Always move mail from {sender} to",
+    "filed": "Mail from {sender} goes to {folder} from now on"
   }
 }

@@ -65,6 +65,7 @@ export const SETTINGS_SEARCH_ENTRIES: readonly SettingsSearchEntry[] = [
   { id: "mailboxes", tab: "mail", label: "account:mail.mailboxHeading", keywords: true },
   { id: "mailNotify", tab: "mail", label: "account:mail.notify" },
   { id: "senderRules", tab: "mail", label: "account:mail.senderRulesHeading", keywords: true },
+  { id: "folderRules", tab: "mail", label: "account:mail.folderRulesHeading", keywords: true },
   { id: "imageSenders", tab: "mail", label: "account:mail.imageSendersHeading", keywords: true },
   { id: "calendars", tab: "mail", label: "account:mail.calendarsHeading", keywords: true },
   { id: "storageAccounts", tab: "apps", label: "settings:storage.accounts.heading", keywords: true },

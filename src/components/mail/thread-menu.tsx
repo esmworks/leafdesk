@@ -6,6 +6,7 @@ import { useState, type ReactNode } from "react";
 import { showToast } from "@/components/toast";
 import { MenuItem, MenuSeparator, Popover } from "@/components/ui";
 import { movableTo, snoozableFrom, type MailAction, type MailboxTabView, type MailFolderView, type MailThreadItem } from "@/lib/mail-client";
+import { fileableTo } from "@/lib/mail-folder-rules";
 import { ruleDomain, type MailSection, type SenderRuleKind } from "@/lib/mail-senders";
 import type { ComposeMode } from "./compose-start";
 import { useFolderName } from "./mail-sidebar";
@@ -14,7 +15,8 @@ import { useFolderName } from "./mail-sidebar";
  * A conversation's menu in the list, opened with a right click: answers, the moves and flags of
  * the thread's toolbar (and the keys that do them), moving to any folder, its sender's mail, and
  * its link. In an inbox's Focus or Other, its sender's mail can go to the other section from now on
- * (the address, or everyone at its domain), and an address can be blocked anywhere but the junk.
+ * (the address, or everyone at its domain), its sender's mail can go to one of the mailbox's
+ * folders as it comes (a folder rule), and an address can be blocked anywhere but the junk.
  * On one of several selected conversations, only the moves and flags, for all of them. Loaded
  * with the first right click.
  */
@@ -36,6 +38,7 @@ export function ThreadMenu({
   onSelect,
   section,
   onSender,
+  onFile,
 }: {
   at: { x: number; y: number };
   /** The conversation, or with `many`, the selection's: unread if any is, starred if all are. */
@@ -56,12 +59,17 @@ export function ThreadMenu({
   section: MailSection | null;
   /** Puts a sender's mail (an address, or a domain for everyone there) in a section, or blocks the address. */
   onSender: (sender: string, kind: SenderRuleKind) => void;
+  /** Files a sender's mail (an address, or a domain for everyone there) in one of the mailbox's folders from now on. */
+  onFile: (sender: string, to: MailFolderView, name: string) => void;
 }) {
   const t = useTranslations("mail");
   const folderName = useFolderName();
   const [moving, setMoving] = useState(false);
   // Choosing whether the sender's address or everyone at its domain goes to the other section.
   const [sorting, setSorting] = useState(false);
+  // Filing the sender's mail in a folder from now on: choosing the address or everyone at its
+  // domain ("pick"), then the folder (the sender chosen).
+  const [filing, setFiling] = useState<false | "pick" | string>(false);
   const run = (then: () => void) => () => {
     onClose();
     then();
@@ -72,10 +80,40 @@ export function ThreadMenu({
   const address = sender?.address.toLowerCase() ?? "";
   const domain = sender ? ruleDomain(address) : null;
   const toward: SenderRuleKind = section === "other" ? "focus" : "other";
+  const fileable = away || many ? [] : (box.folders ?? []).filter((f) => f.id !== folder.id && fileableTo(f));
 
   return (
     <Popover at={at} open onOpenChange={(open) => !open && onClose()} className="w-72" trigger={() => null}>
-      {sorting && sender ? (
+      {filing === "pick" && sender ? (
+        <>
+          <MenuItem icon={<ChevronLeft className="h-4 w-4" />} onClick={() => setFiling(false)}>
+            {t("rules.always")}
+          </MenuItem>
+          <MenuSeparator />
+          <MenuItem icon={<Mail className="h-4 w-4" />} onClick={() => setFiling(address)}>
+            <span className="block truncate">{address}</span>
+          </MenuItem>
+          {domain && (
+            <MenuItem icon={<Layers className="h-4 w-4" />} onClick={() => setFiling(domain)}>
+              <span className="block truncate">{t("senders.everyoneAt", { domain })}</span>
+            </MenuItem>
+          )}
+        </>
+      ) : filing && sender ? (
+        <div className="max-h-80 overflow-y-auto">
+          <MenuItem icon={<ChevronLeft className="h-4 w-4" />} onClick={() => setFiling(domain ? "pick" : false)}>
+            <span className="block truncate">{t("rules.alwaysFrom", { sender: filing })}</span>
+          </MenuItem>
+          <MenuSeparator />
+          {fileable.map((f) => (
+            <div key={f.id} style={f.depth ? { paddingInlineStart: `${f.depth * 0.75}rem` } : undefined}>
+              <MenuItem icon={<Folder className="h-4 w-4" />} onClick={run(() => onFile(filing, f, folderName(f)))}>
+                {folderName(f)}
+              </MenuItem>
+            </div>
+          ))}
+        </div>
+      ) : sorting && sender ? (
         <>
           <MenuItem icon={<ChevronLeft className="h-4 w-4" />} onClick={() => setSorting(false)}>
             {t(`senders.always.${toward}`)}
@@ -185,6 +223,11 @@ export function ThreadMenu({
                   onClick={domain ? () => setSorting(true) : run(() => onSender(address, toward))}
                 >
                   {t(`senders.always.${toward}`)}
+                </MenuItem>
+              )}
+              {fileable.length > 0 && (
+                <MenuItem icon={<FolderInput className="h-4 w-4" />} trailing={<ChevronRight className="h-4 w-4" />} onClick={() => setFiling(domain ? "pick" : address)}>
+                  {t("rules.always")}
                 </MenuItem>
               )}
               {folder.role !== "junk" && (

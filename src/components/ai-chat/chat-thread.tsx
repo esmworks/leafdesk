@@ -1413,6 +1413,8 @@ function ChangePrompt({
       ? t("question.connection", { connection: action.connection?.name ?? "" })
       : sort
         ? t("question.sortMail", { did: sort.did, folder: action.title ?? "" })
+        : action.mailRule
+          ? t("question.mailRule", { folder: action.title ?? "" })
       : layer
         ? t(`memoryLayer.${action.action === "forget" ? "forget" : "remember"}.${layer.layer}`, { place: layer.place ?? "" })
         : t(`question.${action.action}`);
@@ -1438,7 +1440,7 @@ function ChangePrompt({
           <p className="border-s-2 border-border ps-2 text-xs break-words text-fg-muted">“{action.title}”</p>
         )}
         {action.title && web && <p className="rounded bg-bg-subtle px-2 py-1 font-mono text-xs break-all whitespace-pre-wrap text-fg">{action.title}</p>}
-        {action.title && !comment && !web && !sort && (
+        {action.title && !comment && !web && !sort && !action.mailRule && (
           <p className="font-medium break-words text-fg">
             {memory || reminder ? (
               `“${action.title}”`
@@ -1470,6 +1472,8 @@ function ChangePrompt({
             t(action.action === "readWeb" ? "readWebHint" : "searchWebHint")
           ) : draft ? (
             t("draftMailHint")
+          ) : action.mailRule ? (
+            t(action.mailRule.makesFolder ? "mailRuleNewFolder" : "mailRuleHint", { folder: action.title ?? "" })
           ) : sort ? (
             sort.makesFolder ? (
               t("sortMailNewFolder", { count: sort.threads, folder: action.title ?? "" })
@@ -1501,6 +1505,25 @@ function ChangePrompt({
                 </Fragment>
               ) : null,
             )}
+          </dl>
+        )}
+        {action.mailRule && (
+          <dl className="grid grid-cols-[auto_1fr] gap-x-2 text-xs">
+            {(
+              [
+                ["mailRuleFrom", action.mailRule.sender ? (action.mailRule.sender.includes("@") ? action.mailRule.sender : `@${action.mailRule.sender}`) : null],
+                ["mailRuleSubject", action.mailRule.subject],
+                ["mailRuleMailbox", action.mailRule.mailbox],
+              ] as const
+            ).map(([label, value]) =>
+              value ? (
+                <Fragment key={label}>
+                  <dt className="text-fg-muted">{t(label)}</dt>
+                  <dd className="min-w-0 break-all">{value}</dd>
+                </Fragment>
+              ) : null,
+            )}
+            {action.mailRule.markRead && <dd className="col-span-2 text-fg-muted">{t("mailRuleRead")}</dd>}
           </dl>
         )}
         {sort && (

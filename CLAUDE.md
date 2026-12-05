@@ -660,7 +660,10 @@ several mailboxes, whose thread ids can repeat, so the list keys threads by `ite
   there goes into the `mail` group of `lib/shortcuts.ts` too); the inbox's Focus and Other
   tabs and blocked senders are `lib/mail-senders.ts` and `senders.ts` (`mail_sender_rule`, a person's
   rules across their mailboxes; `threadPage`'s `section`, `notify.ts`, `agents/mail-trigger.ts` and
-  the indexer's `junkBlocked` follow them); leaving a
+  the indexer's `junkBlocked` follow them); folder rules are `lib/mail-folder-rules.ts` and
+  `folder-rules.ts` (`mail_folder_rule`, per mailbox, first made wins), applied by `arrived` after
+  `junkBlocked` through `write.ts` `fileMessages`, so a rule takes only what is still in the inbox;
+  `notify.ts` skips what they file (`filedByRule`), agents' mail trigger doesn't; leaving a
   mailing list is `unsubscribe.ts`, re-reading the headers on the server (`lib/mail-unsubscribe.ts`); why a message's
   images from other sites load is `lib/mail-images.ts`, decided after the fetch for DMARC, from what
   `images.ts` remembers: messages shown before and trusted senders; `body-cache.ts` keys bodies by
@@ -697,7 +700,7 @@ several mailboxes, whose thread ids can repeat, so the list keys threads by `ite
   the writer reads the answered mail's row (`rowOfMessage`, the composer's `MailMessageView.row`, then `operations.ts` `visibleRow` as the person) and the person's
   `ai-memory.ts` notes; a thread's tasks are parsed in the browser (`lib/mail-tasks.ts`) and added by
   `mail-client/tasks.ts` as to-dos mentioning the person (row page, else daily note), checked again there;
-  the AI chat's `search_mail`, `read_mail`, `read_mail_attachment`, `draft_mail` and `sort_mail` are `server/ai-chat-mail.ts` (only the person's
+  the AI chat's `search_mail`, `read_mail`, `read_mail_attachment`, `draft_mail`, `sort_mail` and `add_mail_rule` (asked each time) are `server/ai-chat-mail.ts` (only the person's
   own chat in the app: never research, connected apps such as the Telegram bot or MCP; reads make
   the rest of the answer ask, drafts ask in every mode and never send; the chat's `sort_mail`, not
   the agents' one-thread tool, takes every thread a query finds, `prepareMailSort`, asked about as

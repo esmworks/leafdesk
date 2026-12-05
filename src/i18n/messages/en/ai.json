@@ -376,7 +376,12 @@
         },
         "sortDeclined": "Declined sorting:",
         "sortFailed": "Couldn't sort:",
-        "more": "and {count} more"
+        "more": "and {count} more",
+        "rule": {
+          "done": "Mail rule set, to {folder}:",
+          "declined": "Declined the mail rule:",
+          "failed": "Couldn't set the mail rule:"
+        }
       },
       "route": "Auto → {model}",
       "routeWhy": "Auto → {model} ({why})",
@@ -427,7 +432,8 @@
         "createDatabase": "Add this database?",
         "createForm": "Add this form?",
         "draftMail": "Save this email as a draft?",
-        "sortMail": "{did, select, move {Move these emails to “{folder}”?} archive {Archive these emails?} read {Mark these emails as read?} unread {Mark these emails as unread?} star {Star these emails?} other {Unstar these emails?}}"
+        "sortMail": "{did, select, move {Move these emails to “{folder}”?} archive {Archive these emails?} read {Mark these emails as read?} unread {Mark these emails as unread?} star {Star these emails?} other {Unstar these emails?}}",
+        "mailRule": "Always file this mail in “{folder}”?"
       },
       "in": "In",
       "row": "Row",
@@ -464,6 +470,12 @@
       "sortMailHint": "{count, plural, one {# email thread} other {# email threads}} · you can undo it in Mail",
       "sortMailNewFolder": "{count, plural, one {# email thread} other {# email threads}} · the folder “{folder}” is made in your mailbox",
       "sortMailMore": "and {count} more",
+      "mailRuleHint": "New mail like this goes there from the inbox as it arrives. You can remove the rule in your account’s Mail settings",
+      "mailRuleNewFolder": "New mail like this goes there from the inbox as it arrives. The folder “{folder}” is made in your mailbox",
+      "mailRuleFrom": "From",
+      "mailRuleSubject": "Subject has",
+      "mailRuleMailbox": "Mailbox",
+      "mailRuleRead": "Marked read as it arrives",
       "mailFrom": "From",
       "mailTo": "To",
       "mailCc": "Cc",

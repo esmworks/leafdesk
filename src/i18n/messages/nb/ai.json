@@ -376,7 +376,12 @@
         },
         "sortDeclined": "Sortering avslått:",
         "sortFailed": "Kunne ikke sortere:",
-        "more": "og {count} til"
+        "more": "og {count} til",
+        "rule": {
+          "done": "E-postregel satt opp, til {folder}:",
+          "declined": "E-postregel avslått:",
+          "failed": "Kunne ikke sette opp e-postregelen:"
+        }
       },
       "route": "Auto → {model}",
       "routeWhy": "Auto → {model} ({why})",
@@ -427,7 +432,8 @@
         "createDatabase": "Vil du legge til denne databasen?",
         "createForm": "Vil du legge til dette skjemaet?",
         "draftMail": "Lagre denne e-posten som utkast?",
-        "sortMail": "{did, select, move {Flytte disse e-postene til «{folder}»?} archive {Arkivere disse e-postene?} read {Merke disse e-postene som lest?} unread {Merke disse e-postene som ulest?} star {Stjernemerke disse e-postene?} other {Fjerne stjernen fra disse e-postene?}}"
+        "sortMail": "{did, select, move {Flytte disse e-postene til «{folder}»?} archive {Arkivere disse e-postene?} read {Merke disse e-postene som lest?} unread {Merke disse e-postene som ulest?} star {Stjernemerke disse e-postene?} other {Fjerne stjernen fra disse e-postene?}}",
+        "mailRule": "Legge denne e-posten i «{folder}» hver gang?"
       },
       "in": "I",
       "row": "Rad",
@@ -464,6 +470,12 @@
       "sortMailHint": "{count, plural, one {# e-posttråd} other {# e-posttråder}} · kan angres i E-post",
       "sortMailNewFolder": "{count, plural, one {# e-posttråd} other {# e-posttråder}} · mappen «{folder}» opprettes i postkassen din",
       "sortMailMore": "og {count} til",
+      "mailRuleHint": "Ny e-post som denne flyttes dit fra innboksen så snart den kommer. Du kan fjerne regelen i kontoens E-post-innstillinger",
+      "mailRuleNewFolder": "Ny e-post som denne flyttes dit fra innboksen så snart den kommer. Mappen «{folder}» opprettes i postkassen din",
+      "mailRuleFrom": "Fra",
+      "mailRuleSubject": "Emnet inneholder",
+      "mailRuleMailbox": "Postkasse",
+      "mailRuleRead": "Merkes som lest når den kommer",
       "mailFrom": "Fra",
       "mailTo": "Til",
       "mailCc": "Kopi",

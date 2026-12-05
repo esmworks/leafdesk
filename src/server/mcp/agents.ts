@@ -818,6 +818,7 @@ export function describeAgentStep(step: AgentStepRecord) {
           draft: "Saved an email draft",
           earlier: "Went on from a chat that read email",
           sort: "Sorted an email thread",
+          rule: "Set a folder rule for the user's email",
           summary: "Kept a summary of an email thread",
         }[step.action],
       };

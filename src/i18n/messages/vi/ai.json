@@ -376,7 +376,12 @@
         },
         "sortDeclined": "Đã từ chối sắp xếp:",
         "sortFailed": "Không thể sắp xếp:",
-        "more": "và {count} chuỗi khác"
+        "more": "và {count} chuỗi khác",
+        "rule": {
+          "done": "Đã đặt quy tắc thư, vào {folder}:",
+          "declined": "Đã từ chối quy tắc thư:",
+          "failed": "Không thể đặt quy tắc thư:"
+        }
       },
       "route": "Tự động → {model}",
       "routeWhy": "Tự động → {model} ({why})",
@@ -427,7 +432,8 @@
         "createDatabase": "Thêm cơ sở dữ liệu này?",
         "createForm": "Thêm biểu mẫu này?",
         "draftMail": "Lưu email này thành bản nháp?",
-        "sortMail": "{did, select, move {Chuyển các email này vào “{folder}”?} archive {Lưu trữ các email này?} read {Đánh dấu các email này là đã đọc?} unread {Đánh dấu các email này là chưa đọc?} star {Gắn sao các email này?} other {Bỏ sao các email này?}}"
+        "sortMail": "{did, select, move {Chuyển các email này vào “{folder}”?} archive {Lưu trữ các email này?} read {Đánh dấu các email này là đã đọc?} unread {Đánh dấu các email này là chưa đọc?} star {Gắn sao các email này?} other {Bỏ sao các email này?}}",
+        "mailRule": "Luôn để những thư này trong “{folder}”?"
       },
       "in": "Trong",
       "row": "Hàng",
@@ -464,6 +470,12 @@
       "sortMailHint": "{count, plural, other {# chuỗi email}} · có thể hoàn tác trong Thư",
       "sortMailNewFolder": "{count, plural, other {# chuỗi email}} · thư mục “{folder}” sẽ được tạo trong hộp thư của bạn",
       "sortMailMore": "và {count} chuỗi khác",
+      "mailRuleHint": "Thư mới như thế này sẽ được chuyển từ hộp thư đến vào đó ngay khi đến. Bạn có thể xóa quy tắc trong cài đặt Thư của tài khoản",
+      "mailRuleNewFolder": "Thư mới như thế này sẽ được chuyển từ hộp thư đến vào đó ngay khi đến. Thư mục “{folder}” sẽ được tạo trong hộp thư của bạn",
+      "mailRuleFrom": "Từ",
+      "mailRuleSubject": "Tiêu đề chứa",
+      "mailRuleMailbox": "Hộp thư",
+      "mailRuleRead": "Đánh dấu đã đọc khi đến",
       "mailFrom": "Từ",
       "mailTo": "Đến",
       "mailCc": "Cc",

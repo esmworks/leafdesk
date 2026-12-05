@@ -14,6 +14,7 @@ import { PasskeySettings } from "@/components/security/passkeys";
 import { TwoFactorSettings } from "@/components/security/two-factor";
 import { CalendarFeeds } from "@/components/account/calendar-feeds";
 import { ImageSenders } from "@/components/account/image-senders";
+import { FolderRules } from "@/components/account/folder-rules";
 import { SenderRules } from "@/components/account/sender-rules";
 import { SlackGroup } from "@/components/account/slack-group";
 import { TeamsGroup } from "@/components/account/teams-group";
@@ -130,6 +131,7 @@ async function MailTab({ userId, query }: { userId: string; query: Record<string
           <OwnMailboxes initial={mailboxes} notice={notice} />
         </div>
         {mailboxes.length > 0 && <SenderRules userId={userId} />}
+        {mailboxes.length > 0 && <FolderRules userId={userId} mailboxes={mailboxes.length} />}
         {mailboxes.length > 0 && <ImageSenders userId={userId} />}
         <CalendarFeeds userId={userId} />
       </div>

@@ -376,7 +376,12 @@
         },
         "sortDeclined": "Riordino rifiutato:",
         "sortFailed": "Impossibile riordinare:",
-        "more": "e altre {count}"
+        "more": "e altre {count}",
+        "rule": {
+          "done": "Regola creata, in {folder}:",
+          "declined": "Regola rifiutata:",
+          "failed": "Impossibile creare la regola:"
+        }
       },
       "route": "Auto → {model}",
       "routeWhy": "Auto → {model} ({why})",
@@ -427,7 +432,8 @@
         "createDatabase": "Aggiungere questo database?",
         "createForm": "Aggiungere questo modulo?",
         "draftMail": "Salvare questa email come bozza?",
-        "sortMail": "{did, select, move {Spostare queste email in «{folder}»?} archive {Archiviare queste email?} read {Segnare queste email come lette?} unread {Segnare queste email come non lette?} star {Aggiungere la stella a queste email?} other {Togliere la stella da queste email?}}"
+        "sortMail": "{did, select, move {Spostare queste email in «{folder}»?} archive {Archiviare queste email?} read {Segnare queste email come lette?} unread {Segnare queste email come non lette?} star {Aggiungere la stella a queste email?} other {Togliere la stella da queste email?}}",
+        "mailRule": "Archiviare sempre questa posta in «{folder}»?"
       },
       "in": "In",
       "row": "Riga",
@@ -464,6 +470,12 @@
       "sortMailHint": "{count, plural, one {# conversazione} other {# conversazioni}} · puoi annullarlo in Posta",
       "sortMailNewFolder": "{count, plural, one {# conversazione} other {# conversazioni}} · la cartella «{folder}» viene creata nella tua casella",
       "sortMailMore": "e altre {count}",
+      "mailRuleHint": "La nuova posta come questa ci va dalla posta in arrivo appena arriva. Puoi togliere la regola nelle impostazioni Posta del tuo account",
+      "mailRuleNewFolder": "La nuova posta come questa ci va dalla posta in arrivo appena arriva. La cartella «{folder}» viene creata nella tua casella",
+      "mailRuleFrom": "Da",
+      "mailRuleSubject": "Oggetto contiene",
+      "mailRuleMailbox": "Casella",
+      "mailRuleRead": "Segnata come letta all'arrivo",
       "mailFrom": "Da",
       "mailTo": "A",
       "mailCc": "Cc",

@@ -253,5 +253,10 @@
     "blocked": "{sender} bloccato. La sua posta va nella posta indesiderata.",
     "toOther": "La posta di {sender} andrà in Altre d’ora in poi",
     "toFocus": "La posta di {sender} andrà in Principali d’ora in poi"
+  },
+  "rules": {
+    "always": "Sposta sempre la sua posta in",
+    "alwaysFrom": "Sposta sempre la posta di {sender} in",
+    "filed": "La posta di {sender} andrà in {folder} d'ora in poi"
   }
 }

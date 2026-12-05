@@ -49,6 +49,7 @@
       "mailboxes": "e-posta gelen kutusu imap smtp imza",
       "imageSenders": "görseller resimler güvenilen gönderenler posta",
       "senderRules": "odak diğer gelen kutusu bölüm bülten engelle engellenen gönderen gereksiz spam sırala",
+      "folderRules": "klasör kuralları filtre filtreler taşı dosyala etiket otomatik gelen düzenle",
       "calendars": "ical akış abone takvim",
       "storageAccounts": "drive s3 dosyalar bulut",
       "connectedApps": "oauth istemciler erişim iptal araçlar mcp",

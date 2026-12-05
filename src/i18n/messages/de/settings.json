@@ -49,6 +49,7 @@
       "mailboxes": "E-Mail Posteingang IMAP SMTP signatur",
       "imageSenders": "bilder grafiken vertrauenswürdige absender mail",
       "senderRules": "fokus sonstige posteingang aufteilen bereiche newsletter blockieren blockiert absender spam sortieren",
+      "folderRules": "ordnerregeln filter regeln verschieben ablegen label automatisch eingehend sortieren",
       "calendars": "iCal Feed abonnieren Kalender",
       "storageAccounts": "Drive S3 Dateien Cloud",
       "connectedApps": "OAuth Clients Zugriff widerrufen Werkzeuge MCP",

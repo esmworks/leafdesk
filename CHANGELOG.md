@@ -8,6 +8,11 @@
   mark it read, and it does so to every thread a search finds (up to 200) after one question,
   making the folder when you want a new one. It never deletes, never moves to the trash or junk
   and leaves sent mail in Sent; the Mail tab undoes any of it. Not in *Read only*.
+- **Folder rules for mail.** *Always move to* in a conversation's right-click menu sends a sender's
+  mail, or everyone's at their domain, to one of the mailbox's folders as it comes, and moves what
+  the list shows from them at once; the AI chat sets such rules too, also for words in the subject,
+  after asking each time. Filed mail isn't notified. Rules are listed and removed under Account ›
+  Email and calendar. Migration 0222.
 
 ### Changed
 

@@ -6,6 +6,7 @@ import { mailPushPayload } from "@/lib/mail-push";
 import { sectionOf } from "@/lib/mail-senders";
 import { pushToPerson } from "@/server/push";
 import { requireMailIn } from "./access";
+import { filedByRule } from "./folder-rules";
 import { senderRules } from "./senders";
 
 /**
@@ -37,6 +38,7 @@ export async function notifyNewMail(box: Box, messageIds: string[]): Promise<num
       folderId: mailMessage.folderId,
       fromName: mailMessage.fromName,
       fromAddress: mailMessage.fromAddress,
+      subject: mailMessage.subject,
       seen: mailMessage.seen,
       draft: mailMessage.draft,
       automated: mailMessage.automated,
@@ -56,8 +58,10 @@ export async function notifyNewMail(box: Box, messageIds: string[]): Promise<num
     box.userId,
     messages.map((m) => m.fromAddress),
   );
+  // Mail a folder rule files leaves the inbox as it comes (folder-rules.ts).
+  const filed = await filedByRule(box.id, messages);
   const fresh = messages
-    .filter((m) => !m.seen && !m.draft && !own.has(m.fromAddress.toLowerCase()) && sectionOf(m.automated, rules.get(m.fromAddress.toLowerCase()) ?? null) === "focus")
+    .filter((m) => !m.seen && !m.draft && !filed.has(m.id) && !own.has(m.fromAddress.toLowerCase()) && sectionOf(m.automated, rules.get(m.fromAddress.toLowerCase()) ?? null) === "focus")
     .sort((a, b) => b.sentAt.getTime() - a.sentAt.getTime());
   if (!fresh.length) return 0;
   pushToPerson(box.userId, box.workspaceId, (t) => mailPushPayload(box, fresh, t));

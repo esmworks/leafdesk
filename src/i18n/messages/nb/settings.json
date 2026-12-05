@@ -49,6 +49,7 @@
       "mailboxes": "e-post innboks imap smtp postkasse signatur",
       "imageSenders": "bilder grafikk klarerte avsendere e-post",
       "senderRules": "fokus annet innboks deler nyhetsbrev blokker blokkert avsendere søppelpost spam sorter",
+      "folderRules": "mapperegler filtre filter flytt arkiver etikett automatisk innkommende sorter",
       "calendars": "ical feed abonner kalender",
       "storageAccounts": "disk s3 filer sky lagring",
       "connectedApps": "oauth klienter tilgang trekk tilbake apper verktøy mcp",

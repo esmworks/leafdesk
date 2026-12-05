@@ -253,5 +253,10 @@
     "blocked": "{sender} bloqueado. Su correo va a correo no deseado.",
     "toOther": "El correo de {sender} irá a Otros a partir de ahora",
     "toFocus": "El correo de {sender} irá a Prioritarios a partir de ahora"
+  },
+  "rules": {
+    "always": "Mover siempre su correo a",
+    "alwaysFrom": "Mover siempre el correo de {sender} a",
+    "filed": "El correo de {sender} irá a {folder} a partir de ahora"
   }
 }

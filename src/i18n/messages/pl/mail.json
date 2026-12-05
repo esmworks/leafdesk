@@ -253,5 +253,10 @@
     "blocked": "Zablokowano: {sender}. Poczta od tego nadawcy trafia do spamu.",
     "toOther": "Poczta od {sender} będzie odtąd trafiać do Inne",
     "toFocus": "Poczta od {sender} będzie odtąd trafiać do Ważne"
+  },
+  "rules": {
+    "always": "Zawsze przenoś ich pocztę do",
+    "alwaysFrom": "Zawsze przenoś pocztę od {sender} do",
+    "filed": "Poczta od {sender} trafia odtąd do {folder}"
   }
 }

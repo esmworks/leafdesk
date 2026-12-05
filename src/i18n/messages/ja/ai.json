@@ -376,7 +376,12 @@
         },
         "sortDeclined": "整理を拒否しました:",
         "sortFailed": "整理できませんでした:",
-        "more": "ほか {count} 件"
+        "more": "ほか {count} 件",
+        "rule": {
+          "done": "メールルールを設定しました ({folder}):",
+          "declined": "メールルールを拒否しました:",
+          "failed": "メールルールを設定できませんでした:"
+        }
       },
       "route": "自動 → {model}",
       "routeWhy": "自動 → {model} ({why})",
@@ -427,7 +432,8 @@
         "createDatabase": "このデータベースを追加しますか？",
         "createForm": "このフォームを追加しますか？",
         "draftMail": "このメールを下書きとして保存しますか?",
-        "sortMail": "{did, select, move {これらのメールを「{folder}」に移動しますか?} archive {これらのメールをアーカイブしますか?} read {これらのメールを既読にしますか?} unread {これらのメールを未読にしますか?} star {これらのメールにスターを付けますか?} other {これらのメールのスターを外しますか?}}"
+        "sortMail": "{did, select, move {これらのメールを「{folder}」に移動しますか?} archive {これらのメールをアーカイブしますか?} read {これらのメールを既読にしますか?} unread {これらのメールを未読にしますか?} star {これらのメールにスターを付けますか?} other {これらのメールのスターを外しますか?}}",
+        "mailRule": "これらのメールを常に「{folder}」に入れますか?"
       },
       "in": "場所",
       "row": "行",
@@ -464,6 +470,12 @@
       "sortMailHint": "{count, plural, other {# 件のスレッド}} · メールで元に戻せます",
       "sortMailNewFolder": "{count, plural, other {# 件のスレッド}} · フォルダ「{folder}」がメールボックスに作成されます",
       "sortMailMore": "ほか {count} 件",
+      "mailRuleHint": "今後このようなメールは届いたときに受信トレイからそこへ移動されます。ルールはアカウントのメール設定で削除できます",
+      "mailRuleNewFolder": "今後このようなメールは届いたときに受信トレイからそこへ移動されます。フォルダ「{folder}」がメールボックスに作成されます",
+      "mailRuleFrom": "差出人",
+      "mailRuleSubject": "件名",
+      "mailRuleMailbox": "メールボックス",
+      "mailRuleRead": "届いたときに既読にする",
       "mailFrom": "差出人",
       "mailTo": "宛先",
       "mailCc": "CC",

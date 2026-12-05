@@ -253,5 +253,10 @@
     "blocked": "{sender} geblokkeerd. Hun mail gaat naar ongewenst.",
     "toOther": "Mail van {sender} gaat voortaan naar Overig",
     "toFocus": "Mail van {sender} gaat voortaan naar Focus"
+  },
+  "rules": {
+    "always": "Hun mail altijd verplaatsen naar",
+    "alwaysFrom": "Mail van {sender} altijd verplaatsen naar",
+    "filed": "Mail van {sender} gaat voortaan naar {folder}"
   }
 }

@@ -253,5 +253,10 @@
     "blocked": "{sender} をブロックしました。メールは迷惑メールに入ります。",
     "toOther": "{sender} からのメールは今後「その他」に届きます",
     "toFocus": "{sender} からのメールは今後「優先」に届きます"
+  },
+  "rules": {
+    "always": "この差出人のメールを常に移動:",
+    "alwaysFrom": "{sender} のメールを常に移動:",
+    "filed": "{sender} のメールは今後 {folder} に移動されます"
   }
 }

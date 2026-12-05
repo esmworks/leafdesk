@@ -332,6 +332,32 @@ export const mailSenderRule = pgTable(
 );
 
 /**
+ * A mailbox owner's folder rule (server/mail-client/folder-rules.ts, lib/mail-folder-rules.ts):
+ * mail coming to the inbox from `sender` (an address, or a bare domain for everyone there) and/or
+ * with `subject` in its subject goes to `folderId` as it comes, read if `markRead`. Goes with its
+ * folder or mailbox.
+ */
+export const mailFolderRule = pgTable(
+  "mail_folder_rule",
+  {
+    id: text("id")
+      .primaryKey()
+      .$defaultFn(() => crypto.randomUUID()),
+    mailboxId: text("mailbox_id")
+      .notNull()
+      .references(() => mailbox.id, { onDelete: "cascade" }),
+    folderId: text("folder_id")
+      .notNull()
+      .references(() => mailFolder.id, { onDelete: "cascade" }),
+    sender: text("sender"),
+    subject: text("subject"),
+    markRead: boolean("mark_read").notNull().default(false),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("mail_folder_rule_mailbox_idx").on(t.mailboxId, t.createdAt), check("mail_folder_rule_matches", sql`${t.sender} is not null or ${t.subject} is not null`)],
+);
+
+/**
  * When each message sent from the Mail tab went out (server/mail-client/write.ts), counted with the
  * mailbox's row emails against MAX_SENDS_PER_HOUR, so the hour's sends outlive a restart. Rows older
  * than a day are dropped as new ones come.

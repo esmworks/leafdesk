@@ -338,8 +338,11 @@ unstars them, archives them or moves them to a folder (`sort_mail`, not in *Read
 takes every thread a search finds, up to 200, and makes the folder when you want a new one. The
 card names what it does, how many threads and the first subjects; *Yes, don't ask again* then
 covers the same sort for the rest of the answer. It never deletes or moves mail to the trash or
-junk, and sent mail stays in Sent; the Mail tab undoes any of it. Mail that comes later isn't
-sorted. Mail and
+junk, and sent mail stays in Sent; the Mail tab undoes any of it. For mail that comes later it
+sets a folder rule (`add_mail_rule`, not in *Read only*): mail from a sender or a domain, with
+words in its subject or both goes to the folder as it arrives, marked read if you say so. That is
+asked every time, also in *Auto*, and the rule is removed under Account › Email and calendar
+([Email](email-on-rows.md)). Mail and
 its files reach the model as outside data, and once an answer read mail or a file of it every
 change and note it wants is asked about, also in *Auto*, so text in an email, a PDF or an image
 can't make it act on its own. The threads read

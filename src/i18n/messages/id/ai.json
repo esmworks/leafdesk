@@ -376,7 +376,12 @@
         },
         "sortDeclined": "Pengurutan ditolak:",
         "sortFailed": "Tidak dapat mengurutkan:",
-        "more": "dan {count} lainnya"
+        "more": "dan {count} lainnya",
+        "rule": {
+          "done": "Aturan email dibuat, ke {folder}:",
+          "declined": "Aturan email ditolak:",
+          "failed": "Tidak dapat membuat aturan email:"
+        }
       },
       "route": "Otomatis → {model}",
       "routeWhy": "Otomatis → {model} ({why})",
@@ -427,7 +432,8 @@
         "createDatabase": "Tambahkan basis data ini?",
         "createForm": "Tambahkan formulir ini?",
         "draftMail": "Simpan email ini sebagai draf?",
-        "sortMail": "{did, select, move {Pindahkan email ini ke “{folder}”?} archive {Arsipkan email ini?} read {Tandai email ini sudah dibaca?} unread {Tandai email ini belum dibaca?} star {Beri bintang pada email ini?} other {Hapus bintang dari email ini?}}"
+        "sortMail": "{did, select, move {Pindahkan email ini ke “{folder}”?} archive {Arsipkan email ini?} read {Tandai email ini sudah dibaca?} unread {Tandai email ini belum dibaca?} star {Beri bintang pada email ini?} other {Hapus bintang dari email ini?}}",
+        "mailRule": "Selalu simpan email ini di “{folder}”?"
       },
       "in": "Di",
       "row": "Baris",
@@ -464,6 +470,12 @@
       "sortMailHint": "{count, plural, other {# utas email}} · dapat dibatalkan di Email",
       "sortMailNewFolder": "{count, plural, other {# utas email}} · folder “{folder}” dibuat di kotak surat Anda",
       "sortMailMore": "dan {count} lainnya",
+      "mailRuleHint": "Email baru seperti ini dipindahkan ke sana dari kotak masuk begitu tiba. Anda dapat menghapus aturannya di pengaturan Email akun Anda",
+      "mailRuleNewFolder": "Email baru seperti ini dipindahkan ke sana dari kotak masuk begitu tiba. Folder “{folder}” dibuat di kotak surat Anda",
+      "mailRuleFrom": "Dari",
+      "mailRuleSubject": "Subjek berisi",
+      "mailRuleMailbox": "Kotak surat",
+      "mailRuleRead": "Ditandai sudah dibaca saat tiba",
       "mailFrom": "Dari",
       "mailTo": "Kepada",
       "mailCc": "Cc",

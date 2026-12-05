@@ -253,5 +253,10 @@
     "blocked": "{sender} bloqueado. Os e-mails dele vão para o lixo eletrônico.",
     "toOther": "Os e-mails de {sender} vão para Outros a partir de agora",
     "toFocus": "Os e-mails de {sender} vão para Prioritários a partir de agora"
+  },
+  "rules": {
+    "always": "Mover sempre o e-mail para",
+    "alwaysFrom": "Mover sempre o e-mail de {sender} para",
+    "filed": "O e-mail de {sender} vai para {folder} a partir de agora"
   }
 }

@@ -253,5 +253,10 @@
     "blocked": "Đã chặn {sender}. Thư của họ sẽ vào thư rác.",
     "toOther": "Từ giờ thư từ {sender} sẽ vào Khác",
     "toFocus": "Từ giờ thư từ {sender} sẽ vào Quan trọng"
+  },
+  "rules": {
+    "always": "Luôn chuyển thư của họ vào",
+    "alwaysFrom": "Luôn chuyển thư từ {sender} vào",
+    "filed": "Thư từ {sender} sẽ vào {folder} từ giờ"
   }
 }

@@ -253,5 +253,10 @@
     "blocked": "{sender}을(를) 차단했습니다. 메일은 스팸함으로 갑니다.",
     "toOther": "이제부터 {sender}의 메일은 기타로 갑니다",
     "toFocus": "이제부터 {sender}의 메일은 중요로 갑니다"
+  },
+  "rules": {
+    "always": "이 사람의 메일을 항상 옮길 곳",
+    "alwaysFrom": "{sender}의 메일을 항상 옮길 곳",
+    "filed": "이제 {sender}의 메일은 {folder}(으)로 갑니다"
   }
 }

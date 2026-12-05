@@ -190,6 +190,23 @@ export function StepLine({ step, onSource }: { step: ChatStepView; onSource: (so
         </>
       );
     }
+    if (step.action === "rule") {
+      return (
+        <>
+          {step.outcome === "failed" ? <CircleAlert className={cn(icon, "text-danger")} /> : step.outcome === "declined" ? <Ban className={icon} /> : <Mail className={icon} />}
+          <span className="flex min-w-0 items-center gap-1">
+            <span className="shrink-0">{t(`steps.mail.rule.${step.outcome ?? "done"}`, { folder: step.folder })}</span>
+            {step.url ? (
+              <a href={step.url} className="min-w-0 truncate text-fg hover:underline">
+                {step.what}
+              </a>
+            ) : (
+              <span className="min-w-0 truncate text-fg">{step.what}</span>
+            )}
+          </span>
+        </>
+      );
+    }
     const subject = step.subject || t("steps.mail.noSubject");
     if (step.action === "attachment") {
       return (

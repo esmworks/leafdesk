@@ -67,24 +67,37 @@ async function moveHeld(client: ImapFlow, list: MessageRow[], target: FolderRow)
  */
 export async function junkMessages(box: Box, messages: MessageRow[]) {
   if (!messages.length) return;
+  const junk = (await folders(box)).find((f) => f.role === "junk");
+  if (junk) await fileMessages(box, messages, junk);
+}
+
+/**
+ * Moves these messages of a mailbox to `target`, marked read first with `seen`, on the background
+ * lane: mail as it comes, to the junk or by a folder rule (folder-rules.ts).
+ */
+export async function fileMessages(box: Box, messages: MessageRow[], target: FolderRow, { seen = false }: { seen?: boolean } = {}) {
+  if (!messages.length) return;
   const all = await folders(box);
-  const junk = all.find((f) => f.role === "junk");
-  if (!junk) return;
   await withImap(
     box,
     async (client) => {
       for (const source of all) {
         const list = messages.filter((m) => m.folderId === source.id);
-        if (!list.length || source.id === junk.id) continue;
+        if (!list.length || source.id === target.id) continue;
         const lock = await client.getMailboxLock(source.path);
         try {
-          await moveHeld(client, list, junk);
+          const unseen = seen ? list.filter((m) => !m.seen) : [];
+          if (unseen.length) {
+            await client.messageFlagsAdd(unseen.map((m) => m.uid).join(","), ["\\Seen"], { uid: true });
+            await db.update(mailMessage).set({ seen: true }).where(inArray(mailMessage.id, unseen.map((m) => m.id)));
+          }
+          await moveHeld(client, list, target);
         } finally {
           lock.release();
         }
         await recount(client, source);
       }
-      await recount(client, junk);
+      await recount(client, target);
     },
     "background",
   );
