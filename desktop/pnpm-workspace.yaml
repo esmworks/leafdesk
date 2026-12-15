@@ -21,5 +21,22 @@ patchedDependencies:
 # Both processors' packages of this system: an app is built for each on the same machine (Linux's
 # arm64 app on x64, scripts/after-pack.ts takes its PostgreSQL).
 supportedArchitectures:
-  os: [current]
-  cpu: [x64, arm64]
+  os: [ current ]
+  cpu: [ x64, arm64 ]
+# Dependencies of the installer tools moved past versions with published advisories, until the
+# packages that pull them in ask for fixed versions themselves.
+overrides:
+  # electron-builder starts its helpers with cross-spawn 7, which before 7.1.1 could be made to run
+  # another command or pass other arguments on Windows; 7.1 is the same API.
+  'cross-spawn@>=7.0.0 <7.1.1': 7.1.2
+  # electron-builder's and @electron/universal's file matching (minimatch 7 to 11.0.9): denial of
+  # service through a pattern, an escape() that matched more or less than the literal text, and a
+  # pattern named like a prototype key that escaped the shared cache's size limit.
+  'minimatch@>=7.0.0 <11.0.10': 11.0.13
+  # ajv's URI parser (fast-uri before 3.1.9) let a crafted URI change its scheme, host or path.
+  'fast-uri@>=3.0.0 <3.1.9': 3.1.9
+  # tar 7 (electron-builder and node-gyp): crafted archives could write outside the folder, hang or
+  # exhaust memory, fixed only in 8. electron-builder reads and writes files with it (extract and
+  # create with a file), which 8 keeps; node-gyp's streamed download would not work with it, but no
+  # installer build runs node-gyp, as no native module is built from source.
+  'tar@<8.0.2': 8.1.8
