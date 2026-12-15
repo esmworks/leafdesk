@@ -40,3 +40,6 @@ overrides:
   # create with a file), which 8 keeps; node-gyp's streamed download would not work with it, but no
   # installer build runs node-gyp, as no native module is built from source.
   'tar@<8.0.2': 8.1.8
+  # semver 7 before 7.8.6 (electron-updater, electron-builder): a crafted version range took
+  # exponential time to parse. electron-updater reads the versions an update feed offers.
+  'semver@>=7.0.0 <7.8.6': 7.8.6
