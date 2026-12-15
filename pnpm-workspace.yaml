@@ -29,16 +29,28 @@ overrides:
   # SAML sign-in's XML parser (through Better Auth's SSO plugin) spends quadratic time on unclosed
   # tags before 5.11.3; an identity provider's response is outside data.
   'fast-xml-parser@<5.11.3': ^5.11.3
+  # The MCP client starts stdio servers, and ESLint its workers, with cross-spawn 7, which before
+  # 7.1.1 could be made to run another command or pass other arguments on Windows; 7.1 is the same API.
+  'cross-spawn@>=7.0.0 <7.1.1': 7.1.2
+  # drizzle-kit's migration CLI loads its config with esbuild 0.18, whose development server
+  # answered any website. The CLI only transforms files, which 0.25 does the same way.
+  'esbuild@<0.24.3': 0.25.12
+  # Mermaid asks for KaTeX 0.16, where prototype pollution elsewhere could bypass the `trust`
+  # option. Leafdesk's own math is drawn by 0.18, so Mermaid's formulas now match the styles the
+  # page loads.
+  'katex@<0.18.2': 0.18.9
+  # typescript-eslint's file matching (minimatch 7 to 11.0.9): denial of service through a pattern,
+  # an escape() that matched more or less than the literal text, and a pattern named like a
+  # prototype key that escaped the shared cache's size limit.
+  'minimatch@>=7.0.0 <11.0.10': 11.0.13
+  # The Gemini and OpenAI clients' WebSocket library answered every ping with a pong without limit
+  # before 8.23, so the other side could exhaust its memory.
+  'ws@>=8.0.0 <8.23.0': 8.23.2
 
 # Advisories `pnpm audit --prod` reports that don't reach a running Leafdesk. Review them when the
 # weekly dependency check (.github/workflows/dependencies.yml) lists something new.
 auditConfig:
   ignoreGhsas:
-    # esbuild's development server; esbuild only comes in through drizzle-kit's migration CLI.
-    - GHSA-67mh-4wv8-2f99
-    # KaTeX inside Mermaid, which pins 0.16; it needs prototype pollution elsewhere first. Leafdesk's
-    # own math uses KaTeX 0.18.
-    - GHSA-238p-pmpm-9mq7
     # sprintf-js under argparse, which only mammoth's command-line tool loads; the .docx importer
     # uses mammoth as a library. No patched sprintf-js is published yet.
     - GHSA-hp3w-g68c-fv3c
