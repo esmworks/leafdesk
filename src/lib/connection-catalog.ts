@@ -94,6 +94,7 @@ const ROWS: Record<CatalogCategory, Row[]> = {
     ["Google Sheets", "https://sheetsmcp.googleapis.com/mcp/v1", "oauth", google(...DRIVE_SCOPES, "spreadsheets")],
     ["Google Slides", "https://slidesmcp.googleapis.com/mcp/v1", "oauth", google(...DRIVE_SCOPES, "presentations")],
     ["Guru", "https://mcp.api.getguru.com/mcp", "oauth"],
+    ["Health Vietnam", "https://healthvietnam.com/mcp", "none"],
     ["Microsoft Learn", "https://learn.microsoft.com/api/mcp", "none"],
     ["Mintlify", "https://mcp.mintlify.com/mcp", "oauth"],
     ["Notion", "https://mcp.notion.com/mcp", "oauth"],
