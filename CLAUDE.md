@@ -1,1096 +1,160 @@
 # Working on Leafdesk
 
-A map of the codebase for whoever works on it next: where things live, the rules the tests enforce
-and the traps that cost a round. It sits next to the README and `docs/` instead of repeating them: `docs/development.md`
-*Architecture* explains the moving parts, *Development* lists the scripts and e2e files,
-*Languages* and CONTRIBUTING.md *Translations* cover texts.
+Only what the code, the tests and CI do not already tell you: invariants a new feature has to keep, traps that cost a
+round, and the checks. For architecture see `docs/development.md` *Architecture*; for scripts and e2e files, *Development*;
+for texts, CONTRIBUTING.md *Translations*. Read the code for where things live.
 
-## What it is
+A workspace of pages and databases (Next.js 16 App Router + Hocuspocus in one Node process, `server.ts`; PostgreSQL 18
+through Drizzle; Better Auth; BlockNote on Yjs). `desktop/` (Electron) is its own pnpm project with its own lockfile
+(`cd desktop && pnpm install`); `site/` and `extension/` have no build.
 
-A workspace of pages and databases with real-time collaborative editing, AI chat and agents, an
-MCP server, a REST API and outbound connections. One Node process (`server.ts`) runs Next.js 16
-(App Router) and the Hocuspocus collaboration server; PostgreSQL 18 through Drizzle; Better Auth;
-BlockNote on Yjs; Tailwind v4; next-intl. Node 24, pnpm 11. A separate Electron app lives in
-`desktop/`, the static website in `site/`, the browser extension (plain JS, no build; it only opens
-`/share`) in `extension/`.
+## Invariants a change must keep
 
-## Layout
+Access and identity
+- `src/server/access.ts` alone decides who may see or change a page (`requirePageAccess`, `pageVisibleTo`; for rows
+  `childVisibleTo`). Every operation runs as a real user id and access is worked out in SQL when it runs, never carried
+  over from earlier. Background work runs as a stored person and is checked again when it runs.
+- A person-facing check through a helper that skips sign-in policies (`pageAccessOf`, `findMembership`, `rowMailAccess`)
+  also asks `sessionHeldBack`.
+- A new way to create sessions goes through Better Auth's `internalAdapter.createSession` inside an auth endpoint (as
+  `server/phone-sign-in.ts`): add its path to `AUTH_METHOD_BY_PATH` and the two-factor matcher in `lib/auth-security.ts`,
+  never copy another session's `ssoProviderId`, and give the endpoint `use: [formCsrfMiddleware]` (Better Auth checks
+  Origin only on requests with cookies). A session deleted with raw SQL needs `disconnectEndedSessions`.
+- Exports go through `workspaces.ts` `exportAllowed`; a permanent delete asks `deleteForeverAllowed`.
+- `src/server/legal-hold.ts` is the one check before content is deleted for good: a new hard delete of pages, rows,
+  files or what people wrote calls it (moving to the trash does not).
+- A fetch of an address a member or visitor gives passes `{ untrusted: true }` (`connections/fetch.ts`): only
+  `WEB_FETCH_ALLOWED_HOSTS` applies, never `CONNECTOR_ALLOWED_HOSTS`. A synced database's network calls reach
+  `CONNECTOR_ALLOWED_HOSTS` only inside `sync-reach.ts` `withSyncReach`; a new sync network call goes inside it.
+- Never load a third-party script on the app's address (session cookies live there); analytics headers are set only on a
+  site's own domain.
+- Page decoration (background, cover, anything like them) never loads a URL or image a person supplies, only colors,
+  patterns and gradients written in the stylesheet (`src/lib/page-background.ts`). The owner asked for this to keep the
+  attack surface small; file and image blocks are content, not decoration.
+- Every query that serves or lists a publication to visitors adds `livePublication()` (links can expire; no job
+  unpublishes). A new block with private props gets a case in `published-body.ts` `sanitizeValue`. A path a published
+  page needs on a site host goes into `routeOnSiteHost`.
+- A new read of views adds `viewOwnedBy(userId)`; published or copied views take only `ownerId is null`.
+- Rows a non-owner trashes in bulk and page exports in bulk notify owners (`mass-trash.ts`, `mass-export.ts`); new bulk
+  paths call them.
 
-- `server.ts`: boots everything. It imports `src/server/*` only after env is loaded (those modules
-  read `DATABASE_URL` at import), routes `/collab` to Hocuspocus and, after `listen`, starts about
-  20 background jobs (`start*` calls). A new background job is started there.
-- `src/proxy.ts`: per-request nonce CSP (`src/lib/content-security-policy.ts`) and the
-  `x-leafdesk-path` header that `src/server/session.ts` reads to come back after sign-in.
-- `src/app/`: routes. `w/[workspaceId]/p/[pageId]/page.tsx` is one route for pages, databases and
-  rows (`components/page/page-view.tsx`, `components/database/database-page.tsx`,
-  `components/database/row-properties.tsx`). `s/[token]` published pages and sites, `f/[token]`
-  public forms, `(auth)/` sign-in screens, `api/` route handlers, `mcp/route.ts` the MCP server,
-  `api/v1/[[...path]]` the REST API, `scim/v2`, `oauth/consent`, `print`, `admin`, `account`.
-- `src/app/actions/*.ts`: server actions, one file per area. Thin: `requireUserId()`, check and
-  narrow every argument by hand, call `@/server/*`, return an `ActionResult` shape (`{ ok, data }`
-  or `{ ok, error }`, declared in each file), `revalidatePath`. Nothing in `src/server` or `src/lib` imports actions.
-- `src/server/`: server-only domain code (by convention; there is no `server-only` import).
-- `src/lib/`: mostly pure code shared by client and server (property types, views, filters,
-  formulas in `formula/`, markdown, search words, importers in `import/`). Server-only exceptions:
-  `auth.ts`, `env.ts`, `client-ip.ts`, `secret-files.ts`, `totp.ts`, `apple-client-secret.ts`; client-only: `auth-client.ts`.
-- `src/components/`: React components by area (`page/`, `database/`, `settings/`, `ai-chat/`,
-  `sidebar/`, `published/` …). Server components live here too: a file without `"use client"` is
-  one, and may import `@/server/*`.
-- `src/db/schema/*.ts`: tables, grouped by area (`app.ts` workspaces, pages, properties, views;
-  `auth.ts` is generated by `pnpm auth:schema`, don't edit it by hand). `src/db/index.ts` is the one
-  connection pool.
-- `drizzle/`: migrations and `meta/_journal.json`. `src/i18n/messages/<locale>/*.json`: texts.
-- `README.md`: the overview, quick start and the index of `docs/`, where the user and admin
-  documentation lives, one file per area (features, self-hosting, AI, agents, REST API …). A
-  feature's description goes in the docs file of its area.
-- `scripts/`: `migrate.ts`, `*-e2e.ts` end-to-end checks, `bundle-budget.ts`, `ai-eval.ts`,
-  `upgrade-test.sh`, `scale-seed.ts` / `scale-e2e.ts`, screenshot and social-preview generators.
-- `deploy/dokploy/leafdesk/`: the Dokploy template, kept as it goes into `Dokploy/templates`'
-  `blueprints/leafdesk/` (secrets come from `template.toml` helpers, so no `secrets` service);
-  `scripts/dokploy-template.ts` prints it as the Base64 that Dokploy's Import takes.
+Data and writes
+- The Yjs document is the source of truth for page content. Server writes go through `getCollab()`; a `build` passed to
+  `writeBlocks`/`editBlocks` must be safe to run twice (it is retried when the body changed meanwhile).
+- Unique ID numbers come from Postgres triggers (`drizzle/0131_unique_id.sql`), never from app code. Copies that must
+  keep numbers insert the rows before the property.
+- A row write that can repeat a unique value is wrapped in `withUniqueValues`; a batch calls `dropRepeatedValues` first.
+  Required values: writes that give a row's values at once pass `requireFilled`.
+- A new schema write in `databases.ts` gets a `trackSchema` wrapper; making a new database with properties runs inside
+  `asSetup`. A new property-id field of `ViewConfig` goes into `lib/duplicate.ts` (`remapViewConfig`,
+  `dropPropertyReferences`), `lib/convert-property.ts` `retypeViewConfig` and `lib/views.ts` `layoutConfigError`.
+- Row values are checked in `databases.ts` `normalizeRowProperties`; a write that stores values another way
+  (`ai-properties.ts` `saveValue`) calls `followOrRefuse` itself.
+- A write of the model's (agent runs, chat, approved proposals) sets `WriteActor.model`, so `writeBlocks` turns media that
+  would load another site into links; a new place where a model writes a page sets it.
+- Team messages: every write goes through `messages/core.ts` `write` (or it is never seen live nor caught up); a new
+  browser-callable operation goes into the `OPS` table in `socket.ts`. Anything storing messages without a person writing
+  them (an import) must not call `sendMessage`, or mentions of agents start runs. Message views sent to a person pass
+  `viewer`.
+- Better Auth `before` hooks: a returned `body` is merged into the request body, so leaving a key out does not remove
+  it; `delete` it from `ctx.body` (`src/lib/auth-options.ts`).
+- Tables with `$onUpdate` (`grep -rn 'onUpdate' src/db/schema`) get a new `updated_at` on every Drizzle `update()`; to
+  leave a row exactly as it was (restores, repairs) use raw SQL through `tx.execute(sql\`…\`)`.
+- Drizzle: a column put into a `sql` template inside `select({…})` renders without its table, so in a correlated
+  subquery it resolves to the subquery's own table; write outer columns qualified by hand.
 
-## Where each part lives
+AI, agents, MCP, API
+- `src/server/ai/index.ts` is the only door to the model library. Outside text goes to the model through `ai/frame.ts`
+  `externalData`/`frameData`.
+- Anything that carries data out (web calls, outbound tools) asks first in the chat and in agent runs the person did not
+  write; a new outbound tool goes through `lib/web-calls.ts`.
+- Every starter of agent runs filters `kind = internal` (external agents run nothing here); `startTriggered`
+  (`server/triggers.ts`) starts every run. A new source of outside words goes into `lib/agents.ts` `readOthersWords`.
+- A new MCP tool outside `CORE_TOOLS` gets a category in `mcp/catalog.ts`; tools without `readOnlyHint: true` are
+  treated as writes, so keep reads and writes in separate tools (clients ask before writes). Only the first 2048
+  characters of the instructions reach Claude Code. `ops.inputs` is shared with the REST API's OpenAPI: change MCP's view
+  of an input with `.extend` in `mcp/`, not there.
+- The MCP app bundle (`mcp/app-bundle.ts`) is generated by `pnpm tsx scripts/mcp-app.ts`; run it after changing the
+  view's sources, including after a merge (`app-bundle.test.ts` fails otherwise).
+- The coding-agent hook `public/agent-hooks/leafdesk-hook.mjs` reads `GET /memory` and `GET /search`: a change to their
+  answers' shape is a change to it.
+- A new background job is started in `server.ts` after `listen`. Use `startSweep` or a DB queue claiming rows with
+  `for update skip locked`. State shared between Next's bundle and `server.ts` lives on `globalThis.__leafdesk*` (separate
+  module graphs).
+- `server.ts` imports `src/server/*` only after env is loaded (they read `DATABASE_URL` at import).
+- Import readers (`src/lib/import/`) take untrusted files up to 100 MB on the one process: no regex that retries a
+  quantified run against what follows (`\s+X$`, adjacent `\s*`); scan by hand and add a `fast()` test.
+- `pdfmake` must stay in `serverExternalPackages` in `next.config.ts` (bundled, it loses its font files).
 
-- **Access.** `src/server/access.ts` is the one place that decides who may see or change a page:
-  `requirePageAccess(userId, pageId, level)` for one page, `pageVisibleTo(userId)` as the SQL
-  condition for lists. The rule is the SQL function `page_access_level`, last redefined in
-  `drizzle/0141_edit_content.sql`. For a database's rows, `childVisibleTo(userId, databaseId)` works it
-  out once per database instead of once per row; Postgres JIT can add about 200 ms to such queries,
-  so `server/assigned.ts` runs them with `set local jit = off`. Roles: `src/lib/workspace-roles.ts` (`contentRole`: a membership admin
-  is a member on content; `managesPeople`, `mayChangeRole`, `mayRemove`); people management checks
-  `requirePeopleManager`, while `requireMembership(…, "owner")` stays owner-only. Shares: `permissions.ts`; per-property rules:
-  `property-access.ts`; rows giving the people they name access: `row-access.ts`; teamspace
-  membership: `teamspaces.ts` (a locked teamspace's top level: `requireArrangeTopLevel`, checked in
-  `pages.ts` moves, trash, restore and delete and in `requireTeamspaceForPages`); guests: `guests.ts`. Sign-in policies (approved networks, two-step,
-  SSO only) are `policyHold` there; the request's address comes from `CLIENT_IP_HEADER`, which
-  `server.ts` sets on requests and on websocket upgrades alike. A person-facing check through a
-  helper that skips them (`pageAccessOf`, `findMembership`, `rowMailAccess`) asks `sessionHeldBack`
-  too; row email has `requestRowMailAccess`. Every session Better Auth deletes closes its collab
-  connections (`session.delete.after` in `lib/auth.ts`); one deleted with raw SQL needs
-  `disconnectEndedSessions`. A new way to create sessions goes through Better Auth's
-  `internalAdapter.createSession` inside an auth endpoint, as `server/phone-sign-in.ts` (QR codes
-  signing phones in) does: its path goes into `AUTH_METHOD_BY_PATH` and the two-factor challenge's
-  matcher in `lib/auth-security.ts`, its session never copies another's `ssoProviderId`, and the
-  endpoint takes `use: [formCsrfMiddleware]` (Better Auth checks Origin only on requests with cookies).
-- **Page content.** The Yjs document is the source of truth. Writes from the server go through
-  `getCollab()` (`src/server/collab/bridge.ts`: `replaceContent`, `editBlocks`, `setTitle` …), which
-  only exists when the app runs through `server.ts`. A block whose data is all in its props, written
-  while people may be editing (meeting notes, ticking a to-do), changes them in place with
-  `updateBlockAttributes` (its `find` gets the block's id, which sits on the `blockContainer`; an
-  inline node such as a mention, also found by it, gets the id of the block it is in):
-  `editBlocks` and other `writeBlocks` callers read, await, then rewrite: a write without an
-  expected version is made again when the body changed meanwhile, and gives up after
-  `WRITE_ATTEMPTS` (`pageBusyError`), so its `build` must be safe to run twice. Row writes lock
-  the row (`lockRowValues`) and write two-way links in the same transaction; list values the app
-  sends carry `base` (`lib/list-merge.ts`). Editor-side rewrites that must ride along with the change that caused them (toggle headings
-  taking their section, `components/page/toggle-headings.ts`; column cleanup) are ProseMirror
-  `appendTransaction` plugins that skip transactions carrying `ySyncPluginKey` meta (others' edits
-  and undo), so they make one undo step and never run twice. Saves derive markdown, text and the headings' text (`collab/service.ts` `persistPage`; a copy that writes `content_text` itself writes `heading_text` with it, which search weighs above the body) and announce `pageChanged()` (`page-events.ts`); row value
-  changes announce through `row-events.ts`. Page tree operations: `src/server/pages.ts`; databases,
-  rows and properties: `databases.ts`; formulas and rollups: `derived.ts` (pure part in
-  `src/lib/derived.ts`). Row values are checked in `databases.ts` `normalizeRowProperties` (types,
-  property access, dependent selects; a place's address is looked up there first, through
-  `geocoder.ts`, because the shared `normalizeValue` is synchronous and takes only coordinates); a
-  write that stores values another way (`ai-properties.ts` `saveValue`) calls `followOrRefuse` itself.
-  A relation's limit to one row (`single`, like a person's), row-page section and the properties
-  its linked rows show in chips, that section and the row picker are `src/lib/relation-options.ts`;
-  those values ride along in `getRelationTargets`, never a fetch per chip.
-  Rows that repeat: `server/row-repeat.ts` (rules pure in `lib/row-repeat.ts`, table `row_repeat`,
-  one per row, moving to each copy), run from `afterRowWrites` when the done property (agenda's
-  `agendaStatusProperty`) turns done; the rule is claimed by deleting its row first, so two writes
-  open one copy. The copy is `duplicatePage` with `title` and `values`; a copy left untouched
-  (body hash, no person's `row_activity`) goes back to the trash when the row is unticked. The
-  date cell's ↻ and its picker's Repeat row read `components/database/row-repeat.tsx`'s context.
-  Unique ID numbers are given out by Postgres triggers (`drizzle/0131_unique_id.sql`), never by app
-  code: an inserted row always gets the next number (the value it brings is dropped) and an
-  update keeps the old one. Copies that must keep their numbers (a duplicated database, a restored
-  backup) insert the rows before the property; `server/unique-ids.ts` checks prefixes.
-  Required values (`options.required`, rules in `lib/required-values.ts`, the types `lib/property-types.ts` `isRequirable`): `normalizeRowProperties`
-  refuses emptying one, and writes that give a row's values at once pass `createRows`'
-  `requireFilled` (or `templates.createRow`'s, or call `databases.requireFilled`); rows made in the
-  app start empty. An AI check (`lib/ai-checks.ts`) is AI autofill on a two-option select.
-  Unique values (`options.unique`) are kept by Postgres too (`drizzle/0149_unique_values.sql`,
-  table `unique_value`): a write repeating another live row's value fails with 23505 on
-  `unique_value_key_idx` (on `md5(key)` since 0151; the triggers raise the readable detail first),
-  which `withUniqueValues` (`server/unique-values.ts`) turns into a `PropertyValueError`; wrap a new
-  row write in it. A batch (paste, import, sync) calls `dropRepeatedValues` before writing
-  (`checkRows` does), so it never stops partway.
-  A table's header row is a `<table>` of its own in a sticky box above the rows' box. On a
-  database's own page (`TableView` `pageScroll`) neither box scrolls: `<main>` scrolls the table
-  sideways too, so the header holds to the page and moves with the rows in one scroll; the table
-  marks `<main>` `data-scrolls-sideways` with `--page-width`, the page area grows to the table and
-  what isn't the table carries `data-pin-sideways` (globals.css) to stay in sight. Anything added
-  above a full-page table (a banner, a bar) takes that attribute, which also paints it above the
-  table: in Safari the `relative` cells painted after a sticky box each become a layer, and a fast
-  scroll down then shows empty screens (frozen columns, sticky cells, still cost some). Inside a page the rows' box
-  scrolls sideways itself, so `sticky` inside it would hold to it, not the page: the two follow
-  each other's `scrollLeft` and the header is drawn moved by animations on the rows' scroll
-  timeline (`database/head-follow.ts`), which Safari still draws a frame late now and then;
-  measured, only one scroll for both keeps them together there. The rows' table keeps a
-  zero-height header row for screen readers and as `useTableWindow`'s `start`. A click on a cell
-  only selects it: `use-cell-grid.ts` stops the click on the editor opener (`data-cell-open` in
-  `property-cell.tsx`) unless the cell was already the only one selected or the click came from the
-  keyboard (`detail` 0); a finger's tap selects, a double tap edits and a tap on the selected cell
-  opens `cell-menu.tsx`, as a right click does at its point (`Floating`'s `at`); typing reaches a text opener as `CELL_TYPE_EVENT` (`lib/cell-typing.ts`).
-  Space on a focused cell, or on a row's opener that takes focus and carries `openRowProps`
-  (boards' cards take none), shows the row's preview card (`database/row-peek.tsx`, mounted by `DatabasePage`).
-  A database's month calendar on its own page (`CalendarView` `fillPage`) is as tall as `<main>`
-  leaves under it, and marks itself `data-fills-page`, which drops `page-view.tsx`'s bottom room;
-  its weeks are `overflow-clip` (a focused row never scrolls one) and lanes past the fit stay laid
-  out but `invisible`, so each week measures how many fit (`lib/calendar.ts` `lanesThatFit`).
-  The view bar (tabs, toolbar) scrolls away; only the header row sticks,
-  under the page's top bar, and paints a background only while stuck
-  (`components/use-stuck-mark.ts`), so a page's pattern shows through at rest.
-  Grouped lists and galleries share `components/database/view-sections.tsx` (the header is
-  `GroupHeader` in `group-label.tsx`, also a board's sub-group); a board's sub-groups
-  (`subGroupBy`) use the default date and status grouping. A new property-id field of `ViewConfig`
-  goes into `lib/duplicate.ts` (`remapViewConfig`, `dropPropertyReferences`),
-  `lib/convert-property.ts` `retypeViewConfig` and `lib/views.ts` `layoutConfigError`.
-  A view with `ownerId` is that person's alone: a new read of views adds `viewOwnedBy(userId)`
-  (`databases.ts`), and published or copied views take only `ownerId is null`.
-  Pivot views: `lib/pivot.ts` (pure; totals measure the rows they cover, never the cells added
-  up), one table `components/database/pivot-table.tsx` for the app, published pages and print,
-  `server/pivot-text.ts` for server-made files (PDF, the view's CSV/HTML download).
-  Agenda views: `lib/agenda.ts` (pure: sections, done, moving dates), one database's rows only,
-  `components/database/agenda-view.tsx`; adding one opens `agenda-setup-dialog.tsx` first (date,
-  done and priority properties). MCP takes `statusBy`, `priorityBy` and `showUndated` in one
-  `agenda` object (docs topic `views`), which keeps the tool list in its budget.
-  Several linked databases at once (views, example rows, an intro page) are a plan: checked in
-  `src/lib/database-plan.ts`, created all-or-nothing by `database-plan.ts` `createFromPlan`, which
-  Build with AI (`ai-build.ts` drafts the plan) and the AI chat's `create_database` both use.
-- **Database history.** `src/server/database-changes.ts` records it (table `database_change`):
-  the schema writes of `databases.ts` (addProperty, updateProperty, changePropertyType, delete and
-  restore of properties and views, addView, updateView …) are thin exported wrappers that run the
-  `untracked*` function through `trackSchema`, which reads the properties and views before and
-  after. A new schema write gets a wrapper like them; making a new database with its properties
-  runs inside `asSetup` (plans, templates, synced databases' setup). Rows trashed and restored
-  come from `pages.ts`. Value changes are the rows' `row_activity`, read in groups by
-  `server/database-history.ts`, which also undoes entries through the same `databases.ts`
-  functions (pure part in `src/lib/database-history.ts`).
-- **What owners keep to themselves.** `workspaces.ts` `exportAllowed(workspaceId, userId)` is the
-  one export check (pure rule `lib/workspace-roles.ts` `exportReach`, settings `export` and
-  `exportBy`); only the paths that print one page (the export route's `format=pdf|docx`, `print.ts`,
-  `pdf.ts` `pageDocument`) ask `exportReach`, whose "page" (`exportBy` "pages") allows a page or
-  row alone, never a database, its subpages or the databases its body shows; background work (automations, buttons, page webhooks, calendar feeds) passes the
-  person it runs as. `connectedAppsBy` hides the workspace from non-owners' apps in `access.ts`
-  `appsModeOf` and `workspacesHiddenFromApp`; `deleteForever` is `deleteForeverAllowed`, asked by
-  `deletePagePermanently` and `purgeProperty`. Rows trashed in bulk by a non-owner tell the owners
-  (`server/mass-trash.ts`, inbox kind `mass_trash`), called from `archivePage` and `archiveRows`;
-  many page exports by one (`export.page` audit events) do too (`server/mass-export.ts`, kind
-  `mass_export`, from `export.ts` `recordExport`). Settings → Security shows `export` and
-  `exportBy` as one list (`ExportBySetting`, "off" being `export` false).
-- **Legal holds.** `src/server/legal-hold.ts` is the one check before content is deleted for good
-  (Delete forever, trash and history retention, file cleanups, templates, deleted properties,
-  comments, letterheads, workspace and account deletion). A new hard delete of pages, rows, files
-  or what people wrote calls it; moving to the trash doesn't need to.
-- **Team messages** (`src/server/messages/`, tables in `db/schema/messages.ts`, the place
-  `app/w/[workspaceId]/messages` and `components/messages/`). One websocket per tab,
-  `lib/message-wire.ts` `MESSAGES_PATH` (frames there), served by `socket.ts`, whose `OPS` table is
-  every call a browser may make (a new operation goes there, with its arguments checked by the
-  function it calls). Every write goes through `core.ts` `write`: one transaction taking the
-  workspace's next `rev` (`message_clock`) and recording what it touched in `Changed`; after it
-  commits `announce.ts` sends each connected person (`hub.ts`, in this process's memory) only the
-  views they may see, and `sync.ts` answers a reconnect from the rows newer than its rev, so a write
-  that skips `write` is never seen live nor caught up. Who may see or write a channel is
-  `core.ts` `requireChannel`; views are `views.ts` (unread and member counts are subqueries there,
-  see *Conventions*). Leaving the workspace keeps one's `channel_member` rows (their direct
-  conversations come back with them), so a list of a channel's people that notifies or counts
-  adds `core.ts` `stillInWorkspace`. Polls (`polls.ts`, rules pure in `lib/message-polls.ts`, tables
-  `message_poll` and `message_poll_vote`) ride on the message's view, whose `poll.mine` is the
-  reader's own choices: `views.ts` reads views for one `viewer`, and `announce.ts`, reading a
-  change's messages once for everyone, puts each person's in (`pollChoices`, `withChoices`), so a
-  new place sending message views to a person passes `viewer`. A guest's connection carries `knows` (`sync.ts` `peopleFor`):
-  presence and statuses about anyone else don't go to it. In the browser `components/messages/store.ts` holds what the socket brought:
-  unread is the server's count plus live messages past `countedTo`, the seq it counted. It is kept
-  on the device too (`messages-local.ts`, pure part `lib/messages-local.ts`) and shown at once with
-  `ready`, the socket then going on from its `rev` by `sync`; `fresh` turns true only once the
-  server answered, so a choice made once as something opens (where unread begins, a draft) waits
-  for it or is made again then, and marking read waits for it and an open socket (`readsNow`). A new part of the state the copy should hold goes into `KEPT` and
-  `messagesCopy`. Pages
-  change the query with `history.pushState` (`lib/messages.ts` `messagesPath`), never the router.
-  The AI's catch-up is the `catchUp` operation (`catch-up.ts`, prompt and answer pure in
-  `catch-up-prompt.ts`, feature `messages.catchUp`): the client sends `since`, the seq read to when
-  the channel opened, since reading marks messages read under it; an AI failure answers code `ai`
-  with the AiErrorCode as message. Calls that take long pass `call`'s `timeoutMs`.
-  Message rows sit in `content-visibility` wrappers, their offset parents: `offsetTop` is 0 for
-  every row, so positions in a list come from `message-list.tsx` `topIn`.
-  A Slack export comes in through `/api/import` `mode=slack` (owners): read by `lib/import/slack.ts`,
-  written by `messages/import.ts` straight into the tables inside `write` (not `sendMessage`: no
-  notifications, mentions or follows, original times, seq by `ts`), announcing channels only; ids
-  are derived from Slack's, so a second import finds its channels. Reaction names map through the
-  generated `lib/import/slack-emoji.ts` (`scripts/slack-emoji.ts`).
-  An agent in a channel answers a member's message naming it (one named from outside and shared
-  with the writer is added first, in the same write: `channel-mentions.ts` `agentsToBringIn`):
-  `sendMessage` (after its write) calls `agents/channel-mentions.ts` (source `channel`, keyed on the thread's first message), and
-  `run.ts` `finish` posts the answer by `sendMessage` as the agent under the run's id, with
-  `lib/message-quiet.ts` `withoutCalls`; the thread is outside words (`dispatch.ts` `readOutside`).
-  Anything that stores messages without a person writing them now (an import) must not go through
-  `sendMessage`, or its mentions of agents start runs (only `FRESH_MS` holds them back).
-  Decision cards (`<!-- leafdesk:ask|ship|close {json} -->` in a body; rules pure in
-  `lib/decision-cards.ts`, the marker scan import-free in `lib/card-markers.ts` for `message-text.ts`)
-  are read by `sendMessage` into `data.cards` and settled inside the same write by `cards.ts`
-  `settleMessageCards` (the author's later messages close or replace, anyone else's answer); an
-  answered card's author hears it as a mention (`startChannelMentionRuns`' `answered`). Ship cards
-  follow their pull request through the `ship-cards.ts` sweep (`SHIP_CARD_CHECKS`); `GITHUB_TOKEN` reads
-  only for cards agents posted, or any member could learn how a private repository's pull requests
-  went. Both reads keep to the partial indexes on `(data -> 'cards') is not null`, which their
-  queries must repeat as written.
-  Webhooks (`webhooks.ts`, table `channel_webhook`, route `api/messages/webhooks/[id]/[secret]`)
-  insert an authorless message straight inside `write` (`data.webhook`, no mentions, no previews);
-  their payloads are read by the pure `lib/slack-payload.ts`, which reuses the importer's mrkdwn
-  reader. Link cards are `link-previews.ts` (`data.previews`, fetched after `sendMessage` and
-  edits through `server/link-preview.ts`, stored only while the body is unchanged). The automation
-  step `channel_message` posts through `sendMessage` as the run's person under an id derived from
-  the run and step, so a retried run posts once (`automations/run.ts` `postInChannel`); the
-  channels it offers are `automation-channels.ts`. MCP's and the REST API's message calls are
-  `messages/operations.ts` (`requireMembership` first), hidden from the AI chat and agents.
-- **Shared operations.** `src/server/operations.ts` is what the MCP tools, the REST API, the AI
-  chat, agents and automations do with pages, databases, rows and comments. Each operation runs as
-  `ctx.userId` with that person's access; the caller checks its own scopes first.
-- **MCP server.** Every tool is registered in `src/server/mcp/tools.ts` `createMcpServer`; tools
-  without `readOnlyHint: true` are treated as writes. Scopes: `mcp/principal.ts`. Large or rarely
-  needed inputs (filters, view settings, widgets, automation steps, row values) show only an
-  outline and a `leafdesk://docs/<topic>` pointer (`mcp/docs.ts` `checked`, `see`) and are checked
-  in full when called; the topics are MCP resources written from the strict zod schemas, also read
-  by `get_page`. An app lists only `mcp/catalog.ts` `CORE_TOOLS` plus the gates (`mcp/gates.ts`:
-  `find_tools`, `run_read_tool`, `run_write_tool`, which run a held tool's own input check and
-  scope challenge), unless `connected_app_tools` (`mcp/tool-lists.ts`, per person and app) or the
-  app's name says all; `createMcpServer` without `tools` lists all (tests, e2e scripts, the AI
-  chat). A new tool not in `CORE_TOOLS` gets a category in `catalog.ts`. Only the first 2048
-  characters of the instructions reach Claude Code: what every conversation needs goes in
-  `instructionsFor`'s head. Related writes of the same risk share one tool with an `action` (`change_memory`,
-  `set_agent_schedule`); keep reads and writes in separate tools, since clients ask before writes.
-  `ops.inputs` is shared with the REST API's OpenAPI: change MCP's view of an input with `.extend`
-  in `mcp/`, not there. A tool refuses an argument it doesn't take (`mcp/strict-arguments.ts`,
-  applied to every tool in `createMcpServer`; the list still shows the schema as written), so a
-  test or script passing an extra key gets an error.
-  The protected-resource metadata never lists `offline_access` (the library filters it), and
-  clients ask for exactly what it lists: `mcp/offline-access.ts` adds it to registrations and
-  authorizations, or apps get no refresh token and drop out after an hour.
-  MCP Apps: `show_database` (`operations.ts` `showDatabase`, columns `lib/mcp-view-columns.ts`)
-  names its view in `_meta.ui.resourceUri`, served by `mcp/app-view.ts` as one self-contained HTML
-  page in the person's language. Apps draw a view only from the tool list itself, so such a tool
-  stays in `CORE_TOOLS`. The view's code is `src/mcp-app/` (cells shared with tests in
-  `lib/mcp-view-cells.ts`; `lib/mcp-view.ts` stays import-free, or the bundle pulls in the formula
-  engine). It is bundled by `pnpm tsx scripts/mcp-app.ts` into the committed `mcp/app-bundle.ts`.
-  The bundle also holds `lib/date-value.ts`, `number-format.ts` and `time-zone.ts`
-  (`DATABASE_VIEW_SOURCES`), so `app-bundle.test.ts` fails until the script runs again after any
-  change to them, including after a merge.
-- **REST API.** One route table, `API_ROUTES` in `src/server/api/routes.ts` (`defineRoute`); the
-  OpenAPI document is generated from it. Bearer tokens only (`api/tokens.ts`). `defineRoute` makes
-  each query and body schema `.strict()`, so a field a route doesn't name answers 400 (a script
-  sending a path's id in the body too gets one). `GET /memory` and MCP's `list_memory` are one
-  function, `mcp/memory-read.ts` `readMemory`. The coding-agent hook
-  `public/agent-hooks/leafdesk-hook.mjs` (plain Node, no build, served as a static file outside the
-  proxy's matcher; tested from `src/lib/agent-hook.test.ts` through its `.d.mts`) reads that and
-  `GET /search` with a token: a change to their answers' shape is a change to it.
-- **Skills** (`server/skills.ts`, pure part `lib/skills.ts`): pages or rows marked as reusable
-  instructions; SKILL.md export is the page export route's `format=skill`, import is
-  `api/skills/import` → `server/skill-import.ts` (unpacked by `import/archive.ts` `collectFiles`, read
-  by hand in `lib/skill-import.ts`, rows made by `createSkill`).
-  Suggest skills (`server/skill-suggestions.ts`, pure part `lib/skill-suggestions.ts`, feature
-  `skills.suggest`, read `suggestSkills`, the dialog `components/library/skill-suggestions.tsx`, a
-  `lazyPart` of the library's skills tab): the fast model reads the person's own AI chat questions
-  and their edited page titles, framed as data, and stores nothing; Create is `createSuggestedSkill`
-  (`createSkill` with `byModel`). The chat's `suggest_skills` MCP tool is registered only with
-  `createMcpServer`'s `ownChat` (set by `converseChat`), so connected apps and agents never read chat history.
-- **AI.** `src/server/ai/index.ts` is the only door to the model library: `complete`, `stream`,
-  `embed`, `transcribe`, with limits and usage built in. The AI chat and agents' chats are one
-  `ChatThread` (`components/ai-chat/chat-thread.tsx`, which takes a `ThreadChat`): an agent's
-  (`components/agent-chat/agent-thread.tsx`, lazy) brings its state from `use-agent-chat.ts` and
-  draws what only it has (days, runs, the queue, the answer under way) through `renderItem`
-  (`agent-items.tsx`); both draw steps and message actions with `message-parts.tsx`. Changing things
-  without asking is the workspace's `aiAutoChanges`, checked in `converseChat` as a run (re)starts;
-  once the answer read words from outside (`chat-dispatch.ts` `outside()`), "don't ask again"
-  covers only the same kind of change in the same place, kept in `agent_run.state.alike`; an ask the
-  choice never covers (a note, a web call, a connection's call …) carries `eachTime`, the one mark
-  the card and the Telegram bot read, so a new kind of ask sets it there. Plan first (`ai-chat-plan.ts`, pure part `lib/chat-plan.ts`; source and message field `plan`,
-  `first`/`run`): a `first` turn is forced to mode `read`, drops notes and reminders (`planningTools`)
-  and is offered `ask_questions`/`propose_plan`, which `answerCalls` in `ai-chat.ts` turns into a
-  card step (`questions`/`proposal`) that ends the turn, its words being the answer's text; the
-  cards (`components/ai-chat/plan-cards.tsx`, a `lazyPart`) are drawn by `Answer`, not the steps
-  fold. `run` reads the plan from the last answer's `proposal` step, never from the client. An answer's text flows in a few
-  letters a frame (`ai-chat/smooth-text.ts`, called by the lazy markdown renderer when `writing`);
-  `chat-thread.tsx` memoizes `Answer` and `Question`, so their props stay stable (`handlers`, read
-  through a ref) or every piece redraws the whole conversation. The panel and the full-page chat
-  show one `useChat` held in `AiChatProvider` (`useSharedChat`). An answer runs apart from its
-  request (`ai-chat-runs.ts`, keyed by a run id the browser picks): closing the request only stops
-  following it, Stop is `stopChatAction`, and `getConversation`'s `run` is followed again through
-  `GET /api/ai/chat?run=`, which replays its events from the `conversation` event (it carries the
-  question: the turn is saved only at the end). Each answer is also an `agent_run` without an agent
-  (source `assistant`), which `startChat` runs in its own process (`converseChat`), keeping its
-  state after each tool call; a change it asks about parks it (`awaiting_approval`, the approval id
-  is `pending.askId`) and waits in `ai-chat-approvals.ts`, with no time limit. The agents' worker
-  goes on with one a stopped server left running, or one decided with no one waiting
-  (`decideParkedChange`), and `getConversation` with one left parked or running there
-  (`adoptLeftBehind`), both through `resumeChatRun`, which runs it here under the run's id for
-  the page to follow; the row goes with the turn's save. What the chat
-  asks about before a call is `assistant/chat-dispatch.ts`. An answer that parks or ends while no page follows it
-  (`ai-chat-runs.ts` `followedIn`) tells the person (`ai-chat-notices.ts`: inbox kind `ai_chat_waiting`,
-  push); the list's answering, waiting and unread marks are `listConversations` (`conversation.seen_at`,
-  written by `markConversationSeen`) and `lib/chat-status.ts`. Auto (model id `auto`, `lib/model-route.ts`, pure): where the workspace has a fast model, `chatOptionsFor` puts it before the models (`autoModelsFor`), `pickModel` accepts it and `converseChat` routes each turn in `beforeTurn` (a `route` step; `turns.ts` `retryTurn` asks a failed fast turn again on the main model); an agent's model `auto` routes the same way in `agents/run.ts`; owners' `aiAutoModel` makes it the new-conversation default. Chat: `ai-chat.ts`; its tools:
-  `ai-tools.ts` (reads refuse arguments their schema doesn't name, `unknownArguments`; writes
-  reuse MCP's checks: form settings in `mcp/form-settings.ts`), and every
-  other MCP tool through `ai-more-tools.ts` (`find_tools`, `use_tool`: the MCP server in this
-  process as the person, held to the chat's workspace by `connected-app.ts` `withinWorkspace`;
-  `HIDDEN` and `ASKED_EACH_TIME` there; agents' runs use it too, without the latter; it imports `mcp/tools` lazily, which reaches `agents/chat` and so `ai-chat`); CSV files
-  attached to questions: `src/lib/chat-attachments.ts` (limits, names) and
-  `chat-attachment-table.ts` (the parser, loaded by the box only when a file comes); AI property values: `ai-properties.ts`; notes it keeps: `ai-memory.ts`, beside the workspace's and teamspaces' (`shared-memory.ts`, read by the chat and agents' runs, written only by those who manage the place, always asked about) and the person's for every workspace (`account-memory.ts`), all on the Memory page `components/ai-chat/memory-page.tsx` (its own place, `app/w/[workspaceId]/memory`; when a note is kept at once, asked about or proposed, for the chat and agents alike: `lib/memory-rule.ts` `noteWrite`; Undo on a step: `undoNote`; notes carry an optional `details` text and a `category`; a person's summary of their notes, written by the fast model when they ask and sent ahead of them, is `memory-summary.ts` (table `memory_summary`; it is written from the newest notes within `SOURCE_CHARS` (`pickSource`), and its `sources`, the keys of the notes it was written from, mark it behind when notes it would now be written from are kept since and keep it from being sent when one of them changed or went); `read_memory` is a search (`searchNotes`, words and meaning fused in `lib/memory-search.ts` `rankNotes`, which MCP's `list_memory` `query` shares: its list shows lines only, the newest of each layer within `mcp/memory.ts` `LIST_CHARS`, details through `query` or `memory_id`; notes' embeddings are `server/memory-embeddings.ts`, table `memory_embedding`, made when a search needs them and made again when the note's hash or the workspace's model changed, deleted when AI is turned off in `workspaces.ts` `updateWorkspaceSettings`), offered only when notes overflow the prompt or one shown has details, which agents' runs and the mail writer never get marked); semantic
-  index and search: `semantic-index.ts`, `semantic-search.ts`; related pages under a page rank the
-  stored chunks against the page's mean embedding (`related-pages.ts`, no model call). Test doubles: `ai/testing.ts`
-  (`installFauxAi`, unit tests) and `ai/fake-openai.ts` (`startFakeOpenAi`, e2e scripts). Web
-  calls carry data out: the chat asks before each, and agents' chat, mention and request runs
-  before each the person didn't write; schedules' runs read only pages of their task or search
-  results and refuse others (`lib/web-calls.ts`); a new outbound tool goes through it. Page writes
-  carry data out too: a write of the model's (agent runs, the chat, approved proposals) sets
-  `WriteActor.model`, and `writeBlocks` turns its media that would load another site into links
-  (`lib/model-media.ts`); a new place a model writes a page sets it. Outside text goes to the model
-  through `ai/frame.ts` `externalData`/`frameData` (a frame with a new id each time);
-  `ai/index.ts` strips invisible characters from all of it (`lib/invisible-text.ts`). Tool calls a
-  model writes as text instead of calling (`lib/text-tool-calls.ts`) are turned into real calls in
-  `ai/index.ts` `stream` when tools were offered, and the markup is filtered out of the text deltas.
-- **Search.** `src/server/pages.ts` `searchPages` merges `fullTextSearch` with semantic search;
-  `semantic-search.ts` `searchScope` is the one place a search's scope and filters become SQL, used
-  by full-text, document and ID hits and by search by meaning alike, so a new filter goes there (and
-  into `scoped()` in pages.ts, or it won't list pages without text). The box's typed syntax and
-  quoted phrases: `src/lib/search-query.ts`; its filter menus: `src/lib/search-filters.ts` (server),
-  `search-filter-state.ts` (import-free, for the box in every first load). `#tags` are plain text:
-  grammar `src/lib/tags.ts` (in the first load too), read from blocks by `lib/tag-blocks.ts`, indexed
-  in `page_tag` by `server/page-tags.ts` (persistPage, copies, backfill queue), marked and suggested
-  in the editor by `components/page/tags.ts` and `tag-menu.tsx`.
-- **Agents.** An agent's settings are a page, `app/w/[workspaceId]/agents/[agentId]/settings` (`components/settings/agent-editor.tsx`,
-  sections in `?section=`, `lib/agent-settings.ts` `agentSettingsPath`); old Settings links redirect there.
-  `src/server/agents/run.ts` is the worker (`agent_run`, its `source` typed in
-  `src/lib/agents.ts`; `agent_id` is null only for source `assistant`, a person's own AI chat, as a
-  check holds: agent code takes `AgentRunRow` and narrows rows it reads with `isAgentRun`) and
-  the run's turns with the model (`converse`, on the turn loop `src/server/assistant/turns.ts`
-  `runTurns` that the AI chat's `converseChat` shares: hooks for limits, counting, making room and
-  answering calls; Stop is `run.ts` `stopRun`, through `globalThis.__leafdeskAgentChatStops`,
-  ending with code `stopped`; one a worker has but isn't answering here is marked
-  `agent_run.stop_asked_at`, which `processRun` reads before it answers, never an in-memory
-  note that a restart or a run taken again would lose); what a run is offered and how each tool call is
-  answered (waits, counts, refusals) is `src/server/assistant/dispatch.ts`
-  (`setUpRun`, `createDispatch`). Every run is started through `server/triggers.ts`
-  `startTriggered` (a target agent or `{ self }` for the person's own AI chat, the source, and a
-  conversation rule from `lib/triggers.ts`: `new`, `keyed` on `conversation.key` such as
-  `row:<id>`, `thread:<id>`, `mail:<threadId>`, `schedule:<id>`, or `fixed`), which dedupes,
-  links `agent_run.conversation_id` and kicks the worker; requests, chat, mentions, handoff, mail,
-  connection events, automations, the `agent` and `own_request` schedule kinds and the AI chat
-  all call it. A triggered agent's conversations belong to the agent's own user, so no one lists
-  them; who sees a run is still its `source`. `listTriggers` there is the one list of what starts
-  an agent or a person's own chat. Own requests (`server/own-requests.ts`) are a person's question
-  on a schedule, run as their AI chat by the worker (`resumeChatRun`). A chat run streams its turns into the AI chat's run
-  store (`ai-chat-runs.ts`, keyed by its id, `agent` runs, followed by the person chatting at
-  `GET /api/ai/chat?run=`): text masked as the kept answer (`agents/answer-text.ts`, a `reset` when
-  masking takes shown text back), `agentStep` events by their index, `done` only after `finish`
-  saved the turn; one parked or put back ends there without `done` and opens again under the same
-  id. The answer itself is still `agent_run.answer`, and `use-agent-chat.ts` keeps the turn under way in the same list item (and key)
-  as its answer, or the answer's text would flow in a second time. Messages sent while a chat run
-  answers wait in `conversation.queue` (`lib/agent-chat-queue.ts`), except that those from the
-  run's own web session join it between turns (`converse`'s `beforeTurn` →
-  `chat-store.ts` `joinWaitingMessages`, under the same lock, records marked `joined`); `chat-store.ts`
-  `closeChatTurn` runs before `finish` flips the status and, under the conversation row's lock (as
-  `sendAgentChat` takes it), writes the answer and starts the queue's run (source `after`), so
-  several user records can share one run id (keys and history merge them). Files an agent attaches
-  are `conversation_file` rows with a `run_id` (`agents/chat-files.ts`), left out of backups and orphan sweeps. Each agent is its own user. Memory
-  (`memory.ts`): runs only propose notes, a proposal with `replacesId` changes that kept note in
-  place; except a correction (`ai_memory.kind`) in an editor's own chat while `dispatch.ts`
-  `untainted()` holds, kept at once and undone by `undoAgentCorrection` from the step's `previous`
-  (the step found by its index in `run.steps`, which the conversation's copy keeps); `lib/agents.ts`
-  `readOthersWords` is the one rule of outside words, read by `untainted()` and by `readOutside()`,
-  which an owner's "allow" rule needs false, so a new source of outside words goes there (files
-  attached to a chat and rows no member stands behind count beside it: `run.ts` `memberBehind` and
-  `rowsStoodBehind`, where a synced database's rows are another service's; the AI chat's
-  `chat-dispatch.ts` `outside()` takes `filesAttached` too); `forget` runs only where a correction
-  is kept at once; a schedule's run reads and leaves `agent_run.handoff`, kept to the same schedule, setter,
-  database and task (`sameSchedule`); `agent_memory` inbox items are one per agent and owner,
-  moved between runs by `withdrawNotices`. Email:
-  drafts on rows wait for review (`email-drafts.ts`); a report to the agent's own `mail_recipients`
-  goes out at once from the run's person's mailbox (`send-mail.ts`, through `row-mail/send.ts`
-  `sendFromMailbox`). Spending guardrails: `server/ai-limit-notices.ts` (the `ai_limit` inbox
-  kind near and at a limit, one row per person and month by a unique index; a new agent spending
-  fast is turned off mid-run from `run.ts` and `dispatch.ts`), `agents/limits.ts` (requests for a higher limit,
-  answered from owners' inboxes), pure part `lib/agent-guardrails.ts`; who creates agents is
-  `sharing.ts` `mayCreate` (`agent_creator` when the setting is `chosen`). Owners' per-tool rules
-  are `agent_tool_rule`, written only by `connections/manage.ts` `setAgentGrant`; a call held for
-  quiet hours (`lib/quiet-hours.ts`) is an `awaiting_approval` run with `pending.deferredUntil`,
-  woken by `run.ts` `wakeDeferred` in the sweep (expiry skips it); every change a run makes goes
-  through `change()` in `dispatch.ts`, which takes the day's count from `agents/daily-changes.ts`.
-  Files on the chatting person's computer: the desktop app (`desktop/src/agent-files.ts`, which
-  checks every path again itself) opens the websocket `/desktop-bridge` (`server.ts` routes it to
-  `server/desktop-bridge/socket.ts`: the session cookie plus the app's header, which no web page can
-  send) and announces folder labels; open apps live in the in-memory registry
-  `server/desktop-bridge/registry.ts` (`globalThis.__leafdeskDesktops`, closed by
-  `account-security.ts` `disconnectEndedSessions`), the messages and the place rule are
-  `lib/desktop-bridge.ts`, and the `computer_*` tools are `agents/computer.ts`, given only to a
-  chat run not from a connected app whose person's app is connected and passes the sign-in
-  policies when it starts, checked again at each call. Reminders to the person
-  a run works for (`remind_person`, no recipient argument): `server/ai-reminders.ts`, a notification
-  of kind `ai_reminder` waiting snoozed until its time (`deliverSnoozed` wakes it), shown over the
-  page by `components/sidebar/reminder-prompt.tsx`; its clock is `agent_run.context.timeZone`.
-  Until then it is listed, with snoozed notifications, in the inbox's Scheduled tab
-  (`notifications.ts` `listPending`; `cancelReminder` deletes one, freeing its place under the limit). The
-  AI chat offers the same tool to the person asking (`ai-chat.ts` `remind`, a `reminder` step): its
-  actor is that person, which the inbox reads as `InboxAiReminder.own`. `list_reminders` and
-  `change_reminder` (cancel or move, `ai-reminders.ts` `prepareReminderChange`) list and change the
-  person's reminders: all of theirs in the chat (`chat-dispatch.ts` `changeReminder`, asked about
-  as setting one is; a list holding an agent's reminder counts as outside words), only the agent's
-  own in its runs (`notifications.ts` `cancelReminder`/`moveReminder` take `actorId`; never
-  `snoozeNotification`, which moves any kind). Reminder steps carry `action` (none: set).
-  A schedule's run may end itself with `finish_run` (`lib/agents.ts` `finishRunCall`): `nothing_new`
-  sets `agent_run.quiet` and `reportRun` sends nothing; `failed` is code `selfReported`; the reason
-  is the run's `answer` either way. A schedule's run that isn't quiet also goes to its setter's
-  chat-app chats pointed at the agent (`server/chat-apps/routine.ts`, through the old import
-  path `server/telegram/routine.ts`, called from `finish`).
-  Files on the chatting person's computer (`agents/computer.ts`, the desktop app's bridge in
-  `server/desktop-bridge/`) go only to chat runs whose source carries the web `sessionId` of the
-  connected app's own session (actions pass it; queued turns keep it only when all came from it);
-  once a run or an earlier turn of its conversation read there (`lib/local-reads.ts`; a later
-  turn starts with a `COMPUTER_EARLIER` step, so trimming the history keeps the mark), `dispatch.ts`
-  refuses connection tools, the web, `ask_agent`/`assign_agent` and `send_email` (`localRead`), and
-  MCP and the REST API leave out what such turns did and said (`describeAgentRun`, `get_agent_chat`).
-  `send_email` counts only toward the daily change limit, never the run's own cap.
-  Agents asking agents: `handoff.ts` (`ask_agent` waits; `assign_agent` queues the helper's run
-  with `queued` on its `handoff` source, read by the giving agent through `agent_run_task_idx`: a
-  task that `agent_tasks` lists for the same person and whose end `run.ts` `reportRun` reports as an
-  `agent_task`, a kind people turn off, opening the giving agent's chat). Who a run may ask is
-  `agents/team.ts` `askableAgents` (`helpersMode` none/chosen/all, "all" as `helpersSetBy` may use,
-  plus the agents whose `reportsTo` is it; rules pure in `lib/agent-team.ts`); a manager's
-  `agent_tasks` `team` reads its team's runs through `viewRuns` as the bound person. An agent
-  `viaManagerOnly` skips `reportRun` when done (a task's report still goes), and a person below
-  edit is routed to its manager (`routeForPerson`: chat state `viaManager`, mentions in pages and
-  channels). The team columns stay out of agent versions (`AGENT_SETTINGS_LEFT_OUT`), since a
-  restore writes columns unchecked.
-  Shared pipelines (`agents/pipeline.ts`): a request database, its agent and two automations made
-  in one step through the ordinary functions, texts in agentTemplates.json `pipeline`.
-  Run ratings and tests: `agents/feedback.ts` (`agent_run_feedback`, read beside `listAgentRuns`
-  in the action, not in `viewRuns`) and `agents/evals.ts` (pure `lib/agent-quality.ts`): a test
-  answers through `agentSystemPrompt` with no tools, in this process after the request (a row left
-  `running` reads as failed after `STALE_MS`), judged by feature `agent.eval`; a draft of the
-  instructions is `agent_draft`, kept off the agent's row so versions and copies never carry it.
-  External agents (`workspace_agent.kind = 'external'`, `agents/external.ts`, pure `lib/external-agents.ts`,
-  MCP tools `mcp/external-agents.ts`, REST `GET`/`PATCH /assigned-work`): an outside MCP client or token
-  works as the agent's user but nothing runs here, so every starter of runs filters `kind = internal`
-  (`startTriggered`, `processRun` and `mentions.ts` refuse or skip; a new one must too). A caller proves
-  which agent it is only by `external_agent_binding`: the verified (person, `oauth_client`) of an MCP
-  call or the agent's own `api_token`, rechecked each call by `bindingHolds`; the tools' `agent_id`
-  only picks among the caller's bindings. App callers pass `connectedAppHold` as the person first,
-  since the writes then run as the agent's user (`updateRowProperties`, `changeComments`) with its
-  sharing alone. Mentions of such an agent are `external_agent_mention` rows (notifications skip
-  agent users); person properties offer them through `external-people.ts` (`workspacePeople` stays
-  without agent users).
-  Chains of agents (`agents/chains.ts`, pure part `lib/agent-chains.ts`, the sidebar's
-  `agent-chains.tsx`) are `schedule` rows of kind `agent_chain` (steps in `settings`, `nextRunAt`
-  null unless `repeats`); each start is an `agent_chain_run` row (one running per chain, a unique
-  index). Steps are ordinary schedule runs whose source carries `chain`; `run.ts` `finish` calls
-  `chainStepEnded`, which queues the next step (moving the row's `step` first, so it hands on once)
-  and, when it did, skips reporting and the schedule's failure count.
-- **Connections** (outbound MCP): `src/server/connections/` (`manage.ts`, `client.ts`, `fetch.ts`
-  for the address checks, `events.ts` for inbound events, `approvals.ts`). A fetch of an address a
-  member or visitor gives passes `{ untrusted: true }`: only `WEB_FETCH_ALLOWED_HOSTS` applies to
-  it, never `CONNECTOR_ALLOWED_HOSTS`. Allowed-host lists match through `ssrf.ts` `onHostList` (a
-  bare name allows the web's ports only). A synced database's setup checks
-  `pages.ts` `requireDatabasePlace` and `sync-setup.ts` limits before any network call, and reads
-  other servers' answers through `readBodyLimited`; its calls reach `CONNECTOR_ALLOWED_HOSTS` only
-  inside `sync-reach.ts` `withSyncReach` for a workspace owner (setups, changes and `runSync`), so a
-  new network call of a sync's goes inside it. The catalog of
-  ready-made services is `src/lib/connection-catalog.ts`; `pnpm catalog:check` probes it live.
-- **Automations and schedules.** `src/server/automations/` (queued from `databases.ts` after row
-  writes; `asAutomation` keeps an automation's writes from firing more automations; a total over a
-  view crossing a line is `threshold.ts`, its last state in `automation_threshold`, asked to look
-  by `queue.ts` `thresholdRowsChanged` after writes and from `pages.ts` trash and restore; a
-  button property's click queues the runs of `button_clicked` automations in `server/row-buttons.ts`,
-  its label and color are `lib/row-buttons.ts`, and `isAction` keeps it out of filters, sorts and
-  calculations; a meeting written up on a row queues `meeting_summarized` runs from
-  `meetings.ts` `summarizeMeeting` through `server/meeting-triggers.ts`; a "row added" trigger with
-  `filled` waits on a row added untitled until it is filled in, `lib/automations.ts`
-  `newRowWaitsUntil`, and `PageView` leaving a row calls `newRowClosed`) and
-  `src/server/schedules.ts` (`registerScheduleHandler`; missed times make one run; the `agent`
-  and `own_request` kinds count failures in a row through `noteScheduleOutcome`, called when the
-  run ends, which turns the schedule off at `SCHEDULE_FAILURE_LIMIT` with a `schedule_paused`
-  inbox item).
-- **The sidebar's panels** are built from `components/sidebar/panel.tsx` (row, heading, meta, empty
-  line, block spacing; the rules in `docs/design.md` *Sidebar panel*): a new panel or block takes
-  them, and the panel's head in `sidebar.tsx` (`headActions`) holds what the place makes and its
-  list's ⋯ (the chat's is drawn there by `ConversationList` through `actionsSlot`).
-- **The inbox's Catch up** (`server/inbox-digest.ts`, pure part `lib/inbox-digest.ts`, feature
-  `inbox.digest`, read `inboxDigest`, the view `components/sidebar/inbox-digest.tsx`, a `lazyPart`
-  of `inbox-dialog.tsx`): the fast model sorts the unread notifications `listNotifications` gives
-  the person (so access is applied there) from their push-message lines, framed as outside data;
-  items link and mark read only through ids it was sent, and what the answer left out lands under
-  Updates. The AI chat has no tool of its own for it: it reads `list_notifications` through `find_tools`.
-- **The sidebar's tasks tab** (`components/sidebar/task-panel.tsx`, a `lazyPart`): My tasks' views
-  and places with counts (`lib/assigned.ts` `TaskView`, `countTasks`; `server/assigned.ts`
-  `taskCounts`, read as `taskCounts`), which narrow the page through `?view=` and `?in=`. My tasks'
-  New task row (`components/workspace/new-task.tsx`, the form a `lazyPart`) adds to the person's own
-  list, a private database kept in `task_list` like the journal (`server/own-tasks.ts`): values go
-  to its first property of each type, the priority by option position (`lib/own-tasks.ts`), and row
-  access on its person property lets the others named edit the row; `openAssignedRows` gives task
-  lists' rows `priority` and `others`. Ticking or adding a task fires `lib/tasks-event.ts`
-  `TASKS_EVENT`, which the rail's count and the panel read again on.
-- **The Calendar place** (`app/w/[workspaceId]/calendar`, `components/calendar/`, the sidebar's
-  `calendar-panel.tsx`, a `lazyPart`): `server/calendar.ts` `calendarItems` gathers a
-  person's days from synced ical/gcal databases (rows picked in SQL by their When's first ten
-  characters, then `dateOverlaps`; property access applies), meeting notes, `openAssignedRows` /
-  `openPageTasks` and AI reminders still to come (`listNotifications` `pending`, kind `ai_reminder`);
-  pure part `lib/calendar-items.ts`, read through `read("calendarItems")` (`use-calendar-items.ts`,
-  which shows the range's copy on the device first, `calendar-local.ts`). Each
-  item's `moves` says whether the week may drag it; `moveCalendarItem` writes the drop by the item's
-  id (a row's date, a planned meeting's `scheduledAt`, a to-do's first date mention, a reminder's
-  `snoozedUntil` through `notifications.ts` `moveReminder`). An item's `href` is null for a reminder
-  about no page: `components/calendar/item-link.tsx` opens the inbox's Scheduled tab then
-  (`lib/inbox-event.ts` `openInbox`, which `sidebar.tsx` listens for). A to-do's time
-  is its mention's reminder on the mention's own day (`page_task.remind_at`, `timedOnItsDay`): date
-  mentions hold only days, as their Markdown `@YYYY-MM-DD` does.
-  Time a person plans for a task (item kind `block`, table `work_block`) is `server/work-blocks.ts`
-  (pure part `lib/work-blocks.ts`): theirs alone, read with the page's access each time, moved and
-  resized through `moveCalendarItem`; a ticked to-do leaves `page_task`, so a block keeps the
-  title it was planned with. The page's To plan list is `read("tasksToPlan")`. A block's start
-  is pushed by `server/work-block-notices.ts` (`work_block.notice_at`, set to the start by every
-  plan or move still ahead, claimed in one update; the push's `block`/`later` fields and the
-  Later route `api/work-blocks/[id]/later`, never the inbox's `tag`/`snooze`). *Add to calendar*
-  writes the block as an event (`calendar-events.ts` `createCalendarEvent`, row kept in
-  `work_block.event_row_id`), moved with the block by `moveCalendarEvent`; nothing deletes it. Its person's Calendar leaves
-  that event out (`calendar-items.ts` `withoutBlockEvents`), so the time shows once, as the block.
-- **Booking links and calendar writes**: `server/calendar-events.ts` writes an event as a row of a gcal
-  database synced both ways (`direction: "both"`; a read-only sync would drop it), the only writable
-  calendars; `server/booking.ts` (pure slots in `lib/booking.ts`, table `booking_link`, left out of
-  backups) serves the session-less page `app/b/[token]` (`b/` is a 404 on site hosts) and books under
-  `pg_advisory_xact_lock` per owner, reading `calendar.ts` `busyDates` afresh (dates only, no titles);
-  the visitor's row is `insertRows(…, { boundTo: owner })`. A disabled, lost-calendar or local-mode
-  link answers as unknown. Notification kind `booking_made` has its own preference columns (the
-  email one unused). `scripts/booking-e2e.ts` needs no server.
-- **The Library** (`app/w/[workspaceId]/library`, `components/library/library-page.tsx`, the rail's
-  link beside the settings, go key L): one tab per list (`?tab=`), loaded on the server only for the
-  tab shown; teamspaces and agents are left out for guests. A new list is a tab there.
-- **The sidebar's meetings tab** (`components/sidebar/meeting-panel.tsx`, a `lazyPart`): the
-  newest meetings (`sidebarMeetings`, `listMeetings` with `SIDEBAR_MEETINGS`); it hands their page
-  ids to `sidebar.tsx`, whose `routeTab` keeps the tab while one of them is open. Pages listed in a
-  tab instead of the tree (the journal, the task list, notes made by "New meeting note", marked in
-  `meeting_page`) are `getSidebar`'s `journalPageId` and `listedApart`, only while private and at
-  the top level; `sidebar.tsx` `listedIn` picks their tab.
-- **The sidebar's agents tab** (`components/sidebar/agent-list.tsx`): each person's groups and
-  order are `layout.agents` of their sidebar layout (pure rules `lib/agent-arrangement.ts`, cleaned by
-  `lib/sidebar-sections.ts`), never shared; New agent opens Settings > Agents' dialogs as a
-  `lazyPart` (`new-agent.tsx`), fed by `server/agents/creation.ts`, which that tab reads too.
-- **Other areas:** the home page's dashboard `home-dashboard.ts` (widgets as a dashboard block's, in
-  the workspace setting `homeDashboard`, written only there, never by `updateWorkspaceSettings`;
-  readers get only widgets of databases they may open), meeting notes `meetings.ts` (the block's props, `src/lib/meetings.ts`; the transcript's entries carry a speaker `s` and a stream `r` ("o": the other participants' sound, recorded beside the microphone by `components/voice/meeting-session.ts`), a chunk can be several entries, `mergeChunk` replaces by chunk and stream, `chunkPieces` makes them, a `-diarize` STT model's turns (`ai/transcribe.ts`, `transcribeSpeakers`) only split a piece into lines, never speakers (its labels hold within one piece), names in the `speakers` prop through `speakerNamer`; its list
-  table synced in `persistPage` by `meeting-notes.ts`; an uploaded file is decoded in the browser
-  and sent in a live recording's pieces, `components/voice/meeting-upload-session.ts`), to-dos in
-  pages for My tasks `page-tasks.ts`
-  (index `page_task` synced in `persistPage`, extraction pure in `src/lib/page-tasks.ts`, merged
-  into `assigned.ts` lists as items with `type: "pageTask"`; pages to index later go in
-  `page_task_backfill`, which a restore of an older backup fills too), sprints `sprints.ts` (no table: the setup is the `sprints` config on the task database's relation
-  with role `sprint`; the current sprint's views filter on a hidden rollup of the sprint state, so
-  they follow a completion without changing; rollups show option names, so `updateProperty`
-  rewrites such rollup filters when options are renamed), the chat-app bot `src/server/chat-apps/` (`bot.ts`
-  `handleEvent` reads one app's normalized events, `transport.ts` is what an app offers it: Telegram
-  in `server/telegram/`, long polling, Slack in `server/slack/`, Socket Mode, `/leafdesk
-  <command>`, its mrkdwn `lib/slack-format.ts`, and Teams in `server/teams/`, a webhook
-  (`api/teams/messages`: `auth.ts` checks the Bot Framework JWT with `node:crypto`, `serviceUrl` must
-  equal the token's claim and be a Microsoft host, `conversations.ts` keeps each chat's `serviceUrl`
-  in memory and on `channel_link.service_url` because the Next route and `server.ts` are separate
-  graphs; no slash commands, so `events.ts` reads bare command words; Markdown `lib/teams-format.ts`);
-  texts are `telegram.json`, Slack's and Teams' own under `telegram.slack.*` and `telegram.teams.*`,
-  `say.ts` `translatorFor`; a comment's notification has *Reply* (`notify.ts` `replyToComment`, asked in `bot.ts` `notesAsked`); links in `channel_link` (`links.ts`), one per
-  person and app; the notification preferences' `…_telegram` columns mean every chat app;
-  `/agent` chats with an agent: `agent-chat.ts`, following its run as `chatTurn` and `followRun` show it, in the agent's latest conversation; a message queued behind a run no follow watches starts a waiter, `watched`, that follows only the queue's run), synced databases (own
-  `database_sync` table, `source` jira, github, ical, gcal, postgres, sheets, zendesk, salesforce or json; the runs and the one-minute sweep
-  are `jira-sync/run.ts` for all, rows written by `synced-rows.ts`, errors are `JiraError` codes;
-  Jira in `jira-sync/` and `src/lib/jira-sync.ts`, GitHub pull requests in `github-pulls/` and
-  `src/lib/github-pulls-sync.ts`, people matched by their `account` with provider github;
-  calendars in `ical-sync/` and `src/lib/ical-sync.ts` (the pure .ics reader and repeat rules);
-  PostgreSQL tables in `postgres-sync/` (`client.ts` checks the host like `connections/fetch.ts`
-  and reads in a read-only transaction) and `src/lib/postgres-sync.ts`; Google Sheets in
-  `sheets-sync/` and `src/lib/sheets-sync.ts`, read typed through a workspace's Sheets connection
-  (`get_spreadsheet`) as the person the sync runs as, checked by `sheetsAccess` on every run; a
-  sheet sync without a key column (`keyColumn` "") finds rows by sheet row number, kept in a hidden
-  number key property, and only reads;
-  Google Calendar in `gcal-sync/` and `src/lib/gcal-sync.ts` the same way (`list_events`,
-  writing with `notificationLevel: "NONE"`, times as the calendar's wall-clock time);
-  both write back through `sheets_write` (`server/sync-writes.ts`, fed by `afterRowWrites` and
-  title saves in `collab/service.ts`; a run's own writes go inside `fromSync`), and the run writes
-  them before reading (sheets: `planWrites`; gcal: `writeBack`), leaving fields still waiting
-  out of what it reads; a change asks `startDatabaseSyncs` through `globalThis.__leafdeskSyncsSoon`
-  to run within seconds, and `server/sync-write-status.ts` is what the database's toolbar shows),
-  any JSON feed in `json-sync/` and `src/lib/json-sync.ts` (the fields found in the records; the
-  fast model proposes which to keep in `propose.ts`, `checkProposal` holds it to them),
-  Zendesk tickets in `zendesk-sync/` and `src/lib/zendesk-sync.ts`, Salesforce objects in
-  `salesforce-sync/` and `src/lib/salesforce-sync.ts` (client credentials, no OAuth callback; for both
-  the `query` column is the run's state, the newest change seen and a count, written by the run
-  itself, and one run takes at most a few thousand records so a big account catches up over runs;
-  their dialog is `components/database/crm-sync-dialog.tsx`, their actions share `actions/crm-run.ts`),
-  GitHub pull requests moving tasks `github-sync/` (deliveries handled in the request at `api/github/[syncId]`; pure
-  ID matching and the status rule in `src/lib/github-sync.ts`), the Send to Slack step's address
-  check and message in `src/lib/slack.ts`, mail to and from rows `row-mail/`
-  (a mailbox signs in with a password or a Google or Microsoft sign-in, `google.ts`, `microsoft.ts`,
-  shared `oauth.ts`; its servers found from the address by `discover.ts`; open it through
-  `credentials.ts` `withMailCredentials`, which renews the token; a member has up to
-  `MAX_MAILBOXES` in a workspace, so a lookup of "their mailbox" adds `mailbox.isDefault`, as
-  follow-ups, agents and drafts do), the Mail tab `mail-client/` (the owner's own mail alone,
-  `access.ts`; headers indexed by the minute's mailbox sweep, `indexer.ts`, and while a tab listens
-  (`api/mail/events`, an event stream that ends every 10 minutes so the browser opens it again and is
-  checked again) by `watch.ts`, an IDLE connection on the inbox outside the pool, whose NOOPs would
-  end IDLE; the tab loads its side, `mail-live.ts`, lazily; a search finding less than a page in the index
-  asks the servers too, `read.ts` `bodyMatches` (SEARCH BODY, kept a few minutes for the next pages); bodies read live through
-  `pool.ts` `withImap`, two queued connections per mailbox (lane `open` for clicks, `background`
-  for folder reads and loading ahead) kept alive by NOOPs and keyed by its servers and password, never
-  `updatedAt`, which the sweep changes; a server can drop one silently, leaving its commands waiting
-  minutes for the socket timeout, so work someone waits on passes `within` (closed then, throwing
-  `ConnectionLost`, which `readBody` tries once more on a new connection); bodies held a few minutes in memory, `body-cache.ts`, and in
-  the tab, `components/mail/mail-cache.ts`, which also keeps mailboxes, lists' first pages, threads and
-  bodies on the device (`components/mail/mail-local.ts` on `components/offline/device-store.ts`, the
-  per-person IndexedDB that messages and the calendar keep their copies in too; `lib/offline.ts` `mailStoreName`, wiped
-  with the offline copies; limits pure in `lib/mail-local.ts`): shown first, replaced by the server's answer,
-  so a new place reading a mailbox's list or thread writes through `keepList`/`keepThread`; HTML cleaned by `html.ts` into a sandboxed frame, drawn in the
-  page's colors when `plain-html.ts` finds only default ones, else on white; attachments open in
-  the file viewer, never a tab of their own (`lib/mail-attachments.ts` `attachmentForViewer`: its
-  `elsewhere` addresses are `view=pdf` for the PDF frame and `api/mail/attachment/preview` for
-  Word, and `attachmentType` serves a PDF sent as plain bytes as one); the page is
-  `components/mail/`, which changes the address with `history.pushState`, never the router (a server
-  round trip per click), and holds moves `MAIL_UNDO_SECONDS` before sending them (a new move goes
-  into `MOVES` in `mail-app.tsx`; action `move` takes the folder's id in `to`, checked by
-  `movableTo`; `snooze` takes `until` and moves to the `snoozed` role's folder, a mail_snooze row
-  that `snooze.ts` `runMailSnoozes(now)` brings back and `threadPage` lists by its `woke_at`; every
-  other move drops the row; a row's right-click menu is `thread-menu.tsx`, a `lazyPart`, as is the selection's bar
-  `selection-bar.tsx`; `act` takes a list of threads, sent in `MAIL_MAX_THREADS` pieces, each to the mailbox and folder
-the item names: all inboxes, `box=all` (`ALL_INBOXES`, one query in `read.ts` `threadPage`), list
-several mailboxes, whose thread ids can repeat, so the list keys threads by `itemKey`; a new key
-  there goes into the `mail` group of `lib/shortcuts.ts` too); the inbox's Focus and Other
-  tabs and blocked senders are `lib/mail-senders.ts` and `senders.ts` (`mail_sender_rule`, a person's
-  rules across their mailboxes; `threadPage`'s `section`, `notify.ts`, `agents/mail-trigger.ts` and
-  the indexer's `junkBlocked` follow them); folder rules are `lib/mail-folder-rules.ts` and
-  `folder-rules.ts` (`mail_folder_rule`, per mailbox, first made wins), applied by `arrived` after
-  `junkBlocked` through `write.ts` `fileMessages`, so a rule takes only what is still in the inbox;
-  `notify.ts` skips what they file (`filedByRule`), agents' mail trigger doesn't; leaving a
-  mailing list is `unsubscribe.ts`, re-reading the headers on the server (`lib/mail-unsubscribe.ts`); why a message's
-  images from other sites load is `lib/mail-images.ts`, decided after the fetch for DMARC, from what
-  `images.ts` remembers: messages shown before and trusted senders; `body-cache.ts` keys bodies by
-  that reason, so `readBody` and `prefetchBodies` work it out alike or a click reads it again;
-  `listMailboxes` starts a mailbox's first read in the background (`firstRead`, one at a time per
-  box), and the tab asks again while a box's folders are null; writing: the composer is the
-  `?c=new` pane or under a thread, `composer.tsx` with the TipTap editor `mail-editor.tsx` (lazy:
-  ProseMirror stays out of the thread's chunk), what a reply starts from `compose-start.ts`, the
-  HTML sent cleaned again and turned into its text part by `outgoing.ts`, addresses suggested by
-  `contacts.ts`, snippets put in by `template-menu.tsx` as `templates.ts` turns them into mail; a mailbox's signature, `mailbox.signature` and `signature_text`, is the editor's
-  `Signature` node, a `div[data-signature]` that `outgoing.ts` puts under `-- ` in the text part,
-  and row emails start with its text; one pasted with images or tables is kept whole inside
-  `div[data-pasted]`, `lib/pasted-signature.ts` (its cleaning rules in `-config.ts`), the editor's `PastedSignature` atom, shown in a
-  shadow root by `components/mail/pasted-signature.tsx` and cleaned on its own terms when sent;
-  the MIME message is `compose.ts`, drafts live in the
-  server's Drafts folder, `drafts.ts`: each save APPENDs anew under the same Message-ID and removes
-  the old copy only after, files kept are read back from it by part number (`draft.keep`, so the
-  composer must turn every file a save returned into a `stored` one, or the next save drops it); a
-  forward's files are named by their parts in the original (`forwardFiles`) until its first save; an answer's or forward's
-  earlier mail never enters the editor: the server adds it under what is written (`quote.ts`, a
-  `.leafdesk_quote` / `.leafdesk_forward` element, from the original the first time and from the
-  draft before after that); pictures in the text are the editor's `Picture` node, sent as `cid:`
-  parts (`compose.ts` `inlineFiles`, form field `inline`), each uploaded once and carried over from
-  the draft saved last by Content-ID, opened again as data URLs marked `data-cid`; a send waits
-  `MAIL_UNDO_SECONDS` in memory, `write.ts` `holdMail` (sent at once as the server stops, `sendHeldNow`
-  in `server.ts` `shutdown`), and is counted in `mail_send`, which with
-  `row_email` holds a mailbox to `MAX_SENDS_PER_HOUR` (both `write.ts` and `row-mail/send.ts` read both), which scripts skip with `sendHeld`;
-  the list's mark of each thread's other party is `lib/sender-marks.ts` (`mail_message.sender_auth`
-  from the first `Authentication-Results`, counted only for Google and Microsoft mailboxes, `fromReceiver`; kept by the indexer; pictures and logos only on a DMARC pass, logos fetched
-  by the `startSenderLogos` sweep into `mail_sender_logo` (off with `SENDER_LOGOS`), never on a request, and served cached-only
-  by `api/mail/logos/[domain]` to the person whose address `logoUrl` signed);
-  AI: `mail-client/ai.ts` behind `/api/ai/mail` (prompts pure in `ai-prompts.ts`), reading bodies
-  with `read.ts` `messageForAi`, which never marks them seen; a thread's summary is `mail_message.summary` on its newest message;
-  the writer reads the answered mail's row (`rowOfMessage`, the composer's `MailMessageView.row`, then `operations.ts` `visibleRow` as the person) and the person's
-  `ai-memory.ts` notes; a thread's tasks are parsed in the browser (`lib/mail-tasks.ts`) and added by
-  `mail-client/tasks.ts` as to-dos mentioning the person (row page, else daily note), checked again there;
-  the AI chat's `search_mail`, `read_mail`, `read_mail_attachment`, `draft_mail`, `sort_mail` and `add_mail_rule` (a call's rules asked about together, each time; `lib/ai-chat.ts` `mailRulesOf` reads an ask parked with one rule's fields) are `server/ai-chat-mail.ts` (only the person's
-  own chat in the app: never research, connected apps such as the Telegram bot or MCP; reads make
-  the rest of the answer ask, drafts ask in every mode and never send; the chat's `sort_mail`, not
-  the agents' one-thread tool, takes every thread a query finds, `prepareMailSort`, asked about as
-  a change in `chat-dispatch.ts`, and makes a folder with no role, `folders.ts` `makeOwnFolder`, only on `new_folder`; a message's files are read
-  by `mail-client/ai-files.ts`, an image only by a model given no tools, whose text goes on framed);
-  an agent gets them only for
-  mailboxes their owner opened to it (`agents/mail.ts`, table `agent_mailbox`) on runs `lib/agents.ts`
-  `mailRun` allows (shown to that person alone, in the app); its drafts are saved unasked, so
-  `prepareMailDraft` checks recipients, and once a run read mail `dispatch.ts` refuses all but page reads,
-  the mail tools, note proposals (`remember`, read by the run's person alone) and row proposals to the mail's person alone (`state.mailRead`, `mailProposes`;
-  the chat's run message shows them, `agent-chat/run-proposals.tsx`), as in the chat's later runs (`lib/agents.ts` `readEmail` on their
-  history, `chat-store.ts`); MCP and the REST API leave out what such runs did and answered;
-  new inbox mail is pushed to the owner's devices from `indexer.ts` `arrived` → `mail-client/notify.ts`
-  (`mailbox.notify`; no inbox item: `push.ts` `pushToPerson`, texts `lib/mail-push.ts`) and starts runs (source `mail`) through `agents/mail-trigger.ts`
-  (filters pure in `lib/agent-mail-trigger.ts`; `store` returns only rows it inserted, so the sweep
-  and the IDLE watch never both start one); such a run reads the thread first and starts tainted;
-  `sort_mail` and the Mail list's agent marks (`mail_message.agent_marks`) are
-  `ai-chat-mail.ts` `runAgentMailAction`/`markMail` (no run writes a thread's summary: only the
-  person's *Summarize* does, `mail.summary` on the fast model); it may also propose rows (`dispatch.ts` `propose`),
-  stored with `pending_change.private_to` set to the mailbox's owner, which `pending-changes.ts`
-  shows, counts and lets answer only to them (`ownProposal`; never to connected apps); a new read
-  of pending changes adds it; the built-in `mail-assistant` template sets this up;
-  the composer's writer `composer-ai.tsx` replaces only `writing-range.ts`'s part, above the
-  signature, keeping its pictures), follow-up
-  sequences on rows `sequences/` (sent by a 30-second `startSequences` job; `runSequences(now)` runs
-  a round as of any moment, which `scripts/follow-ups-e2e.ts` uses), page webhooks
-  `page-webhooks/` (queued from `pages.ts`, `collab/service.ts` and `comments.ts`, sent as the owner
-  who last saved the webhook; `runPageWebhooks(now)`), audit log streaming `audit-stream.ts` (an outbox a trigger on `audit_event` fills, so
-  events committed out of order still go; `runAuditStreams(now)`), broken web links `web-links.ts` (the workspace check asks
-  about addresses, a one-minute job fetches the due ones through `connections/fetch.ts` with
-  `{ web: true }`; pure rules in `src/lib/web-links.ts`; `runWebLinkChecks(now)`), sensitive content scans
-  `sensitive-content.ts` (detectors and masking pure in `src/lib/sensitive-content.ts`; a sweep
-  reads pages whose `updated_at` moved past `sensitive_scan`), verified pages `verification.ts`
-  (`activeVerification` is the SQL for search and lists; `runVerificationReminders(now)`), approvals
-  `page-approvals.ts` (rules pure in `lib/page-approvals.ts`, tables `page_approval` and
-  `page_approval_decision`; a request saves its own snapshot through `getCollab().snapshot`, never
-  `saveVersion`, which would rename the newest one, and `retention.ts` keeps every snapshot a round
-  points at; "changed since" compares the page row's title and Markdown with the snapshot's, so it
-  lags the live document by a save; `approved-now.ts` is search's `is:approved`; the header reads it
-  as `PageHeaderInfo.approval`; inbox kinds `approval_requested`/`approval_decided` share one
-  preference), named
-  page versions `page-versions.ts` (`page_snapshot.name`; `retention.ts` `pruneSnapshots` never
-  deletes a named one; listing, preview and restore stay in `pages.ts`), SMTP
-  `mail/`, dashboard emails `dashboard-emails.ts` (schedules of kind `dashboard_email` on
-  `schedule.page_id`, figures per recipient through `widgetData`; its number, group and rule
-  wording mirrors the dashboard's client hooks, so a change there goes in both; template
-  `dashboardEmail` in `mail/templates.ts`), inbox `notifications.ts`, push `push.ts`, files `files.ts` + `storage/` (local, S3,
-  workspace drives), import `import/` (readers in `src/lib/import/` take untrusted files of up to
-  100 MB on the one process: no regex that retries a quantified run against what follows, as
-  `\s+X$` or adjacent `\s*`; scan by hand (`link-scan.ts`) and add a `fast()` test from
-  `linear-fixtures.ts`; an import checks its place first, `server/import/place.ts`; TextBundles: `lib/import/textbundle.ts` turns each into a Markdown file of the upload, as `lib/import/logseq.ts` does a Logseq graph's pages (then read as a vault) and `lib/import/joplin.ts` a Joplin `.jex` (a tar, unpacked by `archive.ts` through `lib/import/tar.ts`);
-  OneNote and other `.mht` files: `lib/import/mhtml.ts` reads the MIME parts, `mhtml-convert.ts` the HTML; a web page: `web-clip.ts`, fetched through `connections/fetch.ts` with `{ web: true }`, read by
-  `web-clip-extract.ts`, recipes by `src/lib/recipe.ts`), export `export.ts`, server-made PDFs `pdf.ts` (reads a page like `print.ts`; `export-pdf.ts` zips one per page for the workspace export)
-  and `pdf-document.ts` (pure pdfmake layout; pdfmake must stay in `serverExternalPackages` in
-  `next.config.ts`, bundled it loses its font files, and its fonts in the standalone build's
-  `outputFileTracingIncludes`; CJK text goes to the system's Noto Sans CJK, found in `pdf.ts` and
-  installed by the Dockerfile, through `withCjkFont`), Word files `docx-export.ts` (reads the page through
-  `pdf.ts` `pageDocument`, the PDF's input) and `docx-document.ts` (pure layout with the `docx` library), PDF letterheads `letterheads.ts` (pure part in `src/lib/letterheads.ts`;
-  the logo is document content kept in `pdf_letterhead`, not page decoration; a letterhead's
-  `theme` is JSON checked by `lib/pdf-themes.ts`, drawn by `pdf-theme-layout.ts`, described for
-  models by `pdf-theme-docs.ts`, changed by the AI in `pdf-theme-ai.ts`), backup `backup/`, SSO `sso.ts`, SCIM
-  `scim.ts`, sealed secrets `secret-box.ts`, the admin page's "a newer release is out"
-  `update-check.ts` (GitHub's latest release twice a day, kept on `globalThis`, `UPDATE_CHECK`).
-- **Editor odds and ends.** Media alignment and in-place width: `lib/media-blocks.ts` (file and
-  audio specs shared with the server) and `lib/media-placement.ts` (pure; published pages use it).
-  Shiki ships no grammar for some languages: `lib/code-grammars.ts` holds small ones (patterns as
-  RegExp objects with flags `dgu`; the precompiled engine compiles no strings). Downloads of files
-  on other sites go through `app/api/files/external` (connections' address checks only). Comment
-  mentions and previews: `lib/comment-refs.ts`, resolved per reader by `server/comment-refs.ts`.
-  A stored comment keeps people as `@name` text but days as date mentions (`lib/comments.ts`
-  `CommentDate`); a renderer of comment bodies handles text, links and those. ↑ in an empty reply
-  (`page/comment-mentions.tsx`) calls the handler of BlockNote's "Edit" item, found among a
-  comment's actions by its key `edit-comment`: check it after a BlockNote upgrade.
-  Tabs: `lib/tabs.ts` (nodes, Markdown markers, `groupTabs` after `groupColumns`) and
-  `components/page/tabs.tsx` (the strip, a portal drawn by `TabStrips`, mounted in every
-  BlockNoteView showing page blocks); which tab shows is never stored. BlockNote gives ids only to
-  `blockContainer`, `columnList` and `column`: another container node carries its own `id`
-  attribute and needs `tabIds`' kind of plugin, or it gets a new id on every read. A column holds
-  only blocks, so a node in group `blockGroupChild` (a tab list) can't go in one. Hidden tabs are
-  `display: none`, and the browser's own deletion skips them and joins across, deleting them:
-  `lib/tab-guard.ts` refuses any local edit that takes a tab out of a list that stays, so a new
-  change that does (the strip's move and delete) sets `TAB_EDIT`. Backspace and Delete beside a
-  tab list are `TabKeys`, in `collab-editor.tsx`'s extensions: a new editable editor of page
-  blocks adds it too.
-  Cmd/Ctrl+Alt+T: `components/toggle-all.ts` (views with groups join through `useToggleAllGroups`).
-  Dictation at the caret: `components/page/dictation.tsx` (phases in `lib/dictation.ts`; recording,
-  the transcribe request and one-dictation-at-a-time shared with the chat in `voice/dictation.ts`).
-  A place kept across async work is a Yjs relative position (`ai-assist.tsx` does the same): others'
-  edits reach ProseMirror as whole-document replacements, so a ProseMirror mapping doesn't follow them.
-  Read aloud (`components/page/read-aloud.tsx`) reads the editor's DOM blocks with `speechSynthesis`.
-  Nested numbered lists count 1, a, i by depth (`lib/list-markers.ts`): the editor adds
-  `data-marker` beside BlockNote's `data-index` (`components/page/list-markers.ts`), published pages
-  style nested `<ol>`, `pdf-document.ts` passes the depth down.
-  Quotes have a `size` prop (`lib/quote-block.ts`, in both schemas); a large one is written with
-  `<!-- leafdesk:large-quote -->` before it, like a callout's `no-print` marker; new quotes take the
-  size last picked (`components/page/quote-size.ts`, an `appendTransaction` plugin reusing
-  `changedRanges` from `toggle-headings.ts`).
-  What tables offer (merging, cell colors, headers) is `TABLE_SETTINGS` in `embed-blocks.tsx`, for
-  every editor that shows tables. A prop added to one of BlockNote's own blocks (a quote's size, a
-  code block's caption) goes in one config in `lib/` (`quote-block.ts`, `code-block.ts`) that the
-  editor's spec and `server/blocknote.ts` both use: the side that doesn't know a prop drops it.
-  BlockNote's own Backspace runs before a plugin's `handleKeyDown`:
-  an extension that must see Backspace first takes it in `keyboardShortcuts` (`smart-quotes.ts`).
-- **Icons.** A stored icon is an emoji or `icon:<name>[:<color>]` (`src/lib/icon-value.ts`, tiny and
-  safe anywhere; checked by `lib/icon.ts` `parseIcon` against `lib/builtin-icon-names.ts`). Show one
-  with `IconGlyph` (`components/builtin-icon.tsx`), never as raw text; text output strips it with
-  `iconText`. Drawings (`lib/builtin-icons-data.ts`, from `scripts/builtin-icons.ts`) load lazily;
-  server SVG for favicons and PDF is `lib/builtin-icon-svg.ts`. Emoji data and names per locale are
-  static files in `public/emoji/` written by `scripts/emoji-data.ts`, fetched by the picker and the
-  editor's ":" menu, never imported.
-- **Quizzes** (`server/quizzes.ts`, pure part `lib/quizzes.ts`, tables in `db/schema/quizzes.ts`):
-  the block (`lib/quiz-block.ts`, Markdown line `<!-- leafdesk:quiz <id> -->`) holds only the
-  quiz's id; every read and write checks the quiz row's own `page_id`, never the page showing the
-  block (one on another page is `foreign` and offers a copy). Right answers and explanations leave
-  the server only through `quizView` (editors at `QUIZ_EDIT_LEVEL`, or someone `quizDone`); published
-  bodies, print, PDF and Word drop the block and Markdown exports name it (`export.ts` `nameQuizzes`).
-  A duplicated page gets its own quizzes in `duplicate.ts` through `copyQuizzesForCopies`, which
-  rewrites the copies' ids in their documents and Markdown.
-- **Agent blocks** (`lib/agent-block.ts`: config, Markdown line, the place; `components/page/agent-block.tsx`,
-  the card `components/agent-chat/agent-card.tsx`, a `lazyPart`): a box to ask an agent in a page, on
-  the agent chat's own machinery. The block holds only the agent; its conversations are the person's
-  with that agent under chat id `pageAgent:<pageId>` (`pageAgentPlace`), so every block of the agent on a
-  page and the full block chat *Open chat* swaps in (`AgentChat variant="block"`) share one. `chat.ts`
-  `pageHoldsChat` takes that place only from a page that holds the line `agentBlockLine` (not the
-  agent-chat line), `searchAgentChats` names that page, and `run.ts` `eventText` tells the run the
-  page's id (`pageAgentNote`). Published pages and print take it as the `agentAsk` segment, exports
-  name the agent (`export.ts` `nameAgentChats`), a copy into another workspace drops it.
-  `scripts/agent-block-e2e.ts` runs without a model.
-- **HTML blocks** (`lib/html-block.ts`: config, marker + fence Markdown, limits; `lib/html-frame.ts`:
-  the frame's CSP and shell document; `components/page/html-block.tsx`, `html-frame.tsx`,
-  `html-source-dialog.tsx` (lazy); `server/html-block-ai.ts`): all in props, searched by title only.
-  The app runs in an iframe whose `src` is `/api/html-block/frame`, a static document with its own
-  CSP (`sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline' …`) that the page
-  sends the source to by `postMessage`; the shell runs it in a sandboxed `srcdoc` frame of its own,
-  because a frame's navigations are checked against its holder's `frame-src` (the app's allows
-  `https:`, so a block in the outer frame could navigate out with what was typed; the shell's is
-  `'none'`). It is an API route because
-  the proxy's nonce CSP would be added to any page route's and, applying together, block the inline
-  scripts; a `srcdoc` or blob frame inherits the nonce CSP too. The iframe never gets
-  `allow-same-origin`, and the page trusts only messages from that frame's window (heights are
-  clamped). A site's own domain lets the path through (`routeOnSiteHost`). Published pages and print
-  take it as the `htmlApp` segment (print draws a note instead of the frame).
-- **Reports about published pages** (`server/page-reports.ts`, table `page_report`): the form is
-  its own route, `s/[token]/report`, on the app's address like `duplicate` (a site's domain
-  redirects there, `routeOnSiteHost`); `servedPublication` decides whether the page is served.
-  Owners get the `page_reported` inbox kind (an OWNER_KIND) and the list in Settings → Security.
-- **Dates typed in words.** `src/lib/date-words.ts` holds each language's date words and reads
-  dates in tokens (quick add, `lib/quick-add.ts`, finds them inside a row's title);
-  `lib/date-phrase.ts` `parseDatePhrase` reads a whole phrase (times, durations, `+2w` from the
-  day shown) for `@`, the date property editor, date mentions and date filters. A new place where
-  a date is typed uses `components/date-phrase-input.tsx`, which loads the grammar on the first keystroke.
-- **Published HTML carries a custom block's props.** BlockNote writes every prop not at its default
-  as a `data-*` attribute, shown or not: `published-body.ts` `sanitizeValue` keeps what a block
-  shows (a meeting's title, names and takeaways, never its transcript), so a new block with private
-  props gets its case there.
-- **Published links can expire** (`page_publication.expires_at`): every query that serves or
-  lists a publication to visitors adds `livePublication()` (`src/server/publication-live.ts`, its own
-  module so `mentions.ts` can use it without an import cycle); there is no job that unpublishes.
-  `getPublishedPage`, `anyPagePublished` (files), `site.ts` and `mentions.ts` do; a new public read
-  must too. Page audit events get `details.audience` in `recordAudit` (`server/page-audience.ts`).
-- **Workspace sites** (`site.ts`, routes `src/app/s/`): a site on its own domain is routed by
-  `server.ts` through `site-hosts.ts`, which sets the trusted `x-leafdesk-site-host` /
-  `x-leafdesk-site-analytics` headers (dropped from every client request) that `proxy.ts` rewrites
-  and widens the CSP by. The analytics header is only ever set on the site's own domain: never
-  load a third-party script on the app's address, where session cookies live. Only what `routeOnSiteHost` (`src/lib/site.ts`) lets through is served on
-  such a host; a path a published page needs there (a new file route) goes into it, and a path
-  left out of the proxy's matcher is not rewritten to the site there.
+Frontend
+- No user-facing string in code: add the key to `src/i18n/messages/en/<ns>.json` and every other locale. Add the texts
+  before the code that reads them: a missing key makes `tsc` run out of memory ("Map maximum size exceeded") instead of
+  failing with an error. Code that runs outside a request uses `createTranslator` with `loadMessages`.
+- `docs/design.md` is the interface's rules; use the tokens in `src/app/globals.css`. Server components may render
+  `src/components/ui.tsx` components but must not call its `cn()`.
+- Per-row and per-card components do not call `useRouter`, `useSearchParams` or `usePathname` (in Next 16 they re-render
+  on every URL change); the router is read once in `database-page.tsx` and handed down.
+- Next runs a tab's server actions one at a time: reads a component fires on its own go through `read()`
+  (`components/read.ts`, listed in `READS`); an e2e script calling an action no client calls any more fails with "No id
+  for": call `/api/read/<name>` (`callRead`). A dialog, menu or panel whose code loads on first open is a `lazyPart`, not
+  `next/dynamic` with `ssr: false`.
+- Anything in `src/app/w/[workspaceId]/layout.tsx`'s static imports is in every workspace route's first load: load
+  editors, views and dialogs there lazily. Put new helpers in a module of their own instead of small shared ones reached
+  from there (they get copied into several chunks).
+- Avatar initials are upper-cased by the page's locale (`lib/presence.ts` `initialOf`); a bare `toLocaleUpperCase()` fails
+  hydration for Turkish.
+- Something fixed to the window's top edge starts at `top-(--app-top)`; something fixed to the bottom clears a phone's
+  home indicator (`bottom-safe-4`, `pb-(--safe-bottom)`).
+- A place kept across async work in the editor is a Yjs relative position (others' edits arrive as whole-document
+  replacements, so ProseMirror mapping does not follow them). A new editable editor of page blocks adds `TabKeys`.
+- A new setting gets an entry in `src/lib/settings-search.ts`.
 
-**Running as a person.** Every operation carries a real user id and access is worked out in SQL
-when it runs, never carried over from earlier. On top of that, AsyncLocalStorage overlays:
-`runAsConnectedApp` (MCP, REST, Telegram: the workspace's connected-apps setting applies instead
-of sign-in policies), `runActingFor` (an agent acting for a member gets the lower of both
-accesses), `asAutomation`. Background work runs as a stored person and is checked again when it
-runs: automations as whoever last saved them, schedules as whoever last set them, agents held to
-the person in the run's source.
+## Migrations
 
-**Background jobs.** Two patterns: `startSweep(everyMs, work)` (`src/server/sweep.ts`, one run at a
-time) and DB-backed queues that claim rows with `for update skip locked` (agents, automations,
-schedules). State shared between Next's bundle and `server.ts` lives on `globalThis.__leafdesk*`,
-because they are separate module graphs.
+- Change `src/db/schema/*`, then `pnpm db:generate`. Hand-written SQL goes after the generated statements behind
+  `--> statement-breakpoint`, or in `drizzle-kit generate --custom --name <name>`. The server never migrates on start:
+  run `pnpm db:migrate`.
+- Never edit a migration's SQL once it has shipped, not even a trailing newline: databases record its hash and
+  `scripts/upgrade-test.sh` fails.
+- Renumbering after a parallel branch took the number: rename the file, its journal tag and the snapshot `id`/`prevId`
+  chain, and keep `when` in `_journal.json` increasing (`max(now, previous + 1)`); Drizzle silently skips a migration whose
+  `when` is older than the last applied one, on existing databases only.
+- `src/db/schema/auth.ts` is generated by `pnpm auth:schema`; do not edit it by hand.
+- Every new table goes into `BACKED_UP` or `LEFT_OUT` in `src/server/backup/tables.ts` (a test fails otherwise).
+- A new server env var goes into `src/lib/env.ts` (AI settings: `src/server/ai/config.ts`), `.env.example` and the
+  `app.environment` list in `docker-compose.yml`; desktop local mode passes only the variables in
+  `desktop/src/local-server.ts`. A new runtime CLI script is added to the `COPY scripts/…` line in `Dockerfile`.
 
-## Rules the tests enforce
+## Budgets and the tests that guard layout
 
-- `src/server/access.test.ts`: only access, workspaces, permissions, guests, join-requests,
-  teamspaces, scim, groups and `backup/tables.ts` may mention `workspace_member` /
-  `workspaceMember`, even in a comment; only teamspaces and `backup/tables.ts` may mention
-  `teamspace_member`. A per-person-per-workspace preference gets its read/write function in
-  `workspaces.ts` (like `getSidebarLayout`) and others call that.
-- `src/server/backup/tables.test.ts`: every new table goes into `BACKED_UP` or `LEFT_OUT` in
-  `src/server/backup/tables.ts`.
-- `src/i18n/messages.test.ts`: every locale has every English key with the same placeholders
-  (`pnpm i18n:check`); a `"use client"` file may not use `settings.audit` texts (they are not sent
-  to the browser).
-- `src/lib/search-words.test.ts`: `CJK_RANGES` matches the latest migration that defines
-  `cjk_bigrams`. `src/lib/offline.test.ts`: `public/sw.js` follows `src/lib/offline.ts`.
-  `src/lib/connection-catalog.test.ts`: `public/connections/*.png` matches the catalog.
-  `src/lib/app-logos.test.ts`: `public/apps/*.png` (known AI apps' logos, served outside the proxy) matches `APP_LOGOS`.
-  `src/lib/contrast.test.ts`: colors in `globals.css` keep their contrast.
-- `src/lib/settings-search.test.ts`: every entry of the settings search (`src/lib/settings-search.ts`)
-  names English texts that exist and a group or row marked `anchor="<id>"`, and every settings tab
-  has one. A new setting gets an entry there, with the condition the page shows it under.
-- `src/server/mcp/tools-context.test.ts`: the core MCP tool list most clients send their model
-  stays under 30 tools and 48 KB, every tool (listed or found) under 12 KB, and every tool outside
-  the core has a category. Raise a number only on purpose, in the same commit; first move what a
-  model needs only now and then into a docs topic.
-- `scripts/bundle-budget.ts` (CI, after `pnpm build`): gzipped client JS budgets for the largest
-  route's first load, all routes' first-load chunks together and the largest on-demand chunk. Lazy
-  code has no total. Anything in `src/app/w/[workspaceId]/layout.tsx`'s static imports (sidebar,
-  row panel, AI chat) is in every workspace route's first load: load editors, views and occasional
-  dialogs there with `lazy`/`dynamic`. Small shared modules reached from there (`lib/mentions.ts`
-  through `block-focus.ts`) are copied into several route chunks, so every byte added to them counts
-  about four times: put new helpers in a module of their own (`lib/link-mentions.ts`). Raise a
-  budget only on purpose, in the same commit.
-
-## Conventions
-
-- **Texts.** No user-facing string in code. Add the key to `src/i18n/messages/en/<ns>.json` and to
-  every other locale (CONTRIBUTING *When English changes*); a new namespace file also needs a line
-  in `src/i18n/messages/en.ts`. ICU MessageFormat; keys are type-checked. Client components use
-  `useTranslations`, server code `getTranslations` from `next-intl/server`; code that also runs
-  outside a request (agents' runs, background jobs) uses `createTranslator` with `loadMessages`
-  (`web-clip.ts`), since `getTranslations` throws there. A namespace or key missing from
-  `en/*.json` doesn't fail typecheck with an error: tsc runs out of memory ("Map maximum size
-  exceeded"), so add the texts before the code that reads them.
-- **Schema and migrations.** Change `src/db/schema/*`, then `pnpm db:generate`. Hand-written SQL
-  (functions, triggers) goes after the generated statements behind `--> statement-breakpoint`, or
-  in `drizzle-kit generate --custom --name <name>`. The server never migrates on start: run
-  `pnpm db:migrate` (Docker runs it before the server). Never edit a migration's SQL once it has
-  shipped, not even a trailing newline: databases record its hash, and the upgrade test
-  (`scripts/upgrade-test.sh`) fails when the file no longer matches.
-- **Renumbering a migration** after a parallel branch took the number: rename the file, its journal
-  tag and the snapshot `id`/`prevId` chain, and keep `when` in `_journal.json` increasing
-  (`max(now, previous + 1)`). Drizzle skips a migration whose `when` is older than the last applied
-  one, silently, on existing databases only.
-- **Drizzle `sql` in select fields.** A column put into a `sql` template inside `select({…})`
-  renders without its table (`"channel_id"`), so in a correlated subquery it resolves to the
-  subquery's own table. Write the outer columns qualified by hand (`"channel_member"."channel_id"`);
-  `where` clauses qualify them themselves.
-- **`updated_at`.** Tables with `$onUpdate` (`grep -rn 'onUpdate' src/db/schema`) get a new
-  `updated_at` on every Drizzle `update()`. To leave a row exactly as it was (restores, repairs),
-  write raw SQL with `tx.execute(sql\`…\`)`.
-- **Design.** `docs/design.md` is the interface's rules: text roles, spacing, surfaces, one kind of
-  tab, and when something is a dialog or a page of its own (with sections down its side, like an
-  agent's settings, `components/settings/agent-editor.tsx`).
-- **Styling.** Use the tokens in `src/app/globals.css` (`bg-bg`, `text-fg-muted`, `border-border`,
-  `bg-accent` …; a primary action is `bg-primary text-primary-fg`, accent is for state and links)
-  and the `dark:`, `rtl:` and `high-contrast:` variants. `src/components/ui.tsx` is a client module: server components may render its components but must not call `cn()` from it
-  (they keep a local `cn`). Something fixed to the window's top edge (a side panel, a full-window
-  view) starts at `top-(--app-top)`: on macOS the desktop app lays its tab strip over the page
-  beside the sidebar, where `components/desktop-tab-strip.tsx` tells it (`desktop/src/windows.ts`).
-  The workspace sidebar is a rail (`sidebar/sidebar-rail.tsx`, `[data-sidebar-rail]`) that always
-  stays on the window's frame (`bg-frame`) and a panel (`[data-sidebar-panel]`) that collapsing
-  hides (a workspace's settings hide it: their list, `settings-nav.tsx` `besideRail`, is the panel in `<main>`'s card); on wide windows the panel and `<main>` make one card over the frame (the panel's edges in
-  `sidebar.tsx`, `<main>`'s in globals.css, keyed on `[data-sidebar-open]`); a phone's drawer is the same rail and
-  card, only with larger rows to tap. The workspace's menu is at the panel's foot; the workspace
-  strip (`[data-sidebar-strip]`) shows only, icon only, on the rail's top while the panel is hidden. macOS's window
-  buttons take the frame above the rail and the panel (the `<aside>`'s top padding in globals.css);
-  the desktop app's tab strip runs from the window's edge over that frame, panel shown or not
-  (`desktop-tab-strip.tsx` reports no room beside a rail, except in full screen with the panel
-  shown), so the workspace strip starts below it.
-  The desktop tab strip's colors are `desktop/pages/tabs.css`, kept to the frame's by hand.
-  Two tabs side by side (split view, `windows.ts` `split`, halves by `tabs.ts` `splitPage`) have the
-  strip above them, never over them: their pages drop `data-tab-strip` (`leafdesk:split`, preload.cts).
-  g then a letter opens a rail place (`lib/shortcuts.ts` `RAIL_GO_KEYS`, `railGoPlace`): g is taken
-  as it bubbles, the letter in the capture phase, so a page's own single keys never see it; the
-  Mail tab's folder letters (its `mailGo*` shortcuts) stay its own there.
-  Avatar initials are upper-cased by the page's locale (`lib/presence.ts` `initialOf`): a bare
-  `toLocaleUpperCase()` differs between the server and a Turkish browser ("iOS" → "I" / "İ") and
-  fails hydration.
-  Something sticky in the workspace's scrolling `<main>` holds at `top-0`: `<main>` starts below the strip already.
-  Something fixed to the window's bottom clears a phone's home indicator (`viewport-fit=cover`):
-  `bottom-safe-4` instead of `bottom-4` for what floats, `pb-(--safe-bottom)` on a full-height panel.
-  Something `sticky bottom-0` in `<main>` stops above `<main>`'s `pb-(--safe-bottom)`: paint that strip
-  under it (`after:top-full after:h-(--safe-bottom) after:bg-bg`).
-  iOS 26 blurs the top ~40pt of an installed app unless a fixed, full-width box over 10px tall
-  sits at the top edge; the root layout's invisible `data-status-band` is that box (globals.css).
-  An absolutely placed element (an `sr-only` label too) inside a sideways-scrolling box needs a
-  positioned ancestor inside that box, or it escapes the scrolling and widens the page on a phone.
-  Something fixed to the window's end edge sits at `inset-e-(--chat-width)` (globals.css), so it stays
-  beside the AI chat panel, which `<main>` makes room for; panels beside a page that can't share
-  that room (comments, graph, the chat) close each other through `lib/side-panels.ts`.
-  A dialog is `Dialog` built from `DialogHeader` (or a `DialogTitle` in the body for a short
-  question), `DialogBody` and `DialogFooter` (Cancel `secondary`, the action last); a panel over its
-  own shade takes `dialogShadow`. Fields in a dialog, or on a page marked `data-filled-fields` (an
-  agent's settings), drawn like `Input` (`border-border bg-bg`) are filled in gray by an unlayered
-  rule in globals.css (`:is([data-dialog], [data-filled-fields]) :is(input, select, textarea)`),
-  not by their classes, which every first load carries; a field that must stay outlined there takes
-  other classes.
-  A backdrop shading the whole window under a dialog carries `data-window-shade`: that component
-  tells the desktop app its color, and the tab strip, which the page can't draw over, takes it too.
-  Boxes beside a chat's column on a wide page (the agent's page, the AI chat) are
-  `components/side-box.tsx` (layout classes `lib/side-layout.ts`): a container query on the page
-  shows them, never the window's width; the person hides them with `components/side-boxes-toggle.tsx`
-  (kept in the browser, one choice for both pages); the AI chat lays them over its list, so its scrollbar stays at
-  the edge. The lines to a chat's questions and the button back to its latest are
-  `components/chat-navigation.tsx`, loaded lazily: `ChatThread` is in every workspace page's first load.
-  A menu or card that must leave a scrolling box is placed by `components/use-placement.ts`
-  (`placePanel` in `lib/placement.ts`: below or flipped above, start or end edge, inside the
-  window): through `Floating` (`database/floating.tsx`, a portal), `Popover`'s `at` (a point or an
-  element), or the hook itself; don't measure and place one by hand. `Popover`'s `at` is fixed to
-  the window: an ancestor with a transform (`-translate-y-1/2`) becomes its containing block and the
-  scrolling list cuts the menu off.
-- **Rendering cost.** Per-row and per-card components don't call `useRouter`, `useSearchParams` or
-  `usePathname`: in Next 16 they re-render on every URL change, `?row=` included. The router is
-  read once in `database-page.tsx` and handed down; a card asks `useIsOpenRow`
-  (`components/database/row-panel-context.ts`). Views are memoized; keep their props stable
-  (`src/lib/keep-unchanged.ts` keeps unchanged row objects across refetches).
-- **Waiting.** Next runs a tab's server actions one at a time, each after the one before: a read a
-  component fires on its own (as it opens, on a timer, as a box fills) goes through `read()`
-  (`components/read.ts`, served by `app/api/read`, listed in `READS` there), so it neither waits
-  nor holds up what the person clicked; writes stay server actions. An action no client calls
-  directly any more has no action id in the build, so an e2e script calling it by id (`actionId`)
-  fails with "No id for": call it at `/api/read/<name>` (`callRead`). A dialog, menu or panel whose
-  code loads when it first opens is a `lazyPart` (`components/lazy-part.tsx`), not `next/dynamic`
-  with `ssr: false` or `lazy()` in a Suspense: React holds back what a boundary reveals until
-  300 ms after the last fallback shown anywhere.
-- **Page decoration** (the page background and cover, and anything like them added later) never loads a
-  URL or image a person supplies: only colors, patterns and cover gradients written in the stylesheet
-  (`src/lib/page-background.ts`). File and image blocks are content, not decoration.
-- **Better Auth hooks** (`src/lib/auth-options.ts`): a `before` hook's returned `body` is merged
-  into the request body, so leaving a key out doesn't remove it; `delete` it from `ctx.body`.
-- **New server env var:** add it to `src/lib/env.ts` (AI model settings and limits, `AI_*`:
-  `src/server/ai/config.ts` `readAiConfig`), `.env.example` and the `app.environment` list in
-  `docker-compose.yml`. Desktop local mode passes only the variables in
-  `desktop/src/local-server.ts`. A new runtime CLI script must be added to the `COPY scripts/…`
-  line in `Dockerfile`.
-- **Tests.** Unit tests are `foo.test.ts` next to `foo.ts` (Vitest, node environment, no database:
-  they mock `@/db`). E2E scripts run against a real database: copy the shape of
-  `scripts/api-e2e.ts` (`export {}`, `process.loadEnvFile()`, then dynamic `await import("@/…")`,
-  a stub or real `registerCollab`, unique ids from `Date.now()`, cleanup at the end).
-- **CHANGELOG.** Every user-visible change gets an entry under `## Unreleased` (`### Added` /
-  `### Changed` / `### Fixed`), a bold lead sentence, migration numbers and new env vars named.
+`access.test.ts` fails if any file outside the allowed modules mentions `workspace_member`/`workspaceMember`, even in a
+comment: a per-person-per-workspace preference gets its read/write function in `workspaces.ts` and others call it.
+`tools-context.test.ts` and `scripts/bundle-budget.ts` hold the MCP tool-list and client-JS budgets: raise a number only
+on purpose, in the same commit, and first move what is needed only now and then into a docs topic or a lazy chunk.
 
 ## Running and checking
 
-Setup and scripts: `docs/development.md` *Development*. Before calling a change done, run what CI runs:
+CI (`.github/workflows/ci.yml`) runs typecheck, lint (`--max-warnings 0`), the translation check, the full test suite,
+`next build`, the bundle budget and the e2e scripts. Locally, run only what your change touches: `pnpm typecheck`, `pnpm
+eslint <changed files>`, `pnpm vitest run <test files>`, and the `scripts/<area>-e2e.ts` of the area you changed (`pnpm tsx
+scripts/<name>-e2e.ts`). Each e2e script's header says whether it needs a running server or must run with none on the same
+database (a server's workers would take the queued work).
 
-```bash
-pnpm typecheck && pnpm lint && pnpm test && pnpm build && pnpm tsx scripts/bundle-budget.ts
-```
+- On macOS `HOSTNAME=localhost` binds only `::1` while the server fetches its own JWKS from `127.0.0.1`: MCP then answers
+  401 "no token payload". Leave `HOSTNAME` unset or use `127.0.0.1`.
+- No Prettier config exists; format by hand in the surrounding style (about 160 columns).
+- Every user-visible change gets an entry under `## Unreleased` in CHANGELOG.md (`### Added`/`Changed`/`Fixed`), with a
+  bold lead sentence, migration numbers and new env vars named.
 
-plus the `scripts/*-e2e.ts` of the area you touched (`pnpm tsx scripts/<name>-e2e.ts`).
-`pnpm lint` fails on warnings. `pnpm test` includes the translation check.
+## Releases
 
-- **Needs a running server** (`pnpm start` or `pnpm dev`): health, mcp, auth (and Mailpit), api,
-  columns, export, print, site, scim, security, security-switches, ip-allowlist, external-agents, two-factor, account, admin (signs
-  everyone out), sso (with a mock identity provider; see its header), scale.
-- **Needs no server on the same database**, because a server's workers would take the queued work:
-  agents, agent-api, agent-approvers, agent-chat, agent-copy, agent-handoff, agent-memory, agent-mention, desktop-files,
-  agent-schedule, agent-sharing, agent-guardrails, agent-skills, agent-channel, automation, button, row-buttons, timed-automation, schedule, concurrent-writes,
-  row-activity, row-follow, row-mail, ai-reminders, work-blocks, sign-in-alerts, booking, web-links, discussions, page-approvals, message-polls, follow-ups (starts its own GreenMail container
-  unless given ports), page-watch, page-webhooks, quizzes, verify, wins-log, jira-sync, github-pulls-sync, sheets-sync, json-sync, sprints, agent-quality,
-  agent-volume, agent-pipeline, required-values. `connector-e2e` starts its own `next dev` against
-  `<database>_peer`, which must exist; no other dev server may run in the same checkout.
-- Each script's header says what it needs. `.github/workflows/ci.yml` shows the env each step gets;
-  not every e2e script is in CI.
-- On macOS, `HOSTNAME=localhost` binds only `::1`, while the server fetches its own JWKS from
-  `127.0.0.1` (`internalUrl()` in `src/lib/env.ts`): MCP then answers 401 "no token payload". Leave
-  `HOSTNAME` unset or use `127.0.0.1`.
-- `desktop/` is its own pnpm project with its own lockfile: `cd desktop && pnpm install`. Its two
-  global shortcuts (`desktop/src/global-shortcut.ts`) open `/ai` in a tab and `/quick-task` (the New
-  task form alone) in a small window of its own that hands any other address to a tab. A tab leaves the server
-  only on a sign-in trip started from one of its sign-in pages (`desktop/src/navigation.ts`); local
-  mode signs in only after the server's `{ ready: port }` over IPC; desktop texts go in every
-  locale of `desktop/src/strings.ts`.
-
-**Releases.** The version is in `package.json`, `site/index.html`, `extension/manifest.json` and example strings in
-`.env.example`, `README.md`, `.github/workflows/{docker,desktop}.yml` and the Dokploy template
-(`deploy/dokploy/leafdesk/`, image tag and `meta.json`; its copy in `Dokploy/templates` takes a
-PR of its own after the image is out); find them with
-`git grep -n '<old version>' -- ':!CHANGELOG.md' ':!pnpm-lock.yaml' ':!drizzle'`. A release heading
-`## X.Y.Z — date` starts with `### Upgrading from <previous>` (migration range, compose changes,
-new settings). Publishing a GitHub release builds the Docker image and the desktop installers.
-
-## Keeping this file current
-
-Every line here is read at the start of every session, so it has to earn its place.
-
-- When work turns up something about the layout, a rule or a trap that the code doesn't make
-  obvious, update this file in the same commit.
-- Replace or correct lines; don't append a history. What changed and when belongs in git and the
-  CHANGELOG.
-- If a fact moves into the README or `docs/`, cut it here to a pointer.
-- Paths here must exist: when you move or rename a file named here, fix the line.
+The version lives in `package.json`, `site/index.html`, `extension/manifest.json`, example strings in `.env.example`,
+`README.md`, `.github/workflows/{docker,desktop}.yml` and the Dokploy template (`deploy/dokploy/leafdesk/`); find them with
+`git grep -n '<old version>' -- ':!CHANGELOG.md' ':!pnpm-lock.yaml' ':!drizzle'`. A release heading `## X.Y.Z — date` starts
+with `### Upgrading from <previous>`. Publishing a GitHub release builds the Docker image and the desktop installers.
 
 ## Don't name the products we take ideas from
 
-Commit messages, pull request descriptions, code comments and changelog entries describe what
-Leafdesk does on its own terms. They never mention Notion or any other product a feature was
-modelled on or compared with ("like Notion", "Notion-style", "matches Notion's colors").
-
-Naming another product is fine only where Leafdesk actually works with it: the Notion importer,
-connectors and integrations, and the trademark notice in the README and on the website.
+Commit messages, pull request descriptions, code comments and changelog entries describe what Leafdesk does on its own
+terms; they never mention Notion or another product a feature was modelled on or compared with. Naming a product is fine
+only where Leafdesk works with it (the Notion importer, connectors, the trademark notice).
