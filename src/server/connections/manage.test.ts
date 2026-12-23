@@ -195,7 +195,7 @@ describe("the channel KolayBi's API wants beside its key", () => {
   it("is needed there", async () => {
     const api = { name: "KolayBi API", url: KOLAYBI, authType: "token" as const, token: "key-1" };
     expect(await codeOf(createConnection("owner", "ws", api))).toBe("invalidChannel");
-    expect(await codeOf(createConnection("owner", "ws", { ...api, channel: "two words" }))).toBe("invalidChannel");
+    expect(await codeOf(createConnection("owner", "ws", { ...api, channel: "iki\nsatır" }))).toBe("invalidChannel");
   });
 
   it("stays when only the key changes, and isn't taken to another address", async () => {

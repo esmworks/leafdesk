@@ -10,7 +10,7 @@
  */
 import { createHash } from "node:crypto";
 import type { CallToolResult } from "@modelcontextprotocol/client";
-import { CONNECTION_CALL_TIMEOUT_MS, type ConnectionTool } from "@/lib/connections";
+import { CONNECTION_CALL_TIMEOUT_MS, MAX_TOOL_RESULT_CHARS, type ConnectionTool } from "@/lib/connections";
 import { capResponse, connectionFetch, ConnectionFetchError } from "./fetch";
 import table from "./kolaybi-tools.json";
 
@@ -49,7 +49,9 @@ class AnswerLost extends Error {
 }
 
 /** Rows of a page when a call names no number: unpaged, a list comes whole, which can be years of invoices. */
-const PER_PAGE = 25;
+const PER_PAGE = 10;
+/** An answer's length, within what a model is given of one. */
+const MAX_ANSWER = MAX_TOOL_RESULT_CHARS - 300;
 const MAX_TOKENS = 200;
 
 /** Tokens given so far, by connection, with what each was given for: KolayBi gives the same one until the key is renewed. */
@@ -218,6 +220,17 @@ export async function callKolaybi(signIn: KolaybiSignIn, name: string, args: Rec
   const body = isRecord(answer.body) ? answer.body : {};
   if (!answer.ok || body.success === false) return said(`KolayBi refused: ${refusal(answer)}`, true);
   const { data, meta, message } = body;
+  // A change can be answered with nothing but that it worked, which must not read as nothing done.
+  const head = { ...(tool.method === "GET" ? {} : { status: "done" }), message, meta };
   for (const row of tool.drop ? (Array.isArray(data) ? data : [data]) : []) if (isRecord(row)) for (const field of tool.drop!) delete row[field];
-  return said(JSON.stringify({ data, meta, message }));
+  // A list too long to be read whole ends at a whole row and says so, rather than being cut in the middle of one.
+  if (Array.isArray(data)) {
+    const rows = data.map((row) => (isRecord(row) ? Object.fromEntries(Object.entries(row).filter(([, value]) => value !== null)) : row));
+    for (let n = rows.length; n > 0; n--) {
+      const note = n < rows.length ? { note: `Only the first ${n} of this page's ${rows.length} rows fit. Ask again with per_page ${n} to read them all, page by page.` } : {};
+      const text = JSON.stringify({ ...head, ...note, data: rows.slice(0, n) });
+      if (text.length <= MAX_ANSWER) return said(text);
+    }
+  }
+  return said(JSON.stringify({ ...head, data }));
 }

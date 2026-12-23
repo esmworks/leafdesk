@@ -147,8 +147,8 @@ function checkToken(value: unknown) {
 function tokenSecrets(url: string, token: string, channel: unknown, kept?: string): ConnectionSecrets {
   if (!catalogEntryFor(url)?.api) return { token };
   const value = (typeof channel === "string" && channel.trim()) || kept || "";
-  // It goes in a request header: printable ASCII, no spaces.
-  if (!/^[\x21-\x7e]{1,200}$/.test(value)) throw new ConnectionError("invalidChannel", "Enter the API channel");
+  // It goes in a request header: printable ASCII.
+  if (!/^[\x20-\x7e]{1,200}$/.test(value)) throw new ConnectionError("invalidChannel", "Enter the API channel");
   return { token, channel: value };
 }
 

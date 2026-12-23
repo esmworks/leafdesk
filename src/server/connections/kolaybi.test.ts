@@ -30,6 +30,11 @@ async function fakeFetch(input: string | URL | Request, init: RequestInit = {}):
   if (headers.get("authorization") !== `Bearer token-${given}`) return refused(401, "Yetkisiz erişim.");
   seen.push({ method: init.method ?? "GET", path, body, type: headers.get("content-type") });
   if (lose) throw new TypeError("fetch failed", { cause: Object.assign(new Error("reset"), { code: "ECONNRESET" }) });
+  if (init.method === "DELETE") return json(200, { success: true });
+  if (path.startsWith("invoices?")) {
+    const rows = Array.from({ length: 10 }, (_, i) => ({ document_id: i + 1, description: "x".repeat(1000), due_date: null }));
+    return json(200, { data: rows, meta: { last_page: 3 }, success: true });
+  }
   if (path === "companies") return json(200, { data: [{ name: "ACME", logo: "iVBOR" }], success: true });
   if (path.endsWith("/map")) return refused(400, "Geçersiz istek.", { vault_id: ["Kasa zorunludur."] });
   return json(200, { data: [], meta: { total: 0 }, success: true });
@@ -88,6 +93,20 @@ describe("KolayBi's API as a connection", () => {
     expect(seen.map((s) => s.path)).toEqual(["companies", "online_bank/transactions/66d0/map"]);
   });
 
+  it("ends a long list at a whole row, saying so, with the pages told first", async () => {
+    const text = textOf(await callConnectionTool(row(), "list_invoices", {}));
+    expect(text.length).toBeLessThan(8_000);
+    const { meta, note, data } = JSON.parse(text);
+    expect(meta).toEqual({ last_page: 3 });
+    expect(data).toHaveLength(7);
+    expect(data[0]).not.toHaveProperty("due_date");
+    expect(note).toContain("per_page 7");
+  });
+
+  it("says a change answered with nothing was done", async () => {
+    expect(JSON.parse(textOf(await callConnectionTool(row(), "delete_invoice", { document_id: 18 })))).toEqual({ status: "done" });
+  });
+
   it("says a change whose answer was lost may have been made, and never repeats it", async () => {
     const conn = row();
     await callConnectionTool(conn, "list_online_banks", {});
@@ -103,7 +122,7 @@ describe("the request a call becomes", () => {
   it("fills the address, pages a list and sends fields as KolayBi's examples do", () => {
     expect(kolaybiRequest(tool("list_online_bank_transactions"), { bank_id: "64e7", is_mapped: false, page: 2 })).toEqual({
       method: "GET",
-      path: "online_bank/banks/64e7/transactions?page=2&per_page=25&is_mapped=0",
+      path: "online_bank/banks/64e7/transactions?page=2&per_page=10&is_mapped=0",
     });
     const form = kolaybiRequest(tool("prepare_e_document"), { document_id: 18, vehicle: { trailers: [{ plate_number: "34 A 1" }] } });
     expect(Object.fromEntries(new URLSearchParams(form.body))).toEqual({ document_id: "18", "vehicle[trailers][0][plate_number]": "34 A 1" });
