@@ -22,8 +22,11 @@ import { ALLOWED_PORTS, isBlockedAddress, onHostList } from "../ssrf";
  * WEB_FETCH_ALLOWED_HOSTS, which an administrator sets for exactly that.
  */
 
-/** What a fetch may reach beyond a connection's https servers. */
-export type FetchReach = { web?: boolean; untrusted?: boolean };
+/**
+ * What a fetch may reach beyond a connection's https servers; `stay` follows no redirect, whose
+ * answer comes back as it is.
+ */
+export type FetchReach = { web?: boolean; untrusted?: boolean; stay?: boolean };
 
 export class ConnectionFetchError extends Error {
   constructor(
@@ -120,7 +123,7 @@ export async function connectionFetch(input: string | URL | Request, init: Reque
       ...(request.body ? { duplex: "half" } : {}),
     } as UndiciRequestInit)) as unknown as Response;
     const location = response.headers.get("location");
-    if (response.status < 300 || response.status >= 400 || !location) return response;
+    if (response.status < 300 || response.status >= 400 || !location || reach.stay) return response;
     if (hop >= MAX_REDIRECTS) throw new ConnectionFetchError("blocked", "Too many redirects");
     await response.body?.cancel().catch(() => undefined);
     const next = new URL(location, url);

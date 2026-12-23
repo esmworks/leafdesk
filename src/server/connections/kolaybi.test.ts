@@ -14,6 +14,9 @@ let seen: Seen[] = [];
 /** The tokens given so far; only the last is taken. */
 let given = 0;
 let lose = false;
+/** What a call is answered with instead, once signed in. */
+let instead: (() => Response) | null = null;
+let reach: unknown;
 
 const json = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
 const refused = (status: number, message: string, data: unknown = []) => json(status, { data, message, description: message, success: false });
@@ -30,6 +33,7 @@ async function fakeFetch(input: string | URL | Request, init: RequestInit = {}):
   if (headers.get("authorization") !== `Bearer token-${given}`) return refused(401, "Yetkisiz erişim.");
   seen.push({ method: init.method ?? "GET", path, body, type: headers.get("content-type") });
   if (lose) throw new TypeError("fetch failed", { cause: Object.assign(new Error("reset"), { code: "ECONNRESET" }) });
+  if (instead) return instead();
   if (init.method === "DELETE") return json(200, { success: true });
   if (path.startsWith("invoices?")) {
     const rows = Array.from({ length: 10 }, (_, i) => ({ document_id: i + 1, description: "x".repeat(1000), due_date: null }));
@@ -41,7 +45,10 @@ async function fakeFetch(input: string | URL | Request, init: RequestInit = {}):
 }
 vi.mock("./fetch", async () => ({
   ...(await vi.importActual<typeof import("./fetch")>("./fetch")),
-  connectionFetch: (input: string | URL | Request, init?: RequestInit) => fakeFetch(input, init),
+  connectionFetch: (input: string | URL | Request, init?: RequestInit, given?: unknown) => {
+    reach = given;
+    return fakeFetch(input, init);
+  },
 }));
 
 const { sealJson } = await import("../secret-box");
@@ -60,6 +67,7 @@ beforeEach(() => {
   seen = [];
   given = 0;
   lose = false;
+  instead = null;
 });
 
 describe("KolayBi's API as a connection", () => {
@@ -105,6 +113,26 @@ describe("KolayBi's API as a connection", () => {
 
   it("says a change answered with nothing was done", async () => {
     expect(JSON.parse(textOf(await callConnectionTool(row(), "delete_invoice", { document_id: 18 })))).toEqual({ status: "done" });
+  });
+
+  it("doesn't take a page, a gateway's trouble or a redirect for a change that was made", async () => {
+    const conn = row();
+    const answer = async (name: string, args: object, response: () => Response) => {
+      instead = response;
+      const result = await callConnectionTool(conn, name, args as Record<string, unknown>);
+      expect(result.isError).toBe(true);
+      return textOf(result);
+    };
+    const page = () => new Response("<html>", { status: 200 });
+    expect(await answer("send_e_document", { document_id: 18 }, page)).toContain("may have been done");
+    expect(await answer("list_invoices", {}, page)).toBe("KolayBi gave an answer that can't be read.");
+    const late = await answer("delete_invoice", { document_id: 18 }, () => new Response("<html>", { status: 504 }));
+    expect(late).toContain("may have been done");
+    expect(late).not.toContain("refused");
+    expect(await answer("delete_invoice", { document_id: 18 }, () => new Response(null, { status: 301, headers: { location: "/v2" } }))).toBe("KolayBi refused: KolayBi answered 301");
+    expect(reach).toEqual({ stay: true });
+    instead = page;
+    expect(await codeOf(listConnectionTools(conn))).not.toBeNull();
   });
 
   it("says a change whose answer was lost may have been made, and never repeats it", async () => {

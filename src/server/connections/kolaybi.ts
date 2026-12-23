@@ -124,7 +124,8 @@ export function kolaybiRequest(tool: KolaybiTool, args: Record<string, unknown>)
     : { method: tool.method, path, body: new URLSearchParams(pairs(rest)).toString(), contentType: "application/x-www-form-urlencoded" };
 }
 
-type Answer = { status: number; ok: boolean; body: Json | undefined };
+/** `unread`: something came that is no answer of the API's, as a page of the network's. */
+type Answer = { status: number; ok: boolean; body: Json | undefined; unread?: boolean };
 
 async function send(signIn: KolaybiSignIn, request: ApiRequest, token: string | null, signal: AbortSignal | undefined): Promise<Answer> {
   const timeout = AbortSignal.timeout(CONNECTION_CALL_TIMEOUT_MS);
@@ -134,13 +135,13 @@ async function send(signIn: KolaybiSignIn, request: ApiRequest, token: string | 
   let response: Response;
   let text: string;
   try {
+    // No redirect is followed: it would turn a change into a read that looks done, and take the channel elsewhere.
     response = capResponse(
-      await connectionFetch(`${signIn.url.replace(/\/+$/, "")}/${request.path}`, {
-        method: request.method,
-        headers,
-        body: request.body,
-        signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
-      }),
+      await connectionFetch(
+        `${signIn.url.replace(/\/+$/, "")}/${request.path}`,
+        { method: request.method, headers, body: request.body, signal: signal ? AbortSignal.any([signal, timeout]) : timeout },
+        { stay: true },
+      ),
     );
     text = await response.text();
   } catch (error) {
@@ -153,7 +154,7 @@ async function send(signIn: KolaybiSignIn, request: ApiRequest, token: string | 
   try {
     return { status: response.status, ok: response.ok, body: text ? (JSON.parse(text) as Json) : undefined };
   } catch {
-    return { status: response.status, ok: response.ok, body: undefined };
+    return { status: response.status, ok: response.ok, body: undefined, unread: true };
   }
 }
 
@@ -201,7 +202,7 @@ export async function checkKolaybi(signIn: KolaybiSignIn): Promise<void> {
   await tokenOf(signIn, true, undefined);
   const answer = await ask(signIn, { method: "GET", path: "companies" }, undefined);
   // A key whose user may not read the company still works for what they may.
-  if (!answer.ok && answer.status !== 403) throw new Error(refusal(answer));
+  if (answer.ok ? answer.unread : answer.status !== 403) throw new Error(refusal(answer));
 }
 
 /** Calls one of the API's tools. KolayBi's refusal, or a wrong input, comes back in the result as a tool's own error does. */
@@ -218,6 +219,11 @@ export async function callKolaybi(signIn: KolaybiSignIn, name: string, args: Rec
   }
   const answer = await ask(signIn, request, signal);
   const body = isRecord(answer.body) ? answer.body : {};
+  // An answer that can't be read, or a server's own trouble (a gateway's too), doesn't say whether a change was made.
+  if ((answer.ok && answer.unread) || (answer.status >= 500 && tool.method !== "GET")) {
+    const why = answer.ok ? "KolayBi gave an answer that can't be read." : `KolayBi answered ${answer.status}: ${refusal(answer)}`;
+    return said(tool.method === "GET" ? why : `${why} It may have been done: look at the record before trying again.`, true);
+  }
   if (!answer.ok || body.success === false) return said(`KolayBi refused: ${refusal(answer)}`, true);
   const { data, meta, message } = body;
   // A change can be answered with nothing but that it worked, which must not read as nothing done.

@@ -213,6 +213,14 @@ describe("connectionFetch", () => {
     expect(second.get("cookie")).toBe("sid=1");
   });
 
+  it("gives a redirect back as it is when it may not leave", async () => {
+    process.env.CONNECTOR_ALLOWED_HOSTS = "a.lan, b.lan";
+    undiciFetch.mockResolvedValueOnce(new Response(null, { status: 301, headers: { location: "http://b.lan/mcp" } }));
+    const response = await connectionFetch("http://a.lan/mcp", { method: "DELETE" }, { stay: true });
+    expect(response.status).toBe(301);
+    expect(undiciFetch).toHaveBeenCalledTimes(1);
+  });
+
   it("drops the credentials on a redirect to another origin", async () => {
     const [first, second] = await headersAcross("http://b.lan/mcp");
     expect(first.get("authorization")).toBe("Bearer secret");
