@@ -546,9 +546,12 @@ function AddConnectionForm({
           onName={setName}
           onUrl={(next) => {
             setUrl(next);
-            // A listed service whose events are signed its own way gets that signing once its address is typed.
-            const preset = catalogEntryFor(next.trim())?.eventPreset;
-            if (preset && !catalogEntryFor(url.trim())) setEventPreset(preset);
+            // A listed service typed by its address is set up as when picked from the list: how it signs in (one that
+            // takes only a key refuses a sign-in on its own page) and how it signs its events.
+            const typed = catalogEntryFor(next.trim());
+            if (!typed || typed.id === atEntry?.id) return;
+            setAuthType(typed.authType);
+            if (typed.eventPreset) setEventPreset(typed.eventPreset);
           }}
           onAuthType={setAuthType}
           onToken={setToken}

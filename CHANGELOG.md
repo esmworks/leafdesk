@@ -27,6 +27,13 @@
   traces in the logs now name the built files instead of the sources. CI checks the image's size
   and that it starts and signs someone up.
 
+### Fixed
+
+- **A listed service's address, typed in, brings its sign-in method.** Adding a connection by the
+  address of a service of the list kept *Sign in with the service (OAuth)* even where the service
+  takes a key, so the sign-in ended at the service's error page. The form now changes to what the
+  list says.
+
 ### Removed
 
 - **The agents tab's Now list.** It listed each message sent to an agent as its own line under the
