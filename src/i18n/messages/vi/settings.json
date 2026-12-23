@@ -2662,6 +2662,7 @@
       "tooMany": "Tối đa chỉ có thể có {max}.",
       "notFound": "Nó không còn ở đó nữa.",
       "invalidToken": "Hãy dán token hoặc bí mật.",
+      "invalidChannel": "Nhập cả kênh API.",
       "tokenForNewUrl": "Địa chỉ mới cần token của nó: hãy dán lại.",
       "invalidClient": "Hãy dán ID ứng dụng khách của ứng dụng (và bí mật của nó, nếu có).",
       "clientForNewUrl": "Địa chỉ mới cần ứng dụng của nó: hãy nhập lại ID ứng dụng khách và bí mật.",
@@ -2741,6 +2742,7 @@
       },
       "token": "Token",
       "tokenKeep": "Để trống để giữ token đã lưu",
+      "channel": "Kênh API",
       "eventPreset": "Các sự kiện được ký theo kiểu",
       "presets": {
         "hmac": "Chữ ký Leafdesk (Zapier, Make, n8n, của riêng bạn)",

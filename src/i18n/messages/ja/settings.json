@@ -2662,6 +2662,7 @@
       "tooMany": "最大{max}個までです。",
       "notFound": "すでに存在しません。",
       "invalidToken": "トークンまたはシークレットを貼り付けてください。",
+      "invalidChannel": "API チャンネルも入力してください。",
       "tokenForNewUrl": "新しいアドレスにはトークンが必要です。もう一度貼り付けてください。",
       "invalidClient": "アプリのクライアントID（シークレットがある場合はそれも）を貼り付けてください。",
       "clientForNewUrl": "新しいアドレスにはアプリが必要です。クライアントIDとシークレットをもう一度入力してください。",
@@ -2741,6 +2742,7 @@
       },
       "token": "トークン",
       "tokenKeep": "保存済みのものを維持する場合は空のままにしてください",
+      "channel": "API チャンネル",
       "eventPreset": "イベントの署名形式",
       "presets": {
         "hmac": "Leafdesk署名（Zapier、Make、n8n、独自のもの）",

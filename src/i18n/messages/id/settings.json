@@ -2662,6 +2662,7 @@
       "tooMany": "Paling banyak {max}.",
       "notFound": "Sudah tidak ada.",
       "invalidToken": "Tempel token atau rahasia.",
+      "invalidChannel": "Masukkan juga kanal API.",
       "tokenForNewUrl": "Alamat baru memerlukan tokennya: tempel lagi.",
       "invalidClient": "Tempel ID klien aplikasi (dan rahasianya, jika ada).",
       "clientForNewUrl": "Alamat baru memerlukan aplikasinya: masukkan lagi ID klien dan rahasianya.",
@@ -2741,6 +2742,7 @@
       },
       "token": "Token",
       "tokenKeep": "Biarkan kosong untuk mempertahankan yang tersimpan",
+      "channel": "Kanal API",
       "eventPreset": "Peristiwa ditandatangani sebagai",
       "presets": {
         "hmac": "Tanda tangan Leafdesk (Zapier, Make, n8n, milik Anda sendiri)",

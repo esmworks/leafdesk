@@ -12,7 +12,8 @@
  *     takes a client metadata document. An entry marked `client` (an app registered with the
  *     service beforehand) needs only the authorization server's metadata. A server with no such
  *     metadata is taken as its own authorization server, as the MCP client does.
- *   - `token`: it is answered with 401 or 403.
+ *   - `token`: it is answered with 401 or 403. A service's own API (`api`), which takes no
+ *     `initialize`, answers a read without a token so.
  *
  *   pnpm catalog:check             every entry
  *   pnpm catalog:check linear sentry   only these (by id)
@@ -154,6 +155,12 @@ async function checkOAuth(entry: CatalogEntry, entryUrl: URL, wwwAuthenticate: s
 async function check(entry: CatalogEntry) {
   const signal = AbortSignal.timeout(TIMEOUT_MS);
   const entryUrl = new URL(entry.url);
+  if (entry.api) {
+    const res = await fetch(`${entry.url}/companies`, { headers: { Accept: "application/json" }, signal });
+    await res.body?.cancel();
+    if (res.status !== 401 && res.status !== 403) return fail(`expected 401 or 403 without a token, got ${res.status}`);
+    return;
+  }
   const res = await fetch(entryUrl, {
     method: "POST",
     headers: { "Content-Type": "application/json", Accept: "application/json, text/event-stream" },

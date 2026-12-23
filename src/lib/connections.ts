@@ -159,6 +159,7 @@ export const CONNECTION_ERROR_CODES = [
   "tooMany",
   "notFound",
   "invalidToken",
+  "invalidChannel",
   "tokenForNewUrl",
   "invalidClient",
   "clientForNewUrl",

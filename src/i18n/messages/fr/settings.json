@@ -2662,6 +2662,7 @@
       "tooMany": "Il peut y en avoir {max} au plus.",
       "notFound": "Cela n’existe plus.",
       "invalidToken": "Collez le jeton ou le secret.",
+      "invalidChannel": "Saisissez aussi le canal d’API.",
       "tokenForNewUrl": "Une nouvelle adresse a besoin de son jeton : collez-le à nouveau.",
       "invalidClient": "Collez l’identifiant client de l’application (et son secret, s’il y en a un).",
       "clientForNewUrl": "Une nouvelle adresse demande son application : saisissez à nouveau l’identifiant et le secret client.",
@@ -2741,6 +2742,7 @@
       },
       "token": "Jeton",
       "tokenKeep": "Laissez vide pour garder celui enregistré",
+      "channel": "Canal d’API",
       "eventPreset": "Les événements sont signés comme",
       "presets": {
         "hmac": "Signature Leafdesk (Zapier, Make, n8n, la vôtre)",

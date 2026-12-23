@@ -2662,6 +2662,7 @@
       "tooMany": "มีได้ไม่เกิน {max}",
       "notFound": "ไม่มีอยู่แล้ว",
       "invalidToken": "วางโทเค็นหรือความลับ",
+      "invalidChannel": "กรอกช่อง API ด้วย",
       "tokenForNewUrl": "ที่อยู่ใหม่ต้องใช้โทเค็นของตัวเอง: วางอีกครั้ง",
       "invalidClient": "วาง client ID ของแอป (และ secret หากมี)",
       "clientForNewUrl": "ที่อยู่ใหม่ต้องใช้แอปของตัวเอง: กรอก client ID และ secret อีกครั้ง",
@@ -2741,6 +2742,7 @@
       },
       "token": "โทเค็น",
       "tokenKeep": "เว้นว่างไว้เพื่อคงค่าที่บันทึกไว้",
+      "channel": "ช่อง API",
       "eventPreset": "เหตุการณ์ถูกลงนามเป็น",
       "presets": {
         "hmac": "ลายเซ็นของ Leafdesk (Zapier, Make, n8n, ของคุณเอง)",

@@ -13,6 +13,12 @@
   the list shows from them at once; the AI chat sets such rules too, also for words in the subject,
   asking about all the rules it sets at once on one card. Filed mail isn't notified. Rules are listed and removed under Account ›
   Email and calendar. Migration 0222.
+- **KolayBi as two connections.** *KolayBi* reaches the bookkeeping service's own MCP server with
+  an MCP key: invoices, customers and suppliers, products, cash and bank records. *KolayBi API*
+  does what that server can't, with an API key and the company's API channel: prepare, send and
+  cancel e-invoices and e-archive invoices, read the movements of connected banks and match them
+  with invoices, delete records, transfer between customers' accounts, set tags. Leafdesk has
+  the API's tools itself; those that change something wait for approval like any connection's.
 
 ### Changed
 

@@ -37,6 +37,12 @@ describe("connection catalog", () => {
     }
   });
 
+  it("lists KolayBi's MCP server and its API apart, each with its own key", () => {
+    expect(catalogEntryFor("https://mcp.kolaybi.com")).toMatchObject({ id: "kolaybi", authType: "token" });
+    expect(catalogEntryFor("https://mcp.kolaybi.com")?.api).toBeUndefined();
+    expect(catalogEntryFor("https://ofis-api.kolaybi.com/kolaybi/v1/")).toMatchObject({ id: "kolaybi-api", authType: "token", api: "kolaybi" });
+  });
+
   it("asks for an app only on OAuth entries, made at an https address", () => {
     const withApp = CONNECTION_CATALOG.filter((entry) => entry.client);
     expect(withApp.length).toBeGreaterThan(0);

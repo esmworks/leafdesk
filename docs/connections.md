@@ -41,6 +41,17 @@ written only when made through Leafdesk; Docs, Sheets and Slides can edit any do
 kind; Gmail labels, trashes and drafts mail (`gmail.modify`, never the whole mailbox); Calendar
 reads calendars and edits events. Leafdesk asks Google for a refresh token, so a sign-in lasts.
 
+**KolayBi** (Turkish bookkeeping) is listed twice, since each half takes a key of its own. *KolayBi* is
+its MCP server, with an MCP key made at *Ayarlar → Profil Hesabı → MCP Bağlantıları*; the company's
+owner first turns on *Dış Yapay Zekâ Araçları (MCP)* at *Ayarlar → Şirket*, and *Kayıt Oluşturma*
+for tools that add records. *KolayBi API* is its REST API, which does what the MCP server doesn't:
+e-documents (prepare, send, cancel), movements of connected banks and matching them, deleting
+records, transfers between accounts. It has no MCP server, so Leafdesk has the tools itself
+(`src/server/connections/kolaybi.ts`, a table in `kolaybi-tools.json`): the form asks for the API
+key (*API Anahtarları*) and the channel (*API Kanalı*), both under *Ayarlar → Profil Hesabı*. The
+channel is sealed with the key and goes only to that address. The PDF or XML of an e-document isn't
+among the tools: an answer reaches an agent as text of limited length.
+
 Vendors move their MCP addresses now and then, so
 before a release run `pnpm catalog:check` (it needs the network and isn't part of the tests): it
 asks every entry the questions above without credentials, lists those that no longer answer as

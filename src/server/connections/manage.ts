@@ -32,6 +32,7 @@ import {
   type ToolRule,
 } from "@/lib/connections";
 import { MAX_AGENT_PROMPT } from "@/lib/agents";
+import { catalogEntryFor } from "@/lib/connection-catalog";
 import { env } from "@/lib/env";
 import { redactText } from "@/lib/redact";
 import { AccessError, ConnectedAppReadOnlyError, requireMembership } from "@/server/access";
@@ -74,6 +75,8 @@ export type ConnectionInput = {
   authType?: ConnectionAuthType;
   /** For `token` connections: the token (a bearer token the service gave). */
   token?: string;
+  /** For KolayBi's API: the channel it wants beside the token (left out or empty: the saved one stays). */
+  channel?: string;
   /**
    * For `oauth` connections to a service that signs in only apps registered with it: the app an
    * owner registered there (a secret left empty keeps the saved one for the same client ID); null
@@ -135,6 +138,18 @@ function checkToken(value: unknown) {
   const token = typeof value === "string" ? value.trim() : "";
   if (!token || token.length > MAX_CONNECTION_TOKEN || /\s/.test(token)) throw new ConnectionError("invalidToken", "Paste the service's token");
   return token;
+}
+
+/**
+ * What a `token` connection to `url` seals: the token, and the channel where the service wants one.
+ * `kept` is the channel saved for the same address.
+ */
+function tokenSecrets(url: string, token: string, channel: unknown, kept?: string): ConnectionSecrets {
+  if (!catalogEntryFor(url)?.api) return { token };
+  const value = (typeof channel === "string" && channel.trim()) || kept || "";
+  // It goes in a request header: printable ASCII, no spaces.
+  if (!/^[\x21-\x7e]{1,200}$/.test(value)) throw new ConnectionError("invalidChannel", "Enter the API channel");
+  return { token, channel: value };
 }
 
 /**
@@ -219,7 +234,7 @@ export async function createConnection(userId: string, workspaceId: string, inpu
   const authType = isConnectionAuthType(input.authType) ? input.authType : "oauth";
   const eventPreset = isEventPreset(input.eventPreset) ? input.eventPreset : "hmac";
   const secrets: ConnectionSecrets =
-    authType === "token" ? { token: checkToken(input.token) } : authType === "oauth" && input.oauthClient ? { ownClient: checkClient(input.oauthClient) } : {};
+    authType === "token" ? tokenSecrets(url, checkToken(input.token), input.channel) : authType === "oauth" && input.oauthClient ? { ownClient: checkClient(input.oauthClient) } : {};
   const created = await db.transaction(async (tx) => {
     const existing = await tx.select({ slug: connection.slug }).from(connection).where(eq(connection.workspaceId, workspaceId));
     if (existing.length >= MAX_CONNECTIONS) throw new ConnectionError("tooMany", `A workspace has at most ${MAX_CONNECTIONS} connections`, { max: String(MAX_CONNECTIONS) });
@@ -256,13 +271,15 @@ export async function updateConnection(userId: string, connectionId: string, inp
   if (input.eventPreset !== undefined && isEventPreset(input.eventPreset)) set.eventPreset = input.eventPreset;
   const authType = set.authType ?? current.authType;
   const moved = set.url !== undefined && set.url !== current.url;
-  const reconnect = moved || authType !== current.authType || input.token !== undefined || input.oauthClient !== undefined;
+  const reconnect = moved || authType !== current.authType || input.token !== undefined || Boolean(input.channel) || input.oauthClient !== undefined;
   if (reconnect) {
     if (authType === "token") {
       // A token goes only to the server it was given for: a new address needs it pasted again, or
       // an owner could send a token they never saw to a server of their own.
       if (moved && input.token === undefined) throw new ConnectionError("tokenForNewUrl", "Paste the token again for the new address");
-      set.secrets = sealJson({ token: input.token !== undefined ? checkToken(input.token) : secretsOf(current).token ?? checkToken("") });
+      const kept = secretsOf(current);
+      const token = input.token !== undefined ? checkToken(input.token) : kept.token ?? checkToken("");
+      set.secrets = sealJson(tokenSecrets(set.url ?? current.url, token, input.channel, moved ? undefined : kept.channel));
     } else if (authType === "none") set.secrets = null;
     else {
       // OAuth: what the old service gave is no good for a new one. The owner's app stays, but not
@@ -299,6 +316,7 @@ export async function updateConnection(userId: string, connectionId: string, inp
       ...auditDetails(updated),
       previous: auditDetails(current),
       tokenChanged: input.token !== undefined || undefined,
+      channelChanged: Boolean(input.channel) || undefined,
       clientChanged: input.oauthClient !== undefined || undefined,
       ...(grantsRemoved ? { grantsRemoved } : {}),
     },

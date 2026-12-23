@@ -49,9 +49,14 @@ export type CatalogEntry = {
   client?: { help: string; secretOptional?: boolean; shared?: string };
   /** The scopes a sign-in asks for, when not all the service lists (its tools need less). */
   scope?: string;
+  /**
+   * The address is a service's own REST API, no MCP server: Leafdesk has the tools itself
+   * (server/connections/kolaybi.ts). KolayBi's wants the name of a channel beside the key.
+   */
+  api?: "kolaybi";
 };
 
-type Row = [name: string, url: string, authType: ConnectionAuthType, extra?: Pick<CatalogEntry, "eventPreset" | "tokenHelp" | "client" | "scope">];
+type Row = [name: string, url: string, authType: ConnectionAuthType, extra?: Pick<CatalogEntry, "eventPreset" | "tokenHelp" | "client" | "scope" | "api">];
 
 /**
  * Google's MCP servers sign in an app registered in a Google Cloud project, one for all of them.
@@ -221,6 +226,8 @@ const ROWS: Record<CatalogCategory, Row[]> = {
     ["Airwallex", "https://mcp.airwallex.com/mcp", "oauth"],
     ["Daloopa", "https://mcp.daloopa.com/server/mcp", "oauth"],
     ["FactSet", "https://mcp.factset.com/mcp", "oauth"],
+    ["KolayBi", "https://mcp.kolaybi.com/", "token", { tokenHelp: "https://developer.kolaybi.com/docs/mcp/clients" }],
+    ["KolayBi API", "https://ofis-api.kolaybi.com/kolaybi/v1", "token", { tokenHelp: "https://developer.kolaybi.com/docs/auth/intro", api: "kolaybi" }],
     ["Mercury", "https://mcp.mercury.com/mcp", "oauth"],
     ["Morningstar", "https://mcp.morningstar.com/mcp", "oauth"],
     ["Paddle", "https://mcp.paddle.com/mcp", "oauth"],

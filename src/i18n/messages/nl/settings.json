@@ -2662,6 +2662,7 @@
       "tooMany": "Er kunnen er maximaal {max} zijn.",
       "notFound": "Het bestaat niet meer.",
       "invalidToken": "Plak het token of geheim.",
+      "invalidChannel": "Voer ook het API-kanaal in.",
       "tokenForNewUrl": "Een nieuw adres heeft zijn token nodig: plak het opnieuw.",
       "invalidClient": "Plak de client-ID van de app (en het geheim, als die er een heeft).",
       "clientForNewUrl": "Een nieuw adres heeft zijn app nodig: vul de client-ID en het geheim opnieuw in.",
@@ -2741,6 +2742,7 @@
       },
       "token": "Token",
       "tokenKeep": "Laat leeg om het opgeslagen token te behouden",
+      "channel": "API-kanaal",
       "eventPreset": "Gebeurtenissen worden ondertekend als",
       "presets": {
         "hmac": "Leafdesk-handtekening (Zapier, Make, n8n, je eigen)",

@@ -2662,6 +2662,7 @@
       "tooMany": "最多 {max} 个。",
       "notFound": "它已不存在。",
       "invalidToken": "请粘贴令牌或密钥。",
+      "invalidChannel": "请同时填写 API 渠道。",
       "tokenForNewUrl": "新地址需要对应的令牌：请重新粘贴。",
       "invalidClient": "请粘贴应用的客户端 ID（以及其密钥，如果有的话）。",
       "clientForNewUrl": "新地址需要对应的应用：请重新输入客户端 ID 和密钥。",
@@ -2741,6 +2742,7 @@
       },
       "token": "令牌",
       "tokenKeep": "留空则保留已保存的令牌",
+      "channel": "API 渠道",
       "eventPreset": "事件签名方式",
       "presets": {
         "hmac": "Leafdesk 签名（Zapier、Make、n8n 或你自己的服务）",

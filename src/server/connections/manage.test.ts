@@ -62,6 +62,12 @@ vi.mock("@/server/access", async () => {
 const startOAuth = vi.fn();
 vi.mock("./client", async () => ({ ...(await vi.importActual<typeof import("./client")>("./client")), startOAuth: (...args: unknown[]) => startOAuth(...args) }));
 
+// A changed connection's tools are listed again at once: no test reaches a service for it.
+vi.mock("./fetch", async () => ({
+  ...(await vi.importActual<typeof import("./fetch")>("./fetch")),
+  connectionFetch: () => Promise.reject(new TypeError("fetch failed")),
+}));
+
 const { beginConnectionOAuth, completeConnectionOAuth, createConnection, signOutConnection, updateConnection } = await import("./manage");
 const { oauthRedirectUrl, secretsOf } = await import("./client");
 const { RegistrationRejectedError } = await import("@modelcontextprotocol/client");
@@ -179,5 +185,27 @@ describe("a connection's own OAuth app", () => {
     // With an app set, Leafdesk doesn't register itself: whatever failed is the app's to explain.
     await updateConnection("owner", "conn-1", { oauthClient: { clientId: "1234.5678" } });
     expect(await codeOf(beginConnectionOAuth("owner", "conn-1"))).toBe("oauthFailed");
+  });
+});
+
+describe("the channel KolayBi's API wants beside its key", () => {
+  const KOLAYBI = "https://ofis-api.kolaybi.com/kolaybi/v1";
+  const row = (secrets: object, url = KOLAYBI) => ({ id: "conn-1", workspaceId: "ws", name: "KolayBi API", url, authType: "token", secrets, kinds: {}, tools: [], createdAt: new Date() });
+
+  it("is needed there", async () => {
+    const api = { name: "KolayBi API", url: KOLAYBI, authType: "token" as const, token: "key-1" };
+    expect(await codeOf(createConnection("owner", "ws", api))).toBe("invalidChannel");
+    expect(await codeOf(createConnection("owner", "ws", { ...api, channel: "two words" }))).toBe("invalidChannel");
+  });
+
+  it("stays when only the key changes, and isn't taken to another address", async () => {
+    const { sealJson } = await import("../secret-box");
+    current = row(sealJson({ token: "key-1", channel: "acme" }) as never) as never;
+    await updateConnection("owner", "conn-1", { token: "key-2" });
+    expect(secretsOf(current!)).toEqual({ token: "key-2", channel: "acme" });
+    await updateConnection("owner", "conn-1", { channel: "beta" });
+    expect(secretsOf(current!)).toEqual({ token: "key-2", channel: "beta" });
+    current = row(sealJson({ token: "key-1" }) as never, "https://mcp.kolaybi.com/") as never;
+    expect(await codeOf(updateConnection("owner", "conn-1", { url: KOLAYBI, token: "key-1" }))).toBe("invalidChannel");
   });
 });

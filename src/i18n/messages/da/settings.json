@@ -2662,6 +2662,7 @@
       "tooMany": "Der kan højst være {max}.",
       "notFound": "Den findes ikke længere.",
       "invalidToken": "Indsæt tokenet eller hemmeligheden.",
+      "invalidChannel": "Angiv også API-kanalen.",
       "tokenForNewUrl": "En ny adresse kræver sit token: indsæt det igen.",
       "invalidClient": "Indsæt appens klient-ID (og dens hemmelighed, hvis den har en).",
       "clientForNewUrl": "En ny adresse kræver sin app: angiv klient-ID og hemmelighed igen.",
@@ -2741,6 +2742,7 @@
       },
       "token": "Token",
       "tokenKeep": "Lad feltet stå tomt for at beholde det gemte",
+      "channel": "API-kanal",
       "eventPreset": "Hændelser er signeret som",
       "presets": {
         "hmac": "Leafdesk-signatur (Zapier, Make, n8n, din egen)",

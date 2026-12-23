@@ -2662,6 +2662,7 @@
       "tooMany": "Niitä voi olla enintään {max}.",
       "notFound": "Sitä ei ole enää olemassa.",
       "invalidToken": "Liitä tunnus tai salaisuus.",
+      "invalidChannel": "Anna myös API-kanava.",
       "tokenForNewUrl": "Uusi osoite tarvitsee oman tunnuksensa: liitä se uudelleen.",
       "invalidClient": "Liitä sovelluksen asiakastunnus (client ID) ja sen salaisuus, jos sellainen on.",
       "clientForNewUrl": "Uusi osoite tarvitsee oman sovelluksensa: anna asiakastunnus ja salaisuus uudelleen.",
@@ -2741,6 +2742,7 @@
       },
       "token": "Tunnus",
       "tokenKeep": "Jätä tyhjäksi, jos haluat säilyttää tallennetun",
+      "channel": "API-kanava",
       "eventPreset": "Tapahtumien allekirjoitus",
       "presets": {
         "hmac": "Leafdesk-allekirjoitus (Zapier, Make, n8n, oma)",

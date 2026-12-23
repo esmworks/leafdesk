@@ -2662,6 +2662,7 @@
       "tooMany": "Det kan finnas högst {max}.",
       "notFound": "Den finns inte längre.",
       "invalidToken": "Klistra in token eller hemligheten.",
+      "invalidChannel": "Ange även API-kanalen.",
       "tokenForNewUrl": "En ny adress behöver sin token: klistra in den igen.",
       "invalidClient": "Klistra in appens klient-ID (och dess hemlighet, om den har en).",
       "clientForNewUrl": "En ny adress behöver sin app: ange klient-ID och hemlighet igen.",
@@ -2741,6 +2742,7 @@
       },
       "token": "Token",
       "tokenKeep": "Lämna tomt för att behålla den sparade",
+      "channel": "API-kanal",
       "eventPreset": "Händelser signeras som",
       "presets": {
         "hmac": "Leafdesk-signatur (Zapier, Make, n8n, egen)",

@@ -2662,6 +2662,7 @@
       "tooMany": "En fazla {max} olabilir.",
       "notFound": "Artık orada değil.",
       "invalidToken": "Token’ı ya da gizli anahtarı yapıştırın.",
+      "invalidChannel": "API kanalını da girin.",
       "tokenForNewUrl": "Yeni adres için token gerekiyor: yeniden yapıştırın.",
       "invalidClient": "Uygulamanın istemci kimliğini (ve varsa sırrını) yapıştırın.",
       "clientForNewUrl": "Yeni adres için uygulama gerekiyor: istemci kimliğini ve sırrını yeniden girin.",
@@ -2741,6 +2742,7 @@
       },
       "token": "Token",
       "tokenKeep": "Kayıtlı olanı korumak için boş bırakın",
+      "channel": "API kanalı",
       "eventPreset": "Olayların imzası",
       "presets": {
         "hmac": "Leafdesk imzası (Zapier, Make, n8n, kendi sisteminiz)",

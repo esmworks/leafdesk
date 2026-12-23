@@ -2662,6 +2662,7 @@
       "tooMany": "Puede haber como máximo {max}.",
       "notFound": "Ya no existe.",
       "invalidToken": "Pega el token o el secreto.",
+      "invalidChannel": "Introduce también el canal de API.",
       "tokenForNewUrl": "Una dirección nueva necesita su token: pégalo de nuevo.",
       "invalidClient": "Pega el ID de cliente de la aplicación (y su secreto, si tiene).",
       "clientForNewUrl": "Una dirección nueva necesita su aplicación: vuelve a introducir el ID y el secreto de cliente.",
@@ -2741,6 +2742,7 @@
       },
       "token": "Token",
       "tokenKeep": "Déjalo vacío para conservar el guardado",
+      "channel": "Canal de API",
       "eventPreset": "Los eventos se firman como",
       "presets": {
         "hmac": "Firma de Leafdesk (Zapier, Make, n8n, la tuya)",

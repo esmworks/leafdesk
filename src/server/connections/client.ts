@@ -23,6 +23,7 @@ import { CONNECTION_CALL_TIMEOUT_MS, MAX_CONNECTION_TOOLS, type ConnectionTool, 
 import { env } from "@/lib/env";
 import { openJson, sealJson } from "../secret-box";
 import { capResponse, connectionFetch } from "./fetch";
+import { callKolaybi, checkKolaybi, kolaybiTools, type KolaybiSignIn } from "./kolaybi";
 
 /**
  * Leafdesk as an MCP client of a connection's server: one client per connection and process,
@@ -37,11 +38,12 @@ export type ConnectionRow = typeof connection.$inferSelect;
 export type OwnOAuthClient = { client_id: string; client_secret?: string };
 
 /**
- * What a connection keeps sealed: a token; or what its OAuth sign-in found and was given, and the
+ * What a connection keeps sealed: a token (with the channel KolayBi's API wants beside it); or what its OAuth sign-in found and was given, and the
  * OAuth app an owner registered with the service, kept when signing out (it is their setting).
  */
 export type ConnectionSecrets = {
   token?: string;
+  channel?: string;
   ownClient?: OwnOAuthClient;
   oauth?: {
     client?: StoredOAuthClientInformation;
@@ -385,8 +387,29 @@ export function hintedKind(tool: Pick<Tool, "annotations">): ToolKind {
   return tool.annotations?.readOnlyHint === true ? "read" : "write";
 }
 
+/**
+ * How a connection to a service's own API (`api` in the catalog) signs in; null for an MCP server.
+ * Its tools are Leafdesk's: there is no server to list them.
+ */
+function apiSignIn(row: ConnectionRow): KolaybiSignIn | null {
+  if (catalogEntryFor(row.url)?.api !== "kolaybi") return null;
+  const { token, channel } = row.authType === "token" ? secretsOf(row) : {};
+  if (!token || !channel) throw new ConnectionClientError("unauthorized", "KolayBi's API needs a key and a channel");
+  return { id: row.id, url: row.url, key: token, channel };
+}
+
+/** Runs `fn` for an API connection, one call at a time, its failures told as a server's are. */
+function withApi<T>(row: ConnectionRow, fn: () => Promise<T>): Promise<T> {
+  return serialized(row.id, () => fn().catch((error) => Promise.reject(classify(error))));
+}
+
 /** Lists a connection's tools (at most MAX_CONNECTION_TOOLS), classed, keeping owners' overrides. */
 export async function listConnectionTools(row: ConnectionRow): Promise<ConnectionTool[]> {
+  const api = apiSignIn(row);
+  if (api) {
+    await withApi(row, () => checkKolaybi(api));
+    return kolaybiTools().map((tool) => ({ ...tool, kind: row.kinds[tool.name] ?? tool.hinted }));
+  }
   return withClient(row, async (client) => {
     const tools: Tool[] = [];
     let cursor: string | undefined;
@@ -411,6 +434,8 @@ export async function listConnectionTools(row: ConnectionRow): Promise<Connectio
 
 /** Calls a connection's tool. Throws a ConnectionClientError when it can't be reached; a tool's own error comes back in the result. */
 export async function callConnectionTool(row: ConnectionRow, tool: string, args: Record<string, unknown>, signal?: AbortSignal): Promise<CallToolResult> {
+  const api = apiSignIn(row);
+  if (api) return withApi(row, () => callKolaybi(api, tool, args, signal));
   return withClient(row, (client) =>
     client.callTool({ name: tool, arguments: args }, { timeout: CONNECTION_CALL_TIMEOUT_MS, maxTotalTimeout: CONNECTION_CALL_TIMEOUT_MS, signal }),
   ) as Promise<CallToolResult>;

@@ -492,6 +492,7 @@ function AddConnectionForm({
   const [url, setUrl] = useState(entry?.url ?? "");
   const [authType, setAuthType] = useState<ConnectionAuthType>(entry?.authType ?? "oauth");
   const [token, setToken] = useState("");
+  const [channel, setChannel] = useState("");
   const [clientId, setClientId] = useState("");
   const [clientSecret, setClientSecret] = useState("");
   const [eventPreset, setEventPreset] = useState<EventPreset>(entry?.eventPreset ?? "hmac");
@@ -516,6 +517,7 @@ function AddConnectionForm({
               url,
               authType,
               token: authType === "token" ? token : undefined,
+              channel: authType === "token" && atEntry?.api ? channel : undefined,
               oauthClient: authType === "oauth" && clientId.trim() ? { clientId, clientSecret } : undefined,
               eventPreset,
             }),
@@ -553,6 +555,7 @@ function AddConnectionForm({
           onEventPreset={setEventPreset}
           tokenRequired
           tokenHelp={tokenHelp}
+          channel={atEntry?.api ? { value: channel, onChange: setChannel } : undefined}
         >
           {clientMode && (
             <OAuthClientFields
@@ -576,7 +579,7 @@ function AddConnectionForm({
         <Button variant="secondary" onClick={onClose}>
           {tc("cancel")}
         </Button>
-        <Button type="submit" variant="primary" disabled={pending || sign.pending || !name.trim() || !url.trim() || (authType === "token" && !token.trim()) || clientMissing}>
+        <Button type="submit" variant="primary" disabled={pending || sign.pending || !name.trim() || !url.trim() || (authType === "token" && (!token.trim() || (Boolean(atEntry?.api) && !channel.trim()))) || clientMissing}>
           {authType === "oauth" ? t("addAndSignIn") : t("addButton")}
         </Button>
       </DialogFooter>
@@ -599,6 +602,8 @@ function ConnectionFields(props: {
   tokenRequired: boolean;
   /** Where the service's tokens are made, for a service of the catalog. */
   tokenHelp?: { href: string; name: string };
+  /** What a service's API wants beside the token. */
+  channel?: { value: string; onChange: (v: string) => void };
   /** The OAuth app's fields, under how it signs in. */
   children?: ReactNode;
 }) {
@@ -638,6 +643,18 @@ function ConnectionFields(props: {
               placeholder={props.tokenRequired ? undefined : t("tokenKeep")}
             />
           </label>
+          {props.channel && (
+            <label className="block space-y-1">
+              <span className="text-sm font-medium">{t("channel")}</span>
+              <Input
+                value={props.channel.value}
+                autoComplete="off"
+                spellCheck={false}
+                onChange={(e) => props.channel?.onChange(e.target.value)}
+                placeholder={props.tokenRequired ? undefined : t("tokenKeep")}
+              />
+            </label>
+          )}
           {props.tokenHelp && (
             <a href={props.tokenHelp.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs text-fg-muted underline hover:text-fg">
               {t("tokenHelp", { name: props.tokenHelp.name })}
@@ -1183,6 +1200,7 @@ function SettingsTab({
   const [url, setUrl] = useState(conn.url);
   const [authType, setAuthType] = useState(conn.authType);
   const [token, setToken] = useState("");
+  const [channel, setChannel] = useState("");
   // The owner's own app (the instance's isn't theirs to change here, only to replace).
   const savedClientId = conn.oauthClient && !conn.oauthClient.fromInstance ? conn.oauthClient.clientId : "";
   const [clientId, setClientId] = useState(savedClientId);
@@ -1200,7 +1218,7 @@ function SettingsTab({
   const clientChanged = authType === "oauth" && (clientId.trim() !== savedClientId || clientSecret !== "" || (moved && Boolean(savedClientId)));
   const clientMissing =
     clientMode === "required" && (!clientId.trim() || (!entry?.client?.secretOptional && !clientSecret.trim() && !secretKept));
-  const reconnects = moved || authType !== conn.authType || token !== "" || clientChanged;
+  const reconnects = moved || authType !== conn.authType || token !== "" || (authType === "token" && channel !== "") || clientChanged;
 
   return (
     <div className="space-y-6">
@@ -1217,11 +1235,13 @@ function SettingsTab({
                 authType,
                 eventPreset,
                 ...(authType === "token" && (token || authType !== conn.authType) ? { token } : {}),
+                ...(authType === "token" && channel ? { channel } : {}),
                 ...(clientChanged ? { oauthClient: clientId.trim() ? { clientId, clientSecret } : null } : {}),
               }),
             (view) => {
               onChange(view);
               setToken("");
+              setChannel("");
               setClientId(view.oauthClient && !view.oauthClient.fromInstance ? view.oauthClient.clientId : "");
               setClientSecret("");
               setSaved(true);
@@ -1241,6 +1261,7 @@ function SettingsTab({
           onToken={setToken}
           onEventPreset={setEventPreset}
           tokenRequired={conn.authType !== "token" || url.trim() !== conn.url}
+          channel={entry?.api ? { value: channel, onChange: setChannel } : undefined}
         >
           {clientMode && (
             <OAuthClientFields

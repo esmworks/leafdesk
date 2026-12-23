@@ -2662,6 +2662,7 @@
       "tooMany": "최대 {max}개까지 가능합니다.",
       "notFound": "더 이상 존재하지 않습니다.",
       "invalidToken": "토큰 또는 시크릿을 붙여넣으세요.",
+      "invalidChannel": "API 채널도 입력하세요.",
       "tokenForNewUrl": "새 주소에는 토큰이 필요합니다. 토큰을 다시 붙여넣으세요.",
       "invalidClient": "앱의 클라이언트 ID를 붙여넣으세요(시크릿이 있다면 시크릿도).",
       "clientForNewUrl": "새 주소에는 앱이 필요합니다. 클라이언트 ID와 시크릿을 다시 입력하세요.",
@@ -2741,6 +2742,7 @@
       },
       "token": "토큰",
       "tokenKeep": "저장된 토큰을 유지하려면 비워 두세요",
+      "channel": "API 채널",
       "eventPreset": "이벤트 서명 방식",
       "presets": {
         "hmac": "Leafdesk 서명(Zapier, Make, n8n, 자체 서비스)",
