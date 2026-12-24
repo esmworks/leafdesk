@@ -24,8 +24,9 @@ overrides:
   # 8.0 of its own whose tokenizer lacks what the stream calls ("flushCharacters is not a function").
   'parse5@8': ^8.1.0
   # Better Auth lists vitest as an optional peer, which brings vite into the production install;
-  # 8.3.3 has the dev server's file-serving fixes. Nothing runs it in production.
-  vite: ^8.3.3
+  # 8.3.7 fixes a request that ran code on a dev server open to the network (the fix itself is in
+  # rolldown 1.2.17). Nothing runs it in production.
+  vite: ^8.3.7
   # SAML sign-in's XML parser (through Better Auth's SSO plugin) spends quadratic time on unclosed
   # tags before 5.11.3; an identity provider's response is outside data.
   'fast-xml-parser@<5.11.3': ^5.11.3
