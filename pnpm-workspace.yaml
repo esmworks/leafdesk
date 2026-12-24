@@ -22,7 +22,8 @@ overrides:
   'undici@7': ^7.30.1
   # jsdom 31 parses with parse5 8.1 and its streaming parser, which would otherwise keep a parse5
   # 8.0 of its own whose tokenizer lacks what the stream calls ("flushCharacters is not a function").
-  'parse5@8': ^8.1.0
+  # 8.1.1 fixes a denial of service through badly paired surrogates.
+  'parse5@8': ^8.1.1
   # Better Auth lists vitest as an optional peer, which brings vite into the production install;
   # 8.3.7 fixes a request that ran code on a dev server open to the network (the fix itself is in
   # rolldown 1.2.17). Nothing runs it in production.
@@ -47,6 +48,11 @@ overrides:
   # The Gemini and OpenAI clients' WebSocket library answered every ping with a pong without limit
   # before 8.23, so the other side could exhaust its memory.
   'ws@>=8.0.0 <8.23.0': 8.23.2
+  # mailparser's HTML-to-text (html-to-text, htmlparser2 10) asks for domutils 3, whose searches of
+  # deeply nested documents overflow the stack or take quadratic time; only 4.1 has the fixes. Of
+  # htmlparser2 it calls just parseDocument, which uses none of domutils. Drop once html-to-text
+  # moves to htmlparser2 12.
+  'htmlparser2@10>domutils': ^4.1.0
 
 # Advisories `pnpm audit --prod` reports that don't reach a running Leafdesk. Review them when the
 # weekly dependency check (.github/workflows/dependencies.yml) lists something new.
