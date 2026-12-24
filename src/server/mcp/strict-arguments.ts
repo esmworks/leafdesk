@@ -1,4 +1,5 @@
 import type * as z from "zod";
+import { readFilters } from "./filter-input";
 
 type Standard = z.ZodObject["~standard"];
 type Result = Awaited<ReturnType<Standard["validate"]>>;
@@ -8,6 +9,8 @@ type Result = Awaited<ReturnType<Standard["validate"]>>;
  * misspelt `filter` for `filters` is otherwise dropped, and the call runs without it (listing
  * every row). The tool list still shows `schema` as written, since `additionalProperties: false`
  * on every tool would cost each session's list about 2 KB.
+ *
+ * Filters are read here too (see readFilters), as every tool's input comes this way.
  */
 export function refusingUnknownArguments(schema: z.ZodObject): { "~standard": Standard } {
   const strict = schema.strict()["~standard"];
@@ -27,7 +30,13 @@ export function refusingUnknownArguments(schema: z.ZodObject): { "~standard": St
     "~standard": {
       ...schema["~standard"],
       validate: (value) => {
-        const result = strict.validate(value);
+        let given = value;
+        if ("filters" in schema.shape && typeof value === "object" && value !== null && "filters" in value) {
+          const { filters, issues } = readFilters(value.filters);
+          if (issues.length) return { issues };
+          given = { ...value, filters };
+        }
+        const result = strict.validate(given);
         return result instanceof Promise ? result.then(explain) : explain(result);
       },
     },
