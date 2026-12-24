@@ -23,7 +23,8 @@
     "web": "Trang web",
     "zendesk": "Zendesk",
     "salesforce": "Salesforce",
-    "json": "Nguồn JSON"
+    "json": "Nguồn JSON",
+    "kolaybi": "KolayBi"
   },
   "destination": "Đặt dưới",
   "topLevel": "Cấp cao nhất của không gian làm việc",
@@ -664,6 +665,29 @@
       "accessLost": "Người mà đồng bộ chạy dưới danh nghĩa không còn sửa được cơ sở dữ liệu này.",
       "alreadyRunning": "Đồng bộ đang chạy.",
       "failed": "Đồng bộ thất bại. Sẽ thử lại lần sau."
+    }
+  },
+  "kolaybi": {
+    "help": "Lấy sổ sách của một công ty từ KolayBi thành năm bảng liên kết luôn được đồng bộ: khách hàng và nhà cung cấp, sản phẩm, quỹ tiền mặt và tài khoản ngân hàng, hóa đơn, tiền thu và chi. Thay đổi đến từ KolayBi; không ghi gì vào đó và không dùng AI.",
+    "loading": "Đang tìm kết nối KolayBi…",
+    "noConnection": "Không có kết nối KolayBi nào bạn có thể dùng để đồng bộ. Chủ sở hữu thêm KolayBi trong Cài đặt → Kết nối; thành viên dùng được khi chủ sở hữu đánh dấu “Trong trò chuyện” cho các công cụ này: {tools}.",
+    "connection": "Kết nối KolayBi",
+    "name": "Tên trang",
+    "private": "Ở cấp cao nhất, trang chỉ của riêng bạn cho đến khi bạn chia sẻ. Dưới một trang khác, ai xem được trang đó cũng xem được sổ sách.",
+    "errors": {
+      "unauthorized": "KolayBi từ chối khóa của kết nối: chủ sở hữu nhập khóa mới trong Cài đặt → Kết nối.",
+      "forbidden": "Không thể dùng kết nối này: người dùng KolayBi của nó không được xem các bản ghi này, nó thuộc không gian làm việc khác, hoặc bạn không được dùng nó.",
+      "notFound": "Kết nối đã bị gỡ, hoặc giờ mở sổ sách của công ty khác.",
+      "badQuery": "KolayBi từ chối:",
+      "tooManyIssues": "KolayBi có quá nhiều bản ghi để đồng bộ.",
+      "unreachable": "Không kết nối được với KolayBi hoặc KolayBi đang bận. Lần sau sẽ thử lại.",
+      "runAsGone": "Người thiết lập đồng bộ không còn tài khoản.",
+      "accessLost": "Người mà đồng bộ chạy dưới tên không còn chỉnh sửa được cơ sở dữ liệu này hoặc đã rời không gian làm việc.",
+      "keyGone": "Thuộc tính KolayBi ID đã bị xóa hoặc đổi loại nên không thể khớp bản ghi với hàng.",
+      "failed": "Đồng bộ thất bại. Lần sau sẽ thử lại.",
+      "invalidSite": "Leafdesk không thể kết nối tới kết nối đó.",
+      "invalidInput": "Chọn một kết nối.",
+      "alreadyRunning": "Đang đồng bộ. Hãy thử lại sau giây lát."
     }
   }
 }

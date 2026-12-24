@@ -49,8 +49,8 @@ can search, read and edit your workspace after you approve them over OAuth.
 - **Bring your pages**: import a Notion *Markdown & CSV* export, an Obsidian vault, a Logseq graph, Joplin notebooks, a Confluence space, Evernote notebooks,
   OneNote pages and sections, a Trello board, an Asana project, a Monday.com board, Markdown files, TextBundles, Word
   documents, Google documents, PDFs, web pages saved as one file, a folder or CSV, and keep a database of Jira issues,
-  GitHub pull requests, a calendar's events (both ways for Google Calendar), a PostgreSQL table or a Google Sheets
-  sheet in sync.
+  GitHub pull requests, a calendar's events (both ways for Google Calendar), a PostgreSQL table, a Google Sheets
+  sheet or a company's KolayBi books in sync.
 - **Ready for a team**: teamspaces, page permissions, guests, single sign-on (OIDC, SAML), SCIM,
   two-step verification, passkeys and an audit log.
 - **Yours to run**: one `docker compose up` on your own server, data in your PostgreSQL,

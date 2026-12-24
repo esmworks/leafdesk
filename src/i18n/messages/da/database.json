@@ -2569,5 +2569,16 @@
     "buttonPaused": "Synkronisering af JSON-feed sat på pause",
     "title": "Synkronisering af JSON-feed",
     "overwrite": "Hver synkronisering skriver feedets værdier over hver rækkes synkroniserede egenskaber; andre egenskaber og sider forbliver, som de er. For at læse en anden adresse eller sende en anden header skal du stoppe denne synkronisering og sætte den op igen."
+  },
+  "kolaybiSync": {
+    "button": "Synkroniseret fra KolayBi",
+    "buttonPaused": "KolayBi-synkronisering på pause",
+    "title": "KolayBi-synkronisering",
+    "company": "Virksomhed",
+    "connectionGone": "Fjernet forbindelse",
+    "lastRun": "Sidst synkroniseret {when}, {count, plural, one {# post} other {# poster}}",
+    "overwrite": "KolayBi er kilden: de synkroniserede egenskaber og rækketitler overskrives ved hver synkronisering. Egenskaber, du selv tilføjer, forbliver. En række, hvis post ikke længere er i KolayBi, beholdes med flueben ved “KolayBi'de yok”.",
+    "group": "Hyppighed, forbindelse og synkronisering nu gælder alle tabeller, der blev oprettet sammen; at stoppe gælder kun denne.",
+    "stopConfirm": "Stop med at synkronisere denne database? Dens rækker forbliver."
   }
 }

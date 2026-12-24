@@ -23,7 +23,8 @@
     "web": "Web page",
     "zendesk": "Zendesk",
     "salesforce": "Salesforce",
-    "json": "JSON feed"
+    "json": "JSON feed",
+    "kolaybi": "KolayBi"
   },
   "destination": "Put under",
   "topLevel": "Top level of the workspace",
@@ -664,6 +665,29 @@
       "accessLost": "The person the sync runs as can no longer edit this database.",
       "alreadyRunning": "The sync is already running.",
       "failed": "The sync failed. It tries again next time."
+    }
+  },
+  "kolaybi": {
+    "help": "Get a company's books from KolayBi as five linked tables that stay in step: customers and suppliers, products, cash and bank accounts, invoices, and money in and out. Changes come from KolayBi; nothing is written back to it, and no AI is involved.",
+    "loading": "Looking for KolayBi connections…",
+    "noConnection": "There is no KolayBi connection you can sync through. An owner adds KolayBi in Settings → Connections; members can use it once an owner ticks “In chat” for these tools: {tools}.",
+    "connection": "KolayBi connection",
+    "name": "Page name",
+    "private": "At the top level the page is only yours until you share it. Under another page, everyone who sees that page sees the books.",
+    "errors": {
+      "unauthorized": "KolayBi refused the connection's key: an owner enters a new one in Settings → Connections.",
+      "forbidden": "The connection can't be used for this: its KolayBi user may not see these records, it is in another workspace, or you may not use it.",
+      "notFound": "The connection was removed, or it opens another company's books now.",
+      "badQuery": "KolayBi refused:",
+      "tooManyIssues": "KolayBi has too many records to sync.",
+      "unreachable": "KolayBi couldn't be reached, or is busy. The sync tries again next time.",
+      "runAsGone": "The person who set the sync up no longer has an account.",
+      "accessLost": "The person the sync runs as can no longer edit this database, or left the workspace.",
+      "keyGone": "The KolayBi ID property was deleted or changed type, so records can't be matched to rows.",
+      "failed": "The sync failed. It tries again next time.",
+      "invalidSite": "Leafdesk can't reach that connection.",
+      "invalidInput": "Choose a connection.",
+      "alreadyRunning": "A sync is running. Try again in a moment."
     }
   }
 }

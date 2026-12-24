@@ -23,7 +23,8 @@
     "web": "Pagina web",
     "zendesk": "Zendesk",
     "salesforce": "Salesforce",
-    "json": "Feed JSON"
+    "json": "Feed JSON",
+    "kolaybi": "KolayBi"
   },
   "destination": "Inserisci in",
   "topLevel": "Livello principale dello spazio di lavoro",
@@ -664,6 +665,29 @@
       "accessLost": "La persona con cui gira la sincronizzazione non può più modificare questo database.",
       "alreadyRunning": "La sincronizzazione è già in corso.",
       "failed": "La sincronizzazione non è riuscita. Riproverà la prossima volta."
+    }
+  },
+  "kolaybi": {
+    "help": "Ottieni la contabilità di un'azienda da KolayBi come cinque tabelle collegate che restano aggiornate: clienti e fornitori, prodotti, casse e conti bancari, fatture, incassi e pagamenti. Le modifiche arrivano da KolayBi; lì non viene scritto nulla e non interviene alcuna IA.",
+    "loading": "Ricerca delle connessioni KolayBi…",
+    "noConnection": "Non c'è nessuna connessione KolayBi tramite cui puoi sincronizzare. Un proprietario aggiunge KolayBi in Impostazioni → Connessioni; i membri possono usarla quando un proprietario spunta «Nella chat» per questi strumenti: {tools}.",
+    "connection": "Connessione KolayBi",
+    "name": "Nome della pagina",
+    "private": "Al livello superiore la pagina è solo tua finché non la condividi. Sotto un'altra pagina, chi vede quella pagina vede anche la contabilità.",
+    "errors": {
+      "unauthorized": "KolayBi ha rifiutato la chiave della connessione: un proprietario ne inserisce una nuova in Impostazioni → Connessioni.",
+      "forbidden": "La connessione non può essere usata per questo: il suo utente KolayBi non può vedere questi dati, è in un altro spazio di lavoro o non puoi usarla.",
+      "notFound": "La connessione è stata rimossa o ora apre la contabilità di un'altra azienda.",
+      "badQuery": "KolayBi ha rifiutato:",
+      "tooManyIssues": "KolayBi ha troppi record da sincronizzare.",
+      "unreachable": "KolayBi non è raggiungibile o è occupato. La sincronizzazione riproverà la prossima volta.",
+      "runAsGone": "La persona che ha impostato la sincronizzazione non ha più un account.",
+      "accessLost": "La persona per cui gira la sincronizzazione non può più modificare questo database o ha lasciato lo spazio di lavoro.",
+      "keyGone": "La proprietà KolayBi ID è stata eliminata o ha cambiato tipo, quindi i record non possono essere abbinati alle righe.",
+      "failed": "La sincronizzazione non è riuscita. Riproverà la prossima volta.",
+      "invalidSite": "Leafdesk non riesce a raggiungere quella connessione.",
+      "invalidInput": "Scegli una connessione.",
+      "alreadyRunning": "Una sincronizzazione è in corso. Riprova tra poco."
     }
   }
 }

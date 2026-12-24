@@ -2569,5 +2569,16 @@
     "buttonPaused": "Sincronizzazione del feed JSON in pausa",
     "title": "Sincronizzazione del feed JSON",
     "overwrite": "Ogni sincronizzazione scrive i valori del feed sulle proprietà sincronizzate di ogni riga; le altre proprietà e le pagine restano come sono. Per leggere un altro indirizzo o inviare un’altra intestazione, ferma questa sincronizzazione e configurala di nuovo."
+  },
+  "kolaybiSync": {
+    "button": "Sincronizzato da KolayBi",
+    "buttonPaused": "Sincronizzazione di KolayBi in pausa",
+    "title": "Sincronizzazione di KolayBi",
+    "company": "Azienda",
+    "connectionGone": "Connessione rimossa",
+    "lastRun": "Ultima sincronizzazione {when}, {count, plural, one {# record} other {# record}}",
+    "overwrite": "KolayBi è la fonte: le proprietà sincronizzate e i titoli delle righe vengono sovrascritti a ogni sincronizzazione. Le proprietà che aggiungi restano come sono. Una riga il cui record non è più in KolayBi viene conservata, con «KolayBi'de yok» spuntato.",
+    "group": "Frequenza, connessione e sincronizzazione immediata valgono per tutte le tabelle create insieme; l'interruzione solo per questa.",
+    "stopConfirm": "Interrompere la sincronizzazione di questo database? Le righe restano."
   }
 }

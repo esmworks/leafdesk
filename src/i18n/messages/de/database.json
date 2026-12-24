@@ -2569,5 +2569,16 @@
     "buttonPaused": "JSON-Feed-Synchronisierung pausiert",
     "title": "JSON-Feed-Synchronisierung",
     "overwrite": "Jede Synchronisierung schreibt die Werte des Feeds über die synchronisierten Eigenschaften jeder Zeile; andere Eigenschaften und Seiten bleiben, wie sie sind. Um eine andere Adresse zu lesen oder einen anderen Header zu senden, beenden Sie diese Synchronisierung und richten Sie sie neu ein."
+  },
+  "kolaybiSync": {
+    "button": "Aus KolayBi synchronisiert",
+    "buttonPaused": "KolayBi-Synchronisierung pausiert",
+    "title": "KolayBi-Synchronisierung",
+    "company": "Firma",
+    "connectionGone": "Entfernte Verbindung",
+    "lastRun": "Zuletzt synchronisiert {when}, {count, plural, one {# Datensatz} other {# Datensätze}}",
+    "overwrite": "KolayBi ist die Quelle: Die synchronisierten Eigenschaften und Zeilentitel werden bei jeder Synchronisierung überschrieben. Eigenschaften, die du selbst hinzufügst, bleiben. Eine Zeile, deren Datensatz es in KolayBi nicht mehr gibt, bleibt erhalten, mit Häkchen bei „KolayBi'de yok“.",
+    "group": "Häufigkeit, Verbindung und sofortiges Synchronisieren gelten für alle gemeinsam eingerichteten Tabellen; das Beenden nur für diese.",
+    "stopConfirm": "Synchronisierung dieser Datenbank beenden? Ihre Zeilen bleiben."
   }
 }

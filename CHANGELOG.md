@@ -19,6 +19,12 @@
   cancel e-invoices and e-archive invoices, read the movements of connected banks and match them
   with invoices, delete records, transfer between customers' accounts, set tags. Leafdesk has
   the API's tools itself; those that change something wait for approval like any connection's.
+- **A company's KolayBi books as linked databases that stay in step.** Import's new *KolayBi* tab
+  makes five databases through the workspace's KolayBi connection: customers and suppliers,
+  products, cash and bank accounts, invoices, and money in and out, linked with each other. They
+  are read every 15 minutes to every day, or when asked, without AI; nothing is written to
+  KolayBi, properties you add stay, and a record deleted there is ticked, not deleted. At the top
+  level the page is private until you share it.
 
 ### Changed
 

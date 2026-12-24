@@ -14,6 +14,7 @@ import { lazyPart } from "@/components/lazy-part";
 import { createIcalSyncAction } from "@/app/actions/ical-sync";
 import { createPostgresSyncAction } from "@/app/actions/postgres-sync";
 import { createGcalSyncAction } from "@/app/actions/gcal-sync";
+import { createKolaybiSyncAction } from "@/app/actions/kolaybi-sync";
 import { createSheetsSyncAction } from "@/app/actions/sheets-sync";
 import { createJiraSyncAction } from "@/app/actions/jira-sync";
 import { saveWebPageAction } from "@/app/actions/web-clip";
@@ -46,6 +47,7 @@ import { SalesforceTab, type SalesforceSetup } from "./salesforce-import";
 import { ZendeskTab, type ZendeskSetup } from "./zendesk-import";
 import type { JsonSetup } from "./json-import";
 import { GcalTab, type GcalSetup } from "./gcal-import";
+import { KolaybiTab, type KolaybiSetup } from "./kolaybi-import";
 import { IcalTab, type IcalSetup } from "./ical-import";
 import { PostgresTab, type PostgresSetup } from "./postgres-import";
 import { SheetsTab, type SheetsSetup } from "./sheets-import";
@@ -137,7 +139,7 @@ export function ImportDialog({
   const databases = flat.filter(({ node }) => node.kind === "database" && canEdit(node));
   const activeNode = tree.find((n) => n.id === activeId);
 
-  const [tab, setTab] = useState<"pages" | "docx" | "googleDocs" | "pdf" | "evernote" | "onenote" | "confluence" | "csv" | "trello" | BoardSource | "jira" | "github" | "ical" | "postgres" | "sheets" | "gcal" | "zendesk" | "salesforce" | "json" | "web">("pages");
+  const [tab, setTab] = useState<"pages" | "docx" | "googleDocs" | "pdf" | "evernote" | "onenote" | "confluence" | "csv" | "trello" | BoardSource | "jira" | "github" | "ical" | "postgres" | "sheets" | "gcal" | "zendesk" | "salesforce" | "json" | "kolaybi" | "web">("pages");
   const [destination, setDestination] = useState("");
   const [picked, setPicked] = useState<Picked[]>([]);
   // A folder that came with an Obsidian vault's settings folder (which isn't sent).
@@ -167,6 +169,7 @@ export function ImportDialog({
   const [postgresSetup, setPostgresSetup] = useState<PostgresSetup | null>(null);
   const [sheets, setSheets] = useState<SheetsSetup | null>(null);
   const [gcal, setGcal] = useState<GcalSetup | null>(null);
+  const [kolaybi, setKolaybi] = useState<KolaybiSetup | null>(null);
   // The Google Docs tab's connection and documents, once some are chosen.
   const [googleDocs, setGoogleDocs] = useState<GoogleDocsSetup | null>(null);
   const [web, setWeb] = useState<WebClipSetupChoice | null>(null);
@@ -220,6 +223,7 @@ export function ImportDialog({
     setPostgresSetup(null);
     setSheets(null);
     setGcal(null);
+    setKolaybi(null);
     setGoogleDocs(null);
     setWeb(null);
     setCsvMode(activeEditable && activeNode.kind === "database" ? "existing" : "new");
@@ -438,6 +442,7 @@ export function ImportDialog({
     if (tab === "postgres") return submitPostgres();
     if (tab === "sheets") return submitSheets();
     if (tab === "gcal") return submitGcal();
+    if (tab === "kolaybi") return submitKolaybi();
     if (tab === "googleDocs") return submitGoogleDocs();
     if (tab === "web") return submitWeb();
     const form = new FormData();
@@ -700,6 +705,21 @@ export function ImportDialog({
     }
   }
 
+  /** Sets a KolayBi sync up: a server action, as nothing is uploaded. Private unless a teamspace is asked for. */
+  async function submitKolaybi() {
+    if (!kolaybi) return;
+    setBusy(true);
+    try {
+      const response = await createKolaybiSyncAction({ ...kolaybi, workspaceId, parentId: destination || null, teamspaceId: teamspaceId ?? undefined });
+      if (!response.ok) setError(response.error);
+      else setResult(response.data);
+    } catch {
+      setError(tc("genericError"));
+    } finally {
+      setBusy(false);
+    }
+  }
+
   /** Imports Google documents through a connection: a server action, as nothing is uploaded. */
   async function submitGoogleDocs() {
     if (!googleDocs) return;
@@ -796,6 +816,8 @@ export function ImportDialog({
                 ? sheets !== null && destinationValid
               : tab === "gcal"
                 ? gcal !== null && destinationValid
+              : tab === "kolaybi"
+                ? kolaybi !== null && destinationValid
               : csv !== null &&
         (csvMode === "new"
           ? destinationValid && types.some((type, i) => type !== null || i === titleColumn)
@@ -864,7 +886,7 @@ export function ImportDialog({
       ) : (
         <DialogBody className="max-h-[70vh] overflow-y-auto" aria-busy={busy}>
           <div role="tablist" aria-label={t("title")} className="inline-flex flex-wrap gap-0.5 rounded-lg bg-bg-hover p-0.5">
-            {(["pages", "docx", "googleDocs", "pdf", "evernote", "onenote", "confluence", "csv", "trello", "asana", "monday", "jira", "github", "ical", "postgres", "sheets", "gcal", "zendesk", "salesforce", "json", "web"] as const).map((key) => (
+            {(["pages", "docx", "googleDocs", "pdf", "evernote", "onenote", "confluence", "csv", "trello", "asana", "monday", "jira", "github", "ical", "postgres", "sheets", "gcal", "zendesk", "salesforce", "json", "kolaybi", "web"] as const).map((key) => (
               <button
                 key={key}
                 type="button"
@@ -874,6 +896,8 @@ export function ImportDialog({
                 onClick={() => {
                   setTab(key);
                   setError(null);
+                  // A company's books start out private, not under the page that happens to be open.
+                  if (key === "kolaybi" && topLevel) setDestination("");
                 }}
                 className={cn(
                   "flex h-7 items-center rounded-md px-2.5 text-sm transition-colors",
@@ -1315,6 +1339,8 @@ export function ImportDialog({
             <SheetsTab workspaceId={workspaceId} busy={busy} destinationPicker={destinationPicker} onSetup={setSheets} />
           ) : tab === "gcal" ? (
             <GcalTab workspaceId={workspaceId} busy={busy} destinationPicker={destinationPicker} onSetup={setGcal} />
+          ) : tab === "kolaybi" ? (
+            <KolaybiTab workspaceId={workspaceId} busy={busy} inTeamspace={Boolean(teamspaceId)} destinationPicker={destinationPicker} onSetup={setKolaybi} />
           ) : tab === "asana" || tab === "monday" ? (
             <BoardTab
               source={tab}
@@ -1527,7 +1553,7 @@ export function ImportDialog({
             {tc("cancel")}
           </Button>
           <Button variant="primary" disabled={!ready} onClick={() => void submit()}>
-            {tab === "jira" || tab === "github" || tab === "ical" || tab === "postgres" || tab === "sheets" || tab === "gcal" || tab === "zendesk" || tab === "salesforce" || tab === "json"
+            {tab === "jira" || tab === "github" || tab === "ical" || tab === "postgres" || tab === "sheets" || tab === "gcal" || tab === "zendesk" || tab === "salesforce" || tab === "json" || tab === "kolaybi"
               ? busy
                 ? t("jira.submitting")
                 : t("jira.submit")

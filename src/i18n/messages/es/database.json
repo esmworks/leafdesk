@@ -2569,5 +2569,16 @@
     "buttonPaused": "Sincronización de la fuente JSON en pausa",
     "title": "Sincronización de la fuente JSON",
     "overwrite": "Cada sincronización escribe los valores de la fuente sobre las propiedades sincronizadas de cada fila; las demás propiedades y las páginas quedan como están. Para leer otra dirección o enviar otra cabecera, detén esta sincronización y configúrala de nuevo."
+  },
+  "kolaybiSync": {
+    "button": "Sincronizada desde KolayBi",
+    "buttonPaused": "Sincronización de KolayBi en pausa",
+    "title": "Sincronización de KolayBi",
+    "company": "Empresa",
+    "connectionGone": "Conexión eliminada",
+    "lastRun": "Última sincronización {when}, {count, plural, one {# registro} other {# registros}}",
+    "overwrite": "KolayBi es la fuente: las propiedades sincronizadas y los títulos de las filas se sobrescriben en cada sincronización. Las propiedades que añadas tú se quedan como están. Una fila cuyo registro ya no está en KolayBi se conserva, con «KolayBi'de yok» marcado.",
+    "group": "La frecuencia, la conexión y sincronizar ahora son para todas las tablas creadas juntas; detener es solo para esta.",
+    "stopConfirm": "¿Dejar de sincronizar esta base de datos? Sus filas se quedan como están."
   }
 }

@@ -2569,5 +2569,16 @@
     "buttonPaused": "Synchronizacja z kanałem JSON wstrzymana",
     "title": "Synchronizacja z kanałem JSON",
     "overwrite": "Każda synchronizacja zapisuje wartości z kanału na synchronizowanych właściwościach każdego wiersza; pozostałe właściwości i strony zostają bez zmian. Aby odczytywać inny adres lub wysyłać inny nagłówek, zatrzymaj tę synchronizację i skonfiguruj ją od nowa."
+  },
+  "kolaybiSync": {
+    "button": "Zsynchronizowano z KolayBi",
+    "buttonPaused": "Synchronizacja KolayBi wstrzymana",
+    "title": "Synchronizacja KolayBi",
+    "company": "Firma",
+    "connectionGone": "Usunięte połączenie",
+    "lastRun": "Ostatnia synchronizacja {when}, {count, plural, one {# rekord} few {# rekordy} many {# rekordów} other {# rekordu}}",
+    "overwrite": "Źródłem jest KolayBi: synchronizowane właściwości i tytuły wierszy są nadpisywane przy każdej synchronizacji. Właściwości dodane przez ciebie pozostają bez zmian. Wiersz, którego rekordu nie ma już w KolayBi, zostaje, z zaznaczonym „KolayBi'de yok”.",
+    "group": "Częstotliwość, połączenie i synchronizacja teraz dotyczą wszystkich tabel utworzonych razem; zatrzymanie tylko tej.",
+    "stopConfirm": "Zatrzymać synchronizację tej bazy? Jej wiersze pozostaną bez zmian."
   }
 }

@@ -2569,5 +2569,16 @@
     "buttonPaused": "JSON akışı eşitlemesi duraklatıldı",
     "title": "JSON akışı eşitlemesi",
     "overwrite": "Her eşitleme, akışın değerlerini her satırın eşitlenen özelliklerinin üzerine yazar; diğer özellikler ve sayfalar olduğu gibi kalır. Başka bir adresi okumak ya da başka bir başlık göndermek için bu eşitlemeyi durdurup yeniden kurun."
+  },
+  "kolaybiSync": {
+    "button": "KolayBi'den eşitleniyor",
+    "buttonPaused": "KolayBi eşitlemesi duraklatıldı",
+    "title": "KolayBi eşitlemesi",
+    "company": "Şirket",
+    "connectionGone": "Kaldırılmış bağlantı",
+    "lastRun": "Son eşitleme {when}, {count, plural, one {# kayıt} other {# kayıt}}",
+    "overwrite": "Kaynak KolayBi'dir: eşitlenen özellikler ve satır başlıkları her eşitlemede yeniden yazılır. Kendi eklediğiniz özellikler olduğu gibi kalır. Kaydı KolayBi'den silinen satır durur, “KolayBi'de yok” kutusu işaretlenir.",
+    "group": "Sıklık, bağlantı ve şimdi eşitleme birlikte kurulan tabloların hepsi içindir; durdurma yalnız bu tablo içindir.",
+    "stopConfirm": "Bu veritabanının eşitlemesi durdurulsun mu? Satırlar olduğu gibi kalır."
   }
 }

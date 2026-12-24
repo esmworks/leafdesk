@@ -2569,5 +2569,16 @@
     "buttonPaused": "Synkronisering fra JSON-feed satt på pause",
     "title": "Synkronisering fra JSON-feed",
     "overwrite": "Hver synkronisering skriver feedens verdier over hver rads synkroniserte egenskaper; andre egenskaper og sider blir som de er. For å lese en annen adresse eller sende en annen header stopper du denne synkroniseringen og setter den opp på nytt."
+  },
+  "kolaybiSync": {
+    "button": "Synkronisert fra KolayBi",
+    "buttonPaused": "KolayBi-synkronisering satt på pause",
+    "title": "KolayBi-synkronisering",
+    "company": "Selskap",
+    "connectionGone": "Fjernet tilkobling",
+    "lastRun": "Sist synkronisert {when}, {count, plural, one {# post} other {# poster}}",
+    "overwrite": "KolayBi er kilden: de synkroniserte egenskapene og radtitlene overskrives ved hver synkronisering. Egenskaper du legger til selv, blir stående. En rad der posten ikke lenger finnes i KolayBi, beholdes med hake ved «KolayBi'de yok».",
+    "group": "Hvor ofte, tilkoblingen og å synkronisere nå gjelder alle tabellene som ble opprettet sammen; å stoppe gjelder bare denne.",
+    "stopConfirm": "Slutte å synkronisere denne databasen? Radene blir stående."
   }
 }

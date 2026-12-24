@@ -1592,6 +1592,27 @@
   failed; a refused write waits, without pausing the sync, until writing works or the sync goes
   back to reading only, which drops what waits. Tested against a fake Calendar server the e2e
   runs (`scripts/gcal-sync-e2e.ts`), not yet the real Google Calendar connection.
+- **Sync a company's KolayBi books**: Import's KolayBi tab reads the bookkeeping service through the
+  workspace's *KolayBi* connection (its MCP server; Settings → Connections; owners may use it,
+  members once an owner ticks *In chat* for the tools it reads with), without a model: the server
+  asks for the lists itself. It makes a page, private unless put elsewhere, with five databases:
+  *Cariler* (customers and suppliers, with their balance: above zero what they owe, below zero
+  what they are owed), *Ürün ve hizmetler*, *Kasa, banka ve kartlar*, *Faturalar* (sale and purchase invoices
+  and their returns: total, paid, left, due date, payment state, and a view of the unpaid ones)
+  and *Tahsilat ve ödemeler* (each account's money in and out; a transfer between two accounts is
+  a row of both). Invoices and payments link to their customer, and payments to their account,
+  with the links shown on the other side too. Names are KolayBi's own, in Turkish. They are kept
+  up to date every 15 minutes to every day, or when asked; how often, the connection and *Sync
+  now* are for all five, stopping is for one. Nothing is written to KolayBi, properties you add
+  stay, and a row whose record is gone there is kept with *KolayBi'de yok* ticked. Lists of up to
+  1,000 records are read whole each time; longer lists of invoices and payments once a day, and in
+  between their last 45 days, every unpaid invoice, and up to 40 invoices that no longer are, so
+  a change to an old paid invoice shows within a day. Up to 20,000 records a list. Tax numbers don't come (KolayBi masks them),
+  nor do invoice lines, offers, orders, waybills, salaries or expenses. A refused or removed key,
+  or one that now opens another company, pauses it after three failed runs in a row; a spent limit
+  or an outage waits for the next run. Each list read is in the audit log as a call of the
+  connection. Tested against a fake KolayBi server the e2e runs (`scripts/kolaybi-sync-e2e.ts`),
+  not yet a real account's payments.
 - **GitHub pull requests update tasks**: *GitHub pull requests* in the ••• menu (*More actions*) of a database with
   an ID property with a prefix gives a payload URL and a secret to add as a repository webhook
   (JSON, *Pull requests* events). A pull request that names rows by their ID (`TASK-12`, in any

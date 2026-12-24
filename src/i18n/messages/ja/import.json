@@ -23,7 +23,8 @@
     "web": "ウェブページ",
     "zendesk": "Zendesk",
     "salesforce": "Salesforce",
-    "json": "JSON フィード"
+    "json": "JSON フィード",
+    "kolaybi": "KolayBi"
   },
   "destination": "配置先",
   "topLevel": "ワークスペースの最上位",
@@ -664,6 +665,29 @@
       "accessLost": "同期を実行するユーザーがこのデータベースを編集できなくなりました。",
       "alreadyRunning": "同期はすでに実行中です。",
       "failed": "同期に失敗しました。次回再試行します。"
+    }
+  },
+  "kolaybi": {
+    "help": "会社の帳簿を KolayBi から取り込み、つながった 5 つのテーブルとして同期し続けます：取引先、商品、現金・銀行口座、請求書、入出金。変更は KolayBi から届きます。KolayBi には何も書き込まず、AI も使いません。",
+    "loading": "KolayBi の接続を探しています…",
+    "noConnection": "同期に使える KolayBi の接続がありません。オーナーが 設定 → 接続 で KolayBi を追加し、次のツールの「チャットで使用」にチェックを入れるとメンバーも使えます：{tools}",
+    "connection": "KolayBi の接続",
+    "name": "ページ名",
+    "private": "最上位に作ると、共有するまで自分だけのページです。別のページの下に作ると、そのページを見られる全員が帳簿も見られます。",
+    "errors": {
+      "unauthorized": "KolayBi が接続のキーを拒否しました。オーナーが 設定 → 接続 で新しいキーを入力します。",
+      "forbidden": "この接続は使えません。KolayBi のユーザーにこれらの記録を見る権限がないか、別のワークスペースの接続か、あなたに使う権限がありません。",
+      "notFound": "接続が削除されたか、別の会社の帳簿を開くようになりました。",
+      "badQuery": "KolayBi が拒否しました：",
+      "tooManyIssues": "KolayBi の記録が多すぎて同期できません。",
+      "unreachable": "KolayBi に接続できないか、混み合っています。次回再試行します。",
+      "runAsGone": "同期を設定した人のアカウントがなくなりました。",
+      "accessLost": "同期の実行者がこのデータベースを編集できなくなったか、ワークスペースを退出しました。",
+      "keyGone": "KolayBi ID プロパティが削除されたか種類が変わったため、記録を行と対応付けられません。",
+      "failed": "同期に失敗しました。次回再試行します。",
+      "invalidSite": "Leafdesk はその接続に到達できません。",
+      "invalidInput": "接続を選択してください。",
+      "alreadyRunning": "同期の実行中です。少し待ってから再試行してください。"
     }
   }
 }

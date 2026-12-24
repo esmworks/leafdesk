@@ -23,7 +23,8 @@
     "web": "Web sayfası",
     "zendesk": "Zendesk",
     "salesforce": "Salesforce",
-    "json": "JSON akışı"
+    "json": "JSON akışı",
+    "kolaybi": "KolayBi"
   },
   "destination": "Nereye",
   "topLevel": "Çalışma alanının en üst düzeyi",
@@ -664,6 +665,29 @@
       "accessLost": "Eşitlemenin adına çalıştığı kişi artık bu veritabanını düzenleyemiyor.",
       "alreadyRunning": "Eşitleme zaten çalışıyor.",
       "failed": "Eşitleme başarısız oldu. Bir sonraki seferde yeniden dener."
+    }
+  },
+  "kolaybi": {
+    "help": "Bir şirketin KolayBi'deki kayıtlarını, eşit kalan ve birbirine bağlı beş tablo olarak edinin: cariler, ürünler, kasa ve banka hesapları, faturalar, tahsilat ve ödemeler. Değişiklikler KolayBi'den gelir; oraya hiçbir şey yazılmaz ve yapay zekâ kullanılmaz.",
+    "loading": "KolayBi bağlantıları aranıyor…",
+    "noConnection": "Eşitleme yapabileceğiniz bir KolayBi bağlantısı yok. Bir sahip, Ayarlar → Bağlantılar'dan KolayBi ekler; üyeler, bir sahip şu araçlar için “Sohbette” seçeneğini işaretledikten sonra kullanabilir: {tools}.",
+    "connection": "KolayBi bağlantısı",
+    "name": "Sayfa adı",
+    "private": "En üst düzeyde sayfa, siz paylaşana kadar yalnız sizindir. Başka bir sayfanın altındaysa o sayfayı gören herkes kayıtları da görür.",
+    "errors": {
+      "unauthorized": "KolayBi bağlantının anahtarını reddetti: bir sahip Ayarlar → Bağlantılar'dan yenisini girer.",
+      "forbidden": "Bağlantı bunun için kullanılamaz: KolayBi kullanıcısı bu kayıtları göremiyor, bağlantı başka bir çalışma alanında ya da sizin kullanmanıza izin yok.",
+      "notFound": "Bağlantı kaldırıldı ya da artık başka bir şirketin kayıtlarını açıyor.",
+      "badQuery": "KolayBi reddetti:",
+      "tooManyIssues": "KolayBi'de eşitlenemeyecek kadar çok kayıt var.",
+      "unreachable": "KolayBi'ye ulaşılamadı ya da KolayBi meşgul. Eşitleme bir dahaki sefere yeniden denenecek.",
+      "runAsGone": "Eşitlemeyi kuran kişinin artık hesabı yok.",
+      "accessLost": "Eşitlemenin adına çalıştığı kişi artık bu veritabanını düzenleyemiyor ya da çalışma alanından ayrıldı.",
+      "keyGone": "KolayBi ID özelliği silindi ya da türü değişti; bu yüzden kayıtlar satırlarla eşleştirilemiyor.",
+      "failed": "Eşitleme başarısız oldu. Bir dahaki sefere yeniden denenecek.",
+      "invalidSite": "Leafdesk bu bağlantıya ulaşamıyor.",
+      "invalidInput": "Bir bağlantı seçin.",
+      "alreadyRunning": "Bir eşitleme sürüyor. Biraz sonra yeniden deneyin."
     }
   }
 }

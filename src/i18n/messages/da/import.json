@@ -23,7 +23,8 @@
     "web": "Webside",
     "zendesk": "Zendesk",
     "salesforce": "Salesforce",
-    "json": "JSON-feed"
+    "json": "JSON-feed",
+    "kolaybi": "KolayBi"
   },
   "destination": "Placér under",
   "topLevel": "Øverste niveau i arbejdsområdet",
@@ -664,6 +665,29 @@
       "accessLost": "Personen, synkroniseringen kører som, kan ikke længere redigere denne database.",
       "alreadyRunning": "Synkroniseringen kører allerede.",
       "failed": "Synkroniseringen mislykkedes. Den prøver igen næste gang."
+    }
+  },
+  "kolaybi": {
+    "help": "Få en virksomheds regnskab fra KolayBi som fem forbundne tabeller, der holdes ajour: kunder og leverandører, produkter, kasser og bankkonti, fakturaer samt ind- og udbetalinger. Ændringer kommer fra KolayBi; intet skrives tilbage, og der bruges ingen AI.",
+    "loading": "Leder efter KolayBi-forbindelser…",
+    "noConnection": "Der er ingen KolayBi-forbindelse, du kan synkronisere gennem. En ejer tilføjer KolayBi under Indstillinger → Forbindelser; medlemmer kan bruge den, når en ejer har sat flueben ved “I chat” for disse værktøjer: {tools}.",
+    "connection": "KolayBi-forbindelse",
+    "name": "Sidens navn",
+    "private": "På øverste niveau er siden kun din, indtil du deler den. Under en anden side ser alle, der ser den side, også regnskabet.",
+    "errors": {
+      "unauthorized": "KolayBi afviste forbindelsens nøgle: En ejer indtaster en ny under Indstillinger → Forbindelser.",
+      "forbidden": "Forbindelsen kan ikke bruges til dette: dens KolayBi-bruger må ikke se posterne, den er i et andet arbejdsområde, eller du må ikke bruge den.",
+      "notFound": "Forbindelsen blev fjernet, eller den åbner nu en anden virksomheds regnskab.",
+      "badQuery": "KolayBi afviste:",
+      "tooManyIssues": "KolayBi har for mange poster til at synkronisere.",
+      "unreachable": "KolayBi kunne ikke nås eller er optaget. Synkroniseringen prøver igen næste gang.",
+      "runAsGone": "Personen, der satte synkroniseringen op, har ikke længere en konto.",
+      "accessLost": "Personen, synkroniseringen kører som, kan ikke længere redigere denne database eller har forladt arbejdsområdet.",
+      "keyGone": "Egenskaben KolayBi ID blev slettet eller fik en anden type, så poster kan ikke matches med rækker.",
+      "failed": "Synkroniseringen mislykkedes. Den prøver igen næste gang.",
+      "invalidSite": "Leafdesk kan ikke nå den forbindelse.",
+      "invalidInput": "Vælg en forbindelse.",
+      "alreadyRunning": "En synkronisering kører. Prøv igen om lidt."
     }
   }
 }

@@ -2569,5 +2569,16 @@
     "buttonPaused": "JSON feed sync paused",
     "title": "JSON feed sync",
     "overwrite": "Each sync writes the feed's values over the synced properties of each row; other properties and pages are left as they are. To read another address or send another header, stop this sync and set it up again."
+  },
+  "kolaybiSync": {
+    "button": "Synced from KolayBi",
+    "buttonPaused": "KolayBi sync paused",
+    "title": "KolayBi sync",
+    "company": "Company",
+    "connectionGone": "Removed connection",
+    "lastRun": "Last synced {when}, {count, plural, one {# record} other {# records}}",
+    "overwrite": "KolayBi is the source: the synced properties and row titles are written over on each sync. Properties you add yourself stay as they are. A row whose record is gone from KolayBi is kept, with “KolayBi'de yok” ticked.",
+    "group": "How often, the connection and syncing now are for all the tables set up together; stopping is for this one.",
+    "stopConfirm": "Stop syncing this database? Its rows stay as they are."
   }
 }

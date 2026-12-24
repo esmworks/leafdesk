@@ -23,7 +23,8 @@
     "web": "Halaman web",
     "zendesk": "Zendesk",
     "salesforce": "Salesforce",
-    "json": "Feed JSON"
+    "json": "Feed JSON",
+    "kolaybi": "KolayBi"
   },
   "destination": "Letakkan di bawah",
   "topLevel": "Tingkat teratas ruang kerja",
@@ -664,6 +665,29 @@
       "accessLost": "Orang yang menjalankan sinkronisasi tidak lagi dapat mengedit database ini.",
       "alreadyRunning": "Sinkronisasi sudah berjalan.",
       "failed": "Sinkronisasi gagal. Akan dicoba lagi lain kali."
+    }
+  },
+  "kolaybi": {
+    "help": "Dapatkan pembukuan perusahaan dari KolayBi sebagai lima tabel tertaut yang selalu selaras: pelanggan dan pemasok, produk, kas dan rekening bank, faktur, serta uang masuk dan keluar. Perubahan datang dari KolayBi; tidak ada yang ditulis ke sana dan tidak memakai AI.",
+    "loading": "Mencari koneksi KolayBi…",
+    "noConnection": "Tidak ada koneksi KolayBi yang dapat Anda gunakan untuk sinkronisasi. Pemilik menambahkan KolayBi di Pengaturan → Koneksi; anggota dapat memakainya setelah pemilik mencentang “Di obrolan” untuk alat-alat ini: {tools}.",
+    "connection": "Koneksi KolayBi",
+    "name": "Nama halaman",
+    "private": "Di tingkat teratas, halaman hanya milik Anda sampai Anda membagikannya. Di bawah halaman lain, semua yang melihat halaman itu juga melihat pembukuan.",
+    "errors": {
+      "unauthorized": "KolayBi menolak kunci koneksi: pemilik memasukkan yang baru di Pengaturan → Koneksi.",
+      "forbidden": "Koneksi tidak dapat dipakai untuk ini: pengguna KolayBi-nya tidak boleh melihat data ini, koneksi ada di ruang kerja lain, atau Anda tidak boleh memakainya.",
+      "notFound": "Koneksi dihapus, atau kini membuka pembukuan perusahaan lain.",
+      "badQuery": "KolayBi menolak:",
+      "tooManyIssues": "KolayBi memiliki terlalu banyak data untuk disinkronkan.",
+      "unreachable": "KolayBi tidak dapat dijangkau atau sedang sibuk. Sinkronisasi akan mencoba lagi lain kali.",
+      "runAsGone": "Orang yang menyiapkan sinkronisasi tidak lagi memiliki akun.",
+      "accessLost": "Orang yang menjalankan sinkronisasi tidak lagi bisa mengedit database ini, atau telah keluar dari ruang kerja.",
+      "keyGone": "Properti KolayBi ID dihapus atau jenisnya berubah, sehingga data tidak dapat dicocokkan dengan baris.",
+      "failed": "Sinkronisasi gagal. Akan dicoba lagi lain kali.",
+      "invalidSite": "Leafdesk tidak dapat menjangkau koneksi itu.",
+      "invalidInput": "Pilih koneksi.",
+      "alreadyRunning": "Sinkronisasi sedang berjalan. Coba lagi sebentar lagi."
     }
   }
 }

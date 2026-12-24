@@ -50,7 +50,9 @@ records, transfers between accounts. It has no MCP server, so Leafdesk has the t
 (`src/server/connections/kolaybi.ts`, a table in `kolaybi-tools.json`): the form asks for the API
 key (*API Anahtarları*) and the channel (*API Kanalı*), both under *Ayarlar → Profil Hesabı*. The
 channel is sealed with the key and goes only to that address. The PDF or XML of an e-document isn't
-among the tools: an answer reaches an agent as text of limited length.
+among the tools: an answer reaches an agent as text of limited length. The *KolayBi* connection also feeds synced
+databases without a model (docs/features.md, *Sync a company's KolayBi books*), which read through its
+list tools only.
 
 Vendors move their MCP addresses now and then, so
 before a release run `pnpm catalog:check` (it needs the network and isn't part of the tests): it

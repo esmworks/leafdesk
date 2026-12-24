@@ -23,7 +23,8 @@
     "web": "Page web",
     "zendesk": "Zendesk",
     "salesforce": "Salesforce",
-    "json": "Flux JSON"
+    "json": "Flux JSON",
+    "kolaybi": "KolayBi"
   },
   "destination": "Placer sous",
   "topLevel": "Niveau supérieur de l’espace de travail",
@@ -664,6 +665,29 @@
       "accessLost": "La personne au nom de laquelle la synchronisation s’exécute ne peut plus modifier cette base de données.",
       "alreadyRunning": "La synchronisation est déjà en cours.",
       "failed": "La synchronisation a échoué. Elle réessaiera la prochaine fois."
+    }
+  },
+  "kolaybi": {
+    "help": "Récupérez la comptabilité d'une société depuis KolayBi sous forme de cinq tableaux liés qui restent à jour : clients et fournisseurs, produits, caisses et comptes bancaires, factures, encaissements et paiements. Les modifications viennent de KolayBi ; rien n'y est écrit et aucune IA n'intervient.",
+    "loading": "Recherche des connexions KolayBi…",
+    "noConnection": "Aucune connexion KolayBi ne vous permet de synchroniser. Un propriétaire ajoute KolayBi dans Paramètres → Connexions ; les membres peuvent l'utiliser dès qu'un propriétaire coche « Dans le chat » pour ces outils : {tools}.",
+    "connection": "Connexion KolayBi",
+    "name": "Nom de la page",
+    "private": "Au premier niveau, la page n'est qu'à vous tant que vous ne la partagez pas. Sous une autre page, tous ceux qui voient cette page voient la comptabilité.",
+    "errors": {
+      "unauthorized": "KolayBi a refusé la clé de la connexion : un propriétaire en saisit une nouvelle dans Paramètres → Connexions.",
+      "forbidden": "La connexion ne peut pas servir à cela : son utilisateur KolayBi ne peut pas voir ces données, elle est dans un autre espace de travail, ou vous ne pouvez pas l'utiliser.",
+      "notFound": "La connexion a été supprimée, ou elle ouvre maintenant la comptabilité d'une autre société.",
+      "badQuery": "KolayBi a refusé :",
+      "tooManyIssues": "KolayBi contient trop d'enregistrements à synchroniser.",
+      "unreachable": "KolayBi est injoignable ou occupé. La synchronisation réessaiera la prochaine fois.",
+      "runAsGone": "La personne qui a configuré la synchronisation n'a plus de compte.",
+      "accessLost": "La personne au nom de laquelle la synchronisation s'exécute ne peut plus modifier cette base ou a quitté l'espace de travail.",
+      "keyGone": "La propriété KolayBi ID a été supprimée ou a changé de type : les enregistrements ne peuvent plus être associés aux lignes.",
+      "failed": "La synchronisation a échoué. Elle réessaiera la prochaine fois.",
+      "invalidSite": "Leafdesk ne peut pas joindre cette connexion.",
+      "invalidInput": "Choisissez une connexion.",
+      "alreadyRunning": "Une synchronisation est en cours. Réessayez dans un instant."
     }
   }
 }

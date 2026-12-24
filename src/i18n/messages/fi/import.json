@@ -23,7 +23,8 @@
     "web": "Verkkosivu",
     "zendesk": "Zendesk",
     "salesforce": "Salesforce",
-    "json": "JSON-syöte"
+    "json": "JSON-syöte",
+    "kolaybi": "KolayBi"
   },
   "destination": "Sijainti",
   "topLevel": "Työtilan ylin taso",
@@ -664,6 +665,29 @@
       "accessLost": "Henkilö, jona synkronointi ajetaan, ei voi enää muokata tätä tietokantaa.",
       "alreadyRunning": "Synkronointi on jo käynnissä.",
       "failed": "Synkronointi epäonnistui. Se yrittää uudelleen ensi kerralla."
+    }
+  },
+  "kolaybi": {
+    "help": "Hae yrityksen kirjanpito KolayBistä viitenä toisiinsa linkitettynä tauluna, jotka pysyvät ajan tasalla: asiakkaat ja toimittajat, tuotteet, kassat ja pankkitilit, laskut sekä saadut ja maksetut maksut. Muutokset tulevat KolayBistä; sinne ei kirjoiteta mitään eikä tekoälyä käytetä.",
+    "loading": "Etsitään KolayBi-yhteyksiä…",
+    "noConnection": "Ei KolayBi-yhteyttä, jonka kautta voisit synkronoida. Omistaja lisää KolayBin kohdassa Asetukset → Yhteydet; jäsenet voivat käyttää sitä, kun omistaja valitsee ”Chatissa” näille työkaluille: {tools}.",
+    "connection": "KolayBi-yhteys",
+    "name": "Sivun nimi",
+    "private": "Ylimmällä tasolla sivu on vain sinun, kunnes jaat sen. Toisen sivun alla kaikki, jotka näkevät sen sivun, näkevät myös kirjanpidon.",
+    "errors": {
+      "unauthorized": "KolayBi hylkäsi yhteyden avaimen: omistaja syöttää uuden kohdassa Asetukset → Yhteydet.",
+      "forbidden": "Yhteyttä ei voi käyttää tähän: sen KolayBi-käyttäjä ei saa nähdä näitä tietoja, se on toisessa työtilassa tai sinulla ei ole lupaa käyttää sitä.",
+      "notFound": "Yhteys poistettiin tai se avaa nyt toisen yrityksen kirjanpidon.",
+      "badQuery": "KolayBi hylkäsi:",
+      "tooManyIssues": "KolayBissä on liikaa tietueita synkronoitavaksi.",
+      "unreachable": "KolayBiin ei saatu yhteyttä tai se on ruuhkautunut. Synkronointi yrittää uudelleen seuraavalla kerralla.",
+      "runAsGone": "Synkronoinnin määrittäneellä henkilöllä ei ole enää tiliä.",
+      "accessLost": "Henkilö, jonka nimissä synkronointi toimii, ei voi enää muokata tätä tietokantaa tai on poistunut työtilasta.",
+      "keyGone": "Ominaisuus KolayBi ID poistettiin tai sen tyyppi muuttui, joten tietueita ei voi yhdistää riveihin.",
+      "failed": "Synkronointi epäonnistui. Se yrittää uudelleen seuraavalla kerralla.",
+      "invalidSite": "Leafdesk ei saa yhteyttä tähän yhteyteen.",
+      "invalidInput": "Valitse yhteys.",
+      "alreadyRunning": "Synkronointi on käynnissä. Yritä hetken päästä uudelleen."
     }
   }
 }

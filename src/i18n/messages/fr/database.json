@@ -2569,5 +2569,16 @@
     "buttonPaused": "Synchronisation du flux JSON en pause",
     "title": "Synchronisation du flux JSON",
     "overwrite": "Chaque synchronisation écrit les valeurs du flux sur les propriétés synchronisées de chaque ligne ; les autres propriétés et les pages restent telles quelles. Pour lire une autre adresse ou envoyer un autre en-tête, arrêtez cette synchronisation et configurez-la à nouveau."
+  },
+  "kolaybiSync": {
+    "button": "Synchronisée depuis KolayBi",
+    "buttonPaused": "Synchronisation KolayBi en pause",
+    "title": "Synchronisation KolayBi",
+    "company": "Société",
+    "connectionGone": "Connexion supprimée",
+    "lastRun": "Dernière synchronisation {when}, {count, plural, one {# enregistrement} other {# enregistrements}}",
+    "overwrite": "KolayBi est la source : les propriétés synchronisées et les titres des lignes sont réécrits à chaque synchronisation. Les propriétés que vous ajoutez restent telles quelles. Une ligne dont l'enregistrement a disparu de KolayBi est conservée, avec « KolayBi'de yok » coché.",
+    "group": "La fréquence, la connexion et la synchronisation immédiate valent pour tous les tableaux créés ensemble ; l'arrêt ne concerne que celui-ci.",
+    "stopConfirm": "Arrêter de synchroniser cette base ? Ses lignes restent telles quelles."
   }
 }

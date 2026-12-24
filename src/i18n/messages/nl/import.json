@@ -23,7 +23,8 @@
     "web": "Webpagina",
     "zendesk": "Zendesk",
     "salesforce": "Salesforce",
-    "json": "JSON-feed"
+    "json": "JSON-feed",
+    "kolaybi": "KolayBi"
   },
   "destination": "Plaatsen onder",
   "topLevel": "Hoogste niveau van de werkruimte",
@@ -664,6 +665,29 @@
       "accessLost": "De persoon namens wie de synchronisatie draait, kan deze database niet meer bewerken.",
       "alreadyRunning": "De synchronisatie loopt al.",
       "failed": "De synchronisatie is mislukt. Ze probeert het de volgende keer opnieuw."
+    }
+  },
+  "kolaybi": {
+    "help": "Haal de boekhouding van een bedrijf uit KolayBi op als vijf gekoppelde tabellen die gelijk blijven: klanten en leveranciers, producten, kassen en bankrekeningen, facturen, en ontvangsten en betalingen. Wijzigingen komen uit KolayBi; er wordt niets teruggeschreven en er komt geen AI aan te pas.",
+    "loading": "KolayBi-koppelingen zoeken…",
+    "noConnection": "Er is geen KolayBi-koppeling waarlangs je kunt synchroniseren. Een eigenaar voegt KolayBi toe via Instellingen → Koppelingen; leden kunnen haar gebruiken zodra een eigenaar “In chat” aanvinkt voor deze tools: {tools}.",
+    "connection": "KolayBi-koppeling",
+    "name": "Paginanaam",
+    "private": "Op het hoogste niveau is de pagina alleen van jou tot je haar deelt. Onder een andere pagina ziet iedereen die die pagina ziet ook de boekhouding.",
+    "errors": {
+      "unauthorized": "KolayBi heeft de sleutel van de koppeling geweigerd: een eigenaar voert een nieuwe in via Instellingen → Koppelingen.",
+      "forbidden": "De koppeling kan hiervoor niet worden gebruikt: haar KolayBi-gebruiker mag deze gegevens niet zien, ze zit in een andere werkruimte of jij mag haar niet gebruiken.",
+      "notFound": "De koppeling is verwijderd of opent nu de boekhouding van een ander bedrijf.",
+      "badQuery": "KolayBi weigerde:",
+      "tooManyIssues": "KolayBi heeft te veel records om te synchroniseren.",
+      "unreachable": "KolayBi was niet bereikbaar of is bezet. De synchronisatie probeert het de volgende keer opnieuw.",
+      "runAsGone": "De persoon die de synchronisatie instelde, heeft geen account meer.",
+      "accessLost": "De persoon namens wie de synchronisatie draait, kan deze database niet meer bewerken of heeft de werkruimte verlaten.",
+      "keyGone": "De eigenschap KolayBi ID is verwijderd of van type veranderd, dus records kunnen niet aan rijen worden gekoppeld.",
+      "failed": "De synchronisatie is mislukt. Ze probeert het de volgende keer opnieuw.",
+      "invalidSite": "Leafdesk kan die koppeling niet bereiken.",
+      "invalidInput": "Kies een koppeling.",
+      "alreadyRunning": "Er loopt een synchronisatie. Probeer het zo opnieuw."
     }
   }
 }

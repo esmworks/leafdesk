@@ -2569,5 +2569,16 @@
     "buttonPaused": "JSON 피드 동기화 일시 중지됨",
     "title": "JSON 피드 동기화",
     "overwrite": "동기화할 때마다 각 행의 동기화 속성을 피드 값으로 덮어씁니다. 다른 속성과 페이지는 그대로입니다. 다른 주소를 읽거나 다른 헤더를 보내려면 이 동기화를 중지하고 다시 설정하세요."
+  },
+  "kolaybiSync": {
+    "button": "KolayBi에서 동기화됨",
+    "buttonPaused": "KolayBi 동기화 일시 중지됨",
+    "title": "KolayBi 동기화",
+    "company": "회사",
+    "connectionGone": "삭제된 연결",
+    "lastRun": "마지막 동기화 {when}, {count, plural, other {기록 #개}}",
+    "overwrite": "원본은 KolayBi입니다. 동기화되는 속성과 행 제목은 동기화할 때마다 덮어씁니다. 직접 추가한 속성은 그대로 유지됩니다. KolayBi에서 기록이 사라진 행은 남고 “KolayBi'de yok”에 체크됩니다.",
+    "group": "주기, 연결, 지금 동기화는 함께 만든 모든 표에 적용되며, 중지는 이 표에만 적용됩니다.",
+    "stopConfirm": "이 데이터베이스의 동기화를 중지할까요? 행은 그대로 남습니다."
   }
 }

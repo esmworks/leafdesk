@@ -2569,5 +2569,16 @@
     "buttonPaused": "JSON-syötteen synkronointi keskeytetty",
     "title": "JSON-syötteen synkronointi",
     "overwrite": "Jokainen synkronointi kirjoittaa syötteen arvot kunkin rivin synkronoitujen ominaisuuksien päälle; muut ominaisuudet ja sivut jäävät ennalleen. Jos haluat lukea toisen osoitteen tai lähettää toisen otsakkeen, pysäytä tämä synkronointi ja määritä se uudelleen."
+  },
+  "kolaybiSync": {
+    "button": "Synkronoitu KolayBistä",
+    "buttonPaused": "KolayBi-synkronointi keskeytetty",
+    "title": "KolayBi-synkronointi",
+    "company": "Yritys",
+    "connectionGone": "Poistettu yhteys",
+    "lastRun": "Viimeksi synkronoitu {when}, {count, plural, one {# tietue} other {# tietuetta}}",
+    "overwrite": "KolayBi on lähde: synkronoidut ominaisuudet ja rivien otsikot kirjoitetaan yli jokaisella synkronoinnilla. Itse lisäämäsi ominaisuudet säilyvät. Rivi, jonka tietuetta ei enää ole KolayBissä, säilytetään ja sen ”KolayBi'de yok” merkitään.",
+    "group": "Synkronointiväli, yhteys ja heti synkronointi koskevat kaikkia yhdessä luotuja tauluja; lopettaminen vain tätä.",
+    "stopConfirm": "Lopetetaanko tämän tietokannan synkronointi? Rivit säilyvät ennallaan."
   }
 }

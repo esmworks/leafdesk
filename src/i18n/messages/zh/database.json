@@ -2569,5 +2569,16 @@
     "buttonPaused": "JSON 数据源同步已暂停",
     "title": "JSON 数据源同步",
     "overwrite": "每次同步都会用数据源的值覆盖每一行的同步属性;其他属性和页面保持不变。要读取其他地址或发送其他请求头,请停止此同步并重新设置。"
+  },
+  "kolaybiSync": {
+    "button": "已从 KolayBi 同步",
+    "buttonPaused": "KolayBi 同步已暂停",
+    "title": "KolayBi 同步",
+    "company": "公司",
+    "connectionGone": "已删除的连接",
+    "lastRun": "上次同步 {when}，{count, plural, other {# 条记录}}",
+    "overwrite": "KolayBi 是数据来源：每次同步都会覆盖同步的属性和行标题。你自己添加的属性保持不变。记录已不在 KolayBi 中的行会保留，并勾选“KolayBi'de yok”。",
+    "group": "频率、连接和立即同步适用于一起创建的所有表；停止仅适用于此表。",
+    "stopConfirm": "停止同步此数据库？行保持不变。"
   }
 }

@@ -23,7 +23,8 @@
     "web": "Webseite",
     "zendesk": "Zendesk",
     "salesforce": "Salesforce",
-    "json": "JSON-Feed"
+    "json": "JSON-Feed",
+    "kolaybi": "KolayBi"
   },
   "destination": "Einfügen unter",
   "topLevel": "Oberste Ebene des Workspace",
@@ -664,6 +665,29 @@
       "accessLost": "Die Person, als die die Synchronisierung läuft, kann diese Datenbank nicht mehr bearbeiten.",
       "alreadyRunning": "Die Synchronisierung läuft bereits.",
       "failed": "Die Synchronisierung ist fehlgeschlagen. Sie versucht es beim nächsten Mal erneut."
+    }
+  },
+  "kolaybi": {
+    "help": "Hol dir die Bücher einer Firma aus KolayBi als fünf verknüpfte Tabellen, die synchron bleiben: Kunden und Lieferanten, Produkte, Kassen und Bankkonten, Rechnungen sowie Ein- und Auszahlungen. Änderungen kommen aus KolayBi; es wird nichts zurückgeschrieben und keine KI verwendet.",
+    "loading": "KolayBi-Verbindungen werden gesucht…",
+    "noConnection": "Es gibt keine KolayBi-Verbindung, über die du synchronisieren kannst. Ein Inhaber fügt KolayBi unter Einstellungen → Verbindungen hinzu; Mitglieder können sie nutzen, sobald ein Inhaber „Im Chat“ für diese Werkzeuge ankreuzt: {tools}.",
+    "connection": "KolayBi-Verbindung",
+    "name": "Seitenname",
+    "private": "Auf oberster Ebene gehört die Seite nur dir, bis du sie teilst. Unter einer anderen Seite sehen alle, die jene Seite sehen, auch die Bücher.",
+    "errors": {
+      "unauthorized": "KolayBi hat den Schlüssel der Verbindung abgelehnt: Ein Inhaber gibt unter Einstellungen → Verbindungen einen neuen ein.",
+      "forbidden": "Die Verbindung kann dafür nicht genutzt werden: Ihr KolayBi-Benutzer darf diese Datensätze nicht sehen, sie gehört zu einem anderen Arbeitsbereich oder du darfst sie nicht nutzen.",
+      "notFound": "Die Verbindung wurde entfernt oder öffnet jetzt die Bücher einer anderen Firma.",
+      "badQuery": "KolayBi hat abgelehnt:",
+      "tooManyIssues": "KolayBi hat zu viele Datensätze zum Synchronisieren.",
+      "unreachable": "KolayBi war nicht erreichbar oder ist ausgelastet. Die Synchronisierung versucht es beim nächsten Mal erneut.",
+      "runAsGone": "Die Person, die die Synchronisierung eingerichtet hat, hat kein Konto mehr.",
+      "accessLost": "Die Person, als die die Synchronisierung läuft, kann diese Datenbank nicht mehr bearbeiten oder hat den Arbeitsbereich verlassen.",
+      "keyGone": "Die Eigenschaft KolayBi ID wurde gelöscht oder ihr Typ geändert, daher können Datensätze keinen Zeilen zugeordnet werden.",
+      "failed": "Die Synchronisierung ist fehlgeschlagen. Sie versucht es beim nächsten Mal erneut.",
+      "invalidSite": "Leafdesk kann diese Verbindung nicht erreichen.",
+      "invalidInput": "Wähle eine Verbindung.",
+      "alreadyRunning": "Eine Synchronisierung läuft. Versuche es gleich noch einmal."
     }
   }
 }

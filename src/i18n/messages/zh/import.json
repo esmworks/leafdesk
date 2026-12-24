@@ -23,7 +23,8 @@
     "web": "网页",
     "zendesk": "Zendesk",
     "salesforce": "Salesforce",
-    "json": "JSON 数据源"
+    "json": "JSON 数据源",
+    "kolaybi": "KolayBi"
   },
   "destination": "放在",
   "topLevel": "工作区顶层",
@@ -664,6 +665,29 @@
       "accessLost": "运行此同步的人已无法编辑此数据库。",
       "alreadyRunning": "同步已在运行。",
       "failed": "同步失败。将在下次重试。"
+    }
+  },
+  "kolaybi": {
+    "help": "从 KolayBi 获取公司账目，生成五个相互关联并保持同步的表：客户与供应商、产品、现金与银行账户、发票、收付款。更改来自 KolayBi；不会向其写入任何内容，也不使用 AI。",
+    "loading": "正在查找 KolayBi 连接…",
+    "noConnection": "没有可供你同步的 KolayBi 连接。所有者在 设置 → 连接 中添加 KolayBi；所有者为以下工具勾选“在聊天中”后，成员也可以使用：{tools}",
+    "connection": "KolayBi 连接",
+    "name": "页面名称",
+    "private": "放在顶层时，在你共享之前页面只属于你。放在其他页面下时，能看到该页面的人都能看到账目。",
+    "errors": {
+      "unauthorized": "KolayBi 拒绝了连接的密钥：由所有者在 设置 → 连接 中输入新密钥。",
+      "forbidden": "无法使用此连接：其 KolayBi 用户无权查看这些记录、它属于其他工作区，或你无权使用它。",
+      "notFound": "连接已被移除，或现在打开的是另一家公司的账目。",
+      "badQuery": "KolayBi 拒绝了：",
+      "tooManyIssues": "KolayBi 的记录过多，无法同步。",
+      "unreachable": "无法连接 KolayBi，或其正忙。下次同步时会重试。",
+      "runAsGone": "设置同步的人已没有账户。",
+      "accessLost": "同步的运行者已无法编辑此数据库，或已离开工作区。",
+      "keyGone": "KolayBi ID 属性已被删除或更改了类型，因此无法将记录与行匹配。",
+      "failed": "同步失败。下次同步时会重试。",
+      "invalidSite": "Leafdesk 无法连接到该连接。",
+      "invalidInput": "请选择一个连接。",
+      "alreadyRunning": "正在同步，请稍后再试。"
     }
   }
 }

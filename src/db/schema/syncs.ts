@@ -6,6 +6,7 @@ import type { GithubDeliveryError, GithubDeliveryRow, GithubDeliveryStatus, Gith
 import type { IcalMapping } from "@/lib/ical-sync";
 import type { JiraMapping, JiraQuery, JiraSyncError } from "@/lib/jira-sync";
 import type { JsonMapping, JsonQuery } from "@/lib/json-sync";
+import type { KolaybiMapping, KolaybiQuery } from "@/lib/kolaybi-sync";
 import type { PostgresMapping, PostgresQuery } from "@/lib/postgres-sync";
 import type { SalesforceMapping, SalesforceQuery } from "@/lib/salesforce-sync";
 import type { SheetsMapping, SheetsQuery } from "@/lib/sheets-sync";
@@ -22,8 +23,9 @@ import { user } from "./auth";
  * ("sheets": lib/sheets-sync, server/sheets-sync) or a Google calendar, read through a Google
  * Calendar connection ("gcal": lib/gcal-sync, server/gcal-sync; the last two may also write back), a
  * Zendesk account's tickets ("zendesk": lib/zendesk-sync, server/zendesk-sync), one object of a
- * Salesforce org ("salesforce": lib/salesforce-sync, server/salesforce-sync) or the records of any
- * JSON feed ("json": lib/json-sync, server/json-sync).
+ * Salesforce org ("salesforce": lib/salesforce-sync, server/salesforce-sync), the records of any
+ * JSON feed ("json": lib/json-sync, server/json-sync) or one list of a company's books at KolayBi,
+ * read through a KolayBi connection ("kolaybi": lib/kolaybi-sync, server/kolaybi-sync).
  * Its sign-in (`secrets`) is sealed (server/secret-box) and never leaves the server.
  */
 export const databaseSync = pgTable(
@@ -38,7 +40,7 @@ export const databaseSync = pgTable(
     databaseId: text("database_id")
       .notNull()
       .references(() => page.id, { onDelete: "cascade" }),
-    source: text("source").$type<"jira" | "github" | "ical" | "postgres" | "sheets" | "gcal" | "zendesk" | "salesforce" | "json">().notNull(),
+    source: text("source").$type<"jira" | "github" | "ical" | "postgres" | "sheets" | "gcal" | "zendesk" | "salesforce" | "json" | "kolaybi">().notNull(),
     /**
      * The Jira site's origin, "https://acme.atlassian.net"; for GitHub its API's address; for a
      * calendar its address's origin (the rest can be its key); for PostgreSQL where it reads,
@@ -46,13 +48,13 @@ export const databaseSync = pgTable(
      */
     siteUrl: text("site_url").notNull(),
     /** What it reads; a calendar's is `{}` (its address is in `secrets`); Zendesk's and Salesforce's is what the next run starts from (since when, how many rows). */
-    query: jsonb("query").$type<JiraQuery | GithubPullsQuery | PostgresQuery | SheetsQuery | GcalQuery | ZendeskQuery | SalesforceQuery | JsonQuery | Record<string, never>>().notNull(),
+    query: jsonb("query").$type<JiraQuery | GithubPullsQuery | PostgresQuery | SheetsQuery | GcalQuery | ZendeskQuery | SalesforceQuery | JsonQuery | KolaybiQuery | Record<string, never>>().notNull(),
     /** The properties it writes, by what each holds. */
-    mapping: jsonb("mapping").$type<JiraMapping | GithubPullsMapping | IcalMapping | PostgresMapping | SheetsMapping | ZendeskMapping | SalesforceMapping | JsonMapping>().notNull(),
+    mapping: jsonb("mapping").$type<JiraMapping | GithubPullsMapping | IcalMapping | PostgresMapping | SheetsMapping | ZendeskMapping | SalesforceMapping | JsonMapping | KolaybiMapping>().notNull(),
     /**
      * Sealed JSON: Jira's `{ email, token }`, GitHub's `{ token }` (null without one), a calendar's
      * `{ url }`, PostgreSQL's `{ url }` (the connection address with its password), a sheet's `{}`
-     * (its connection holds the sign-in), Zendesk's `{ email, token }`, Salesforce's `{ clientId, clientSecret }`.
+     * (its connection holds the sign-in, as a KolayBi sync's does), Zendesk's `{ email, token }`, Salesforce's `{ clientId, clientSecret }`.
      */
     secrets: text("secrets").notNull(),
     /** How often it runs on its own, in minutes; 0 for only when asked. */
